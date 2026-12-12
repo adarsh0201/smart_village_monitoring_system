@@ -125,7 +125,9 @@ def compute_scl_cloud_mask(
     
     SCL Classes masked out:
       - 0: NO_DATA
+      - 1: SATURATED_OR_DEFECTIVE
       - 3: CLOUD_SHADOWS
+      - 7: UNCLASSIFIED
       - 8: CLOUD_MEDIUM_PROBABILITY
       - 9: CLOUD_HIGH_PROBABILITY
       - 10: THIN_CIRRUS
@@ -158,8 +160,8 @@ def compute_scl_cloud_mask(
     else:
         scl_aligned = scl_data
 
-    # SCL mask classes: 0 (NoData), 3 (Cloud Shadow), 8 (Med Cloud), 9 (High Cloud), 10 (Cirrus)
-    cloud_classes = [0, 3, 8, 9, 10]
+    # Conservative quality mask shared with the LULC feature pipeline.
+    cloud_classes = [0, 1, 3, 7, 8, 9, 10]
     mask = np.isin(scl_aligned, cloud_classes)
     cloud_pixel_count = int(np.sum(mask))
 
