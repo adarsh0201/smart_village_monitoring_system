@@ -257,6 +257,24 @@ def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optic
         b3[(b3_masked.data == 0) | np.ma.getmaskarray(b3_masked)] = np.nan
         scl = f_scl.read(1, masked=True).filled(0).astype(np.uint8)
 
+        # Upsample categorical SCL onto the 10 m B08 grid before deriving indices.
+        # This prevents cloudy/shadowed source pixels from contaminating bilinear index resampling.
+        scl_on_b8 = np.zeros(b8.shape, dtype=np.uint8)
+        reproject(
+            source=scl,
+            destination=scl_on_b8,
+            src_transform=f_scl.transform,
+            src_crs=f_scl.crs,
+            dst_transform=f_b8.transform,
+            dst_crs=f_b8.crs,
+            resampling=Resampling.nearest,
+            dst_nodata=0
+        )
+        source_optical_valid = ~np.isin(scl_on_b8, CLOUD_SCL_CLASSES)
+        b8[~source_optical_valid] = np.nan
+        b4[~source_optical_valid] = np.nan
+        b3[~source_optical_valid] = np.nan
+
         # 1. NDVI = (B08 - B04) / (B08 + B04)
         denom_ndvi = b8 + b4
         with np.errstate(divide="ignore", invalid="ignore"):
