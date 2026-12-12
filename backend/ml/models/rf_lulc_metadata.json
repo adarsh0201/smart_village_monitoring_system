@@ -1,40 +1,18 @@
 {
-  "model_version": "multivillage_v1_7feat",
-  "accuracy": 0.4357,
-  "macro_f1": 0.2891,
-  "weighted_f1": 0.3713,
-  "sar_only_holdout_accuracy": 0.3623,
-  "sar_only_holdout_macro_f1": 0.226,
-  "feature_importances": {
-    "Elevation": 0.342,
-    "NDWI": 0.1907,
-    "NDVI": 0.1452,
-    "Slope": 0.1389,
-    "VH_db": 0.0963,
-    "VV_db": 0.086,
-    "OpticalValid": 0.0008
-  },
+  "model_version": "hist_gb_9feat_v2",
+  "accuracy": 0.5745,
+  "macro_f1": 0.3636,
+  "weighted_f1": 0.5727,
   "feature_names": [
     "VV_db",
     "VH_db",
-    "Elevation",
+    "SAR_CR",
+    "RelElev",
+    "TPI",
     "Slope",
     "NDVI",
     "NDWI",
     "OpticalValid"
-  ],
-  "optical_imputation_medians": [
-    0.30474039912223816,
-    -0.3756915032863617
-  ],
-  "cloud_mask_scl_classes": [
-    0,
-    1,
-    3,
-    7,
-    8,
-    9,
-    10
   ],
   "train_villages": [
     "Piplantri",
@@ -60,74 +38,5 @@
     "Saifai",
     "Atirajpur"
   ],
-  "train_samples": 230953,
-  "test_samples": 183144,
-  "classes_present": {
-    "10": "Tree cover",
-    "20": "Shrubland",
-    "30": "Grassland",
-    "40": "Cropland",
-    "50": "Built-up",
-    "60": "Bare / sparse veg",
-    "80": "Permanent water",
-    "90": "Herbaceous wetland"
-  },
-  "classification_report": {
-    "Tree cover (10)": {
-      "precision": 0.33940616529029816,
-      "recall": 0.4871957288933128,
-      "f1-score": 0.40008917292115626,
-      "support": 11051.0
-    },
-    "Shrubland (20)": {
-      "precision": 0.42058434034100317,
-      "recall": 0.41024502482541475,
-      "f1-score": 0.4153503484071357,
-      "support": 24773.0
-    },
-    "Grassland (30)": {
-      "precision": 0.16740929344366645,
-      "recall": 0.04356227915194346,
-      "f1-score": 0.06913472070098577,
-      "support": 18112.0
-    },
-    "Cropland (40)": {
-      "precision": 0.45675367254152555,
-      "recall": 0.8025844645670545,
-      "f1-score": 0.5821842298168554,
-      "support": 62837.0
-    },
-    "Built-up (50)": {
-      "precision": 0.41984278733800723,
-      "recall": 0.43137169300619926,
-      "f1-score": 0.42552916603862967,
-      "support": 22906.0
-    },
-    "Bare / sparse veg (60)": {
-      "precision": 0.7054994388327722,
-      "recall": 0.07231604620127928,
-      "f1-score": 0.13118517436400443,
-      "support": 43462.0
-    },
-    "Permanent water (80)": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 3.0
-    },
-    "accuracy": 0.435679028524003,
-    "macro avg": {
-      "precision": 0.3584993853981818,
-      "recall": 0.32103931952074344,
-      "f1-score": 0.28906754460696676,
-      "support": 183144.0
-    },
-    "weighted avg": {
-      "precision": 0.47057177159802466,
-      "recall": 0.435679028524003,
-      "f1-score": 0.3712623906154112,
-      "support": 183144.0
-    }
-  },
-  "trained_at": "2026-12-12T13:37:11.488302+00:00"
+  "trained_at": "2026-12-12T14:10:53.439941+00:00"
 }

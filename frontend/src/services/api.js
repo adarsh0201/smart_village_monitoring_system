@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/',
+  baseURL: 'http://127.0.0.1:8001/api/',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
@@ -59,7 +59,7 @@ export const computeSceneIndices = async (sceneId, options = {}) => {
 
 // Get Predicted LULC Transparent PNG map URL (GET /api/villages/<id>/predicted-map/)
 export const getVillagePredictedMapUrl = (villageId, opacity = null) => {
-  const base = `http://127.0.0.1:8000/api/villages/${villageId}/predicted-map/`;
+  const base = `http://127.0.0.1:8001/api/villages/${villageId}/predicted-map/`;
   return opacity !== null ? `${base}?opacity=${opacity}` : base;
 };
 
@@ -68,5 +68,27 @@ export const getVillageLulcAnalytics = async (villageId) => {
   const response = await api.get(`villages/${villageId}/analytics/`);
   return response.data;
 };
+
+// Fetch state-wise registry and satellite coverage summary (GET /api/villages/state-summary/)
+export const getStateDashboardSummary = async () => {
+  const response = await api.get('villages/state-summary/');
+  return response.data;
+};
+
+// Fetch village change detection summary (GET /api/change-detection/villages/<id>/)
+export const getVillageChangeDetection = async (villageId) => {
+  const response = await api.get(`change-detection/villages/${villageId}/`);
+  return response.data;
+};
+
+// Fetch automated multi-domain village monitoring report (GET /api/reports/villages/<id>/)
+export const getVillageMonitoringReport = async (villageId) => {
+  const response = await api.get(`reports/villages/${villageId}/`);
+  return response.data;
+};
+
+// CSV export URL for village monitoring report
+export const getVillageReportCsvUrl = (villageId) =>
+  `http://127.0.0.1:8001/api/reports/villages/${villageId}/?export=csv`;
 
 export default api;

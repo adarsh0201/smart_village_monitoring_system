@@ -620,7 +620,11 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
 
     payload = joblib.load(model_path)
     model = payload["model"]
-    if payload.get("feature_names") != FEATURE_NAMES:
+    model_features = payload.get("feature_names")
+    generalized_9feat = [
+        "VV_db", "VH_db", "SAR_CR", "RelElev", "TPI", "Slope", "NDVI", "NDWI", "OpticalValid"
+    ]
+    if model_features not in (FEATURE_NAMES, generalized_9feat):
         raise ValueError(
             "The saved LULC model uses an incompatible feature schema. "
             "Retrain it with the current Sentinel-2 cloud-quality pipeline before inference."
@@ -664,16 +668,44 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
     ndvi[~optical_valid] = np.nan
     ndwi[~optical_valid] = np.nan
 
-    X_full = np.column_stack([
-        vv, vh, elev, slope, ndvi, ndwi, optical_valid.astype(np.float32)
-    ]).astype(np.float32)
-    valid = (
-        (mask_y != 0) &
-        np.isfinite(elev) & (elev != -9999.0) &
-        np.isfinite(slope) & (slope != -9999.0) &
-        np.isfinite(vv) & (vv != -9999.0) &
-        np.isfinite(vh) & (vh != -9999.0)
-    )
+    if model_features == generalized_9feat:
+        from scipy.ndimage import uniform_filter
+        elev_2d = elev.reshape((h, w)).astype(np.float32)
+        valid_el = np.isfinite(elev_2d) & (elev_2d != -9999.0)
+        el_med = float(np.median(elev_2d[valid_el])) if np.any(valid_el) else 0.0
+        rel_elev = np.where(valid_el, elev_2d - el_med, np.nan).flatten().astype(np.float32)
+        el_filled = np.where(valid_el, elev_2d, el_med).astype(np.float32)
+        tpi = np.where(valid_el, elev_2d - uniform_filter(el_filled, size=3, mode="nearest"), np.nan).flatten().astype(np.float32)
+        sar_cr = np.where(
+            np.isfinite(vv) & (vv != -9999.0) & np.isfinite(vh) & (vh != -9999.0),
+            vh - vv,
+            np.nan,
+        ).astype(np.float32)
+        X_full = np.column_stack([
+            vv, vh, sar_cr, rel_elev, tpi, slope, ndvi, ndwi, optical_valid.astype(np.float32)
+        ]).astype(np.float32)
+        valid = (
+            (mask_y != 0) &
+            np.isfinite(rel_elev) &
+            np.isfinite(tpi) &
+            np.isfinite(slope) & (slope != -9999.0) &
+            np.isfinite(vv) & (vv != -9999.0) &
+            np.isfinite(vh) & (vh != -9999.0) &
+            np.isfinite(sar_cr)
+        )
+        ndvi_col, ndwi_col = 6, 7
+    else:
+        X_full = np.column_stack([
+            vv, vh, elev, slope, ndvi, ndwi, optical_valid.astype(np.float32)
+        ]).astype(np.float32)
+        valid = (
+            (mask_y != 0) &
+            np.isfinite(elev) & (elev != -9999.0) &
+            np.isfinite(slope) & (slope != -9999.0) &
+            np.isfinite(vv) & (vv != -9999.0) &
+            np.isfinite(vh) & (vh != -9999.0)
+        )
+        ndvi_col, ndwi_col = 4, 5
 
     optical_valid_in_aoi = float(np.mean(optical_valid[valid]) * 100.0) if np.any(valid) else 0.0
     prediction_mode = (
@@ -684,8 +716,11 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
 
     predicted_flat = np.zeros(h * w, dtype=np.uint8)
     if np.any(valid):
-        medians = payload.get("optical_imputation_medians")
-        X_valid, _ = impute_optical_features(X_full[valid], medians=medians)
+        medians = payload.get("optical_imputation_medians") or [0.0, 0.0]
+        X_valid = X_full[valid].copy()
+        med_arr = np.asarray(medians, dtype=np.float32)
+        X_valid[~np.isfinite(X_valid[:, ndvi_col]), ndvi_col] = med_arr[0]
+        X_valid[~np.isfinite(X_valid[:, ndwi_col]), ndwi_col] = med_arr[1]
         pred_valid = model.predict(X_valid)
         predicted_flat[valid] = pred_valid.astype(np.uint8)
 
@@ -709,10 +744,10 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
     with rasterio.open(output_path, "w", **meta) as dst:
         dst.write(predicted_2d, 1)
         dst.update_tags(
-            MODEL="RandomForestClassifier",
+            MODEL=payload.get("model_version", "RandomForestClassifier"),
             VARIABLE="Predicted LULC Classification Map",
             VILLAGE=v.name,
-            FEATURES=", ".join(FEATURE_NAMES),
+            FEATURES=", ".join(model_features),
             PREDICTION_MODE=prediction_mode,
             OPTICAL_VALID_PCT=f"{optical_valid_in_aoi:.2f}",
             CLOUD_MASK="SCL classes 0,1,3,7,8,9,10; missing optical indices imputed from training medians with OpticalValid flag",

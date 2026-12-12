@@ -169,8 +169,14 @@ class VillagePredictedMapView(APIView):
             return HttpResponse(f"Error rendering map: {exc}", status=500, content_type="text/plain")
 
 
-def build_village_data_quality_summary(village_id, tags=None, is_rf_model=False, lulc_available=False):
-    """Build satellite data provenance & optical quality summary for a village."""
+def build_village_data_quality_summary(
+    village_id,
+    tags=None,
+    is_rf_model=False,
+    lulc_available=False,
+    village_state=None,
+):
+    """Build satellite data provenance & 3-dimensional status summary for a village."""
     from satellite.models import SatelliteScene
 
     optical_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "optical", f"village_{village_id}")
@@ -240,13 +246,65 @@ def build_village_data_quality_summary(village_id, tags=None, is_rf_model=False,
         warnings.append(provenance["season_warning"])
 
     model_meta_path = os.path.join(settings.BASE_DIR, "ml", "models", "rf_lulc_metadata.json")
+    model_card_path = os.path.join(settings.BASE_DIR, "ml", "models", "model_card.json")
     model_version = None
+    model_card = None
     if os.path.isfile(model_meta_path):
         try:
             with open(model_meta_path, "r", encoding="utf-8") as mf:
                 model_version = json.load(mf).get("model_version")
         except Exception:
             model_version = None
+    if os.path.isfile(model_card_path):
+        try:
+            with open(model_card_path, "r", encoding="utf-8") as cf:
+                model_card = json.load(cf)
+                if not model_version:
+                    model_version = model_card.get("model_version")
+        except Exception:
+            model_card = None
+
+    # Independent Dimension 1: Satellite-data status
+    if latest_s2 and latest_s2.status == "failed":
+        satellite_status = "acquisition_failed"
+    elif latest_s2 and latest_s2.status in ("discovered", "downloading"):
+        satellite_status = "acquisition_pending"
+    elif ndvi_available and ndwi_available:
+        if valid_optical_coverage_pct is not None and valid_optical_coverage_pct < 20.0:
+            satellite_status = "optical_insufficient"
+        elif valid_optical_coverage_pct is not None and valid_optical_coverage_pct < 80.0:
+            satellite_status = "partially_cloudy"
+        else:
+            satellite_status = "available_validated"
+    elif sar_available:
+        satellite_status = "sar_available"
+    else:
+        satellite_status = "acquisition_pending"
+
+    # Independent Dimension 2: Model validation status
+    if not is_rf_model and not os.path.isfile(os.path.join(settings.BASE_DIR, "ml", "models", "rf_lulc.joblib")):
+        model_status = "model_unavailable"
+    elif village_state and village_state.lower() == "uttar pradesh":
+        model_status = "validated_for_region"
+    elif village_state and village_state.lower() == "rajasthan":
+        model_status = "limited_validation"
+        warnings.append(
+            "Regional validation in Rajasthan shows higher class confusion (Grassland vs Bare/Sparse); "
+            "treat predictions as indicative."
+        )
+    elif village_state:
+        model_status = "out_of_distribution"
+        warnings.append(f"State '{village_state}' has no regional holdout validation in the current model.")
+    else:
+        model_status = "limited_validation"
+
+    # Independent Dimension 3: Prediction status
+    if not lulc_available:
+        prediction_status = "prediction_pending"
+    elif prediction_mode == "sar_only_prediction" or satellite_status in ("optical_insufficient", "partially_cloudy") or model_status in ("limited_validation", "out_of_distribution"):
+        prediction_status = "prediction_requires_review"
+    else:
+        prediction_status = "prediction_generated"
 
     obs_dates = (provenance or {}).get("observation_dates") or []
     composite_period = (
@@ -255,7 +313,10 @@ def build_village_data_quality_summary(village_id, tags=None, is_rf_model=False,
 
     return {
         "status_code": status_code,
-        "validation_status": status_code,
+        "satellite_status": satellite_status,
+        "model_status": model_status,
+        "prediction_status": prediction_status,
+        "validation_status": model_status,
         "latest_s2_date": latest_s2.acquisition_date.isoformat() if latest_s2 else None,
         "latest_s1_date": latest_s1.acquisition_date.isoformat() if latest_s1 else None,
         "composite_period": composite_period,
@@ -272,6 +333,53 @@ def build_village_data_quality_summary(village_id, tags=None, is_rf_model=False,
         "provenance": provenance,
         "warnings": warnings,
     }
+
+
+class StateDashboardSummaryView(APIView):
+    """GET /api/villages/state-summary/"""
+
+    def get(self, request):
+        states = {}
+        for v in Village.objects.all().order_by("state", "id"):
+            st = v.state or "Unknown"
+            if st not in states:
+                states[st] = {
+                    "state": st,
+                    "total_villages": 0,
+                    "with_boundary": 0,
+                    "verified_registry": 0,
+                    "sentinel1_covered": 0,
+                    "sentinel2_covered": 0,
+                    "lulc_predicted": 0,
+                    "status_breakdown": {},
+                }
+            entry = states[st]
+            entry["total_villages"] += 1
+            if v.boundary is not None:
+                entry["with_boundary"] += 1
+            if v.registry_status == "verified":
+                entry["verified_registry"] += 1
+
+            pred_path = get_village_lulc_raster_path(v.id)
+            dq = build_village_data_quality_summary(
+                v.id,
+                is_rf_model=bool(pred_path and "rf_predicted_lulc.tif" in os.path.basename(pred_path)),
+                lulc_available=bool(pred_path),
+                village_state=v.state,
+            )
+            if dq["sar_available"]:
+                entry["sentinel1_covered"] += 1
+            if dq["ndvi_available"] and dq["ndwi_available"]:
+                entry["sentinel2_covered"] += 1
+            if dq["lulc_available"]:
+                entry["lulc_predicted"] += 1
+            sc = dq["satellite_status"]
+            entry["status_breakdown"][sc] = entry["status_breakdown"].get(sc, 0) + 1
+
+        return Response({
+            "total_villages": sum(s["total_villages"] for s in states.values()),
+            "states": list(states.values()),
+        })
 
 
 class VillageLulcAnalyticsView(APIView):
@@ -310,7 +418,9 @@ class VillageLulcAnalyticsView(APIView):
                 "available": False,
                 "message": f"AI LULC prediction has not yet been computed for {village_name}.",
                 "breakdown": [],
-                "data_quality": build_village_data_quality_summary(target_id, lulc_available=False),
+                "data_quality": build_village_data_quality_summary(
+                    target_id, lulc_available=False, village_state=village_state
+                ),
             }, status=200)
 
         try:
@@ -393,7 +503,7 @@ class VillageLulcAnalyticsView(APIView):
                 "raster_file": os.path.basename(raster_path),
                 "breakdown": breakdown,
                 "data_quality": build_village_data_quality_summary(
-                    target_id, tags=tags, is_rf_model=is_rf_model, lulc_available=True
+                    target_id, tags=tags, is_rf_model=is_rf_model, lulc_available=True, village_state=village_state
                 ),
             })
 

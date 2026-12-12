@@ -20,7 +20,64 @@ class Village(models.Model):
     state = models.CharField(
         max_length=100,
         default='Rajasthan',
+        db_index=True,
         help_text="State name (default: Rajasthan)"
+    )
+    subdistrict = models.CharField(
+        max_length=100,
+        blank=True,
+        default='',
+        db_index=True,
+        help_text="Subdistrict / Tehsil / Block name"
+    )
+    lgd_code = models.CharField(
+        max_length=32,
+        blank=True,
+        null=True,
+        db_index=True,
+        help_text="Official LGD / Census village code (null when unverified)"
+    )
+    boundary_source = models.CharField(
+        max_length=120,
+        blank=True,
+        default='',
+        help_text="Authoritative source of boundary geometry"
+    )
+    boundary_version = models.CharField(
+        max_length=50,
+        blank=True,
+        default='',
+        help_text="Version or vintage of boundary dataset"
+    )
+    registry_status = models.CharField(
+        max_length=32,
+        default='verified',
+        db_index=True,
+        choices=[
+            ('verified', 'Verified'),
+            ('pending_review', 'Pending Review'),
+            ('duplicate_flagged', 'Duplicate Flagged'),
+            ('unverified', 'Unverified'),
+        ],
+        help_text="Administrative registry verification status"
+    )
+    monitoring_status = models.CharField(
+        max_length=32,
+        default='idle',
+        db_index=True,
+        choices=[
+            ('idle', 'Idle'),
+            ('scheduled', 'Scheduled'),
+            ('processing', 'Processing'),
+            ('completed', 'Completed'),
+            ('failed', 'Failed'),
+        ],
+        help_text="Automated satellite monitoring pipeline status"
+    )
+    last_monitored_at = models.DateTimeField(
+        blank=True,
+        null=True,
+        help_text="Timestamp of last automated monitoring run"
     )
     location = models.PointField(
         srid=4326,
