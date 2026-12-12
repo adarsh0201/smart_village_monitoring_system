@@ -177,8 +177,10 @@ def read_and_align_band(src_ds, ref_shape, ref_transform, ref_crs, is_categorica
 
     # Read as a masked array so source nodata is not interpolated into valid pixels.
     source = src_ds.read(1, masked=True)
-    source_data = source.filled(0 if is_categorical else np.nan)
     source_nodata = src_ds.nodata
+    if source_nodata is None and not is_categorical:
+        source_nodata = np.nan
+    source_data = source.filled(0 if is_categorical else source_nodata)
     reproject(
         source=source_data,
         destination=aligned,
@@ -195,7 +197,7 @@ def read_and_align_band(src_ds, ref_shape, ref_transform, ref_crs, is_categorica
     return aligned
 
 
-def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optical_dir):
+def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optical_dir, force=False):
     """
     Derive Sentinel-2 NDVI.tif, NDWI.tif, and SCL.tif from raw Level-2A bands (B08, B04, B03, SCL)
     and align them precisely to the village reference grid (10m UTM).
@@ -207,7 +209,7 @@ def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optic
     ndwi_out = os.path.join(optical_dir, "NDWI.tif")
     scl_out = os.path.join(optical_dir, "SCL.tif")
 
-    if os.path.isfile(ndvi_out) and os.path.isfile(ndwi_out) and os.path.isfile(scl_out):
+    if not force and os.path.isfile(ndvi_out) and os.path.isfile(ndwi_out) and os.path.isfile(scl_out):
         return {"ndvi": ndvi_out, "ndwi": ndwi_out, "scl": scl_out}
 
     # Locate cleanest Sentinel-2 granule containing required bands
@@ -233,7 +235,7 @@ def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optic
         meta_float = ref.meta.copy()
         meta_byte = ref.meta.copy()
 
-    meta_float.update(dtype="float32", nodata=-9999.0, count=1, compress="deflate")
+    meta_float.update(dtype="float32", nodata=np.nan, count=1, compress="deflate")
     meta_byte.update(dtype="uint8", nodata=0, count=1, compress="deflate")
 
     with rasterio.open(os.path.join(scene_path, "B08.tif")) as f_b8, \
@@ -241,45 +243,54 @@ def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optic
          rasterio.open(os.path.join(scene_path, "B03.tif")) as f_b3, \
          rasterio.open(os.path.join(scene_path, "SCL.tif")) as f_scl:
 
-        b8 = f_b8.read(1).astype(np.float32)
-        b4 = f_b4.read(1).astype(np.float32)
-        b3 = f_b3.read(1).astype(np.float32)
-        scl = f_scl.read(1).astype(np.uint8)
+        b8_masked = f_b8.read(1, masked=True)
+        b4_masked = f_b4.read(1, masked=True)
+        b3_masked = f_b3.read(1, masked=True)
+        b8 = b8_masked.filled(np.nan).astype(np.float32)
+        b4 = b4_masked.filled(np.nan).astype(np.float32)
+        b3 = b3_masked.filled(np.nan).astype(np.float32)
+        # Sentinel-2 L2A zero reflectance is also outside valid optical coverage.
+        b8[(b8_masked.data == 0) | np.ma.getmaskarray(b8_masked)] = np.nan
+        b4[(b4_masked.data == 0) | np.ma.getmaskarray(b4_masked)] = np.nan
+        b3[(b3_masked.data == 0) | np.ma.getmaskarray(b3_masked)] = np.nan
+        scl = f_scl.read(1, masked=True).filled(0).astype(np.uint8)
 
         # 1. NDVI = (B08 - B04) / (B08 + B04)
         denom_ndvi = b8 + b4
         with np.errstate(divide="ignore", invalid="ignore"):
-            ndvi_raw = np.where(denom_ndvi > 0, (b8 - b4) / denom_ndvi, -9999.0)
-            ndvi_raw[~np.isfinite(ndvi_raw)] = -9999.0
+            ndvi_raw = np.where((denom_ndvi > 0) & np.isfinite(denom_ndvi), (b8 - b4) / denom_ndvi, np.nan)
+            ndvi_raw[~np.isfinite(ndvi_raw)] = np.nan
 
-        ndvi_aligned = np.full(ref_shape, -9999.0, dtype=np.float32)
+        ndvi_aligned = np.full(ref_shape, np.nan, dtype=np.float32)
         reproject(
             source=ndvi_raw,
             destination=ndvi_aligned,
             src_transform=f_b8.transform,
             src_crs=f_b8.crs,
+            src_nodata=np.nan,
             dst_transform=ref_transform,
             dst_crs=ref_crs,
             resampling=Resampling.bilinear,
-            dst_nodata=-9999.0
+            dst_nodata=np.nan
         )
 
         # 2. NDWI (McFeeters) = (B03 - B08) / (B03 + B08)
         denom_ndwi = b3 + b8
         with np.errstate(divide="ignore", invalid="ignore"):
-            ndwi_raw = np.where(denom_ndwi > 0, (b3 - b8) / denom_ndwi, -9999.0)
-            ndwi_raw[~np.isfinite(ndwi_raw)] = -9999.0
+            ndwi_raw = np.where((denom_ndwi > 0) & np.isfinite(denom_ndwi), (b3 - b8) / denom_ndwi, np.nan)
+            ndwi_raw[~np.isfinite(ndwi_raw)] = np.nan
 
-        ndwi_aligned = np.full(ref_shape, -9999.0, dtype=np.float32)
+        ndwi_aligned = np.full(ref_shape, np.nan, dtype=np.float32)
         reproject(
             source=ndwi_raw,
             destination=ndwi_aligned,
             src_transform=f_b3.transform,
             src_crs=f_b3.crs,
+            src_nodata=np.nan,
             dst_transform=ref_transform,
             dst_crs=ref_crs,
             resampling=Resampling.bilinear,
-            dst_nodata=-9999.0
+            dst_nodata=np.nan
         )
 
         # 3. SCL (Scene Classification Layer: 20m -> 10m nearest-neighbor)
@@ -655,6 +666,11 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
 
     payload = joblib.load(model_path)
     model = payload["model"]
+    if payload.get("feature_names") != FEATURE_NAMES:
+        raise ValueError(
+            "The saved LULC model uses an incompatible feature schema. "
+            "Retrain it with the current Sentinel-2 cloud-quality pipeline before inference."
+        )
 
     # Load multi-modal feature assets
     assets = find_village_raster_assets(v)
