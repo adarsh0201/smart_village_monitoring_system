@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import logging
 import numpy as np
@@ -168,6 +169,94 @@ class VillagePredictedMapView(APIView):
             return HttpResponse(f"Error rendering map: {exc}", status=500, content_type="text/plain")
 
 
+def build_village_data_quality_summary(village_id, tags=None, is_rf_model=False, lulc_available=False):
+    """Build satellite data provenance & optical quality summary for a village."""
+    from satellite.models import SatelliteScene
+
+    optical_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "optical", f"village_{village_id}")
+    provenance_path = os.path.join(optical_dir, "optical_provenance.json")
+    provenance = None
+    if os.path.isfile(provenance_path):
+        try:
+            with open(provenance_path, "r", encoding="utf-8") as f:
+                provenance = json.load(f)
+        except Exception:
+            provenance = None
+
+    ndvi_available = os.path.isfile(os.path.join(optical_dir, "NDVI.tif"))
+    ndwi_available = os.path.isfile(os.path.join(optical_dir, "NDWI.tif"))
+    dem_available = os.path.isfile(
+        os.path.join(settings.MEDIA_ROOT, "satellite", "dem", f"village_{village_id}", "elevation_aligned.tif")
+    )
+    sar_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "sar", f"village_{village_id}")
+    sar_available = False
+    if os.path.isdir(sar_dir):
+        for _, _, files in os.walk(sar_dir):
+            if "VV_db.tif" in files and "VH_db.tif" in files:
+                sar_available = True
+                break
+
+    s2_scenes = SatelliteScene.objects.filter(village_id=village_id, collection="sentinel-2-l2a").order_by("-acquisition_date")
+    s1_scenes = SatelliteScene.objects.filter(village_id=village_id, collection__icontains="sentinel-1").order_by("-acquisition_date")
+
+    latest_s2 = s2_scenes.filter(status="completed").first() or s2_scenes.first()
+    latest_s1 = s1_scenes.filter(status="completed").first() or s1_scenes.first()
+
+    valid_optical_coverage_pct = None
+    aoi_cloud_cover = latest_s2.aoi_cloud_cover if latest_s2 else None
+    if provenance and provenance.get("aoi_quality"):
+        valid_optical_coverage_pct = provenance["aoi_quality"].get("valid_optical_coverage_pct")
+        aoi_cloud_cover = provenance["aoi_quality"].get("aoi_cloud_cover_pct", aoi_cloud_cover)
+    elif aoi_cloud_cover is not None:
+        valid_optical_coverage_pct = round(max(0.0, 100.0 - float(aoi_cloud_cover)), 2)
+
+    prediction_mode = (tags or {}).get("PREDICTION_MODE")
+    if not prediction_mode and lulc_available:
+        prediction_mode = "multi_modal" if (ndvi_available and ndwi_available and sar_available) else "sar_only_prediction"
+
+    warnings = []
+    if not lulc_available:
+        status_code = "prediction_unavailable"
+        warnings.append("LULC classification raster has not been generated for this village.")
+    elif prediction_mode == "sar_only_prediction" or not (ndvi_available and ndwi_available):
+        status_code = "sar_only_prediction"
+        warnings.append("Sentinel-2 optical imagery is unavailable; LULC relies on Sentinel-1 SAR + DEM features.")
+    elif latest_s2 and latest_s2.status == "failed":
+        status_code = "acquisition_failed"
+        warnings.append("Latest Sentinel-2 acquisition failed.")
+    elif latest_s2 and latest_s2.status in ("discovered", "downloading"):
+        status_code = "acquisition_pending"
+        warnings.append("Sentinel-2 acquisition is pending completion.")
+    elif valid_optical_coverage_pct is not None and valid_optical_coverage_pct < 20.0:
+        status_code = "optical_insufficient"
+        warnings.append(f"Usable optical coverage is low ({valid_optical_coverage_pct:.1f}%); cloudy pixels fell back to SAR + DEM.")
+    elif valid_optical_coverage_pct is not None and valid_optical_coverage_pct < 80.0:
+        status_code = "partially_cloudy"
+        warnings.append(f"Optical imagery is partially cloudy ({valid_optical_coverage_pct:.1f}% clear AOI coverage).")
+    else:
+        status_code = "available_validated"
+
+    if provenance and provenance.get("season_warning"):
+        warnings.append(provenance["season_warning"])
+
+    return {
+        "status_code": status_code,
+        "latest_s2_date": latest_s2.acquisition_date.isoformat() if latest_s2 else None,
+        "latest_s1_date": latest_s1.acquisition_date.isoformat() if latest_s1 else None,
+        "aoi_cloud_cover": aoi_cloud_cover,
+        "valid_optical_coverage_pct": valid_optical_coverage_pct,
+        "ndvi_available": ndvi_available,
+        "ndwi_available": ndwi_available,
+        "sar_available": sar_available,
+        "dem_available": dem_available,
+        "lulc_available": lulc_available,
+        "is_rf_prediction": is_rf_model,
+        "prediction_mode": prediction_mode,
+        "provenance": provenance,
+        "warnings": warnings,
+    }
+
+
 class VillageLulcAnalyticsView(APIView):
     """
     LULC Analytics Endpoint:
@@ -203,7 +292,8 @@ class VillageLulcAnalyticsView(APIView):
                 "state": village_state,
                 "available": False,
                 "message": f"AI LULC prediction has not yet been computed for {village_name}.",
-                "breakdown": []
+                "breakdown": [],
+                "data_quality": build_village_data_quality_summary(target_id, lulc_available=False),
             }, status=200)
 
         try:
@@ -282,9 +372,12 @@ class VillageLulcAnalyticsView(APIView):
                 "bounds": leaflet_bounds,
                 "predicted_map_url": f"/api/villages/{target_id}/predicted-map/",
                 "model_type": tags.get("MODEL", "RandomForestClassifier (Phase 8 Optical Fusion)" if is_rf_model else "ESA WorldCover 10m Ground Truth"),
-                "features": tags.get("FEATURES", "VV_db, VH_db, Elevation, Slope, NDVI, NDWI"),
+                "features": tags.get("FEATURES", "VV_db, VH_db, Elevation, Slope, NDVI, NDWI, OpticalValid"),
                 "raster_file": os.path.basename(raster_path),
                 "breakdown": breakdown,
+                "data_quality": build_village_data_quality_summary(
+                    target_id, tags=tags, is_rf_model=is_rf_model, lulc_available=True
+                ),
             })
 
         except Exception as exc:

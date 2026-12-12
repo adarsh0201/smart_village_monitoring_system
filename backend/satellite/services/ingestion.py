@@ -13,6 +13,7 @@ from django.contrib.gis.geos import Polygon, MultiPolygon
 
 from .aoi import generate_village_monitoring_aoi
 from .search import search_sentinel2_scenes
+from .quality import assess_scl_quality
 from satellite.models import SatelliteScene, SatelliteBand
 
 
@@ -213,16 +214,11 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
 
                 file_size = os.path.getsize(abs_file_path)
 
-                # Calculate cloud coverage if SCL layer
+                # Calculate village-AOI cloud & quality metrics if SCL layer
                 if band_key == 'SCL':
                     scl_arr = out_image[0]
-                    valid_pixels = (scl_arr != 0)
-                    if np.any(valid_pixels):
-                        # Classes: 3 (Shadow), 8 (Med Cloud), 9 (High Cloud), 10 (Cirrus)
-                        cloud_pixels = np.isin(scl_arr, [3, 8, 9, 10])
-                        aoi_cloud_cover = round(
-                            float(np.sum(cloud_pixels) / np.sum(valid_pixels) * 100.0), 2
-                        )
+                    scl_quality = assess_scl_quality(scl_arr)
+                    aoi_cloud_cover = scl_quality["aoi_cloud_cover_pct"]
 
                 # Safe CRS representation
                 if hasattr(src_crs, 'to_epsg') and src_crs.to_epsg():

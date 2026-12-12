@@ -30,6 +30,7 @@ import os
 import re
 import sys
 import json
+import datetime
 import logging
 import argparse
 from types import SimpleNamespace
@@ -42,6 +43,16 @@ from rasterio.warp import reproject, Resampling
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
+
+# Ensure backend root is importable when invoked as a standalone script
+_BACKEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
+
+from satellite.services.quality import (
+    INVALID_OPTICAL_SCL_CLASSES,
+    build_optical_temporal_composite,
+)
 
 # Ensure rasterio PROJ data directory takes precedence over system/postgis PROJ
 RASTERIO_PROJ_DATA = os.path.join(os.path.dirname(rasterio.__file__), "proj_data")
@@ -66,9 +77,9 @@ LULC_CLASS_NAMES = {
     100: "Moss and lichen",
 }
 
-# 6-Feature Stack: SAR Dual-Pol, Topography, and Optical Spectral Indices
+# 7-Feature Stack: SAR Dual-Pol, Topography, Optical Spectral Indices & Optical Validity Flag
 FEATURE_NAMES = ["VV_db", "VH_db", "Elevation", "Slope", "NDVI", "NDWI", "OpticalValid"]
-CLOUD_SCL_CLASSES = (0, 1, 3, 7, 8, 9, 10)
+CLOUD_SCL_CLASSES = INVALID_OPTICAL_SCL_CLASSES
 
 
 def build_optical_valid_mask(scl, ndvi, ndwi):
@@ -199,150 +210,48 @@ def read_and_align_band(src_ds, ref_shape, ref_transform, ref_crs, is_categorica
     return aligned
 
 
-def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optical_dir, force=False):
+def derive_and_align_optical_indices(
+    village,
+    s2_raw_dir,
+    ref_raster_path,
+    optical_dir,
+    force=False,
+    cloud_buffer_pixels=0,
+):
     """
-    Derive Sentinel-2 NDVI.tif, NDWI.tif, and SCL.tif from raw Level-2A bands (B08, B04, B03, SCL)
-    and align them precisely to the village reference grid (10m UTM).
+    Derive cloud-masked Sentinel-2 NDVI.tif, NDWI.tif, SCL.tif, and provenance metadata
+    using quality-aware temporal median compositing across available granules, aligned
+    precisely to the village reference grid (10m UTM).
     """
-    v = resolve_village_instance(village)
+    resolve_village_instance(village)
     os.makedirs(optical_dir, exist_ok=True)
 
-    ndvi_out = os.path.join(optical_dir, "NDVI.tif")
-    ndwi_out = os.path.join(optical_dir, "NDWI.tif")
-    scl_out = os.path.join(optical_dir, "SCL.tif")
-
-    if not force and os.path.isfile(ndvi_out) and os.path.isfile(ndwi_out) and os.path.isfile(scl_out):
-        return {"ndvi": ndvi_out, "ndwi": ndwi_out, "scl": scl_out}
-
-    # Locate cleanest Sentinel-2 granule containing required bands
     candidate_scenes = []
-    for entry in sorted(os.listdir(s2_raw_dir), reverse=True):
-        full_p = os.path.join(s2_raw_dir, entry)
-        if os.path.isdir(full_p):
-            files = os.listdir(full_p)
-            if all(b in files for b in ("B08.tif", "B04.tif", "B03.tif", "SCL.tif")):
-                candidate_scenes.append(full_p)
+    if os.path.isdir(s2_raw_dir):
+        for entry in sorted(os.listdir(s2_raw_dir), reverse=True):
+            full_p = os.path.join(s2_raw_dir, entry)
+            if os.path.isdir(full_p):
+                files = os.listdir(full_p)
+                if all(b in files for b in ("B08.tif", "B04.tif", "B03.tif", "SCL.tif")):
+                    candidate_scenes.append(full_p)
 
     if not candidate_scenes:
         raise FileNotFoundError(
             f"No complete Sentinel-2 granule (B08, B04, B03, SCL) found in {s2_raw_dir}."
         )
 
-    scene_path = candidate_scenes[0]
-
-    with rasterio.open(ref_raster_path) as ref:
-        ref_shape = ref.shape
-        ref_crs = ref.crs
-        ref_transform = ref.transform
-        meta_float = ref.meta.copy()
-        meta_byte = ref.meta.copy()
-
-    meta_float.update(dtype="float32", nodata=np.nan, count=1, compress="deflate")
-    meta_byte.update(dtype="uint8", nodata=0, count=1, compress="deflate")
-
-    with rasterio.open(os.path.join(scene_path, "B08.tif")) as f_b8, \
-         rasterio.open(os.path.join(scene_path, "B04.tif")) as f_b4, \
-         rasterio.open(os.path.join(scene_path, "B03.tif")) as f_b3, \
-         rasterio.open(os.path.join(scene_path, "SCL.tif")) as f_scl:
-
-        b8_masked = f_b8.read(1, masked=True)
-        b4_masked = f_b4.read(1, masked=True)
-        b3_masked = f_b3.read(1, masked=True)
-        b8 = b8_masked.astype(np.float32).filled(np.nan)
-        b4 = b4_masked.astype(np.float32).filled(np.nan)
-        b3 = b3_masked.astype(np.float32).filled(np.nan)
-        # Sentinel-2 L2A zero reflectance is also outside valid optical coverage.
-        b8[(b8_masked.data == 0) | np.ma.getmaskarray(b8_masked)] = np.nan
-        b4[(b4_masked.data == 0) | np.ma.getmaskarray(b4_masked)] = np.nan
-        b3[(b3_masked.data == 0) | np.ma.getmaskarray(b3_masked)] = np.nan
-        scl = f_scl.read(1, masked=True).filled(0).astype(np.uint8)
-
-        # Upsample categorical SCL onto the 10 m B08 grid before deriving indices.
-        # This prevents cloudy/shadowed source pixels from contaminating bilinear index resampling.
-        scl_on_b8 = np.zeros(b8.shape, dtype=np.uint8)
-        reproject(
-            source=scl,
-            destination=scl_on_b8,
-            src_transform=f_scl.transform,
-            src_crs=f_scl.crs,
-            dst_transform=f_b8.transform,
-            dst_crs=f_b8.crs,
-            resampling=Resampling.nearest,
-            dst_nodata=0
-        )
-        source_optical_valid = ~np.isin(scl_on_b8, CLOUD_SCL_CLASSES)
-        b8[~source_optical_valid] = np.nan
-        b4[~source_optical_valid] = np.nan
-        b3[~source_optical_valid] = np.nan
-
-        # 1. NDVI = (B08 - B04) / (B08 + B04)
-        denom_ndvi = b8 + b4
-        with np.errstate(divide="ignore", invalid="ignore"):
-            ndvi_raw = np.where((denom_ndvi > 0) & np.isfinite(denom_ndvi), (b8 - b4) / denom_ndvi, np.nan)
-            ndvi_raw[~np.isfinite(ndvi_raw)] = np.nan
-
-        ndvi_aligned = np.full(ref_shape, np.nan, dtype=np.float32)
-        reproject(
-            source=ndvi_raw,
-            destination=ndvi_aligned,
-            src_transform=f_b8.transform,
-            src_crs=f_b8.crs,
-            src_nodata=np.nan,
-            dst_transform=ref_transform,
-            dst_crs=ref_crs,
-            resampling=Resampling.bilinear,
-            dst_nodata=np.nan
-        )
-
-        # 2. NDWI (McFeeters) = (B03 - B08) / (B03 + B08)
-        denom_ndwi = b3 + b8
-        with np.errstate(divide="ignore", invalid="ignore"):
-            ndwi_raw = np.where((denom_ndwi > 0) & np.isfinite(denom_ndwi), (b3 - b8) / denom_ndwi, np.nan)
-            ndwi_raw[~np.isfinite(ndwi_raw)] = np.nan
-
-        ndwi_aligned = np.full(ref_shape, np.nan, dtype=np.float32)
-        reproject(
-            source=ndwi_raw,
-            destination=ndwi_aligned,
-            src_transform=f_b3.transform,
-            src_crs=f_b3.crs,
-            src_nodata=np.nan,
-            dst_transform=ref_transform,
-            dst_crs=ref_crs,
-            resampling=Resampling.bilinear,
-            dst_nodata=np.nan
-        )
-
-        # 3. SCL (Scene Classification Layer: 20m -> 10m nearest-neighbor)
-        scl_aligned = np.zeros(ref_shape, dtype=np.uint8)
-        reproject(
-            source=scl,
-            destination=scl_aligned,
-            src_transform=f_scl.transform,
-            src_crs=f_scl.crs,
-            dst_transform=ref_transform,
-            dst_crs=ref_crs,
-            resampling=Resampling.nearest,
-            dst_nodata=0
-        )
-
-    with rasterio.open(ndvi_out, "w", **meta_float) as dst:
-        dst.write(ndvi_aligned, 1)
-        dst.update_tags(VARIABLE="NDVI", SOURCE=os.path.basename(scene_path))
-
-    with rasterio.open(ndwi_out, "w", **meta_float) as dst:
-        dst.write(ndwi_aligned, 1)
-        dst.update_tags(VARIABLE="NDWI", SOURCE=os.path.basename(scene_path))
-
-    with rasterio.open(scl_out, "w", **meta_byte) as dst:
-        dst.write(scl_aligned, 1)
-        dst.update_tags(VARIABLE="SCL", SOURCE=os.path.basename(scene_path))
-
+    result = build_optical_temporal_composite(
+        scene_dirs=candidate_scenes,
+        ref_raster_path=ref_raster_path,
+        optical_dir=optical_dir,
+        cloud_buffer_pixels=cloud_buffer_pixels,
+        force=force,
+    )
     logger.info(f"Derived and saved optical rasters in {optical_dir}")
-    return {"ndvi": ndvi_out, "ndwi": ndwi_out, "scl": scl_out}
+    return result
 
 
-def find_village_raster_assets(village):
+def find_village_raster_assets(village, require_optical=True):
     """
     Locate the required feature rasters and ground truth mask for a village:
     - worldcover_aligned.tif (ESA WorldCover 10m Ground Truth)
@@ -422,16 +331,17 @@ def find_village_raster_assets(village):
         if not ndwi_path: ndwi_path = derived.get("ndwi")
         if not scl_path: scl_path = derived.get("scl")
 
-    # Verify all 8 files exist
+    # Verify required files exist
     missing = []
     if not wc_path: missing.append("worldcover_aligned.tif")
     if not os.path.isfile(elev_path): missing.append("elevation_aligned.tif")
     if not os.path.isfile(slope_path): missing.append("slope_aligned.tif")
     if not vv_path: missing.append("VV_db.tif")
     if not vh_path: missing.append("VH_db.tif")
-    if not ndvi_path: missing.append("NDVI.tif")
-    if not ndwi_path: missing.append("NDWI.tif")
-    if not scl_path: missing.append("SCL.tif")
+    if require_optical:
+        if not ndvi_path: missing.append("NDVI.tif")
+        if not ndwi_path: missing.append("NDWI.tif")
+        if not scl_path: missing.append("SCL.tif")
 
     if missing:
         raise FileNotFoundError(
@@ -516,6 +426,12 @@ def load_pixel_dataset(village):
     X_clean = X_raw[valid_mask].astype(np.float32)
     y_clean = y_flat[valid_mask].astype(np.uint8)
 
+    # 2x2 geographic quadrant IDs for leakage-free spatial block validation
+    h, w = ref_shape
+    rows, cols = np.indices(ref_shape)
+    quadrants = ((rows >= (h // 2)).astype(np.uint8) * 2 + (cols >= (w // 2)).astype(np.uint8)).flatten()
+    spatial_blocks_clean = quadrants[valid_mask]
+
     meta = {
         "village_id": v.id,
         "village_name": v.name,
@@ -531,6 +447,7 @@ def load_pixel_dataset(village):
         "transform": ref_transform,
         "assets": assets,
         "feature_names": FEATURE_NAMES,
+        "spatial_blocks": spatial_blocks_clean,
     }
 
     return X_clean, y_clean, meta
@@ -543,24 +460,14 @@ def train_random_forest_model(
     n_estimators=100,
     max_depth=20,
     random_state=42,
-    export_path=None
+    export_path=None,
+    spatial_blocks=None,
 ):
     """
-    Train and evaluate a pixel-wise Random Forest classifier on the 6-feature tabular spatial dataset.
-
-    Args:
-        X (np.ndarray): Cleaned feature matrix [N_samples, 6].
-        y (np.ndarray): Target class labels [N_samples].
-        test_size (float): Proportion of dataset held out for evaluation (default: 0.2).
-        n_estimators (int): Number of decision trees in forest (default: 100).
-        max_depth (int): Maximum depth of each tree (default: 20).
-        random_state (int): Seed for reproducibility.
-        export_path (str, optional): Target .joblib export path.
-
-    Returns:
-        dict: Training evaluation results, classification report, feature importances, and model path.
+    Train and evaluate a pixel-wise Random Forest classifier on the 7-feature tabular spatial dataset.
     """
     base_dir, media_dir = get_base_and_media_dirs()
+    trained_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     # 1. Stratified Train / Test Split
     X_train, X_test, y_train, y_test = train_test_split(
@@ -610,9 +517,33 @@ def train_random_forest_model(
         zero_division=0
     )
 
-    # 4. Feature Importances across all 6 features
+    # 4. Feature Importances across all 7 features
     importances = {name: round(float(imp), 4) for name, imp in zip(FEATURE_NAMES, rf.feature_importances_)}
     sorted_importances = dict(sorted(importances.items(), key=lambda item: item[1], reverse=True))
+
+    # Optional spatial-block cross-check (held-out geographic quadrant, zero spatial leakage)
+    spatial_block_accuracy = None
+    if spatial_blocks is not None:
+        sb = np.asarray(spatial_blocks)
+        unique_blocks = np.unique(sb)
+        if unique_blocks.size >= 2:
+            # Hold out the largest quadrant with < 40% of samples, or the last quadrant
+            counts = {int(b): int(np.count_nonzero(sb == b)) for b in unique_blocks}
+            holdout_block = sorted(counts.keys(), key=lambda b: counts[b])[len(counts) // 2]
+            sb_train_mask = sb != holdout_block
+            sb_test_mask = sb == holdout_block
+            if np.any(sb_train_mask) and np.any(sb_test_mask):
+                X_sb_tr, sb_medians = impute_optical_features(X[sb_train_mask])
+                X_sb_te, _ = impute_optical_features(X[sb_test_mask], medians=sb_medians)
+                rf_sb = RandomForestClassifier(
+                    n_estimators=min(n_estimators, 60),
+                    max_depth=max_depth,
+                    random_state=random_state,
+                    n_jobs=-1,
+                    class_weight="balanced",
+                )
+                rf_sb.fit(X_sb_tr, y[sb_train_mask])
+                spatial_block_accuracy = float(accuracy_score(y[sb_test_mask], rf_sb.predict(X_sb_te)))
 
     # 5. Export Model Artifact
     if not export_path:
@@ -631,11 +562,12 @@ def train_random_forest_model(
         "classes": unique_labels,
         "class_names": LULC_CLASS_NAMES,
         "accuracy": accuracy,
+        "spatial_block_accuracy": spatial_block_accuracy,
         "feature_importances": sorted_importances,
         "n_samples": int(len(y)),
         "train_samples": int(len(y_train)),
         "test_samples": int(len(y_test)),
-        "trained_at": "2026-11-24T17:30:00"
+        "trained_at": trained_at,
     }
     joblib.dump(payload, export_path)
 
@@ -644,6 +576,7 @@ def train_random_forest_model(
     with open(meta_json_path, "w", encoding="utf-8") as f:
         json.dump({
             "accuracy": accuracy,
+            "spatial_block_accuracy": spatial_block_accuracy,
             "feature_importances": sorted_importances,
             "feature_names": FEATURE_NAMES,
             "optical_imputation_medians": optical_medians,
@@ -653,12 +586,13 @@ def train_random_forest_model(
             "test_samples": int(len(y_test)),
             "classes_present": {int(c): LULC_CLASS_NAMES.get(int(c), f"Class {c}") for c in unique_labels},
             "classification_report": report_dict,
-            "trained_at": "2026-11-24T17:30:00"
+            "trained_at": trained_at,
         }, f, indent=2)
 
     return {
         "model": rf,
         "accuracy": accuracy,
+        "spatial_block_accuracy": spatial_block_accuracy,
         "report_str": report_str,
         "report_dict": report_dict,
         "feature_importances": sorted_importances,
@@ -692,15 +626,14 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
             "Retrain it with the current Sentinel-2 cloud-quality pipeline before inference."
         )
 
-    # Load multi-modal feature assets
-    assets = find_village_raster_assets(v)
+    # Load multi-modal feature assets (allows SAR + DEM fallback if optical rasters are missing)
+    assets = find_village_raster_assets(v, require_optical=False)
+    has_optical_assets = bool(assets["ndvi"] and assets["ndwi"] and assets["scl"])
+
     with rasterio.open(assets["vv"]) as f_vv, \
          rasterio.open(assets["vh"]) as f_vh, \
          rasterio.open(assets["elevation"]) as f_el, \
          rasterio.open(assets["slope"]) as f_sl, \
-         rasterio.open(assets["ndvi"]) as f_ndvi, \
-         rasterio.open(assets["ndwi"]) as f_ndwi, \
-         rasterio.open(assets["scl"]) as f_scl, \
          rasterio.open(assets["worldcover"]) as f_wc:
 
         ref_shape = f_vv.shape
@@ -713,12 +646,19 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
         vh = f_vh.read(1).flatten()
         elev = f_el.read(1).flatten()
         slope = f_sl.read(1).flatten()
-
-        ndvi = read_and_align_band(f_ndvi, ref_shape, ref_transform, ref_crs, is_categorical=False).flatten().astype(np.float32)
-        ndwi = read_and_align_band(f_ndwi, ref_shape, ref_transform, ref_crs, is_categorical=False).flatten().astype(np.float32)
-        scl = read_and_align_band(f_scl, ref_shape, ref_transform, ref_crs, is_categorical=True).flatten().astype(np.uint8)
-
         mask_y = f_wc.read(1).flatten()
+
+    if has_optical_assets:
+        with rasterio.open(assets["ndvi"]) as f_ndvi, \
+             rasterio.open(assets["ndwi"]) as f_ndwi, \
+             rasterio.open(assets["scl"]) as f_scl:
+            ndvi = read_and_align_band(f_ndvi, ref_shape, ref_transform, ref_crs, is_categorical=False).flatten().astype(np.float32)
+            ndwi = read_and_align_band(f_ndwi, ref_shape, ref_transform, ref_crs, is_categorical=False).flatten().astype(np.float32)
+            scl = read_and_align_band(f_scl, ref_shape, ref_transform, ref_crs, is_categorical=True).flatten().astype(np.uint8)
+    else:
+        ndvi = np.full(h * w, np.nan, dtype=np.float32)
+        ndwi = np.full(h * w, np.nan, dtype=np.float32)
+        scl = np.zeros(h * w, dtype=np.uint8)
 
     optical_valid = build_optical_valid_mask(scl, ndvi, ndwi)
     ndvi[~optical_valid] = np.nan
@@ -733,6 +673,13 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
         np.isfinite(slope) & (slope != -9999.0) &
         np.isfinite(vv) & (vv != -9999.0) &
         np.isfinite(vh) & (vh != -9999.0)
+    )
+
+    optical_valid_in_aoi = float(np.mean(optical_valid[valid]) * 100.0) if np.any(valid) else 0.0
+    prediction_mode = (
+        "multi_modal"
+        if has_optical_assets and optical_valid_in_aoi > 0.0
+        else "sar_only_prediction"
     )
 
     predicted_flat = np.zeros(h * w, dtype=np.uint8)
@@ -766,6 +713,8 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
             VARIABLE="Predicted LULC Classification Map",
             VILLAGE=v.name,
             FEATURES=", ".join(FEATURE_NAMES),
+            PREDICTION_MODE=prediction_mode,
+            OPTICAL_VALID_PCT=f"{optical_valid_in_aoi:.2f}",
             CLOUD_MASK="SCL classes 0,1,3,7,8,9,10; missing optical indices imputed from training medians with OpticalValid flag",
             TRAINING_DATASET="Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) + ESA WorldCover Ground Truth"
         )
@@ -801,7 +750,8 @@ def main():
         test_size=args.test_size,
         n_estimators=args.n_estimators,
         max_depth=args.max_depth,
-        export_path=args.export_path
+        export_path=args.export_path,
+        spatial_blocks=meta.get("spatial_blocks"),
     )
 
     print(f"\n" + "=" * 65)

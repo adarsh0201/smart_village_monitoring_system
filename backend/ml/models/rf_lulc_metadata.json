@@ -1,12 +1,14 @@
 {
-  "accuracy": 0.8866141732283465,
+  "accuracy": 0.8079995195483755,
+  "spatial_block_accuracy": 0.8049343414245921,
   "feature_importances": {
-    "NDWI": 0.2413,
-    "NDVI": 0.2087,
-    "Elevation": 0.1759,
-    "Slope": 0.1742,
-    "VH_db": 0.1048,
-    "VV_db": 0.0951
+    "Elevation": 0.225,
+    "VV_db": 0.1857,
+    "NDWI": 0.1695,
+    "NDVI": 0.1632,
+    "Slope": 0.1459,
+    "VH_db": 0.109,
+    "OpticalValid": 0.0017
   },
   "feature_names": [
     "VV_db",
@@ -14,69 +16,83 @@
     "Elevation",
     "Slope",
     "NDVI",
-    "NDWI"
+    "NDWI",
+    "OpticalValid"
   ],
-  "n_samples": 31746,
-  "train_samples": 25396,
-  "test_samples": 6350,
+  "optical_imputation_medians": [
+    0.48636502027511597,
+    -0.48367583751678467
+  ],
+  "cloud_mask_scl_classes": [
+    0,
+    1,
+    3,
+    7,
+    8,
+    9,
+    10
+  ],
+  "n_samples": 83252,
+  "train_samples": 66601,
+  "test_samples": 16651,
   "classes_present": {
     "10": "Tree cover",
-    "20": "Shrubland",
     "30": "Grassland",
     "40": "Cropland",
     "50": "Built-up",
-    "60": "Bare / sparse veg"
+    "60": "Bare / sparse veg",
+    "80": "Permanent water"
   },
   "classification_report": {
     "Tree cover (10)": {
-      "precision": 0.31938325991189426,
-      "recall": 0.606694560669456,
-      "f1-score": 0.4184704184704185,
-      "support": 239.0
-    },
-    "Shrubland (20)": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
+      "precision": 0.4651320243737305,
+      "recall": 0.7331910352187834,
+      "f1-score": 0.5691797845898923,
+      "support": 1874.0
     },
     "Grassland (30)": {
-      "precision": 0.13095238095238096,
-      "recall": 0.16666666666666666,
-      "f1-score": 0.14666666666666667,
-      "support": 66.0
+      "precision": 0.2751031636863824,
+      "recall": 0.5524861878453039,
+      "f1-score": 0.3673094582185491,
+      "support": 362.0
     },
     "Cropland (40)": {
-      "precision": 0.9721807318894697,
-      "recall": 0.9194773088469009,
-      "f1-score": 0.9450948361920319,
-      "support": 5663.0
+      "precision": 0.9449042938437662,
+      "recall": 0.7929238115910571,
+      "f1-score": 0.862268381919037,
+      "support": 9214.0
     },
     "Built-up (50)": {
-      "precision": 0.5881057268722467,
-      "recall": 0.7026315789473684,
-      "f1-score": 0.6402877697841727,
-      "support": 380.0
+      "precision": 0.8020361990950227,
+      "recall": 0.8115223197252956,
+      "f1-score": 0.8067513749288829,
+      "support": 2621.0
     },
     "Bare / sparse veg (60)": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
+      "precision": 0.5602094240837696,
+      "recall": 0.8359375,
+      "f1-score": 0.670846394984326,
+      "support": 128.0
     },
-    "accuracy": 0.8866141732283465,
+    "Permanent water (80)": {
+      "precision": 0.9770354906054279,
+      "recall": 0.9543230016313213,
+      "f1-score": 0.9655456983701258,
+      "support": 2452.0
+    },
+    "accuracy": 0.8079995195483755,
     "macro avg": {
-      "precision": 0.3351036832709986,
-      "recall": 0.39924501918839866,
-      "f1-score": 0.35841994851888165,
-      "support": 6350.0
+      "precision": 0.6707367659480165,
+      "recall": 0.7800639760019603,
+      "f1-score": 0.7069835155018022,
+      "support": 16651.0
     },
     "weighted avg": {
-      "precision": 0.9155771838052474,
-      "recall": 0.8866141732283465,
-      "f1-score": 0.8984371401398256,
-      "support": 6350.0
+      "precision": 0.8556319518036507,
+      "recall": 0.8079995195483755,
+      "f1-score": 0.8235200021529473,
+      "support": 16651.0
     }
   },
-  "trained_at": "2026-11-24T17:30:00"
+  "trained_at": "2026-12-12T12:59:30.785853+00:00"
 }

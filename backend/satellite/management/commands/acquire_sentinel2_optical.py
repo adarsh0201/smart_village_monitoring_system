@@ -61,6 +61,18 @@ class Command(BaseCommand):
             help="Maximum scene cloud cover percentage (default: 25.0)"
         )
         parser.add_argument(
+            "--max-scenes",
+            type=int,
+            default=3,
+            help="Maximum Sentinel-2 scenes to acquire/composite for cloud resilience (default: 3)"
+        )
+        parser.add_argument(
+            "--cloud-buffer",
+            type=int,
+            default=0,
+            help="Cloud edge dilation buffer in 10m pixels (default: 0)"
+        )
+        parser.add_argument(
             "--force",
             action="store_true",
             help="Force re-download and re-computation even if optical rasters already exist"
@@ -71,6 +83,8 @@ class Command(BaseCommand):
         process_all = options.get("all")
         scene_id = options.get("scene_id")
         max_cloud = options.get("max_cloud", 25.0)
+        max_scenes = options.get("max_scenes", 3)
+        cloud_buffer = options.get("cloud_buffer", 0)
         force_refresh = options.get("force", False)
 
         if not village_name and not process_all:
@@ -85,7 +99,14 @@ class Command(BaseCommand):
             for idx, v in enumerate(villages, start=1):
                 self.stdout.write(f"\n[{idx}/{len(villages)}] Processing '{v.name}' (ID: {v.id})...")
                 try:
-                    self.process_village(v, scene_id=None, max_cloud=max_cloud, force_refresh=force_refresh)
+                    self.process_village(
+                        v,
+                        scene_id=None,
+                        max_cloud=max_cloud,
+                        max_scenes=max_scenes,
+                        cloud_buffer=cloud_buffer,
+                        force_refresh=force_refresh,
+                    )
                     success_count += 1
                 except Exception as exc:
                     fail_count += 1
@@ -110,17 +131,36 @@ class Command(BaseCommand):
             v_dist = getattr(village, "district", "Unknown")
             self.stdout.write(f"Target Village: {village.name} ({v_dist}, {v_state})")
             self.stdout.write("=" * 80)
-            self.process_village(village, scene_id=scene_id, max_cloud=max_cloud, force_refresh=force_refresh)
+            self.process_village(
+                village,
+                scene_id=scene_id,
+                max_cloud=max_cloud,
+                max_scenes=max_scenes,
+                cloud_buffer=cloud_buffer,
+                force_refresh=force_refresh,
+            )
 
-    def process_village(self, village, scene_id=None, max_cloud=25.0, force_refresh=False):
+    def process_village(
+        self,
+        village,
+        scene_id=None,
+        max_cloud=25.0,
+        max_scenes=3,
+        cloud_buffer=0,
+        force_refresh=False,
+    ):
         optical_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "optical", f"village_{village.id}")
         ndvi_p = os.path.join(optical_dir, "NDVI.tif")
         ndwi_p = os.path.join(optical_dir, "NDWI.tif")
         scl_p = os.path.join(optical_dir, "SCL.tif")
+        prov_p = os.path.join(optical_dir, "optical_provenance.json")
 
-        # 1. Idempotency Check
+        # 1. Idempotency Check (requires provenance so stale pre-hardening rasters are refreshed)
         has_aligned_optical = (
-            os.path.isfile(ndvi_p) and os.path.isfile(ndwi_p) and os.path.isfile(scl_p)
+            os.path.isfile(ndvi_p)
+            and os.path.isfile(ndwi_p)
+            and os.path.isfile(scl_p)
+            and os.path.isfile(prov_p)
         )
         existing_scene = (
             SatelliteScene.objects.filter(village=village, status="completed", collection="sentinel-2-l2a").first()
@@ -132,13 +172,14 @@ class Command(BaseCommand):
             if indices_count >= 2:
                 self.stdout.write(
                     self.style.SUCCESS(
-                        f"  [✓] Optical rasters (NDVI, NDWI, SCL) and {indices_count} spectral indices "
+                        f"  [✓] Optical rasters (NDVI, NDWI, SCL, provenance) and {indices_count} spectral indices "
                         f"already exist on disk for '{village.name}' (Scene: {existing_scene.scene_id})."
                     )
                 )
                 return
 
         # 2. Scene Discovery
+        target_scene_ids = []
         if not scene_id:
             self.stdout.write(f"Searching STAC for low-cloud Sentinel-2 scenes over '{village.name}'...")
             now = timezone.now()
@@ -168,38 +209,57 @@ class Command(BaseCommand):
             if not scenes:
                 raise CommandError(f"No Sentinel-2 Level-2A optical scenes found intersecting {village.name}.")
 
-            # Prefer scenes with required bands available, sorted by lowest cloud cover
+            # Prefer scenes with required bands available, sorted by lowest scene-level cloud cover
             valid_scenes = [s for s in scenes if s.get("required_bands_available", True)] or scenes
-            valid_scenes.sort(key=lambda s: s.get("cloud_cover", 100.0))
-            selected_scene = valid_scenes[0]
-            scene_id = selected_scene["scene_id"]
-            self.stdout.write(
-                f"  ✓ Selected scene: {scene_id} "
-                f"(Date: {selected_scene.get('acquisition_date', '')[:10]} | Cloud: {selected_scene.get('cloud_cover', 0)}%)"
-            )
+            valid_scenes.sort(key=lambda s: (s.get("cloud_cover", 100.0), s.get("acquisition_date", "")))
+            for cand in valid_scenes[: max(1, int(max_scenes))]:
+                target_scene_ids.append(cand["scene_id"])
+                self.stdout.write(
+                    f"  ✓ Candidate scene: {cand['scene_id']} "
+                    f"(Date: {cand.get('acquisition_date', '')[:10]} | Scene Cloud: {cand.get('cloud_cover', 0)}%)"
+                )
         else:
             self.stdout.write(f"Using explicitly specified Sentinel-2 scene: {scene_id}")
+            target_scene_ids = [scene_id]
 
-        # 3. Ingest Sentinel-2 Bands (B02, B03, B04, B08, B11, B12, SCL)
-        self.stdout.write(f"Downloading and window-clipping Sentinel-2 Level-2A bands for '{village.name}'...")
-        ingest_res = ingest_sentinel2_scene(
-            village=village,
-            scene_id=scene_id,
-            buffer_km=2.5,
-            force_refresh=force_refresh
-        )
-        scene_record = ingest_res["scene"]
-        self.stdout.write(self.style.SUCCESS(f"  ✓ Bands downloaded & clipped to AOI ({scene_record.bands.count()} bands)"))
+        # 3. Ingest Sentinel-2 Bands & Check Village-AOI Cloud Coverage
+        ingested_scenes = []
+        for idx_num, sid in enumerate(target_scene_ids, start=1):
+            self.stdout.write(
+                f"Downloading/verifying Sentinel-2 Level-2A bands [{idx_num}/{len(target_scene_ids)}] ({sid})..."
+            )
+            ingest_res = ingest_sentinel2_scene(
+                village=village,
+                scene_id=sid,
+                buffer_km=2.5,
+                force_refresh=force_refresh
+            )
+            scene_record = ingest_res["scene"]
+            ingested_scenes.append(scene_record)
+            aoi_cloud = scene_record.aoi_cloud_cover
+            self.stdout.write(
+                self.style.SUCCESS(
+                    f"  ✓ Scene {sid}: {scene_record.bands.count()} bands | "
+                    f"Village AOI Cloud: {aoi_cloud if aoi_cloud is not None else 'N/A'}%"
+                )
+            )
+            # Stop downloading additional scenes if this scene is already nearly cloud-free over the village AOI
+            if aoi_cloud is not None and aoi_cloud <= 5.0 and not scene_id:
+                break
 
         # 4. Compute Spectral Indices (NDVI, NDWI, SAVI, MNDWI) with SCL Cloud Masking
-        self.stdout.write(f"Computing Phase 4 spectral indices (NDVI, NDWI, SAVI, MNDWI) for '{village.name}'...")
+        best_scene = sorted(
+            ingested_scenes,
+            key=lambda s: s.aoi_cloud_cover if s.aoi_cloud_cover is not None else s.cloud_cover,
+        )[0]
+        self.stdout.write(f"Computing Phase 4 spectral indices for best scene '{best_scene.scene_id}'...")
         idx_res = compute_scene_indices(
-            scene=scene_record,
+            scene=best_scene,
             mask_clouds=True,
             overwrite=force_refresh
         )
         computed_count = len(idx_res.get("indices", []))
-        self.stdout.write(self.style.SUCCESS(f"  ✓ Computed {computed_count} spectral indices with cloud masking"))
+        self.stdout.write(self.style.SUCCESS(f"  ✓ Computed {computed_count} spectral indices with SCL cloud masking"))
 
         # 5. Derive Aligned Optical Rasters (NDVI.tif, NDWI.tif, SCL.tif) for ML
         s2_raw_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "villages", str(village.id))
@@ -226,7 +286,8 @@ class Command(BaseCommand):
                     s2_raw_dir=s2_raw_dir,
                     ref_raster_path=ref_path,
                     optical_dir=optical_dir,
-                    force=force_refresh
+                    force=force_refresh,
+                    cloud_buffer_pixels=cloud_buffer,
                 )
                 self.stdout.write(
                     self.style.SUCCESS(

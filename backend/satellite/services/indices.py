@@ -10,6 +10,10 @@ import matplotlib.colors as mcolors
 
 from django.conf import settings
 from satellite.models import SatelliteScene, SatelliteBand, SpectralIndex
+from satellite.services.quality import (
+    build_scl_quality_mask,
+    assess_scl_quality,
+)
 
 RASTERIO_PROJ_DIR = os.path.join(os.path.dirname(rasterio.__file__), 'proj_data')
 
@@ -87,19 +91,24 @@ def resample_to_reference(
     target_shape,
     target_transform,
     target_crs,
-    resampling_method=Resampling.bilinear
+    resampling_method=Resampling.bilinear,
+    src_nodata=None,
+    dst_nodata=None,
 ):
     """
     Reproject and resample a 2D raster array to match a target reference grid.
-    
-    Uses Resampling.bilinear for continuous spectral data (e.g. B11 SWIR 20m -> 10m).
-    Uses Resampling.nearest for discrete categorical masks (e.g. SCL 20m -> 10m).
-    
-    Returns:
-        np.ndarray: Resampled array matching target_shape.
+
+    Preserves nodata properly during reprojection so invalid/cloudy pixels
+    are never interpolated into neighboring valid pixels.
     """
     dst_dtype = source_data.dtype
-    dst_data = np.empty(target_shape, dtype=dst_dtype)
+    is_float = np.issubdtype(dst_dtype, np.floating)
+    if src_nodata is None:
+        src_nodata = np.nan if is_float else 0
+    if dst_nodata is None:
+        dst_nodata = np.nan if is_float else 0
+
+    dst_data = np.full(target_shape, dst_nodata, dtype=dst_dtype)
 
     with rasterio.Env(PROJ_LIB=RASTERIO_PROJ_DIR, PROJ_DATA=RASTERIO_PROJ_DIR):
         reproject(
@@ -107,8 +116,10 @@ def resample_to_reference(
             destination=dst_data,
             src_transform=source_transform,
             src_crs=source_crs,
+            src_nodata=src_nodata,
             dst_transform=target_transform,
             dst_crs=target_crs,
+            dst_nodata=dst_nodata,
             resampling=resampling_method
         )
     return dst_data
@@ -118,12 +129,13 @@ def compute_scl_cloud_mask(
     scl_path,
     target_shape=None,
     target_transform=None,
-    target_crs=None
+    target_crs=None,
+    cloud_buffer_pixels=0,
 ):
     """
     Generate a boolean cloud & shadow mask from Sentinel-2 SCL (Scene Classification Layer).
-    
-    SCL Classes masked out:
+
+    SCL Classes masked out (via quality.build_scl_quality_mask):
       - 0: NO_DATA
       - 1: SATURATED_OR_DEFECTIVE
       - 3: CLOUD_SHADOWS
@@ -131,7 +143,7 @@ def compute_scl_cloud_mask(
       - 8: CLOUD_MEDIUM_PROBABILITY
       - 9: CLOUD_HIGH_PROBABILITY
       - 10: THIN_CIRRUS
-      
+
     Returns:
         tuple: (mask: np.ndarray[bool] where True = masked out, cloud_pixel_count: int)
     """
@@ -155,14 +167,14 @@ def compute_scl_cloud_mask(
             target_shape=target_shape,
             target_transform=target_transform,
             target_crs=target_crs,
-            resampling_method=Resampling.nearest
+            resampling_method=Resampling.nearest,
+            src_nodata=0,
+            dst_nodata=0,
         )
     else:
         scl_aligned = scl_data
 
-    # Conservative quality mask shared with the LULC feature pipeline.
-    cloud_classes = [0, 1, 3, 7, 8, 9, 10]
-    mask = np.isin(scl_aligned, cloud_classes)
+    mask = build_scl_quality_mask(scl_aligned, cloud_buffer_pixels=cloud_buffer_pixels)
     cloud_pixel_count = int(np.sum(mask))
 
     return mask, cloud_pixel_count
@@ -447,12 +459,15 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
     b03_band = bands_by_name['B03']
     b03, _ = load_and_scale_band(b03_band.file_path)
 
-    # 2. Load and resample 20m B11 band (bilinear)
+    # 2. Load and resample 20m B11 band (bilinear) with nodata preservation
     b11_band = bands_by_name['B11']
     b11_abs = os.path.join(settings.MEDIA_ROOT, b11_band.file_path)
     with rasterio.open(b11_abs) as b11_src:
-        b11_raw = b11_src.read(1).astype(np.float32) / 10000.0
-        b11_raw[b11_raw == 0] = np.nan
+        b11_raw_dn = b11_src.read(1)
+        b11_raw = b11_raw_dn.astype(np.float32) / 10000.0
+        b11_raw[b11_raw_dn == 0] = np.nan
+        if b11_src.nodata is not None:
+            b11_raw[b11_raw_dn == b11_src.nodata] = np.nan
         b11_resampled = resample_to_reference(
             source_data=b11_raw,
             source_transform=b11_src.transform,
@@ -460,7 +475,9 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
             target_shape=ref_shape,
             target_transform=ref_transform,
             target_crs=ref_crs,
-            resampling_method=Resampling.bilinear
+            resampling_method=Resampling.bilinear,
+            src_nodata=np.nan,
+            dst_nodata=np.nan,
         )
 
     # 3. Cloud Masking via SCL
@@ -482,6 +499,7 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
         combined_mask = cloud_mask | nodata_mask
     else:
         combined_mask = nodata_mask
+    mndwi_mask = combined_mask | np.isnan(b11_resampled)
 
     # 4. Compute all 4 spectral indices
     index_computations = {
@@ -501,7 +519,7 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
             'description': 'Soil-Adjusted Vegetation Index (Huete, L=0.5)',
         },
         'MNDWI': {
-            'array': calculate_mndwi(b03, b11_resampled, mask=combined_mask),
+            'array': calculate_mndwi(b03, b11_resampled, mask=mndwi_mask),
             'params': {'resampling': 'bilinear_10m'},
             'description': 'Modified Normalized Difference Water Index (Xu)',
         },
