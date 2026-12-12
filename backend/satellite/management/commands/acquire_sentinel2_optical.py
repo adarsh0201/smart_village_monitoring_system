@@ -225,7 +225,8 @@ class Command(BaseCommand):
                     village=village,
                     s2_raw_dir=s2_raw_dir,
                     ref_raster_path=ref_path,
-                    optical_dir=optical_dir
+                    optical_dir=optical_dir,
+                    force=force_refresh
                 )
                 self.stdout.write(
                     self.style.SUCCESS(
