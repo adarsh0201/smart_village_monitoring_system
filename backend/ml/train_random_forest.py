@@ -67,7 +67,41 @@ LULC_CLASS_NAMES = {
 }
 
 # 6-Feature Stack: SAR Dual-Pol, Topography, and Optical Spectral Indices
-FEATURE_NAMES = ["VV_db", "VH_db", "Elevation", "Slope", "NDVI", "NDWI"]
+FEATURE_NAMES = ["VV_db", "VH_db", "Elevation", "Slope", "NDVI", "NDWI", "OpticalValid"]
+CLOUD_SCL_CLASSES = (0, 1, 3, 7, 8, 9, 10)
+
+
+def build_optical_valid_mask(scl, ndvi, ndwi):
+    """Return True only where Sentinel-2 indices are finite and SCL is not cloud/invalid."""
+    scl = np.asarray(scl)
+    ndvi = np.asarray(ndvi, dtype=np.float32)
+    ndwi = np.asarray(ndwi, dtype=np.float32)
+    if scl.shape != ndvi.shape or ndvi.shape != ndwi.shape:
+        raise ValueError("SCL, NDVI and NDWI arrays must have identical shapes.")
+    return (
+        ~np.isin(scl, CLOUD_SCL_CLASSES)
+        & np.isfinite(ndvi) & np.isfinite(ndwi)
+        & (ndvi >= -1.0) & (ndvi <= 1.0)
+        & (ndwi >= -1.0) & (ndwi <= 1.0)
+    )
+
+
+def impute_optical_features(features, medians=None):
+    """Replace missing NDVI/NDWI using training-only medians; preserve OpticalValid flag."""
+    result = np.asarray(features, dtype=np.float32).copy()
+    if result.ndim != 2 or result.shape[1] != len(FEATURE_NAMES):
+        raise ValueError(f"Expected feature matrix with {len(FEATURE_NAMES)} columns.")
+    if medians is None:
+        medians = []
+        for col in range(4, 6):
+            finite = result[:, col][np.isfinite(result[:, col])]
+            medians.append(float(np.median(finite)) if finite.size else 0.0)
+    medians = np.asarray(medians, dtype=np.float32)
+    if medians.shape != (2,) or not np.isfinite(medians).all():
+        raise ValueError("Optical imputation medians must contain two finite values.")
+    for offset, col in enumerate(range(4, 6)):
+        result[~np.isfinite(result[:, col]), col] = medians[offset]
+    return result, medians.tolist()
 
 
 def get_base_and_media_dirs():
@@ -137,20 +171,27 @@ def read_and_align_band(src_ds, ref_shape, ref_transform, ref_crs, is_categorica
     if src_ds.shape == ref_shape and src_ds.crs == ref_crs and src_ds.transform == ref_transform:
         return src_ds.read(1)
 
-    dst_nodata = 0 if is_categorical else -9999.0
+    dst_nodata = 0 if is_categorical else np.nan
     dst_dtype = np.uint8 if is_categorical else np.float32
     aligned = np.full(ref_shape, dst_nodata, dtype=dst_dtype)
 
+    # Read as a masked array so source nodata is not interpolated into valid pixels.
+    source = src_ds.read(1, masked=True)
+    source_data = source.filled(0 if is_categorical else np.nan)
+    source_nodata = src_ds.nodata
     reproject(
-        source=rasterio.band(src_ds, 1),
+        source=source_data,
         destination=aligned,
         src_transform=src_ds.transform,
         src_crs=src_ds.crs,
+        src_nodata=source_nodata,
         dst_transform=ref_transform,
         dst_crs=ref_crs,
         resampling=Resampling.nearest if is_categorical else Resampling.bilinear,
         dst_nodata=dst_nodata
     )
+    if not is_categorical:
+        aligned[~np.isfinite(aligned)] = np.nan
     return aligned
 
 
@@ -421,30 +462,24 @@ def load_pixel_dataset(village):
         # 3. Ground Truth Labels
         y_flat = f_wc.read(1).flatten()
 
-    # Cloud Masking Strategy (-9999 strategy):
-    # SCL values:
-    #   0 = No Data, 3 = Cloud Shadows, 8 = Cloud Medium Probability,
-    #   9 = Cloud High Probability, 10 = Thin Cirrus
-    cloud_indices = np.isin(scl_flat, [0, 3, 8, 9, 10]) | ~np.isfinite(ndvi_flat) | ~np.isfinite(ndwi_flat)
-    ndvi_flat[cloud_indices] = -9999.0
-    ndwi_flat[cloud_indices] = -9999.0
+    # Treat cloud/shadow/invalid optical observations as missing, never as a numeric class signal.
+    optical_valid = build_optical_valid_mask(scl_flat, ndvi_flat, ndwi_flat)
+    ndvi_flat[~optical_valid] = np.nan
+    ndwi_flat[~optical_valid] = np.nan
 
-    clouded_pixels_count = int(np.count_nonzero(cloud_indices))
+    # Seven-feature stack: SAR + terrain + optical indices + explicit optical-validity flag.
+    X_raw = np.column_stack([
+        vv_flat, vh_flat, elev_flat, slope_flat,
+        ndvi_flat, ndwi_flat, optical_valid.astype(np.float32)
+    ])
 
-    # Assemble raw 2D feature matrix [N, 6]
-    X_raw = np.column_stack([vv_flat, vh_flat, elev_flat, slope_flat, ndvi_flat, ndwi_flat])
-
-    # Data Cleaning: Filter out background / nodata cells
-    # y == 0: outside village boundary
-    # -9999.0: raster nodata marker for SAR and DEM (rows with -9999 in NDVI/NDWI are KEPT)
+    # Keep pixels with valid SAR/terrain even when Sentinel-2 is cloudy.
     valid_mask = (
         (y_flat != 0) &
-        (elev_flat != -9999.0) &
-        (slope_flat != -9999.0) &
-        (vv_flat != -9999.0) &
-        (vh_flat != -9999.0) &
-        ~np.isnan(X_raw).any(axis=1) &
-        ~np.isinf(X_raw).any(axis=1)
+        np.isfinite(elev_flat) & (elev_flat != -9999.0) &
+        np.isfinite(slope_flat) & (slope_flat != -9999.0) &
+        np.isfinite(vv_flat) & (vv_flat != -9999.0) &
+        np.isfinite(vh_flat) & (vh_flat != -9999.0)
     )
 
     X_clean = X_raw[valid_mask].astype(np.float32)
@@ -456,7 +491,9 @@ def load_pixel_dataset(village):
         "district": getattr(v, "district", "Unknown"),
         "total_raster_cells": int(y_flat.size),
         "valid_labeled_cells": int(len(y_clean)),
-        "clouded_cells_flagged": clouded_pixels_count,
+        "clouded_cells_flagged": int(np.count_nonzero(~optical_valid)),
+        "optical_valid_cells": int(np.count_nonzero(optical_valid)),
+        "optical_valid_fraction": float(np.mean(optical_valid)) if optical_valid.size else 0.0,
         "background_cells": int(np.count_nonzero(y_flat == 0)),
         "raster_shape": ref_shape,
         "crs": ref_crs.to_string() if hasattr(ref_crs, "to_string") else str(ref_crs),
@@ -502,6 +539,10 @@ def train_random_forest_model(
         random_state=random_state,
         stratify=y
     )
+
+    # Learn optical imputation values from training data only (avoid test-set leakage).
+    X_train, optical_medians = impute_optical_features(X_train)
+    X_test, _ = impute_optical_features(X_test, medians=optical_medians)
 
     # 2. Model Initialization & Training
     rf = RandomForestClassifier(
@@ -554,6 +595,8 @@ def train_random_forest_model(
     payload = {
         "model": rf,
         "feature_names": FEATURE_NAMES,
+        "optical_imputation_medians": optical_medians,
+        "cloud_mask_scl_classes": list(CLOUD_SCL_CLASSES),
         "classes": unique_labels,
         "class_names": LULC_CLASS_NAMES,
         "accuracy": accuracy,
@@ -572,6 +615,8 @@ def train_random_forest_model(
             "accuracy": accuracy,
             "feature_importances": sorted_importances,
             "feature_names": FEATURE_NAMES,
+            "optical_imputation_medians": optical_medians,
+            "cloud_mask_scl_classes": list(CLOUD_SCL_CLASSES),
             "n_samples": int(len(y)),
             "train_samples": int(len(y_train)),
             "test_samples": int(len(y_test)),
@@ -639,25 +684,26 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
 
         mask_y = f_wc.read(1).flatten()
 
-    # Apply cloud masking (-9999 strategy)
-    cloud_mask = np.isin(scl, [0, 3, 8, 9, 10]) | ~np.isfinite(ndvi) | ~np.isfinite(ndwi)
-    ndvi[cloud_mask] = -9999.0
-    ndwi[cloud_mask] = -9999.0
+    optical_valid = build_optical_valid_mask(scl, ndvi, ndwi)
+    ndvi[~optical_valid] = np.nan
+    ndwi[~optical_valid] = np.nan
 
-    X_full = np.column_stack([vv, vh, elev, slope, ndvi, ndwi])
+    X_full = np.column_stack([
+        vv, vh, elev, slope, ndvi, ndwi, optical_valid.astype(np.float32)
+    ]).astype(np.float32)
     valid = (
         (mask_y != 0) &
-        (elev != -9999.0) &
-        (slope != -9999.0) &
-        (vv != -9999.0) &
-        (vh != -9999.0) &
-        ~np.isnan(X_full).any(axis=1) &
-        ~np.isinf(X_full).any(axis=1)
+        np.isfinite(elev) & (elev != -9999.0) &
+        np.isfinite(slope) & (slope != -9999.0) &
+        np.isfinite(vv) & (vv != -9999.0) &
+        np.isfinite(vh) & (vh != -9999.0)
     )
 
     predicted_flat = np.zeros(h * w, dtype=np.uint8)
     if np.any(valid):
-        pred_valid = model.predict(X_full[valid])
+        medians = payload.get("optical_imputation_medians")
+        X_valid, _ = impute_optical_features(X_full[valid], medians=medians)
+        pred_valid = model.predict(X_valid)
         predicted_flat[valid] = pred_valid.astype(np.uint8)
 
     predicted_2d = predicted_flat.reshape((h, w))
@@ -683,7 +729,8 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
             MODEL="RandomForestClassifier",
             VARIABLE="Predicted LULC Classification Map",
             VILLAGE=v.name,
-            FEATURES="VV_db, VH_db, Elevation, Slope, NDVI, NDWI",
+            FEATURES=", ".join(FEATURE_NAMES),
+            CLOUD_MASK="SCL classes 0,1,3,7,8,9,10; missing optical indices imputed from training medians with OpticalValid flag",
             TRAINING_DATASET="Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) + ESA WorldCover Ground Truth"
         )
 
@@ -706,7 +753,8 @@ def main():
     X, y, meta = load_pixel_dataset(args.village)
 
     print(f"  • Total Pixels in Village Bounds: {meta['valid_labeled_cells']:,}")
-    print(f"  • Clouded Pixels Masked (-9999):  {meta['clouded_cells_flagged']:,}")
+    print(f"  • Pixels with missing/clouded S2 optical data: {meta['clouded_cells_flagged']:,}")
+    print(f"  • Valid S2 optical coverage:           {meta['optical_valid_fraction']:.1%}")
     print(f"  • Feature Stack:                  {meta['feature_names']}")
     print(f"  • Feature Matrix Dimensions:      {X.shape}")
 
@@ -724,7 +772,7 @@ def main():
     print(f"  Overall Validation Accuracy: {res['accuracy'] * 100:.2f}%")
     print("=" * 65)
 
-    print("\nFeature Importances (6-Feature Fusion):")
+    print("\nFeature Importances (7-Feature Fusion):")
     for feat, imp in res["feature_importances"].items():
         bar = "█" * int(imp * 40)
         print(f"  {feat:12s} | {imp:.4f} | {bar}")
