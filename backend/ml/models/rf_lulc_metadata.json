@@ -1,14 +1,18 @@
 {
-  "accuracy": 0.8079995195483755,
-  "spatial_block_accuracy": 0.8049343414245921,
+  "model_version": "multivillage_v1_7feat",
+  "accuracy": 0.4357,
+  "macro_f1": 0.2891,
+  "weighted_f1": 0.3713,
+  "sar_only_holdout_accuracy": 0.3623,
+  "sar_only_holdout_macro_f1": 0.226,
   "feature_importances": {
-    "Elevation": 0.225,
-    "VV_db": 0.1857,
-    "NDWI": 0.1695,
-    "NDVI": 0.1632,
-    "Slope": 0.1459,
-    "VH_db": 0.109,
-    "OpticalValid": 0.0017
+    "Elevation": 0.342,
+    "NDWI": 0.1907,
+    "NDVI": 0.1452,
+    "Slope": 0.1389,
+    "VH_db": 0.0963,
+    "VV_db": 0.086,
+    "OpticalValid": 0.0008
   },
   "feature_names": [
     "VV_db",
@@ -20,8 +24,8 @@
     "OpticalValid"
   ],
   "optical_imputation_medians": [
-    0.48636502027511597,
-    -0.48367583751678467
+    0.30474039912223816,
+    -0.3756915032863617
   ],
   "cloud_mask_scl_classes": [
     0,
@@ -32,67 +36,98 @@
     9,
     10
   ],
-  "n_samples": 83252,
-  "train_samples": 66601,
-  "test_samples": 16651,
+  "train_villages": [
+    "Piplantri",
+    "Mandawa",
+    "Kuldhara",
+    "Gahmar",
+    "Juggaur",
+    "Itaunja",
+    "Dumri Khas",
+    "Bhatkaon",
+    "Chainpur",
+    "Sonbarsa",
+    "Baidpura",
+    "Parasana",
+    "Phoolpur",
+    "Tulsipur",
+    "Ujhiyani",
+    "Haswapara"
+  ],
+  "holdout_villages": [
+    "Kothariya",
+    "Bhadla",
+    "Saifai",
+    "Atirajpur"
+  ],
+  "train_samples": 230953,
+  "test_samples": 183144,
   "classes_present": {
     "10": "Tree cover",
+    "20": "Shrubland",
     "30": "Grassland",
     "40": "Cropland",
     "50": "Built-up",
     "60": "Bare / sparse veg",
-    "80": "Permanent water"
+    "80": "Permanent water",
+    "90": "Herbaceous wetland"
   },
   "classification_report": {
     "Tree cover (10)": {
-      "precision": 0.4651320243737305,
-      "recall": 0.7331910352187834,
-      "f1-score": 0.5691797845898923,
-      "support": 1874.0
+      "precision": 0.33940616529029816,
+      "recall": 0.4871957288933128,
+      "f1-score": 0.40008917292115626,
+      "support": 11051.0
+    },
+    "Shrubland (20)": {
+      "precision": 0.42058434034100317,
+      "recall": 0.41024502482541475,
+      "f1-score": 0.4153503484071357,
+      "support": 24773.0
     },
     "Grassland (30)": {
-      "precision": 0.2751031636863824,
-      "recall": 0.5524861878453039,
-      "f1-score": 0.3673094582185491,
-      "support": 362.0
+      "precision": 0.16740929344366645,
+      "recall": 0.04356227915194346,
+      "f1-score": 0.06913472070098577,
+      "support": 18112.0
     },
     "Cropland (40)": {
-      "precision": 0.9449042938437662,
-      "recall": 0.7929238115910571,
-      "f1-score": 0.862268381919037,
-      "support": 9214.0
+      "precision": 0.45675367254152555,
+      "recall": 0.8025844645670545,
+      "f1-score": 0.5821842298168554,
+      "support": 62837.0
     },
     "Built-up (50)": {
-      "precision": 0.8020361990950227,
-      "recall": 0.8115223197252956,
-      "f1-score": 0.8067513749288829,
-      "support": 2621.0
+      "precision": 0.41984278733800723,
+      "recall": 0.43137169300619926,
+      "f1-score": 0.42552916603862967,
+      "support": 22906.0
     },
     "Bare / sparse veg (60)": {
-      "precision": 0.5602094240837696,
-      "recall": 0.8359375,
-      "f1-score": 0.670846394984326,
-      "support": 128.0
+      "precision": 0.7054994388327722,
+      "recall": 0.07231604620127928,
+      "f1-score": 0.13118517436400443,
+      "support": 43462.0
     },
     "Permanent water (80)": {
-      "precision": 0.9770354906054279,
-      "recall": 0.9543230016313213,
-      "f1-score": 0.9655456983701258,
-      "support": 2452.0
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
     },
-    "accuracy": 0.8079995195483755,
+    "accuracy": 0.435679028524003,
     "macro avg": {
-      "precision": 0.6707367659480165,
-      "recall": 0.7800639760019603,
-      "f1-score": 0.7069835155018022,
-      "support": 16651.0
+      "precision": 0.3584993853981818,
+      "recall": 0.32103931952074344,
+      "f1-score": 0.28906754460696676,
+      "support": 183144.0
     },
     "weighted avg": {
-      "precision": 0.8556319518036507,
-      "recall": 0.8079995195483755,
-      "f1-score": 0.8235200021529473,
-      "support": 16651.0
+      "precision": 0.47057177159802466,
+      "recall": 0.435679028524003,
+      "f1-score": 0.3712623906154112,
+      "support": 183144.0
     }
   },
-  "trained_at": "2026-12-12T12:59:30.785853+00:00"
+  "trained_at": "2026-12-12T13:37:11.488302+00:00"
 }

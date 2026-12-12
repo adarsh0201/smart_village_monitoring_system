@@ -257,6 +257,45 @@ class Sentinel2CloudMaskTests(unittest.TestCase):
             finally:
                 trf.get_base_and_media_dirs = orig_fn
 
+    def test_multivillage_sampling_and_evaluation_metrics(self):
+        from ml.train_multivillage import evaluate_predictions, sample_village_pixels
+
+        X = np.arange(200 * 7, dtype=np.float32).reshape(200, 7)
+        y = np.array([40] * 150 + [50] * 50, dtype=np.uint8)
+        Xs, ys = sample_village_pixels(X, y, max_samples=40, random_state=42)
+        self.assertLessEqual(len(ys), 40)
+        self.assertEqual(set(np.unique(ys)), {40, 50})
+
+        metrics = evaluate_predictions(np.array([40, 40, 50, 50]), np.array([40, 50, 50, 50]))
+        self.assertEqual(metrics["accuracy"], 0.75)
+        self.assertIn("macro_f1", metrics)
+        self.assertIn("weighted_f1", metrics)
+        self.assertIn("confusion_matrix", metrics)
+
+    def test_api_quality_summary_distinguishes_unavailable_and_sar_only(self):
+        from django.conf import settings
+        from villages.views import build_village_data_quality_summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_media = settings.MEDIA_ROOT
+            settings.MEDIA_ROOT = tmp
+            try:
+                dq_unavail = build_village_data_quality_summary(999, lulc_available=False)
+                self.assertEqual(dq_unavail["status_code"], "prediction_unavailable")
+                self.assertFalse(dq_unavail["ndvi_available"])
+
+                sar_dir = os.path.join(tmp, "satellite", "sar", "village_999", "S1")
+                os.makedirs(sar_dir, exist_ok=True)
+                open(os.path.join(sar_dir, "VV_db.tif"), "wb").close()
+                open(os.path.join(sar_dir, "VH_db.tif"), "wb").close()
+
+                dq_sar = build_village_data_quality_summary(999, lulc_available=True, is_rf_model=True)
+                self.assertEqual(dq_sar["status_code"], "sar_only_prediction")
+                self.assertTrue(dq_sar["sar_available"])
+                self.assertFalse(dq_sar["ndvi_available"])
+            finally:
+                settings.MEDIA_ROOT = orig_media
+
 
 if __name__ == "__main__":
     unittest.main()

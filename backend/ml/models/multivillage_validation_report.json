@@ -1,0 +1,857 @@
+{
+  "promoted_to_production": true,
+  "train_villages": [
+    "Piplantri",
+    "Mandawa",
+    "Kuldhara",
+    "Gahmar",
+    "Juggaur",
+    "Itaunja",
+    "Dumri Khas",
+    "Bhatkaon",
+    "Chainpur",
+    "Sonbarsa",
+    "Baidpura",
+    "Parasana",
+    "Phoolpur",
+    "Tulsipur",
+    "Ujhiyani",
+    "Haswapara"
+  ],
+  "holdout_villages": [
+    "Kothariya",
+    "Bhadla",
+    "Saifai",
+    "Atirajpur"
+  ],
+  "skipped_villages": [],
+  "train_samples": 230953,
+  "holdout_samples": 183144,
+  "feature_importances": {
+    "Elevation": 0.342,
+    "NDWI": 0.1907,
+    "NDVI": 0.1452,
+    "Slope": 0.1389,
+    "VH_db": 0.0963,
+    "VV_db": 0.086,
+    "OpticalValid": 0.0008
+  },
+  "optical_imputation_medians": [
+    0.30474039912223816,
+    -0.3756915032863617
+  ],
+  "village_profiles": [
+    {
+      "id": 1,
+      "name": "Piplantri",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "valid_labeled_cells": 27713,
+      "optical_valid_pct": 99.02,
+      "elev_mean_m": 632.36,
+      "ndvi_valid_mean": 0.351,
+      "class_distribution": {
+        "10": 1835,
+        "20": 22832,
+        "30": 2726,
+        "40": 313,
+        "60": 7
+      },
+      "split": "train"
+    },
+    {
+      "id": 2,
+      "name": "Kothariya",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "valid_labeled_cells": 30152,
+      "optical_valid_pct": 98.73,
+      "elev_mean_m": 598.69,
+      "ndvi_valid_mean": 0.3349,
+      "class_distribution": {
+        "10": 4491,
+        "20": 11642,
+        "30": 11253,
+        "40": 1858,
+        "50": 839,
+        "60": 69
+      },
+      "split": "holdout"
+    },
+    {
+      "id": 3,
+      "name": "Mandawa",
+      "state": "Rajasthan",
+      "district": "Jhunjhunu",
+      "valid_labeled_cells": 187364,
+      "optical_valid_pct": 99.51,
+      "elev_mean_m": 331.66,
+      "ndvi_valid_mean": 0.2327,
+      "class_distribution": {
+        "10": 1125,
+        "20": 62017,
+        "30": 848,
+        "40": 87254,
+        "50": 32530,
+        "60": 3589,
+        "80": 1
+      },
+      "split": "train"
+    },
+    {
+      "id": 4,
+      "name": "Bhadla",
+      "state": "Rajasthan",
+      "district": "Phalodi",
+      "valid_labeled_cells": 69480,
+      "optical_valid_pct": 100.0,
+      "elev_mean_m": 171.37,
+      "ndvi_valid_mean": 0.1166,
+      "class_distribution": {
+        "10": 196,
+        "20": 13111,
+        "30": 767,
+        "40": 4369,
+        "50": 8456,
+        "60": 42581
+      },
+      "split": "holdout"
+    },
+    {
+      "id": 5,
+      "name": "Kuldhara",
+      "state": "Rajasthan",
+      "district": "Jaisalmer",
+      "valid_labeled_cells": 69486,
+      "optical_valid_pct": 98.01,
+      "elev_mean_m": 211.61,
+      "ndvi_valid_mean": 0.1001,
+      "class_distribution": {
+        "10": 133,
+        "20": 5355,
+        "30": 11,
+        "40": 10937,
+        "50": 27,
+        "60": 52931,
+        "80": 92
+      },
+      "split": "train"
+    },
+    {
+      "id": 22,
+      "name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "district": "Ghazipur",
+      "valid_labeled_cells": 83252,
+      "optical_valid_pct": 96.1,
+      "elev_mean_m": 63.53,
+      "ndvi_valid_mean": 0.4203,
+      "class_distribution": {
+        "10": 9369,
+        "30": 1810,
+        "40": 46070,
+        "50": 13107,
+        "60": 638,
+        "80": 12258
+      },
+      "split": "train"
+    },
+    {
+      "id": 23,
+      "name": "Saifai",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 51766,
+      "optical_valid_pct": 96.46,
+      "elev_mean_m": 153.29,
+      "ndvi_valid_mean": 0.3241,
+      "class_distribution": {
+        "10": 5172,
+        "20": 16,
+        "30": 5760,
+        "40": 28300,
+        "50": 11710,
+        "60": 805,
+        "80": 3
+      },
+      "split": "holdout"
+    },
+    {
+      "id": 24,
+      "name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "valid_labeled_cells": 86501,
+      "optical_valid_pct": 98.89,
+      "elev_mean_m": 117.68,
+      "ndvi_valid_mean": 0.394,
+      "class_distribution": {
+        "10": 13706,
+        "20": 87,
+        "30": 18519,
+        "40": 42339,
+        "50": 9338,
+        "60": 2438,
+        "80": 74
+      },
+      "split": "train"
+    },
+    {
+      "id": 25,
+      "name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "valid_labeled_cells": 24616,
+      "optical_valid_pct": 98.57,
+      "elev_mean_m": 126.87,
+      "ndvi_valid_mean": 0.3972,
+      "class_distribution": {
+        "10": 8651,
+        "20": 13,
+        "30": 1182,
+        "40": 9613,
+        "50": 5024,
+        "60": 112,
+        "90": 21
+      },
+      "split": "train"
+    },
+    {
+      "id": 26,
+      "name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "valid_labeled_cells": 2134,
+      "optical_valid_pct": 93.19,
+      "elev_mean_m": 80.84,
+      "ndvi_valid_mean": 0.6809,
+      "class_distribution": {
+        "10": 618,
+        "30": 23,
+        "40": 1445,
+        "50": 27,
+        "60": 21
+      },
+      "split": "train"
+    },
+    {
+      "id": 27,
+      "name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "valid_labeled_cells": 288,
+      "optical_valid_pct": 96.72,
+      "elev_mean_m": 70.75,
+      "ndvi_valid_mean": 0.5778,
+      "class_distribution": {
+        "10": 111,
+        "40": 162,
+        "50": 15
+      },
+      "split": "train"
+    },
+    {
+      "id": 28,
+      "name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "valid_labeled_cells": 16388,
+      "optical_valid_pct": 96.61,
+      "elev_mean_m": 79.57,
+      "ndvi_valid_mean": 0.6807,
+      "class_distribution": {
+        "10": 733,
+        "30": 294,
+        "40": 14652,
+        "50": 709
+      },
+      "split": "train"
+    },
+    {
+      "id": 29,
+      "name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "valid_labeled_cells": 8047,
+      "optical_valid_pct": 88.71,
+      "elev_mean_m": 69.5,
+      "ndvi_valid_mean": 0.5021,
+      "class_distribution": {
+        "10": 181,
+        "30": 193,
+        "40": 7651,
+        "50": 20,
+        "60": 2
+      },
+      "split": "train"
+    },
+    {
+      "id": 30,
+      "name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 31746,
+      "optical_valid_pct": 98.31,
+      "elev_mean_m": 152.61,
+      "ndvi_valid_mean": 0.261,
+      "class_distribution": {
+        "10": 1192,
+        "20": 4,
+        "30": 332,
+        "40": 28310,
+        "50": 1901,
+        "60": 7
+      },
+      "split": "holdout"
+    },
+    {
+      "id": 31,
+      "name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 5637,
+      "optical_valid_pct": 73.35,
+      "elev_mean_m": 151.14,
+      "ndvi_valid_mean": 0.2982,
+      "class_distribution": {
+        "10": 246,
+        "20": 18,
+        "30": 189,
+        "40": 5100,
+        "60": 84
+      },
+      "split": "train"
+    },
+    {
+      "id": 32,
+      "name": "Parasana",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 61975,
+      "optical_valid_pct": 99.03,
+      "elev_mean_m": 152.0,
+      "ndvi_valid_mean": 0.2587,
+      "class_distribution": {
+        "10": 2865,
+        "20": 2,
+        "30": 3087,
+        "40": 54493,
+        "50": 1461,
+        "60": 56,
+        "80": 2,
+        "90": 9
+      },
+      "split": "train"
+    },
+    {
+      "id": 33,
+      "name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 23734,
+      "optical_valid_pct": 96.96,
+      "elev_mean_m": 149.3,
+      "ndvi_valid_mean": 0.3243,
+      "class_distribution": {
+        "10": 1266,
+        "20": 4,
+        "30": 1848,
+        "40": 19807,
+        "50": 542,
+        "60": 266,
+        "80": 1
+      },
+      "split": "train"
+    },
+    {
+      "id": 34,
+      "name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 17265,
+      "optical_valid_pct": 97.78,
+      "elev_mean_m": 151.57,
+      "ndvi_valid_mean": 0.3474,
+      "class_distribution": {
+        "10": 475,
+        "30": 144,
+        "40": 16483,
+        "50": 159,
+        "60": 4
+      },
+      "split": "train"
+    },
+    {
+      "id": 35,
+      "name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "valid_labeled_cells": 1195,
+      "optical_valid_pct": 82.16,
+      "elev_mean_m": 152.89,
+      "ndvi_valid_mean": 0.1345,
+      "class_distribution": {
+        "30": 25,
+        "40": 1170
+      },
+      "split": "train"
+    },
+    {
+      "id": 36,
+      "name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "district": "Barabanki",
+      "valid_labeled_cells": 43046,
+      "optical_valid_pct": 98.91,
+      "elev_mean_m": 125.46,
+      "ndvi_valid_mean": 0.3281,
+      "class_distribution": {
+        "10": 5515,
+        "20": 46,
+        "30": 822,
+        "40": 35418,
+        "50": 1201,
+        "60": 44
+      },
+      "split": "train"
+    }
+  ],
+  "models_comparison": {
+    "gahmar_only_on_holdout": {
+      "accuracy": 0.1534,
+      "macro_f1": 0.1008,
+      "weighted_f1": 0.065,
+      "labels": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        80
+      ],
+      "label_names": [
+        "Tree cover (10)",
+        "Shrubland (20)",
+        "Grassland (30)",
+        "Cropland (40)",
+        "Built-up (50)",
+        "Bare / sparse veg (60)",
+        "Permanent water (80)"
+      ],
+      "confusion_matrix": [
+        [
+          8876,
+          0,
+          216,
+          24,
+          1935,
+          0,
+          0
+        ],
+        [
+          10326,
+          0,
+          1766,
+          60,
+          12621,
+          0,
+          0
+        ],
+        [
+          10688,
+          0,
+          2227,
+          93,
+          5103,
+          1,
+          0
+        ],
+        [
+          9678,
+          0,
+          1347,
+          204,
+          51608,
+          0,
+          0
+        ],
+        [
+          5267,
+          0,
+          496,
+          355,
+          16788,
+          0,
+          0
+        ],
+        [
+          101,
+          0,
+          3880,
+          221,
+          39260,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classification_report": {
+        "Tree cover (10)": {
+          "precision": 0.1975253694142781,
+          "recall": 0.8031852321056918,
+          "f1-score": 0.317073606372908,
+          "support": 11051.0
+        },
+        "Shrubland (20)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 24773.0
+        },
+        "Grassland (30)": {
+          "precision": 0.2241570206341218,
+          "recall": 0.1229571554770318,
+          "f1-score": 0.15880486326523335,
+          "support": 18112.0
+        },
+        "Cropland (40)": {
+          "precision": 0.21316614420062696,
+          "recall": 0.0032464948995018857,
+          "f1-score": 0.006395585791767251,
+          "support": 62837.0
+        },
+        "Built-up (50)": {
+          "precision": 0.13186191729175667,
+          "recall": 0.7329084082773073,
+          "f1-score": 0.22351069424381412,
+          "support": 22906.0
+        },
+        "Bare / sparse veg (60)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 43462.0
+        },
+        "Permanent water (80)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "accuracy": 0.15340387891495216,
+        "macro avg": {
+          "precision": 0.10953006450582622,
+          "recall": 0.23747104153707613,
+          "f1-score": 0.10082639281053182,
+          "support": 183144.0
+        },
+        "weighted avg": {
+          "precision": 0.12371650119983278,
+          "recall": 0.15340387891495216,
+          "f1-score": 0.06498640137942274,
+          "support": 183144.0
+        }
+      }
+    },
+    "multivillage_on_holdout": {
+      "accuracy": 0.4357,
+      "macro_f1": 0.2891,
+      "weighted_f1": 0.3713,
+      "labels": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        80
+      ],
+      "label_names": [
+        "Tree cover (10)",
+        "Shrubland (20)",
+        "Grassland (30)",
+        "Cropland (40)",
+        "Built-up (50)",
+        "Bare / sparse veg (60)",
+        "Permanent water (80)"
+      ],
+      "confusion_matrix": [
+        [
+          5384,
+          2648,
+          267,
+          915,
+          1798,
+          39,
+          0
+        ],
+        [
+          1403,
+          10163,
+          110,
+          10338,
+          2167,
+          592,
+          0
+        ],
+        [
+          2172,
+          9812,
+          789,
+          3567,
+          1683,
+          89,
+          0
+        ],
+        [
+          3755,
+          1175,
+          3268,
+          50432,
+          4093,
+          114,
+          0
+        ],
+        [
+          2979,
+          333,
+          228,
+          9008,
+          9881,
+          477,
+          0
+        ],
+        [
+          170,
+          33,
+          51,
+          36152,
+          3913,
+          3143,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "classification_report": {
+        "Tree cover (10)": {
+          "precision": 0.33940616529029816,
+          "recall": 0.4871957288933128,
+          "f1-score": 0.40008917292115626,
+          "support": 11051.0
+        },
+        "Shrubland (20)": {
+          "precision": 0.42058434034100317,
+          "recall": 0.41024502482541475,
+          "f1-score": 0.4153503484071357,
+          "support": 24773.0
+        },
+        "Grassland (30)": {
+          "precision": 0.16740929344366645,
+          "recall": 0.04356227915194346,
+          "f1-score": 0.06913472070098577,
+          "support": 18112.0
+        },
+        "Cropland (40)": {
+          "precision": 0.45675367254152555,
+          "recall": 0.8025844645670545,
+          "f1-score": 0.5821842298168554,
+          "support": 62837.0
+        },
+        "Built-up (50)": {
+          "precision": 0.41984278733800723,
+          "recall": 0.43137169300619926,
+          "f1-score": 0.42552916603862967,
+          "support": 22906.0
+        },
+        "Bare / sparse veg (60)": {
+          "precision": 0.7054994388327722,
+          "recall": 0.07231604620127928,
+          "f1-score": 0.13118517436400443,
+          "support": 43462.0
+        },
+        "Permanent water (80)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "accuracy": 0.435679028524003,
+        "macro avg": {
+          "precision": 0.3584993853981818,
+          "recall": 0.32103931952074344,
+          "f1-score": 0.28906754460696676,
+          "support": 183144.0
+        },
+        "weighted avg": {
+          "precision": 0.47057177159802466,
+          "recall": 0.435679028524003,
+          "f1-score": 0.3712623906154112,
+          "support": 183144.0
+        }
+      }
+    },
+    "multivillage_sar_only_on_holdout": {
+      "accuracy": 0.3623,
+      "macro_f1": 0.226,
+      "weighted_f1": 0.3274,
+      "labels": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        80
+      ],
+      "label_names": [
+        "Tree cover (10)",
+        "Shrubland (20)",
+        "Grassland (30)",
+        "Cropland (40)",
+        "Built-up (50)",
+        "Bare / sparse veg (60)",
+        "Permanent water (80)"
+      ],
+      "confusion_matrix": [
+        [
+          2622,
+          4203,
+          242,
+          971,
+          3001,
+          12,
+          0
+        ],
+        [
+          2953,
+          11062,
+          96,
+          7666,
+          2633,
+          363,
+          0
+        ],
+        [
+          1702,
+          10675,
+          910,
+          3440,
+          1384,
+          1,
+          0
+        ],
+        [
+          5294,
+          1690,
+          10138,
+          42052,
+          3663,
+          0,
+          0
+        ],
+        [
+          5878,
+          683,
+          520,
+          7919,
+          7906,
+          0,
+          0
+        ],
+        [
+          13987,
+          140,
+          159,
+          20959,
+          6413,
+          1804,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classification_report": {
+        "Tree cover (10)": {
+          "precision": 0.0808361080281169,
+          "recall": 0.2372635960546557,
+          "f1-score": 0.12058776185986617,
+          "support": 11051.0
+        },
+        "Shrubland (20)": {
+          "precision": 0.3887814993146593,
+          "recall": 0.4465345335647681,
+          "f1-score": 0.4156615188065983,
+          "support": 24773.0
+        },
+        "Grassland (30)": {
+          "precision": 0.07542478242851222,
+          "recall": 0.050242932862190816,
+          "f1-score": 0.06031083275342148,
+          "support": 18112.0
+        },
+        "Cropland (40)": {
+          "precision": 0.5065895675219853,
+          "recall": 0.6692235466365358,
+          "f1-score": 0.57665910166133,
+          "support": 62837.0
+        },
+        "Built-up (50)": {
+          "precision": 0.31624,
+          "recall": 0.34514974242556534,
+          "f1-score": 0.33006304012023546,
+          "support": 22906.0
+        },
+        "Bare / sparse veg (60)": {
+          "precision": 0.8275229357798165,
+          "recall": 0.0415075238139064,
+          "f1-score": 0.07904999780903554,
+          "support": 43462.0
+        },
+        "Permanent water (80)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "accuracy": 0.36231599178788276,
+        "macro avg": {
+          "precision": 0.3136278418675843,
+          "recall": 0.2557031250510889,
+          "f1-score": 0.22604746471578388,
+          "support": 183144.0
+        },
+        "weighted avg": {
+          "precision": 0.47466944863564936,
+          "recall": 0.36231599178788276,
+          "f1-score": 0.32735864094593664,
+          "support": 183144.0
+        }
+      }
+    }
+  },
+  "trained_at": "2026-12-12T13:37:11.488302+00:00"
+}

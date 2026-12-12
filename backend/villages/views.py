@@ -239,10 +239,27 @@ def build_village_data_quality_summary(village_id, tags=None, is_rf_model=False,
     if provenance and provenance.get("season_warning"):
         warnings.append(provenance["season_warning"])
 
+    model_meta_path = os.path.join(settings.BASE_DIR, "ml", "models", "rf_lulc_metadata.json")
+    model_version = None
+    if os.path.isfile(model_meta_path):
+        try:
+            with open(model_meta_path, "r", encoding="utf-8") as mf:
+                model_version = json.load(mf).get("model_version")
+        except Exception:
+            model_version = None
+
+    obs_dates = (provenance or {}).get("observation_dates") or []
+    composite_period = (
+        f"{obs_dates[0]} to {obs_dates[-1]}" if len(obs_dates) >= 2 else (obs_dates[0] if obs_dates else None)
+    )
+
     return {
         "status_code": status_code,
+        "validation_status": status_code,
         "latest_s2_date": latest_s2.acquisition_date.isoformat() if latest_s2 else None,
         "latest_s1_date": latest_s1.acquisition_date.isoformat() if latest_s1 else None,
+        "composite_period": composite_period,
+        "model_version": model_version,
         "aoi_cloud_cover": aoi_cloud_cover,
         "valid_optical_coverage_pct": valid_optical_coverage_pct,
         "ndvi_available": ndvi_available,
