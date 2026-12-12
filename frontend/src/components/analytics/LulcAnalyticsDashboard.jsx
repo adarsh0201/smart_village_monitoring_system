@@ -21,7 +21,7 @@ import {
   LayersControl,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getVillageLulcAnalytics, getVillagePredictedMapUrl } from '../../services/api';
+import { getVillageLulcAnalytics, getVillagePredictedMapUrl, getVillageReportCsvUrl } from '../../services/api';
 
 const CLASS_ICONS = {
   10: Trees,
@@ -170,6 +170,12 @@ export function LulcAnalyticsDashboard({
   const treeCover = breakdown.find((c) => c.class_id === 10);
   const builtUp = breakdown.find((c) => c.class_id === 50);
   const water = breakdown.find((c) => c.class_id === 80);
+  const dq = analytics?.data_quality || {};
+  const satStatus = dq.satellite_status || 'available_validated';
+  const modelStatus = dq.model_status || 'limited_validation';
+  const predStatus = dq.prediction_status || 'prediction_requires_review';
+  const requiresReview = predStatus === 'prediction_requires_review' || modelStatus !== 'validated_for_region';
+  const warnings = dq.warnings || [];
 
   // Map center from bounds
   const centerLat = bounds ? (bounds[0][0] + bounds[1][0]) / 2 : 25.496;
@@ -184,43 +190,51 @@ export function LulcAnalyticsDashboard({
             1. AI Land Use &amp; Land Cover Summary — {villageName}
           </h2>
           <p className="report-section-subtitle">
-            Multi-modal fusion combining Sentinel-1 SAR, Copernicus DEM topography, and Sentinel-2 optical indices
+            Multi-modal fusion combining Sentinel-1 SAR, Copernicus DEM terrain features, and Sentinel-2 optical indices
           </p>
         </div>
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={fetchAnalytics}
-          title="Reload LULC statistics"
-        >
-          <RefreshCw size={14} aria-hidden="true" />
-          <span>Refresh Statistics</span>
-        </button>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <a
+            href={getVillageReportCsvUrl(villageId)}
+            className="btn btn-secondary btn-sm"
+            download
+            title="Download reproducible CSV report with provenance and uncertainty"
+          >
+            <span>Download CSV Report</span>
+          </a>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={fetchAnalytics}
+            title="Reload LULC statistics"
+          >
+            <RefreshCw size={14} aria-hidden="true" />
+            <span>Refresh Statistics</span>
+          </button>
+        </div>
       </div>
 
-      {/* Institutional Model Spec Notice (Solid Earth Surface — No Gradients/Neon) */}
+      {/* Scientific Status, Provenance & Uncertainty Card */}
       <div
         className="card"
         style={{
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '14px',
-          background: 'var(--color-success-bg)',
-          borderColor: 'var(--color-success-border)',
+          flexDirection: 'column',
+          gap: '12px',
+          background: requiresReview ? 'var(--color-warning-bg, #fffbeb)' : 'var(--color-success-bg)',
+          borderColor: requiresReview ? 'var(--color-warning-border, #fcd34d)' : 'var(--color-success-border)',
           padding: '16px 20px',
           marginBottom: '22px',
           boxShadow: 'none',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <div
             style={{
               width: '44px',
               height: '44px',
               borderRadius: 'var(--radius-md)',
-              background: 'var(--color-primary)',
+              background: requiresReview ? 'var(--color-warning, #b45309)' : 'var(--color-primary)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -230,19 +244,35 @@ export function LulcAnalyticsDashboard({
           >
             <Sparkles size={22} aria-hidden="true" />
           </div>
-          <div>
+          <div style={{ flex: 1, minWidth: '240px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-primary-dark)', margin: 0 }}>
-                Phase 8 Land Cover Classification Specification
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-text-primary)', margin: 0 }}>
+                {dq.model_version || 'hist_gb_9feat_v2'} &mdash; Model-Predicted Land Cover
               </h3>
-              <span className="badge badge-green">83.02% Model Accuracy</span>
-              <span className="badge badge-blue">10m Metric Grid</span>
+              <span className="badge badge-blue">Model-predicted (10m)</span>
+              <span className={`badge ${satStatus === 'available_validated' ? 'badge-green' : 'badge-warning'}`}>
+                Satellite: {satStatus}
+              </span>
+              <span className={`badge ${modelStatus === 'validated_for_region' ? 'badge-green' : 'badge-warning'}`}>
+                Model: {modelStatus === 'limited_validation' ? 'Requires review (limited_validation)' : modelStatus}
+              </span>
+              <span className={`badge ${predStatus === 'prediction_generated' ? 'badge-green' : 'badge-warning'}`}>
+                Prediction: {predStatus === 'prediction_requires_review' ? 'Requires review' : predStatus}
+              </span>
             </div>
-            <p style={{ fontSize: '13.5px', color: 'var(--color-text-primary)', margin: '5px 0 0 0', lineHeight: 1.5 }}>
-              <strong>Feature Stack:</strong> Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) with SCL Cloud Masking
+            <p style={{ fontSize: '13.5px', color: 'var(--color-text-primary)', margin: '6px 0 0 0', lineHeight: 1.5 }}>
+              <strong>Feature Stack:</strong> {analytics?.features || 'VV_db, VH_db, SAR_CR, RelElev, TPI, Slope, NDVI, NDWI, OpticalValid'}
+              {dq.valid_optical_coverage_pct !== null && dq.valid_optical_coverage_pct !== undefined && (
+                <> &bull; <strong>Observed Optical Coverage:</strong> {dq.valid_optical_coverage_pct}%</>
+              )}
             </p>
           </div>
         </div>
+        {warnings.length > 0 && (
+          <div style={{ fontSize: '12.5px', color: 'var(--color-text-secondary)', borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: '8px' }}>
+            <strong>Data Quality &amp; Uncertainty Notes:</strong> {warnings.join(' | ')}
+          </div>
+        )}
       </div>
 
       {/* Top Stat Cards (KPIs) */}

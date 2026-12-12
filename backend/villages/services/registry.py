@@ -13,7 +13,7 @@ import json
 import re
 from django.contrib.gis.geos import GEOSGeometry, MultiPolygon, Point, Polygon
 from django.db import transaction
-from villages.models import Village
+from villages.models import Village, RegistryImportLog
 
 
 def normalize_admin_name(value):
@@ -84,20 +84,28 @@ def detect_duplicate_candidate(name, district, state, lgd_code=None, boundary=No
     return None, "new_record", None
 
 
-def import_village_records(records, target_state=None, dry_run=False):
+def import_village_records(
+    records,
+    target_state=None,
+    dry_run=False,
+    source_organization="",
+    dataset_name="manual_batch",
+    source_url="",
+    dataset_version="",
+):
     """
-    Import a batch of village dictionary records into the state-wise registry.
-
-    Each record may contain:
-      name, district, state, subdistrict, lgd_code, latitude, longitude,
-      boundary (GeoJSON/WKT), boundary_source, boundary_version, area_hectares, population
+    Import a batch of village dictionary records into the state-wise registry
+    and persist an auditable RegistryImportLog record (unless dry_run=True).
     """
     summary = {
         "total_input": len(records),
         "created": 0,
         "updated": 0,
+        "pending_review": 0,
         "flagged_for_review": 0,
         "skipped": 0,
+        "missing_geometry": 0,
+        "missing_lgd_codes": 0,
         "items": [],
     }
 
@@ -115,7 +123,18 @@ def import_village_records(records, target_state=None, dry_run=False):
             summary["items"].append({"name": name, "action": "skipped", "reason": f"State filter mismatch ({state})"})
             continue
 
-        boundary = coerce_multipolygon(rec.get("boundary")) if rec.get("boundary") else None
+        if not rec.get("lgd_code"):
+            summary["missing_lgd_codes"] += 1
+        if not rec.get("boundary"):
+            summary["missing_geometry"] += 1
+
+        try:
+            boundary = coerce_multipolygon(rec.get("boundary")) if rec.get("boundary") else None
+        except Exception as geom_exc:
+            summary["skipped"] += 1
+            summary["items"].append({"name": name, "action": "rejected", "reason": f"Invalid geometry: {geom_exc}"})
+            continue
+
         lat = rec.get("latitude")
         lng = rec.get("longitude")
         if (lat is None or lng is None) and boundary is not None:
@@ -169,7 +188,27 @@ def import_village_records(records, target_state=None, dry_run=False):
                 )
                 if reg_status == "duplicate_flagged":
                     summary["flagged_for_review"] += 1
+                elif reg_status == "pending_review":
+                    summary["pending_review"] += 1
                 summary["created"] += 1
                 summary["items"].append({"id": v.id, "name": v.name, "action": "created", "registry_status": reg_status, "reason": reason})
+
+    if not dry_run:
+        log = RegistryImportLog.objects.create(
+            source_organization=source_organization,
+            dataset_name=dataset_name,
+            source_url=source_url,
+            dataset_version=dataset_version,
+            target_state=target_state or "",
+            total_source_records=summary["total_input"],
+            imported_records=summary["created"],
+            updated_records=summary["updated"],
+            pending_review=summary["pending_review"],
+            duplicates=summary["flagged_for_review"],
+            rejected_records=summary["skipped"],
+            missing_geometry=summary["missing_geometry"],
+            missing_lgd_codes=summary["missing_lgd_codes"],
+        )
+        summary["import_log_id"] = log.id
 
     return summary

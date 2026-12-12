@@ -5,9 +5,10 @@ import unittest
 from types import SimpleNamespace
 
 import numpy as np
-from django.contrib.gis.geos import MultiPolygon, Polygon
-from django.test import Client
+from django.contrib.gis.geos import MultiPolygon, Point, Polygon
+from django.test import Client, TestCase
 
+from villages.models import Village
 from villages.services.registry import (
     compute_geometry_iou,
     normalize_admin_name,
@@ -15,7 +16,7 @@ from villages.services.registry import (
 from villages.views import build_village_data_quality_summary
 
 
-class Phase3PipelineTests(unittest.TestCase):
+class Phase3PipelineTests(TestCase):
     def test_status_dimensions_separate_satellite_model_and_prediction(self):
         from django.conf import settings
 
@@ -73,25 +74,32 @@ class Phase3PipelineTests(unittest.TestCase):
         self.assertAlmostEqual(compute_geometry_iou(p1, p3), 0.0)
 
     def test_phase3_api_endpoints_return_valid_metadata(self):
+        v = Village.objects.create(
+            name="__Phase3ApiTestVillage__",
+            district="Ghazipur",
+            state="Uttar Pradesh",
+            location=Point(83.8, 25.5, srid=4326),
+        )
         c = Client(HTTP_HOST="127.0.0.1:8001")
         r_state = c.get("/api/villages/state-summary/")
         self.assertEqual(r_state.status_code, 200)
         d_state = json.loads(r_state.content)
-        self.assertEqual(d_state["total_villages"], 20)
-        self.assertTrue(len(d_state["states"]) >= 2)
+        self.assertGreaterEqual(d_state["total_villages"], 1)
+        self.assertTrue(len(d_state["states"]) >= 1)
 
-        r_cd = c.get("/api/change-detection/villages/22/")
+        r_cd = c.get(f"/api/change-detection/villages/{v.id}/")
         self.assertEqual(r_cd.status_code, 200)
         d_cd = json.loads(r_cd.content)
-        self.assertEqual(d_cd["village_id"], 22)
-        self.assertIn("lulc_transitions", d_cd)
+        self.assertEqual(d_cd["village_id"], v.id)
+        self.assertIn("observed_temporal_change", d_cd)
+        self.assertIn("reference_classification_disagreement", d_cd)
 
-        r_rep = c.get("/api/reports/villages/22/")
+        r_rep = c.get(f"/api/reports/villages/{v.id}/")
         self.assertEqual(r_rep.status_code, 200)
         d_rep = json.loads(r_rep.content)
         self.assertIn("status_dimensions", d_rep)
         self.assertIn("domains", d_rep)
 
-        r_csv = c.get("/api/reports/villages/22/?export=csv")
+        r_csv = c.get(f"/api/reports/villages/{v.id}/?export=csv")
         self.assertEqual(r_csv.status_code, 200)
         self.assertIn("text/csv", r_csv.get("Content-Type", ""))

@@ -134,3 +134,33 @@ class Village(models.Model):
     @property
     def longitude(self):
         return self.location.x if self.location else None
+
+
+class RegistryImportLog(models.Model):
+    """
+    Audit log for incremental state-wise village registry imports.
+    Tracks source provenance, completeness metrics, and duplicate counts.
+    """
+    source_organization = models.CharField(max_length=150, blank=True, default='')
+    dataset_name = models.CharField(max_length=200)
+    source_url = models.CharField(max_length=500, blank=True, default='')
+    dataset_version = models.CharField(max_length=64, blank=True, default='')
+    target_state = models.CharField(max_length=100, blank=True, default='')
+    downloaded_at = models.DateTimeField(null=True, blank=True)
+    imported_at = models.DateTimeField(auto_now_add=True)
+    total_source_records = models.IntegerField(default=0)
+    imported_records = models.IntegerField(default=0)
+    updated_records = models.IntegerField(default=0)
+    pending_review = models.IntegerField(default=0)
+    duplicates = models.IntegerField(default=0)
+    rejected_records = models.IntegerField(default=0)
+    missing_geometry = models.IntegerField(default=0)
+    missing_lgd_codes = models.IntegerField(default=0)
+    notes = models.TextField(blank=True, default='')
+
+    class Meta:
+        db_table = 'village_registry_import_logs'
+        ordering = ['-imported_at']
+
+    def __str__(self):
+        return f"{self.dataset_name} ({self.target_state or 'All'}) - {self.imported_records}/{self.total_source_records}"

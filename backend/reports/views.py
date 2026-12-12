@@ -1,18 +1,21 @@
 """
-Automated Multi-Domain Village Monitoring Report API.
+Phase 4 Reproducible Multi-Domain Village Monitoring Report API.
 
-Returns a structured monitoring dossier (or CSV export via ?format=csv) containing:
-  - Village profile & administrative details
-  - Satellite availability, latest dates, optical coverage & provenance
+Includes:
+  - Generation date & data cutoff date
+  - Village identity, administrative hierarchy & boundary provenance
   - Independent status dimensions (satellite_status, model_status, prediction_status)
-  - Multi-domain metrics (LULC, Vegetation/NDVI, Water/NDWI, SAR, Terrain)
-    with explicit measurement method, spatial/temporal resolution, and limitations
-  - Change-detection summary & data-quality warnings
+  - Prediction uncertainty summary (uncalibrated max probability & low-confidence %)
+  - Multi-domain analytics (LULC, Vegetation, Water, Terrain, Environmental)
+    with explicit observation/prediction/proxy classification
+  - Observed temporal change & reference classification disagreement (strictly separated)
+  - Limitations & interpretation guidance
+  - JSON & CSV (?export=csv) exports
 """
 
 import csv
+import datetime
 import io
-import json
 import os
 import numpy as np
 import rasterio
@@ -24,7 +27,7 @@ from rest_framework.response import Response
 
 from villages.models import Village
 from villages.views import build_village_data_quality_summary, LULC_CLASSES_META
-from satellite.models import SatelliteScene, SpectralIndex
+from change_detection.views import analyze_village_change_and_disagreement
 
 
 def _raster_stats(path, nodata_val=-9999.0):
@@ -47,7 +50,7 @@ def _raster_stats(path, nodata_val=-9999.0):
 
 
 class VillageMonitoringReportView(APIView):
-    """GET /api/reports/villages/<pk>/  (supports ?format=csv)"""
+    """GET /api/reports/villages/<pk>/  (supports ?export=csv)"""
 
     def get(self, request, pk):
         village = get_object_or_404(Village, pk=pk)
@@ -90,7 +93,21 @@ class VillageMonitoringReportView(APIView):
         elev_stats = _raster_stats(os.path.join(dem_dir, "elevation_aligned.tif"))
         slope_stats = _raster_stats(os.path.join(dem_dir, "slope_aligned.tif"))
 
+        change_summary = analyze_village_change_and_disagreement(village)
+
+        uncertainty = {
+            "mean_max_probability": float(tags["MEAN_MAX_PROB"]) if tags.get("MEAN_MAX_PROB") not in (None, "N/A") else None,
+            "low_confidence_pct": float(tags["LOW_CONF_PCT"]) if tags.get("LOW_CONF_PCT") not in (None, "N/A") else None,
+            "uncertainty_threshold": float(tags.get("UNCERTAINTY_THRESHOLD", 0.55)),
+            "calibration_note": "Uncalibrated model probabilities; not a field-validated per-pixel accuracy.",
+        }
+
+        dates = [d for d in (dq.get("latest_s2_date"), dq.get("latest_s1_date")) if d]
+        data_cutoff = max(dates) if dates else None
+
         report = {
+            "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "data_cutoff_date": data_cutoff,
             "village_profile": {
                 "id": village.id,
                 "name": village.name,
@@ -100,6 +117,8 @@ class VillageMonitoringReportView(APIView):
                 "lgd_code": village.lgd_code,
                 "area_hectares": village.area_hectares,
                 "population": village.population,
+                "boundary_source": village.boundary_source or "Database MultiPolygon (EPSG:4326)",
+                "boundary_version": village.boundary_version or "v1",
                 "registry_status": village.registry_status,
                 "monitoring_status": village.monitoring_status,
                 "last_monitored_at": village.last_monitored_at.isoformat() if village.last_monitored_at else None,
@@ -109,41 +128,58 @@ class VillageMonitoringReportView(APIView):
                 "model_status": dq.get("model_status"),
                 "prediction_status": dq.get("prediction_status"),
             },
+            "uncertainty": uncertainty,
             "data_quality": dq,
             "domains": {
                 "lulc": {
-                    "source": "Inferred via ML model" if dq.get("is_rf_prediction") else "ESA WorldCover 2021",
+                    "kind": "Model-predicted" if dq.get("is_rf_prediction") else "Reference classification",
+                    "source": dq.get("model_version") or "ESA WorldCover 2021",
                     "spatial_resolution": "10m",
                     "breakdown": lulc_breakdown,
                 },
                 "vegetation_agriculture": {
-                    "source": "Sentinel-2 L2A NDVI (Observed)",
+                    "kind": "Derived spectral index",
+                    "source": "Sentinel-2 L2A NDVI",
                     "spatial_resolution": "10m",
                     "metrics": ndvi_stats,
                 },
                 "water_resources": {
-                    "source": "Sentinel-2 L2A NDWI McFeeters (Observed)",
+                    "kind": "Derived spectral index",
+                    "source": "Sentinel-2 L2A NDWI (McFeeters)",
                     "spatial_resolution": "10m",
                     "metrics": ndwi_stats,
                 },
                 "terrain": {
-                    "source": "Copernicus DEM GLO-30 (Observed)",
+                    "kind": "Direct satellite observation",
+                    "source": "Copernicus DEM GLO-30",
                     "spatial_resolution": "30m resampled to 10m",
                     "elevation_m": elev_stats,
                     "slope_deg": slope_stats,
                 },
             },
-            "warnings": dq.get("warnings", []),
+            "observed_temporal_change": change_summary["observed_temporal_change"],
+            "reference_classification_disagreement": change_summary["reference_classification_disagreement"],
+            "limitations": [
+                "Satellite spectral indices are remote-sensing proxies and do not directly measure soil fertility, groundwater, or crop yield.",
+                "ESA WorldCover 2021 labels vs 2026 Sentinel-2 imagery introduce seasonal/crop-rotation differences.",
+                "Model probabilities are uncalibrated; predictions with max(proba) < 0.55 require human review.",
+            ],
+            "warnings": dq.get("warnings", []) + change_summary.get("warnings", []),
         }
 
         if request.query_params.get("export", "").lower() == "csv":
             buf = io.StringIO()
             writer = csv.writer(buf)
             writer.writerow(["Section", "Metric", "Value"])
+            writer.writerow(["Meta", "Generated At", report["generated_at"]])
+            writer.writerow(["Meta", "Data Cutoff Date", data_cutoff])
             writer.writerow(["Profile", "Village", f"{village.name} ({village.district}, {village.state})"])
             writer.writerow(["Status", "Satellite Status", dq.get("satellite_status")])
             writer.writerow(["Status", "Model Status", dq.get("model_status")])
             writer.writerow(["Status", "Prediction Status", dq.get("prediction_status")])
+            writer.writerow(["Model", "Version", dq.get("model_version")])
+            writer.writerow(["Uncertainty", "Mean Max Probability", uncertainty["mean_max_probability"]])
+            writer.writerow(["Uncertainty", "Low Confidence %", uncertainty["low_confidence_pct"]])
             writer.writerow(["Optical", "Valid Optical Coverage %", dq.get("valid_optical_coverage_pct")])
             if ndvi_stats:
                 writer.writerow(["Vegetation", "NDVI Mean", ndvi_stats["mean"]])

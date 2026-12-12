@@ -715,6 +715,9 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
     )
 
     predicted_flat = np.zeros(h * w, dtype=np.uint8)
+    mean_max_prob = None
+    low_conf_pct = None
+    uncertainty_threshold = 0.55
     if np.any(valid):
         medians = payload.get("optical_imputation_medians") or [0.0, 0.0]
         X_valid = X_full[valid].copy()
@@ -723,6 +726,11 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
         X_valid[~np.isfinite(X_valid[:, ndwi_col]), ndwi_col] = med_arr[1]
         pred_valid = model.predict(X_valid)
         predicted_flat[valid] = pred_valid.astype(np.uint8)
+        if hasattr(model, "predict_proba"):
+            proba = model.predict_proba(X_valid)
+            max_p = np.max(proba, axis=1)
+            mean_max_prob = round(float(np.mean(max_p)), 4)
+            low_conf_pct = round(float(np.mean(max_p < uncertainty_threshold) * 100.0), 2)
 
     predicted_2d = predicted_flat.reshape((h, w))
 
@@ -750,6 +758,9 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
             FEATURES=", ".join(model_features),
             PREDICTION_MODE=prediction_mode,
             OPTICAL_VALID_PCT=f"{optical_valid_in_aoi:.2f}",
+            MEAN_MAX_PROB=f"{mean_max_prob:.4f}" if mean_max_prob is not None else "N/A",
+            LOW_CONF_PCT=f"{low_conf_pct:.2f}" if low_conf_pct is not None else "N/A",
+            UNCERTAINTY_THRESHOLD=f"{uncertainty_threshold:.2f}",
             CLOUD_MASK="SCL classes 0,1,3,7,8,9,10; missing optical indices imputed from training medians with OpticalValid flag",
             TRAINING_DATASET="Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) + ESA WorldCover Ground Truth"
         )
