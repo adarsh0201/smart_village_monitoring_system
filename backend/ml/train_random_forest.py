@@ -178,9 +178,11 @@ def read_and_align_band(src_ds, ref_shape, ref_transform, ref_crs, is_categorica
     # Read as a masked array so source nodata is not interpolated into valid pixels.
     source = src_ds.read(1, masked=True)
     source_nodata = src_ds.nodata
-    if source_nodata is None and not is_categorical:
-        source_nodata = np.nan
-    source_data = source.filled(0 if is_categorical else source_nodata)
+    if is_categorical:
+        source_data = source.astype(np.uint8).filled(0)
+    else:
+        source_nodata = np.nan if source_nodata is None else float(source_nodata)
+        source_data = source.astype(np.float32).filled(source_nodata)
     reproject(
         source=source_data,
         destination=aligned,
@@ -246,9 +248,9 @@ def derive_and_align_optical_indices(village, s2_raw_dir, ref_raster_path, optic
         b8_masked = f_b8.read(1, masked=True)
         b4_masked = f_b4.read(1, masked=True)
         b3_masked = f_b3.read(1, masked=True)
-        b8 = b8_masked.filled(np.nan).astype(np.float32)
-        b4 = b4_masked.filled(np.nan).astype(np.float32)
-        b3 = b3_masked.filled(np.nan).astype(np.float32)
+        b8 = b8_masked.astype(np.float32).filled(np.nan)
+        b4 = b4_masked.astype(np.float32).filled(np.nan)
+        b3 = b3_masked.astype(np.float32).filled(np.nan)
         # Sentinel-2 L2A zero reflectance is also outside valid optical coverage.
         b8[(b8_masked.data == 0) | np.ma.getmaskarray(b8_masked)] = np.nan
         b4[(b4_masked.data == 0) | np.ma.getmaskarray(b4_masked)] = np.nan
@@ -434,7 +436,7 @@ def find_village_raster_assets(village):
 def load_pixel_dataset(village):
     """
     Load aligned multi-modal rasters (SAR + DEM + Optical + SCL + Ground Truth) for a village,
-    apply cloud masking (-9999 strategy), flatten to 1D, and clean out background/nodata pixels.
+    preserve optical missingness, flatten to 1D, and clean out background/nodata pixels.
 
     Returns:
         tuple: (X_clean, y_clean, metadata_dict)
