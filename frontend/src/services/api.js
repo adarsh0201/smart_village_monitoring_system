@@ -91,4 +91,66 @@ export const getVillageMonitoringReport = async (villageId) => {
 export const getVillageReportCsvUrl = (villageId) =>
   `http://127.0.0.1:8001/api/reports/villages/${villageId}/?export=csv`;
 
+// Fetch single-period environmental layer availability & polygon-masked stats
+export const getVillageEnvironmentLayers = async (villageId, { sceneId = null, signal } = {}) => {
+  const params = {};
+  if (sceneId) params.scene_id = sceneId;
+  const response = await api.get(`satellite/villages/${villageId}/environment-layers/`, {
+    params,
+    signal,
+    timeout: 45000,
+  });
+  return response.data;
+};
+
+// Fetch boundary-clipped EPSG:3857 RGBA PNG overlay for Environment Analytics
+export const fetchVillageEnvironmentRaster = async (
+  villageId,
+  layerId,
+  { sceneId = null, opacity = 1.0, classId = null, signal } = {}
+) => {
+  const params = { layer: layerId, opacity };
+  if (sceneId && (layerId === 'ndvi' || layerId === 'ndwi')) {
+    params.scene_id = sceneId;
+  }
+  if (layerId === 'lulc' && classId !== null && classId !== undefined) {
+    params.class_id = classId;
+  }
+  const response = await api.get(`satellite/villages/${villageId}/environment-raster/`, {
+    params,
+    responseType: 'blob',
+    signal,
+    timeout: 45000,
+  });
+
+  const boundsRaw = response.headers?.['x-leaflet-bounds'];
+  let bounds = null;
+  if (boundsRaw) {
+    try {
+      const parsed = JSON.parse(boundsRaw);
+      if (
+        Array.isArray(parsed) &&
+        parsed.length === 2 &&
+        Array.isArray(parsed[0]) &&
+        Array.isArray(parsed[1])
+      ) {
+        bounds = parsed;
+      }
+    } catch {
+      bounds = null;
+    }
+  }
+
+  const objectUrl = URL.createObjectURL(response.data);
+  return {
+    objectUrl,
+    bounds,
+    layerId: response.headers?.['x-layer-id'] || layerId,
+    observationDate: response.headers?.['x-observation-date'] || null,
+    sourceCrs: response.headers?.['x-source-crs'] || null,
+    renderingCrs: response.headers?.['x-rendering-crs'] || 'EPSG:3857',
+    unit: response.headers?.['x-units'] || '',
+  };
+};
+
 export default api;

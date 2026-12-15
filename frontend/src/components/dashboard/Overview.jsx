@@ -1,154 +1,344 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Building2,
-  Satellite,
-  Layers,
-  Activity,
+  AlertTriangle,
   ArrowRight,
-  Server,
+  Building2,
+  GitCompare,
+  Layers,
   MapPin,
-  ShieldCheck,
+  RefreshCw,
+  Satellite,
+  ShieldAlert,
 } from 'lucide-react';
+import {
+  getPhase4RegionalReport,
+  getPhase4ReportMetadata,
+  normalizePhase4ApiError,
+} from '../../services/phase4Api';
 import StatCard from './StatCard';
+
+function formatSigned(val, decimals = 4) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return 'Not available';
+  const fixed = val.toFixed(decimals);
+  return val > 0 ? `+${fixed}` : fixed;
+}
 
 function Overview({
   villages = [],
   scenes = [],
-  backendStatus = null,
   isConnected = false,
   onNavigate = () => {},
   onSelectVillage = () => {},
 }) {
-  // Calculate real metrics from backend data
+  const [metaState, setMetaState] = useState({ status: 'idle', data: null, error: null, retryTick: 0 });
+  const [regState, setRegState] = useState({ status: 'idle', data: null, error: null, retryTick: 0 });
+  const metaSeqRef = useRef(0);
+  const regSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (metaState.status !== 'idle') return undefined;
+    const controller = new AbortController();
+    const seq = ++metaSeqRef.current;
+    getPhase4ReportMetadata({ signal: controller.signal })
+      .then((res) => {
+        if (controller.signal.aborted || seq !== metaSeqRef.current) return;
+        setMetaState((prev) => ({ ...prev, status: 'success', data: res, error: null }));
+      })
+      .catch(async (err) => {
+        const normalized = await normalizePhase4ApiError(err);
+        if (normalized.code === 'CANCELED' || controller.signal.aborted || seq !== metaSeqRef.current) return;
+        setMetaState((prev) => ({ ...prev, status: 'error', data: null, error: normalized }));
+      });
+    return () => controller.abort();
+  }, [metaState.status, metaState.retryTick]);
+
+  useEffect(() => {
+    if (regState.status !== 'idle') return undefined;
+    const controller = new AbortController();
+    const seq = ++regSeqRef.current;
+    getPhase4RegionalReport({ signal: controller.signal })
+      .then((res) => {
+        if (controller.signal.aborted || seq !== regSeqRef.current) return;
+        setRegState((prev) => ({ ...prev, status: 'success', data: res, error: null }));
+      })
+      .catch(async (err) => {
+        const normalized = await normalizePhase4ApiError(err);
+        if (normalized.code === 'CANCELED' || controller.signal.aborted || seq !== regSeqRef.current) return;
+        setRegState((prev) => ({ ...prev, status: 'error', data: null, error: normalized }));
+      });
+    return () => controller.abort();
+  }, [regState.status, regState.retryTick]);
+
+  const handleRetryPhase4 = () => {
+    setMetaState((prev) => ({ status: 'idle', data: null, error: null, retryTick: prev.retryTick + 1 }));
+    setRegState((prev) => ({ status: 'idle', data: null, error: null, retryTick: prev.retryTick + 1 }));
+  };
+
   const totalVillages = villages.length;
   const totalScenes = scenes.length;
 
+  const stateCounts = useMemo(() => {
+    const rj = villages.filter((v) => v.state === 'Rajasthan').length;
+    const up = villages.filter((v) => v.state === 'Uttar Pradesh').length;
+    return { rj, up };
+  }, [villages]);
+
   const villagesWithSatellite = useMemo(() => {
-    const villageIdsWithScenes = new Set(scenes.map((s) => s.village));
-    return villages.filter((v) => villageIdsWithScenes.has(v.id)).length;
+    const ids = new Set(scenes.map((s) => s.village));
+    return villages.filter((v) => ids.has(v.id)).length;
   }, [villages, scenes]);
 
-  const totalBandsStored = useMemo(() => {
-    return scenes.reduce((acc, s) => acc + (s.bands_count || s.bands?.length || 0), 0);
+  const latestScenes = useMemo(() => {
+    return [...scenes]
+      .sort((a, b) => new Date(b.acquisition_date || 0) - new Date(a.acquisition_date || 0))
+      .slice(0, 6);
   }, [scenes]);
 
+  const meta = metaState.data;
+  const allPilot = regState.data?.regions?.all_pilot_villages || null;
+  const phase4Loading = metaState.status === 'idle' || regState.status === 'idle';
+  const phase4HasError = metaState.status === 'error' || regState.status === 'error';
+
   return (
-    <div className="overview-page">
-      {/* Page Title Header */}
-      <div className="page-header">
-        <div className="page-header-title-block">
-          <h1 className="page-title">Executive Monitoring Overview</h1>
-          <p className="page-subtitle">
-            Rajasthan rural ground units integrated with Sentinel-2 multi-spectral remote sensing observations
-          </p>
-        </div>
-        <div className="page-header-actions">
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => onNavigate('gis')}
+    <div className="overview-page" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      {/* 1. Gram Darpan Hero Section */}
+      <section
+        aria-label="Gram Darpan Pilot Monitoring Overview"
+        style={{
+          background: 'linear-gradient(135deg, var(--color-nav-dark) 0%, var(--color-primary) 100%)',
+          color: '#ffffff',
+          borderRadius: 'var(--radius-xl)',
+          padding: '28px',
+          boxShadow: 'var(--shadow-md)',
+          border: '1px solid var(--color-primary-dark)',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '24px',
+          alignItems: 'center',
+        }}
+      >
+        <div>
+          <span
+            style={{
+              display: 'inline-block',
+              fontSize: '11.5px',
+              fontWeight: 700,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              padding: '4px 10px',
+              borderRadius: 'var(--radius-full)',
+              background: 'rgba(232, 243, 236, 0.16)',
+              color: '#D1FAE5',
+              border: '1px solid rgba(167, 243, 208, 0.3)',
+              marginBottom: '12px',
+            }}
           >
-            Launch GIS Explorer
-            <ArrowRight size={14} />
-          </button>
+            20-Village Pilot &bull; Rajasthan &amp; Uttar Pradesh
+          </span>
+          <h1
+            style={{
+              fontSize: '26px',
+              fontWeight: 800,
+              lineHeight: 1.2,
+              margin: '0 0 10px',
+              color: '#ffffff',
+            }}
+          >
+            Gram Darpan — Satellite Evidence for Pilot Village Monitoring
+          </h1>
+          <p
+            style={{
+              fontSize: '14.5px',
+              lineHeight: 1.6,
+              color: '#DCEBE3',
+              margin: '0 0 18px',
+            }}
+          >
+            Integrates PostGIS village analysis boundaries with Sentinel-2 optical and Sentinel-1 SAR observations across 20 selected pilot villages for exploratory spatial inspection and two-period spectral-index comparison.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{
+                background: '#ffffff',
+                color: 'var(--color-primary-dark)',
+                borderColor: '#ffffff',
+                fontWeight: 700,
+              }}
+              onClick={() => onNavigate('gis')}
+            >
+              Open GIS Explorer <ArrowRight size={14} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{
+                background: 'rgba(255, 255, 255, 0.14)',
+                color: '#ffffff',
+                borderColor: 'rgba(255, 255, 255, 0.32)',
+              }}
+              onClick={() => onNavigate('villages')}
+            >
+              Village Registry
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{
+                background: 'rgba(255, 255, 255, 0.14)',
+                color: '#ffffff',
+                borderColor: 'rgba(255, 255, 255, 0.32)',
+              }}
+              onClick={() => onNavigate('change')}
+            >
+              Change Detection
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* KPI Cards Grid */}
-      <div className="kpi-grid">
-        <StatCard
-          label="Registered Villages"
-          value={totalVillages > 0 ? totalVillages : 'Not available'}
-          subtext="PostGIS Spatial Units (EPSG:4326)"
-          icon={Building2}
-          colorClass="green"
-        />
+        <div
+          style={{
+            borderRadius: 'var(--radius-lg)',
+            overflow: 'hidden',
+            border: '1px solid rgba(255, 255, 255, 0.22)',
+            background: 'var(--color-nav-darker)',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <img
+            src="/images/slider-1.jpg"
+            alt="Sentinel-2 true-color satellite terrain mosaic across pilot agricultural parcels"
+            style={{ width: '100%', height: '210px', objectFit: 'cover', display: 'block' }}
+          />
+          <div
+            style={{
+              padding: '8px 12px',
+              fontSize: '12px',
+              color: '#CFE3D9',
+              display: 'flex',
+              justifyContent: 'space-between',
+              gap: 8,
+              flexWrap: 'wrap',
+            }}
+          >
+            <span>Sentinel-2 10m Reference Mosaic</span>
+            <span>{isConnected ? 'Live API Connected' : 'API Offline'}</span>
+          </div>
+        </div>
+      </section>
 
-        <StatCard
-          label="Villages With Satellite Data"
-          value={villagesWithSatellite > 0 ? `${villagesWithSatellite} of ${totalVillages}` : '0 Monitored'}
-          subtext="Active Sentinel-2 Ingestion Coverage"
-          icon={Satellite}
-          colorClass="emerald"
-        />
+      {/* 2. Pilot Coverage KPIs */}
+      <section aria-label="Pilot Coverage Summary">
+        <div className="kpi-grid" style={{ marginBottom: 0 }}>
+          <StatCard
+            label="Pilot Villages"
+            value={totalVillages > 0 ? totalVillages : 'Not available'}
+            subtext={`Rajasthan: ${stateCounts.rj} • Uttar Pradesh: ${stateCounts.up}`}
+            icon={Building2}
+            colorClass="green"
+          />
 
-        <StatCard
-          label="Ingested Satellite Scenes"
-          value={totalScenes > 0 ? totalScenes : '0 Acquired'}
-          subtext="Sentinel-2 Level-2A BOA Rasters"
-          icon={Layers}
-          colorClass="blue"
-        />
+          <StatCard
+            label="Phase 4 Sensor Eligibility"
+            value={
+              meta
+                ? `S2: ${meta.s2_eligible_count} / S1: ${meta.s1_eligible_count}`
+                : 'Not available'
+            }
+            subtext="Mandawa (ID 3) excluded from S1 SAR"
+            icon={Satellite}
+            colorClass="emerald"
+          />
 
-        <StatCard
-          label="Spectral Band Products"
-          value={totalBandsStored > 0 ? `${totalBandsStored} GeoTIFFs` : '7 Bands Supported'}
-          subtext="B02, B03, B04, B08, B11, B12, SCL"
-          icon={Activity}
-          colorClass="amber"
-        />
-      </div>
+          <StatCard
+            label="Ingested Scenes"
+            value={totalScenes > 0 ? totalScenes : 'Not available'}
+            subtext={`${villagesWithSatellite} of ${totalVillages} villages with scene records`}
+            icon={Layers}
+            colorClass="blue"
+          />
 
-      {/* 2-Column Responsive Layout */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '20px', marginBottom: '24px' }}>
-        {/* Left Column: Recent Satellite Acquisitions */}
-        <div className="card">
+          <StatCard
+            label="Phase 4.6.2 Human Review"
+            value={
+              meta?.human_review_counts
+                ? `${meta.human_review_counts.AGREE_VISUALLY_INSPECTED ?? 0} Visually Inspected`
+                : 'Not available'
+            }
+            subtext={
+              meta?.human_review_counts
+                ? `${meta.human_review_counts.AGREE_NOT_VISUALLY_INSPECTED ?? 0} non-visual agree • ${meta.human_review_counts.UNREVIEWED ?? 0} unreviewed`
+                : 'Awaiting Phase 4 metadata'
+            }
+            icon={GitCompare}
+            colorClass="amber"
+          />
+        </div>
+      </section>
+
+      {/* 3. Monitoring Overview (Recent Scenes + Pilot Villages) */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gap: '20px',
+          alignItems: 'start',
+        }}
+      >
+        <div className="card" style={{ marginBottom: 0 }}>
           <div className="card-header">
-            <div>
-              <h3 className="card-title">
+            <div className="card-title-group">
+              <h2 className="card-title">
                 <Satellite size={17} style={{ color: 'var(--color-primary)' }} />
-                Recent Satellite Acquisitions
-              </h3>
-              <p className="card-subtitle">Real Sentinel-2 Level-2A acquisitions clipped to village AOIs</p>
+                Latest Satellite Acquisitions
+              </h2>
+              <p className="card-subtitle">Most recent ingested scenes clipped to pilot village AOIs</p>
             </div>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={() => onNavigate('satellite')}
             >
-              View Ingestion Pipeline
+              Satellite Pipeline
             </button>
           </div>
 
-          {scenes.length === 0 ? (
-            <div style={{ padding: '24px', textAlign: 'center', color: 'var(--color-text-secondary)', fontSize: '13px' }}>
-              No satellite scenes ingested yet. Navigate to <strong>Satellite Imagery</strong> to search and clip Sentinel-2 data.
+          {latestScenes.length === 0 ? (
+            <div className="empty-state">
+              No satellite scenes available from backend.
             </div>
           ) : (
-            <div className="table-container" style={{ border: 'none' }}>
+            <div className="table-container">
               <table className="data-table">
                 <thead>
                   <tr>
                     <th>Scene ID</th>
-                    <th>Target Village</th>
-                    <th>Acquisition Date</th>
-                    <th>AOI Cloud</th>
-                    <th>Bands</th>
+                    <th>Village</th>
+                    <th>Date</th>
+                    <th>Cloud Cover</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {scenes.slice(0, 5).map((scene) => (
+                  {latestScenes.map((scene) => (
                     <tr key={scene.id}>
-                      <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-primary)', fontWeight: 600 }}>
+                      <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', fontWeight: 600 }}>
                         {scene.scene_id}
                       </td>
-                      <td>
-                        <strong>{scene.village_name || `Village #${scene.village}`}</strong>
-                      </td>
-                      <td style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>
-                        {new Date(scene.acquisition_date).toLocaleDateString(undefined, {
-                          year: 'numeric',
-                          month: 'short',
-                          day: 'numeric',
-                        })}
+                      <td>{scene.village_name || `Village #${scene.village}`}</td>
+                      <td style={{ fontSize: '12px' }}>
+                        {scene.acquisition_date
+                          ? new Date(scene.acquisition_date).toLocaleDateString()
+                          : 'Not available'}
                       </td>
                       <td>
                         <span className="badge badge-green">
-                          {scene.aoi_cloud_cover != null ? `${scene.aoi_cloud_cover}%` : `${scene.cloud_cover}%`}
+                          {scene.aoi_cloud_cover != null
+                            ? `${scene.aoi_cloud_cover}%`
+                            : scene.cloud_cover != null
+                              ? `${scene.cloud_cover}%`
+                              : 'Not available'}
                         </span>
-                      </td>
-                      <td>
-                        <span className="badge badge-gray">{scene.bands_count || scene.bands?.length || 7} Bands</span>
                       </td>
                     </tr>
                   ))}
@@ -158,116 +348,172 @@ function Overview({
           )}
         </div>
 
-        {/* Right Column: Monitored Villages Overview */}
-        <div className="card">
+        <div className="card" style={{ marginBottom: 0 }}>
           <div className="card-header">
-            <div>
-              <h3 className="card-title">
+            <div className="card-title-group">
+              <h2 className="card-title">
                 <Building2 size={17} style={{ color: 'var(--color-primary)' }} />
-                Rajasthan Pilot Villages
-              </h3>
-              <p className="card-subtitle">Representative agro-climatic zones across Rajasthan</p>
+                Pilot Village Quick Access
+              </h2>
+              <p className="card-subtitle">All 20 boundaries carry registry_status = unverified</p>
             </div>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={() => onNavigate('villages')}
             >
-              Village Registry
+              Open Registry
             </button>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {villages.map((v) => (
-              <div
-                key={v.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '10px 14px',
-                  background: 'var(--color-surface-muted)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--color-border-light)',
-                  transition: 'background var(--transition-fast)',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <strong style={{ fontSize: '13px', color: 'var(--color-primary)' }}>{v.name}</strong>
-                    <span className="badge badge-gray">{v.district}</span>
-                  </div>
-                  <span style={{ fontSize: '11px', color: 'var(--color-text-secondary)' }}>
-                    Centroid: {v.latitude?.toFixed(4)}° N, {v.longitude?.toFixed(4)}° E &bull; {v.area_hectares != null ? `${v.area_hectares} ha` : 'Pending Calc'}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  style={{ padding: '4px 8px', fontSize: '11px' }}
-                  onClick={() => {
-                    onSelectVillage(v);
-                    onNavigate('gis');
+          {villages.length === 0 ? (
+            <div className="empty-state">No pilot villages available.</div>
+          ) : (
+            <div style={{ display: 'grid', gap: '8px', maxHeight: '320px', overflowY: 'auto' }}>
+              {villages.map((v) => (
+                <div
+                  key={v.id}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '9px 12px',
+                    background: 'var(--color-surface-muted)',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--color-border-light)',
                   }}
                 >
-                  <MapPin size={12} />
-                  View in GIS
-                </button>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                      <strong style={{ fontSize: '13px', color: 'var(--color-primary)' }}>{v.name}</strong>
+                      <span className="badge badge-gray">{v.state || v.district}</span>
+                    </div>
+                    <div style={{ fontSize: '11.5px', color: 'var(--color-text-secondary)' }}>
+                      {v.district} &bull;{' '}
+                      {v.area_hectares != null ? `${v.area_hectares} ha` : 'Area unavailable'}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => {
+                      onSelectVillage(v);
+                      onNavigate('gis');
+                    }}
+                  >
+                    <MapPin size={12} /> GIS
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 4. Phase 4 Change Detection Preview */}
+      <section className="card" style={{ marginBottom: 0 }} aria-label="Phase 4 Change Detection Preview">
+        <div className="card-header">
+          <div className="card-title-group">
+            <h2 className="card-title">
+              <GitCompare size={17} style={{ color: 'var(--color-primary)' }} />
+              Phase 4 Change Detection Preview (Oct–Nov 2024 vs Oct–Nov 2026)
+            </h2>
+            <p className="card-subtitle">
+              Two-period spectral-index comparison (Delta = 2026 &minus; 2024) — equal-village and pooled-pixel estimands kept separate
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {phase4HasError && (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={handleRetryPhase4}>
+                <RefreshCw size={13} /> Retry Preview
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => onNavigate('change')}
+            >
+              Open Change Detection <ArrowRight size={13} />
+            </button>
+          </div>
+        </div>
+
+        {phase4Loading && (
+          <div className="loading-state" role="status">
+            Loading live Phase 4.8D pilot comparison summary...
+          </div>
+        )}
+
+        {!phase4Loading && phase4HasError && (
+          <div className="error-state" role="alert">
+            <AlertTriangle size={16} />
+            <span>
+              {metaState.error?.message || regState.error?.message || 'Phase 4.8D summary is currently unavailable.'}
+            </span>
+          </div>
+        )}
+
+        {!phase4Loading && !phase4HasError && allPilot && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '14px',
+            }}
+          >
+            <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '14px', background: 'var(--color-surface-muted)' }}>
+              <strong style={{ fontSize: '13px', display: 'block', marginBottom: 6 }}>
+                Equal-Village Mean (1/N per village, N = {allPilot.village_count})
+              </strong>
+              <div style={{ fontSize: '12.5px', fontFamily: 'var(--font-mono)' }}>
+                <div>&Delta;NDVI Mean: <strong>{formatSigned(allPilot.equal_village?.s2?.ndvi?.delta?.mean_of_village_means)}</strong></div>
+                <div>&Delta;NDWI Mean: <strong>{formatSigned(allPilot.equal_village?.s2?.ndwi?.delta?.mean_of_village_means)}</strong></div>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
+            </div>
 
-      {/* System Infrastructure & Rajasthan Context */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
-        <div className="card">
-          <h3 className="card-title" style={{ marginBottom: '12px' }}>
-            <Server size={17} style={{ color: 'var(--color-primary)' }} />
-            System Infrastructure & Pipeline Health
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px dashed var(--color-border-light)' }}>
-              <span style={{ color: 'var(--color-text-secondary)' }}>Backend Framework</span>
-              <strong>{backendStatus?.backend || 'Django 5.2 REST Framework'}</strong>
+            <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '14px', background: 'var(--color-surface-muted)' }}>
+              <strong style={{ fontSize: '13px', display: 'block', marginBottom: 6 }}>
+                Pooled-Pixel Mean (Area-Weighted Across Pilot)
+              </strong>
+              <div style={{ fontSize: '12.5px', fontFamily: 'var(--font-mono)' }}>
+                <div>&Delta;NDVI Mean: <strong>{formatSigned(allPilot.pooled_pixel?.s2?.ndvi?.delta?.mean)}</strong></div>
+                <div>&Delta;NDWI Mean: <strong>{formatSigned(allPilot.pooled_pixel?.s2?.ndwi?.delta?.mean)}</strong></div>
+              </div>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px dashed var(--color-border-light)' }}>
-              <span style={{ color: 'var(--color-text-secondary)' }}>Database & GIS Engine</span>
-              <strong>PostgreSQL 18 + PostGIS 3.6</strong>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px dashed var(--color-border-light)' }}>
-              <span style={{ color: 'var(--color-text-secondary)' }}>Raster Ingestion Library</span>
-              <strong>Rasterio 1.4 + GeoTIFF + GDAL 3.9</strong>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px dashed var(--color-border-light)' }}>
-              <span style={{ color: 'var(--color-text-secondary)' }}>STAC Satellite Providers</span>
-              <strong>AWS Earth Search / Microsoft Planetary Computer</strong>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0' }}>
-              <span style={{ color: 'var(--color-text-secondary)' }}>Connection Status</span>
-              <span className={`badge ${isConnected ? 'badge-green' : 'badge-amber'}`}>
-                {isConnected ? 'Active & Ready' : 'Server Offline'}
-              </span>
+
+            <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '14px', background: 'var(--color-surface-muted)' }}>
+              <strong style={{ fontSize: '13px', display: 'block', marginBottom: 6 }}>
+                Automated Audit vs Human Review
+              </strong>
+              <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>
+                <div>Automated (4.6): {meta?.automated_status_counts?.CREDIBLE_PATTERN ?? 0} CREDIBLE, {meta?.automated_status_counts?.CONDITIONAL_PATTERN ?? 0} CONDITIONAL</div>
+                <div>Human Review (4.6.2): {meta?.human_review_counts?.AGREE_VISUALLY_INSPECTED ?? 0} visually inspected, {meta?.human_review_counts?.AGREE_NOT_VISUALLY_INSPECTED ?? 0} non-visual agree, {meta?.human_review_counts?.UNREVIEWED ?? 0} unreviewed</div>
+              </div>
             </div>
           </div>
-        </div>
+        )}
+      </section>
 
-        <div className="card">
-          <h3 className="card-title" style={{ marginBottom: '12px' }}>
-            <ShieldCheck size={17} style={{ color: 'var(--color-primary)' }} />
-            Rajasthan Agro-Climatic Monitoring Protocol
-          </h3>
-          <p style={{ fontSize: '12px', color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: '0 0 10px' }}>
-            The system tracks agricultural stress, watershed changes, and land degradation across Rajasthan&apos;s distinct agro-climatic zones:
-          </p>
-          <ul style={{ fontSize: '12px', color: 'var(--color-text-secondary)', paddingLeft: '18px', margin: 0, lineHeight: 1.6 }}>
-            <li><strong>Southern Aravalli:</strong> Piplantri & Kothariya (Watershed afforestation & soil conservation)</li>
-            <li><strong>Shekhawati Semi-Arid:</strong> Mandawa (Groundwater stress & arid crop cycles)</li>
-            <li><strong>Western Thar Desert:</strong> Bhadla & Kuldhara (Solar park land change & extreme hyper-arid reference)</li>
-          </ul>
+      {/* 5. Scientific Limitations */}
+      <section className="card" style={{ marginBottom: 0 }} aria-label="Scientific Limitations">
+        <div className="card-header">
+          <div className="card-title-group">
+            <h2 className="card-title">
+              <ShieldAlert size={17} style={{ color: 'var(--color-warning)' }} />
+              Scientific Scope &amp; Methodological Limitations
+            </h2>
+            <p className="card-subtitle">Mandatory disclosures for interpreting all pilot outputs</p>
+          </div>
         </div>
-      </div>
+        <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12.5px', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+          <li>This system monitors a <strong>20-village pilot</strong> in Rajasthan (5) and Uttar Pradesh (15); it is not nationwide or state-representative validation.</li>
+          <li>Temporal comparisons cover two periods only (October–November 2024 vs October–November 2026) and do not establish continuous trends or environmental causation.</li>
+          <li>Positive or negative NDVI differences are spectral-index shifts, not confirmed ecological improvement, crop yield, deforestation, or land degradation.</li>
+          <li>NDWI differences reflect water-sensitive spectral reflectance, not physical water volume or groundwater storage.</li>
+          <li>Mandawa (ID 3) is excluded from Sentinel-1 SAR comparisons (1.27% orbit-136 gap); all 20 village boundaries carry <code>registry_status = unverified</code> (Kuldhara project-defined; Bhadla synthetic), and LULC model probabilities remain uncalibrated.</li>
+        </ul>
+      </section>
     </div>
   );
 }

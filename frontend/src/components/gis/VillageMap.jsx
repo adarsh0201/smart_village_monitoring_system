@@ -8,13 +8,22 @@ import {
   useMap,
   LayersControl,
   ImageOverlay,
+  ScaleControl,
+  useMapEvents,
 } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { RotateCcw, MapPin, Layers, Sparkles } from 'lucide-react';
+import { RotateCcw, MapPin, Layers, Sparkles, Search, LocateFixed, Activity, GitCompare } from 'lucide-react';
+import { getVillageSensorAvailability } from '../../utils/villageRegistryHelpers';
 
 import SpatialInspector from './SpatialInspector';
 import { getVillagePredictedMapUrl, getVillageLulcAnalytics } from '../../services/api';
+import {
+  getGeometryValidityDisplay,
+  getMonitoringStatusDisplay,
+  getRegistryStatusDisplay,
+} from '../../utils/registryStatus';
+import { formatAreaWithSqKm, getVillageAreaPresentation } from '../../utils/areaSemantics';
 
 // Fix Vite asset URL resolution for default Leaflet icons
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
@@ -28,8 +37,8 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 });
 
-const RAJASTHAN_CENTER = [26.58, 73.84];
-const DEFAULT_ZOOM = 7;
+const PILOT_CENTER = [26.8, 77.5];
+const DEFAULT_ZOOM = 6;
 
 function createVillagePinIcon(isSelected = false) {
   const pinColor = isSelected ? '#ffb300' : '#2e7d32';
@@ -57,7 +66,18 @@ function createVillagePinIcon(isSelected = false) {
   });
 }
 
-function MapController({ targetCoords, resetTrigger, layoutTrigger }) {
+function MapClickCoordinateListener({ onPickCoords }) {
+  useMapEvents({
+    click(e) {
+      if (e?.latlng) {
+        onPickCoords({ lat: e.latlng.lat, lng: e.latlng.lng });
+      }
+    },
+  });
+  return null;
+}
+
+function MapController({ targetCoords, recenterTick, resetTrigger, layoutTrigger }) {
   const map = useMap();
 
   // Invalidate map dimensions on mount and layout shifts
@@ -71,13 +91,13 @@ function MapController({ targetCoords, resetTrigger, layoutTrigger }) {
 
   useEffect(() => {
     if (targetCoords && targetCoords.length === 2) {
-      map.flyTo(targetCoords, 11, { duration: 1.2, easeLinearity: 0.25 });
+      map.flyTo(targetCoords, 13, { duration: 1.0, easeLinearity: 0.25 });
     }
-  }, [targetCoords, map]);
+  }, [targetCoords, recenterTick, map]);
 
   useEffect(() => {
     if (resetTrigger > 0) {
-      map.flyTo(RAJASTHAN_CENTER, DEFAULT_ZOOM, { duration: 1.0 });
+      map.flyTo(PILOT_CENTER, DEFAULT_ZOOM, { duration: 1.0 });
     }
   }, [resetTrigger, map]);
 
@@ -86,51 +106,51 @@ function MapController({ targetCoords, resetTrigger, layoutTrigger }) {
 
 function VillageMap({
   villages = [],
+  scenes = [],
   isLoading = false,
   error = null,
   selectedVillage = null,
   onSelectVillage = () => { },
   onNavigateToSatellite = null,
+  onNavigateToAnalytics = null,
+  onNavigateToChange = null,
   onRefresh = () => { },
 }) {
   const [resetCount, setResetCount] = useState(0);
+  const [recenterTick, setRecenterTick] = useState(0);
+  const [villageSearch, setVillageSearch] = useState('');
+  const [showBoundary, setShowBoundary] = useState(true);
+  const [clickedCoords, setClickedCoords] = useState(null);
   const [isInspectorCollapsed, setIsInspectorCollapsed] = useState(false);
-  const [lulcData, setLulcData] = useState(null);
-  const [loadingLulc, setLoadingLulc] = useState(false);
+  const [overlayOpacity, setOverlayOpacity] = useState(0.85);
+  const [lulcState, setLulcState] = useState({ villageId: null, data: null, settled: false });
   const markerRefs = useRef({});
 
   const activeVillage = selectedVillage;
+  const activeVillageId = activeVillage?.id ?? null;
+  const isCurrentLulc = Boolean(activeVillageId) && String(lulcState.villageId) === String(activeVillageId);
+  const lulcData = isCurrentLulc ? lulcState.data : null;
+  const loadingLulc = Boolean(activeVillageId) && (!isCurrentLulc || !lulcState.settled);
 
   // Fetch LULC AI classification raster & analytics bounds whenever activeVillage changes
   useEffect(() => {
-    if (!activeVillage?.id) {
-      setLulcData(null);
-      return;
-    }
+    if (!activeVillageId) return undefined;
     let isCurrent = true;
-    setLoadingLulc(true);
-    getVillageLulcAnalytics(activeVillage.id)
+    getVillageLulcAnalytics(activeVillageId)
       .then((data) => {
-        if (isCurrent) {
-          if (data && data.available && data.bounds) {
-            setLulcData(data);
-          } else {
-            setLulcData(null);
-          }
-          setLoadingLulc(false);
-        }
+        if (!isCurrent) return;
+        const validData = data && data.available && data.bounds ? data : null;
+        setLulcState({ villageId: activeVillageId, data: validData, settled: true });
       })
       .catch(() => {
-        if (isCurrent) {
-          setLulcData(null);
-          setLoadingLulc(false);
-        }
+        if (!isCurrent) return;
+        setLulcState({ villageId: activeVillageId, data: null, settled: true });
       });
 
     return () => {
       isCurrent = false;
     };
-  }, [activeVillage?.id]);
+  }, [activeVillageId]);
 
   const targetCoordinates = useMemo(() => {
     if (!activeVillage) return null;
@@ -160,6 +180,23 @@ function VillageMap({
     });
   }, [villages]);
 
+  const filteredVillages = useMemo(() => {
+    const q = villageSearch.trim().toLowerCase();
+    if (!q) return validVillages;
+    return validVillages.filter(
+      (v) =>
+        String(v.name || '').toLowerCase().includes(q) ||
+        String(v.district || '').toLowerCase().includes(q) ||
+        String(v.state || '').toLowerCase().includes(q) ||
+        String(v.id || '').includes(q)
+    );
+  }, [validVillages, villageSearch]);
+
+  const activeSensors = useMemo(
+    () => (activeVillage ? getVillageSensorAvailability(activeVillage, scenes) : null),
+    [activeVillage, scenes]
+  );
+
   const handleResetView = () => {
     setResetCount((prev) => prev + 1);
     onSelectVillage(null);
@@ -172,35 +209,165 @@ function VillageMap({
         <div className="page-header-title-block">
           <h1 className="page-title">GIS Spatial Explorer</h1>
           <p className="page-subtitle">
-            PostGIS spatial vector layers with multi-provider satellite basemaps &bull; EPSG:4326 WGS 84
+            Satellite-first PostGIS vector boundaries &amp; exploratory 10m LULC overlays across 20 pilot villages (EPSG:4326 WGS 84)
           </p>
         </div>
 
-        <div className="page-header-actions">
+        <div className="page-header-actions" style={{ flexWrap: 'wrap' }}>
           <span className="badge badge-green" style={{ padding: '6px 12px', fontSize: '12px' }}>
             <MapPin size={13} />
-            {validVillages.length} Villages Mapped
+            {validVillages.length} Pilot Villages
           </span>
+
+          {loadingLulc && (
+            <span className="badge badge-gray" style={{ padding: '6px 10px', fontSize: '12px' }}>
+              Loading LULC...
+            </span>
+          )}
+
+          {activeVillage && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setRecenterTick((t) => t + 1)}
+              title="Recenter map on selected village"
+            >
+              <LocateFixed size={13} />
+              Recenter
+            </button>
+          )}
 
           <button
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={handleResetView}
-            title="Reset map camera to Rajasthan state overview"
+            title="Reset map camera to 20-village pilot overview"
           >
             <RotateCcw size={13} />
             Reset Camera
           </button>
+
+          {onNavigateToAnalytics && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => onNavigateToAnalytics(activeVillage)}
+            >
+              <Activity size={13} />
+              Environment Analytics
+            </button>
+          )}
+
+          {onNavigateToChange && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => onNavigateToChange(activeVillage)}
+            >
+              <GitCompare size={13} />
+              Change Detection
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Main Map + Inspector Layout */}
+      {/* Compact Spatial Control Bar */}
       <div
-        className="map-layout-grid"
+        className="card"
         style={{
-          gridTemplateColumns: isInspectorCollapsed ? '1fr' : '1fr 340px',
+          padding: '12px 16px',
+          marginBottom: '14px',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
         }}
       >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="search-input-wrapper" style={{ minWidth: '175px' }}>
+            <Search size={14} className="search-icon" aria-hidden="true" />
+            <input
+              id="gis-village-search"
+              type="search"
+              className="search-input"
+              aria-label="Search pilot villages"
+              placeholder="Search village or ID..."
+              value={villageSearch}
+              onChange={(e) => setVillageSearch(e.target.value)}
+              style={{ paddingTop: '6px', paddingBottom: '6px', fontSize: '12.5px' }}
+            />
+          </div>
+
+          <label htmlFor="gis-village-select" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--color-text-secondary)' }}>
+            Target Village:
+          </label>
+          <select
+            id="gis-village-select"
+            className="form-select"
+            style={{ width: 'auto', minWidth: '210px', padding: '6px 12px', fontSize: '13px' }}
+            value={activeVillage?.id || ''}
+            onChange={(e) => {
+              const found = validVillages.find((v) => String(v.id) === String(e.target.value));
+              onSelectVillage(found || null);
+            }}
+          >
+            <option value="">-- All {validVillages.length} Pilot Villages --</option>
+            {filteredVillages.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.name} (#{v.id} &bull; {v.district})
+              </option>
+            ))}
+          </select>
+
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={showBoundary}
+              onChange={(e) => setShowBoundary(e.target.checked)}
+            />
+            Boundary Overlay
+          </label>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', fontSize: '12px', color: 'var(--color-text-secondary)' }}>
+          <label htmlFor="gis-lulc-opacity" style={{ fontWeight: 600 }}>LULC Overlay Opacity:</label>
+          <input
+            id="gis-lulc-opacity"
+            type="range"
+            min="0.2"
+            max="1"
+            step="0.05"
+            value={overlayOpacity}
+            onChange={(e) => setOverlayOpacity(Number(e.target.value))}
+          />
+          <span style={{ fontFamily: 'var(--font-mono)', minWidth: '36px' }}>
+            {Math.round(overlayOpacity * 100)}%
+          </span>
+        </div>
+
+        {activeSensors && (
+          <div style={{ width: '100%', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', fontSize: '12px', paddingTop: '8px', borderTop: '1px solid var(--color-border-light)' }}>
+            <span>
+              <strong>Sentinel-2:</strong> {activeSensors.s2Label}
+            </span>
+            <span>
+              <strong>Sentinel-1 SAR:</strong> {activeSensors.s1Label}
+            </span>
+            {clickedCoords && (
+              <span style={{ fontFamily: 'var(--font-mono)' }}>
+                <strong>Inspected Point:</strong> {clickedCoords.lat.toFixed(5)}° N, {clickedCoords.lng.toFixed(5)}° E (Use Change Detection pixel probe for float32 delta values)
+              </span>
+            )}
+            <span style={{ color: 'var(--color-text-muted)' }}>
+              GIS Explorer displays spatial layers and mapped perimeters; it does not independently prove environmental improvement or degradation.
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Main Map + Inspector Layout */}
+      <div className={`map-layout-grid ${isInspectorCollapsed ? 'inspector-collapsed' : ''}`}>
         {/* Map Canvas Wrapper */}
         <div className="map-canvas-wrapper">
           {isLoading && (
@@ -221,33 +388,36 @@ function VillageMap({
           )}
 
           <MapContainer
-            center={RAJASTHAN_CENTER}
+            center={PILOT_CENTER}
             zoom={DEFAULT_ZOOM}
             maxZoom={22}
             scrollWheelZoom={true}
             className="leaflet-map-container"
           >
+            <ScaleControl position="bottomleft" imperial={false} />
+            <MapClickCoordinateListener onPickCoords={setClickedCoords} />
             <MapController
               targetCoords={targetCoordinates}
+              recenterTick={recenterTick}
               resetTrigger={resetCount}
               layoutTrigger={isInspectorCollapsed}
             />
 
             <LayersControl position="topright">
-              <LayersControl.BaseLayer checked name="OpenStreetMap Standard">
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                  maxNativeZoom={19}
-                  maxZoom={22}
-                />
-              </LayersControl.BaseLayer>
-
-              <LayersControl.BaseLayer name="Esri World Imagery (Satellite)">
+              <LayersControl.BaseLayer checked name="Esri World Imagery (Satellite)">
                 <TileLayer
                   attribution='Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                   maxNativeZoom={18}
+                  maxZoom={22}
+                />
+              </LayersControl.BaseLayer>
+
+              <LayersControl.BaseLayer name="OpenStreetMap Standard">
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  maxNativeZoom={19}
                   maxZoom={22}
                 />
               </LayersControl.BaseLayer>
@@ -267,40 +437,42 @@ function VillageMap({
                   <ImageOverlay
                     url={getVillagePredictedMapUrl(activeVillage.id)}
                     bounds={lulcData.bounds}
-                    opacity={0.88}
+                    opacity={overlayOpacity}
                     zIndex={450}
                   />
                 </LayersControl.Overlay>
               )}
             </LayersControl>
 
-            {/* Official Boundaries (when available) */}
-            {validVillages.map((village) => {
-              if (!village.boundary) return null;
-              const isSelected = activeVillage?.id === village.id;
-              return (
-                <GeoJSON
-                  key={`boundary-${village.id}-${village.updated_at || ''}-${isSelected ? 'sel' : 'norm'}`}
-                  data={village.boundary}
-                  style={{
-                    color: isSelected ? '#b45309' : '#1b5e20',
-                    weight: isSelected ? 3 : 2,
-                    fillColor: isSelected ? '#ffb300' : '#2e7d32',
-                    fillOpacity: isSelected ? 0.45 : 0.25,
-                    dashArray: isSelected ? '' : '4, 4',
-                  }}
-                  eventHandlers={{
-                    click: () => onSelectVillage(village),
-                  }}
-                />
-              );
-            })}
+            {/* PostGIS Village Boundaries (when available) */}
+            {showBoundary &&
+              validVillages.map((village) => {
+                if (!village.boundary) return null;
+                const isSelected = activeVillage?.id === village.id;
+                return (
+                  <GeoJSON
+                    key={`boundary-${village.id}-${village.updated_at || ''}-${isSelected ? 'sel' : 'norm'}`}
+                    data={village.boundary}
+                    style={{
+                      color: isSelected ? '#BEF264' : '#4ADE80',
+                      weight: isSelected ? 3.5 : 2,
+                      fillColor: isSelected ? '#4ADE80' : '#2e7d32',
+                      fillOpacity: isSelected ? 0.24 : 0.14,
+                      dashArray: isSelected ? '' : '4, 4',
+                    }}
+                    eventHandlers={{
+                      click: () => onSelectVillage(village),
+                    }}
+                  />
+                );
+              })}
 
             {/* Point Markers */}
             {validVillages.map((village) => {
               const lat = village.latitude ?? village.location?.coordinates?.[1];
               const lng = village.longitude ?? village.location?.coordinates?.[0];
               const isSelected = activeVillage?.id === village.id;
+              const areaInfo = getVillageAreaPresentation(village);
 
               return (
                 <Marker
@@ -319,7 +491,7 @@ function VillageMap({
                   <Popup className="village-popup">
                     <div className="popup-card">
                       <div className="popup-badge-row">
-                        <span className="popup-state-badge">{village.state || 'Rajasthan'}</span>
+                        <span className="popup-state-badge">{village.state || 'Unrecorded'}</span>
                         <span className="popup-id-badge">#{village.id}</span>
                       </div>
                       <h3 className="popup-title">{village.name}</h3>
@@ -337,11 +509,25 @@ function VillageMap({
                           <span className="popup-meta-value">{lng.toFixed(4)}° E</span>
                         </div>
                         <div className="popup-meta-item">
-                          <span className="popup-meta-label">Area (ha)</span>
-                          <span className="popup-meta-value">
-                            {village.area_hectares != null ? `${village.area_hectares} ha` : 'Pending'}
+                          <span className="popup-meta-label">{areaInfo.shortLabel}</span>
+                          <span className="popup-meta-value" title={areaInfo.limitationNote}>
+                            {areaInfo.primaryFormatted}
                           </span>
                         </div>
+                        <div className="popup-meta-item">
+                          <span className="popup-meta-label">Official Admin Area</span>
+                          <span className="popup-meta-value" style={{ fontSize: '11px' }}>
+                            {areaInfo.hasOfficialArea ? areaInfo.officialAreaText : 'Unavailable'}
+                          </span>
+                        </div>
+                        {areaInfo.hasStoredMismatch && areaInfo.storedFormatted && (
+                          <div className="popup-meta-item" style={{ gridColumn: 'span 2' }}>
+                            <span className="popup-meta-label">{areaInfo.storedLabel}</span>
+                            <span className="popup-meta-value" style={{ fontSize: '11px' }}>
+                              {areaInfo.storedFormatted}
+                            </span>
+                          </div>
+                        )}
                         <div className="popup-meta-item">
                           <span className="popup-meta-label">Population</span>
                           <span className="popup-meta-value">
@@ -356,9 +542,9 @@ function VillageMap({
                             }`}
                         ></span>
                         <span>
-                          {village.boundary
-                            ? 'Official boundary loaded'
-                            : 'Centroid point (Boundary pending satellite ingestion)'}
+                          {getGeometryValidityDisplay(village).shortLabel} &bull;{' '}
+                          {getRegistryStatusDisplay(village).label} &bull;{' '}
+                          {getMonitoringStatusDisplay(village).label}
                         </span>
                       </div>
 
@@ -420,7 +606,7 @@ function VillageMap({
                   <span>AI Land Cover ({activeVillage?.name})</span>
                 </span>
                 <span className="badge badge-green" style={{ fontSize: '11.5px', padding: '2px 7px' }}>
-                  {lulcData.total_area_hectares} ha
+                  {formatAreaWithSqKm(lulcData.total_area_hectares) || `${lulcData.total_area_hectares} ha`}
                 </span>
               </div>
               <div className="legend-items" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '4px 8px' }}>

@@ -1,18 +1,69 @@
 import React from 'react';
-import { MapPin, Satellite, CheckCircle } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  CheckCircle,
+  Clock,
+  Info,
+  MapPin,
+} from 'lucide-react';
+import {
+  getGeometryValidityDisplay,
+  getMonitoringStatusDisplay,
+  getProvenanceDetails,
+  getRegistryStatusDisplay,
+} from '../../utils/registryStatus';
+import { getVillageAreaPresentation } from '../../utils/areaSemantics';
+import { getVillageSensorAvailability } from '../../utils/villageRegistryHelpers';
+
+function SortHeaderButton({ label, sortKey, activeSortKey, sortDirection, onSort }) {
+  const isActive = activeSortKey === sortKey;
+  const Icon = isActive ? (sortDirection === 'asc' ? ArrowUp : ArrowDown) : ArrowUpDown;
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(sortKey)}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '4px',
+        background: 'transparent',
+        border: 'none',
+        padding: 0,
+        font: 'inherit',
+        fontWeight: 700,
+        color: 'inherit',
+        cursor: 'pointer',
+        textAlign: 'left',
+      }}
+    >
+      <span>{label}</span>
+      <Icon size={13} aria-hidden="true" />
+    </button>
+  );
+}
+
+function getAriaSort(sortKey, activeSortKey, sortDirection) {
+  if (activeSortKey !== sortKey) return 'none';
+  return sortDirection === 'asc' ? 'ascending' : 'descending';
+}
 
 function VillageTable({
   villages = [],
+  scenes = [],
   selectedVillage = null,
   onSelectVillage = () => {},
   onNavigateToGis = () => {},
-  onNavigateToSatellite = () => {},
-  sceneCountsByVillage = {},
+  sortKey = 'id',
+  sortDirection = 'asc',
+  onSort = () => {},
 }) {
   if (villages.length === 0) {
     return (
-      <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--color-text-secondary)' }}>
-        No villages match the active search filter.
+      <div className="empty-state">
+        No villages match the active search or filter criteria.
       </div>
     );
   }
@@ -22,91 +73,138 @@ function VillageTable({
       <table className="data-table">
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Village Name</th>
-            <th>District</th>
-            <th>State</th>
-            <th>Coordinates (EPSG:4326)</th>
-            <th>Area (Hectares)</th>
-            <th>Boundary Type</th>
-            <th>Satellite Scenes</th>
-            <th>Monitoring</th>
+            <th aria-sort={getAriaSort('id', sortKey, sortDirection)}>
+              <SortHeaderButton label="ID" sortKey="id" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('name', sortKey, sortDirection)}>
+              <SortHeaderButton label="Village Name" sortKey="name" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('district', sortKey, sortDirection)}>
+              <SortHeaderButton label="District" sortKey="district" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('state', sortKey, sortDirection)}>
+              <SortHeaderButton label="State" sortKey="state" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('area', sortKey, sortDirection)}>
+              <SortHeaderButton label="Analysis Area" sortKey="area" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('registry', sortKey, sortDirection)}>
+              <SortHeaderButton label="Registry / Boundary" sortKey="registry" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('monitoring', sortKey, sortDirection)}>
+              <SortHeaderButton label="Monitoring" sortKey="monitoring" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('s2', sortKey, sortDirection)}>
+              <SortHeaderButton label="Sentinel-2" sortKey="s2" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
+            <th aria-sort={getAriaSort('s1', sortKey, sortDirection)}>
+              <SortHeaderButton label="Sentinel-1" sortKey="s1" activeSortKey={sortKey} sortDirection={sortDirection} onSort={onSort} />
+            </th>
             <th style={{ textAlign: 'right' }}>Actions</th>
           </tr>
         </thead>
         <tbody>
           {villages.map((village) => {
-            const isSelected = selectedVillage?.id === village.id;
-            const lat = village.latitude ?? village.location?.coordinates?.[1];
-            const lng = village.longitude ?? village.location?.coordinates?.[0];
-            const scenesCount = sceneCountsByVillage[village.id] || 0;
+            const isSelected = String(selectedVillage?.id) === String(village.id);
+            const regInfo = getRegistryStatusDisplay(village);
+            const geomInfo = getGeometryValidityDisplay(village);
+            const monInfo = getMonitoringStatusDisplay(village);
+            const prov = getProvenanceDetails(village);
+            const areaInfo = getVillageAreaPresentation(village);
+            const sensors = getVillageSensorAvailability(village, scenes);
+            const MonIcon =
+              monInfo.key === 'completed'
+                ? CheckCircle
+                : monInfo.key === 'failed'
+                  ? AlertTriangle
+                  : Clock;
 
             return (
               <tr
                 key={village.id || village.name}
-                className={isSelected ? 'row-selected' : ''}
+                style={
+                  isSelected
+                    ? { backgroundColor: 'var(--color-pale-green)', outline: '1px solid var(--color-primary)' }
+                    : undefined
+                }
               >
-                <td style={{ fontWeight: 600, color: 'var(--color-text-secondary)', fontSize: '12px' }}>
+                <td style={{ fontWeight: 600, color: 'var(--color-text-secondary)', fontSize: '12px', fontFamily: 'var(--font-mono)' }}>
                   #{village.id}
                 </td>
                 <td>
-                  <strong style={{ color: 'var(--color-primary)', fontSize: '14px' }}>
-                    {village.name}
-                  </strong>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                    <strong style={{ color: 'var(--color-primary)', fontSize: '14px' }}>
+                      {village.name}
+                    </strong>
+                    {isSelected && <span className="badge badge-green">Selected</span>}
+                  </div>
+                  <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginTop: '2px' }}>
+                    {prov.hasLgdCode ? `LGD: ${prov.lgdCode}` : 'LGD: Unrecorded'}
+                  </div>
                 </td>
-                <td>{village.district || 'Unassigned'}</td>
+                <td>{village.district || 'Unavailable'}</td>
                 <td>
-                  <span className="badge badge-gray">{village.state || 'Rajasthan'}</span>
-                </td>
-                <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-text-secondary)' }}>
-                  {lat != null && lng != null ? `${lat.toFixed(4)}°, ${lng.toFixed(4)}°` : 'Pending'}
+                  <span className="badge badge-gray">{village.state || 'Unavailable'}</span>
                 </td>
                 <td>
-                  {village.area_hectares != null ? `${village.area_hectares} ha` : 'Pending GIS Calc'}
+                  <div title={areaInfo.limitationNote}>
+                    <div style={{ fontWeight: 600, fontSize: '12.5px', color: 'var(--color-text-primary)' }}>
+                      {areaInfo.primaryFormatted || 'Unavailable'}
+                    </div>
+                    <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginTop: '2px' }}>
+                      {areaInfo.shortLabel}
+                    </div>
+                  </div>
                 </td>
                 <td>
-                  <span className={`badge ${village.boundary ? 'badge-green' : 'badge-amber'}`}>
-                    {village.boundary ? 'Official Polygon' : 'Provisional Point'}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start' }}>
+                    <span className={`badge badge-${regInfo.tone}`}>{regInfo.label}</span>
+                    <span className={`badge badge-${geomInfo.tone}`} title={`Boundary Source: ${prov.boundarySource}`}>
+                      {geomInfo.shortLabel}
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <span className={`badge badge-${monInfo.tone}`}>
+                    <MonIcon size={11} />
+                    {monInfo.shortLabel}
                   </span>
                 </td>
                 <td>
-                  <span className={`badge ${scenesCount > 0 ? 'badge-green' : 'badge-gray'}`}>
-                    {scenesCount > 0 ? `${scenesCount} Ingested` : '0 Scenes'}
+                  <span className={`badge ${sensors.s2Available ? 'badge-green' : 'badge-gray'}`}>
+                    {sensors.s2Label}
                   </span>
                 </td>
                 <td>
-                  <span className="badge badge-green">
-                    <CheckCircle size={11} />
-                    Active
+                  <span
+                    className={`badge ${
+                      sensors.s1Excluded ? 'badge-amber' : sensors.s1Available ? 'badge-green' : 'badge-gray'
+                    }`}
+                    title={sensors.s1Note || undefined}
+                  >
+                    {sensors.s1Label}
                   </span>
                 </td>
                 <td style={{ textAlign: 'right' }}>
-                  <div style={{ display: 'inline-flex', gap: '6px' }}>
+                  <div style={{ display: 'inline-flex', gap: '6px', justifyContent: 'flex-end' }}>
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
-                      style={{ padding: '4px 8px', fontSize: '11px' }}
-                      onClick={() => {
-                        onSelectVillage(village);
-                        onNavigateToGis();
-                      }}
-                      title="Locate and zoom on GIS map"
+                      onClick={() => onSelectVillage(village)}
+                      aria-label={`Inspect details for ${village.name}`}
                     >
-                      <MapPin size={12} />
-                      GIS Map
+                      <Info size={12} /> Details
                     </button>
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
-                      style={{ padding: '4px 8px', fontSize: '11px' }}
                       onClick={() => {
                         onSelectVillage(village);
-                        onNavigateToSatellite();
+                        onNavigateToGis(village);
                       }}
-                      title="Acquire Sentinel-2 imagery"
+                      aria-label={`Open ${village.name} in GIS Explorer`}
                     >
-                      <Satellite size={12} />
-                      Acquire
+                      <MapPin size={12} /> GIS
                     </button>
                   </div>
                 </td>
@@ -120,4 +218,3 @@ function VillageTable({
 }
 
 export default VillageTable;
-

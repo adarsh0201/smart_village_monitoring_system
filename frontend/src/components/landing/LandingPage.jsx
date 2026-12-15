@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Gram Darpan — Official Spatial Intelligence Portal for Rural Governance
+ * Gram Darpan — Satellite Monitoring Portal for Pilot Villages
  * Aesthetic: High-end Printed Atlas meets Interactive GIS Tool (Strictly Light Mode)
  */
 export function LandingPage({
@@ -95,16 +95,16 @@ export function LandingPage({
       stepNumber: 'Step 02',
       title: 'AI Processing',
       description:
-        'Navigate to the Analytics Engine where our Random Forest model classifies pixels into Cropland, Trees, Water, and Settlements.',
-      highlights: ['SCL Cloud Masking', '6-Feature Matrix', '100 m² Cell Grid'],
+        'Navigate to the Analytics Engine where our gradient-boosted model estimates 10m land cover classes (exploratory; flagged for review where uncertain).',
+      highlights: ['SCL Cloud Masking', '9-Feature Matrix', 'EPSG:6933 Equal-Area Grid'],
       icon: Cpu,
     },
     {
       stepNumber: 'Step 03',
-      title: 'Real-World Evaluation',
+      title: 'Exploratory Evaluation',
       description:
-        'Officials use these insights to assess flood inundation, track unauthorized urbanization, and evaluate seasonal crop health.',
-      highlights: ['Flood Inundation', 'Urbanization Audit', 'Crop Health'],
+        'Planners and researchers inspect inundation indicators, land-cover patterns, and seasonal vegetation metrics across the 20-village pilot.',
+      highlights: ['Water Index Signals', 'Land-Cover Breakdowns', 'Vegetation Metrics'],
       icon: ClipboardCheck,
     },
   ];
@@ -116,7 +116,7 @@ export function LandingPage({
       code: 'Module 01',
       title: 'AI Land Cover (LULC)',
       description:
-        'Hectare analytics, spatial statistics, and terrain breakdowns across registered village jurisdictions.',
+        'Exploratory hectare breakdowns and class uncertainty flags across 20 pilot villages in Rajasthan and Uttar Pradesh.',
       actionLabel: 'Open LULC Analytics',
       icon: Layers,
       specs: ['Cropland & Canopy Area', 'Built-Up Expansion', '10m Hectare Ledger'],
@@ -138,7 +138,7 @@ export function LandingPage({
       code: 'Module 03',
       title: 'Temporal Change Engine',
       description:
-        'Dual-date inference to map environmental transitions over time across seasonal and annual epochs.',
+        'Bi-temporal NDVI/NDWI comparisons where compatible multi-date observations exist; isolates WorldCover 2021 disagreement from temporal change.',
       actionLabel: 'Open Temporal Change',
       icon: GitCompare,
       specs: ['T₁ vs T₂ Comparison', 'Δ NDVI Vegetation Shift', 'Δ NDWI Water Shift'],
@@ -219,15 +219,15 @@ export function LandingPage({
               <div className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[#E2DAC6] rounded-md text-sm font-semibold text-emerald-800 shadow-[0_1px_2px_rgba(44,42,41,0.04)]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
-                  <span>Decision Support Portal &middot; Sentinel &amp; Random Forest AI</span>
+                  <span>20-Village Pilot Decision Support &middot; Sentinel &amp; ML</span>
                 </div>
 
                 <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#2C2A29] leading-[1.12]">
-                  Precision spatial intelligence for sustainable rural governance.
+                  Spatial intelligence for pilot rural monitoring in Rajasthan &amp; Uttar Pradesh.
                 </h1>
 
                 <p className="text-lg text-stone-700 leading-relaxed max-w-xl">
-                  Gram Darpan merges multi-modal Sentinel-1 radar and Sentinel-2 optical satellite imagery with automated Random Forest AI to deliver verified 10-meter land use classification, hydrological indicators, and environmental change assessments.
+                  Gram Darpan combines Sentinel-1 radar and Sentinel-2 optical satellite imagery with terrain features and gradient-boosted modeling across 20 pilot villages to generate exploratory 10-meter land-cover estimates (holdout Macro F1: 0.3636, flagged for review), spectral water/vegetation indices, and baseline records.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -384,7 +384,7 @@ export function LandingPage({
                 </h2>
               </div>
               <p className="text-base text-stone-600 max-w-xl">
-                Three structured steps take officials from multi-sensor satellite acquisition to verified village field assessments.
+                Three structured steps trace workflows from multi-sensor satellite acquisition to reproducible pilot village monitoring summaries.
               </p>
             </div>
 
@@ -531,10 +531,10 @@ export function LandingPage({
             <div className="mt-12 bg-white border border-[#E2DAC6] rounded-lg p-7 flex flex-wrap items-center justify-between gap-6 shadow-[0_1px_2px_rgba(44,42,41,0.05)]">
               <div className="space-y-2 max-w-2xl">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block">
-                  Institutional Verification Portal
+                  20-Village Pilot Monitoring Portal
                 </span>
                 <h3 className="text-xl font-bold text-[#2C2A29]">
-                  Launch the full WebGIS command center for live village assessments.
+                  Launch the WebGIS command center for pilot village spatial and spectral inspection.
                 </h3>
                 <div className="flex flex-wrap items-center gap-4 pt-1 text-sm font-medium text-stone-700">
                   <span className="inline-flex items-center gap-1.5">

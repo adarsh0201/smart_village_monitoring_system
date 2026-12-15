@@ -31,9 +31,9 @@ function StatsOverview({ backendStatus, villageCount, studyState = 'Rajasthan', 
           </svg>
         </div>
         <div className="stat-content">
-          <span className="stat-label">Study State</span>
-          <h3 className="stat-value">{studyState}</h3>
-          <span className="stat-subtext">Pilot Focus Region (India)</span>
+          <span className="stat-label">Study Regions</span>
+          <h3 className="stat-value">{studyState || 'Rajasthan & UP'}</h3>
+          <span className="stat-subtext">20-Village Pilot Study (India)</span>
         </div>
       </div>
 
@@ -45,9 +45,9 @@ function StatsOverview({ backendStatus, villageCount, studyState = 'Rajasthan', 
           </svg>
         </div>
         <div className="stat-content">
-          <span className="stat-label">Total Villages Monitored</span>
+          <span className="stat-label">Registered Pilot Villages</span>
           <h3 className="stat-value">{villageCount}</h3>
-          <span className="stat-subtext">Active Monitoring Units</span>
+          <span className="stat-subtext">PostGIS Spatial Pilot Units</span>
         </div>
       </div>
 
@@ -61,8 +61,8 @@ function StatsOverview({ backendStatus, villageCount, studyState = 'Rajasthan', 
         </div>
         <div className="stat-content">
           <span className="stat-label">Data Pipeline</span>
-          <h3 className="stat-value">Live API</h3>
-          <span className="stat-subtext">Django REST &bull; http://127.0.0.1:8000</span>
+          <h3 className="stat-value">Django REST</h3>
+          <span className="stat-subtext">Local API &bull; http://127.0.0.1:8001</span>
         </div>
       </div>
     </div>

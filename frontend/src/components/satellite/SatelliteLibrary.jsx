@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Database, Calendar, Cloud, HardDrive, Layers, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Database, Calendar, Cloud, HardDrive, Layers, CheckCircle, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
 import SpectralBandPanel from './SpectralBandPanel';
 import EmptyState from '../common/EmptyState';
+import { isSentinel1Scene, isSentinel2Scene } from '../../utils/villageRegistryHelpers';
 
 export function SatelliteLibrary({
   villages = [],
@@ -9,13 +10,21 @@ export function SatelliteLibrary({
   onSelectVillage = () => {},
   scenes = [],
   onNavigateToDiscovery = () => {},
+  onNavigateToGis = null,
 }) {
-  const [selectedVillageFilter, setSelectedVillageFilter] = useState(selectedVillage?.id || 'all');
+  const [missionFilter, setMissionFilter] = useState('all');
+  const [showAllVillages, setShowAllVillages] = useState(!selectedVillage?.id);
   const [expandedSceneId, setExpandedSceneId] = useState(scenes[0]?.id || null);
 
+  const selectedVillageFilter = showAllVillages ? 'all' : (selectedVillage?.id || 'all');
+
   const filteredScenes = scenes.filter((s) => {
-    if (selectedVillageFilter === 'all') return true;
-    return String(s.village) === String(selectedVillageFilter);
+    if (selectedVillageFilter !== 'all' && String(s.village) !== String(selectedVillageFilter)) {
+      return false;
+    }
+    if (missionFilter === 's2' && !isSentinel2Scene(s)) return false;
+    if (missionFilter === 's1' && !isSentinel1Scene(s)) return false;
+    return true;
   });
 
   const toggleExpand = (sceneId) => {
@@ -37,7 +46,22 @@ export function SatelliteLibrary({
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <label htmlFor="library-mission-filter" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', textTransform: 'uppercase' }}>
+              Mission:
+            </label>
+            <select
+              id="library-mission-filter"
+              className="form-select"
+              value={missionFilter}
+              onChange={(e) => setMissionFilter(e.target.value)}
+              style={{ minWidth: '150px' }}
+            >
+              <option value="all">All Missions</option>
+              <option value="s2">Sentinel-2 Optical</option>
+              <option value="s1">Sentinel-1 SAR</option>
+            </select>
+
             <label htmlFor="library-village-filter" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', textTransform: 'uppercase' }}>
               Filter Village:
             </label>
@@ -47,8 +71,10 @@ export function SatelliteLibrary({
               value={selectedVillageFilter}
               onChange={(e) => {
                 const val = e.target.value;
-                setSelectedVillageFilter(val);
-                if (val !== 'all') {
+                if (val === 'all') {
+                  setShowAllVillages(true);
+                } else {
+                  setShowAllVillages(false);
                   const found = villages.find((v) => String(v.id) === String(val));
                   if (found) onSelectVillage(found);
                 }
@@ -147,6 +173,19 @@ export function SatelliteLibrary({
                           <span className="badge badge-gray">
                             AOI: {villageObj.name} ({villageObj.district})
                           </span>
+                        )}
+                        {onNavigateToGis && villageObj && (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onNavigateToGis(villageObj);
+                            }}
+                            style={{ padding: '2px 8px', fontSize: '11px' }}
+                          >
+                            <MapPin size={11} /> Open in GIS Explorer
+                          </button>
                         )}
                       </div>
 

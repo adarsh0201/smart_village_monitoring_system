@@ -1,7 +1,35 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { Search, Filter } from 'lucide-react';
-import VillageTable from './VillageTable';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Activity,
+  AlertTriangle,
+  Building2,
+  CheckCircle2,
+  FileText,
+  GitCompare,
+  Info,
+  Layers,
+  MapPin,
+  RotateCcw,
+  Satellite,
+  Search,
+  ShieldAlert,
+  X,
+} from 'lucide-react';
 import { getStateDashboardSummary } from '../../services/api';
+import { getVillageAreaPresentation } from '../../utils/areaSemantics';
+import {
+  getGeometryValidityDisplay,
+  getMonitoringStatusDisplay,
+  getProvenanceDetails,
+  getRegistryStatusDisplay,
+} from '../../utils/registryStatus';
+import {
+  filterAndSortRegistryVillages,
+  getVillageSensorAvailability,
+  summarizeRegistryCounts,
+} from '../../utils/villageRegistryHelpers';
+import StatCard from '../dashboard/StatCard';
+import VillageTable from './VillageTable';
 
 function VillageRegistry({
   villages = [],
@@ -13,152 +41,489 @@ function VillageRegistry({
   const [searchQuery, setSearchQuery] = useState('');
   const [stateFilter, setStateFilter] = useState('ALL');
   const [districtFilter, setDistrictFilter] = useState('ALL');
-  const [stateSummary, setStateSummary] = useState(null);
+  const [sensorFilter, setSensorFilter] = useState('ALL');
+  const [monitoringFilter, setMonitoringFilter] = useState('ALL');
+  const [registryFilter, setRegistryFilter] = useState('ALL');
+  const [sortKey, setSortKey] = useState('id');
+  const [sortDirection, setSortDirection] = useState('asc');
+  const [stateSummary, setStateSummary] = useState({ status: 'idle', data: null });
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+
+  const handleSelectVillageRow = (village) => {
+    onSelectVillage(village);
+    if (typeof window !== 'undefined' && window.innerWidth < 1100) {
+      setIsMobileDrawerOpen(true);
+    }
+  };
+
+  useEffect(() => {
+    if (!isMobileDrawerOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsMobileDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileDrawerOpen]);
 
   useEffect(() => {
     let mounted = true;
     getStateDashboardSummary()
       .then((res) => {
-        if (mounted) setStateSummary(res);
+        if (mounted) setStateSummary({ status: 'success', data: res });
       })
-      .catch(() => {});
+      .catch(() => {
+        if (mounted) setStateSummary({ status: 'error', data: null });
+      });
     return () => {
       mounted = false;
     };
   }, [villages.length]);
 
-  // Compute scene count per village
-  const sceneCountsByVillage = useMemo(() => {
-    const counts = {};
-    scenes.forEach((s) => {
-      counts[s.village] = (counts[s.village] || 0) + 1;
-    });
-    return counts;
-  }, [scenes]);
+  const counts = useMemo(() => summarizeRegistryCounts(villages), [villages]);
 
   const states = useMemo(() => {
     const set = new Set(villages.map((v) => v.state).filter(Boolean));
     return ['ALL', ...Array.from(set).sort()];
   }, [villages]);
 
-  // Extract unique districts
   const districts = useMemo(() => {
-    const pool = stateFilter === 'ALL' ? villages : villages.filter((v) => v.state === stateFilter);
-    const set = new Set(pool.map((v) => v.district).filter(Boolean));
+    const scoped = stateFilter === 'ALL' ? villages : villages.filter((v) => v.state === stateFilter);
+    const set = new Set(scoped.map((v) => v.district).filter(Boolean));
     return ['ALL', ...Array.from(set).sort()];
   }, [villages, stateFilter]);
 
-  // Filter villages by query, state, and district
-  const filteredVillages = useMemo(() => {
-    const q = searchQuery.toLowerCase();
-    return villages.filter((v) => {
-      const matchesSearch =
-        v.name.toLowerCase().includes(q) ||
-        v.district.toLowerCase().includes(q) ||
-        (v.lgd_code && String(v.lgd_code).toLowerCase().includes(q));
-      const matchesState = stateFilter === 'ALL' || v.state === stateFilter;
-      const matchesDistrict = districtFilter === 'ALL' || v.district === districtFilter;
-      return matchesSearch && matchesState && matchesDistrict;
-    });
-  }, [villages, searchQuery, stateFilter, districtFilter]);
+  const effectiveDistrictFilter = districts.includes(districtFilter) ? districtFilter : 'ALL';
+
+  const filteredAndSortedVillages = useMemo(
+    () =>
+      filterAndSortRegistryVillages(villages, scenes, {
+        searchQuery,
+        stateFilter,
+        districtFilter: effectiveDistrictFilter,
+        sensorFilter,
+        monitoringFilter,
+        registryFilter,
+        sortKey,
+        sortDirection,
+      }),
+    [
+      villages,
+      scenes,
+      searchQuery,
+      stateFilter,
+      effectiveDistrictFilter,
+      sensorFilter,
+      monitoringFilter,
+      registryFilter,
+      sortKey,
+      sortDirection,
+    ]
+  );
+
+  const handleSort = (key) => {
+    if (sortKey === key) {
+      setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    stateFilter !== 'ALL' ||
+    effectiveDistrictFilter !== 'ALL' ||
+    sensorFilter !== 'ALL' ||
+    monitoringFilter !== 'ALL' ||
+    registryFilter !== 'ALL';
+
+  const handleClearFilters = () => {
+    setSearchQuery('');
+    setStateFilter('ALL');
+    setDistrictFilter('ALL');
+    setSensorFilter('ALL');
+    setMonitoringFilter('ALL');
+    setRegistryFilter('ALL');
+  };
+
+  const activeDetailVillage =
+    villages.find((v) => String(v.id) === String(selectedVillage?.id)) ||
+    filteredAndSortedVillages[0] ||
+    villages[0] ||
+    null;
+
+  const detailArea = activeDetailVillage ? getVillageAreaPresentation(activeDetailVillage) : null;
+  const detailReg = activeDetailVillage ? getRegistryStatusDisplay(activeDetailVillage) : null;
+  const detailGeom = activeDetailVillage ? getGeometryValidityDisplay(activeDetailVillage) : null;
+  const detailMon = activeDetailVillage ? getMonitoringStatusDisplay(activeDetailVillage) : null;
+  const detailProv = activeDetailVillage ? getProvenanceDetails(activeDetailVillage) : null;
+  const detailSensors = activeDetailVillage ? getVillageSensorAvailability(activeDetailVillage, scenes) : null;
+  const detailScenes = useMemo(() => {
+    if (!activeDetailVillage) return [];
+    return scenes
+      .filter((s) => String(s.village) === String(activeDetailVillage.id))
+      .sort((a, b) => new Date(b.acquisition_date || 0) - new Date(a.acquisition_date || 0));
+  }, [activeDetailVillage, scenes]);
 
   return (
-    <div className="village-registry-page">
-      <div className="page-header">
+    <div className="village-registry-page" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      {/* A. Page Heading */}
+      <div className="page-header" style={{ marginBottom: 0 }}>
         <div className="page-header-title-block">
-          <h1 className="page-title">Village Administrative Registry</h1>
+          <h1 className="page-title">Village Registry</h1>
           <p className="page-subtitle">
-            Ground observation units mapped in PostGIS database &bull; Search, filter, and inspect state-wise coverage
+            Pilot village directory across Rajasthan and Uttar Pradesh &bull; Registered village identity, mapped analysis area, and official boundary provenance are tracked separately
           </p>
+        </div>
+        <div className="page-header-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => onNavigate('gis', activeDetailVillage)}
+          >
+            <MapPin size={14} /> Open in GIS Explorer
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => onNavigate('change', activeDetailVillage)}
+          >
+            <Layers size={14} /> Open in Change Detection
+          </button>
         </div>
       </div>
 
-      {/* State-Wise Coverage Summary */}
-      {stateSummary?.states?.length > 0 && (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '12px',
-            marginBottom: '16px',
-          }}
-        >
-          {stateSummary.states.map((st) => (
-            <div key={st.state} className="card" style={{ padding: '14px 16px', marginBottom: 0 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <strong style={{ fontSize: '14px', color: 'var(--color-text-primary)' }}>{st.state}</strong>
-                <span className="badge badge-green">{st.total_villages} Villages</span>
-              </div>
-              <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                <span>Boundaries: <strong>{st.with_boundary}/{st.total_villages}</strong></span>
-                <span>S1 SAR: <strong>{st.sentinel1_covered}/{st.total_villages}</strong></span>
-                <span>S2 Optical: <strong>{st.sentinel2_covered}/{st.total_villages}</strong></span>
-                <span>LULC: <strong>{st.lulc_predicted}/{st.total_villages}</strong></span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Search and Filters Bar */}
-      <div className="filter-bar">
-        <div className="search-input-wrapper">
-          <Search size={16} className="search-icon" />
-          <input
-            type="text"
-            placeholder="Search villages by name, district, or LGD code..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="search-input"
+      {/* B. Registry Summary */}
+      <section aria-label="Registry Summary">
+        <div className="kpi-grid" style={{ marginBottom: '14px' }}>
+          <StatCard
+            label="Registered Pilot Villages"
+            value={counts.total}
+            subtext={`Rajasthan: ${counts.rajasthan} • Uttar Pradesh: ${counts.uttarPradesh}`}
+            icon={Building2}
+            colorClass="green"
+          />
+          <StatCard
+            label="Monitoring Completed"
+            value={`${counts.monitoring.completed} / ${counts.total}`}
+            subtext={`Processing/Scheduled: ${counts.monitoring.processing + counts.monitoring.scheduled} • Pending/Failed: ${counts.monitoring.idle + counts.monitoring.failed}`}
+            icon={CheckCircle2}
+            colorClass="emerald"
+          />
+          <StatCard
+            label="Official Registry Verification"
+            value={`${counts.registry.verified} / ${counts.total}`}
+            subtext={`${counts.registry.unverified} unverified • Not official administrative cadastral records`}
+            icon={ShieldAlert}
+            colorClass="amber"
+          />
+          <StatCard
+            label="Satellite Sensor Eligibility"
+            value={`S2: ${villages.filter((v) => getVillageSensorAvailability(v, scenes).s2Available).length} / S1: ${villages.filter((v) => getVillageSensorAvailability(v, scenes).s1Available).length}`}
+            subtext="Mandawa (ID 3) excluded from Phase 4 S1 SAR"
+            icon={Satellite}
+            colorClass="blue"
           />
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Filter size={15} style={{ color: 'var(--color-text-secondary)' }} />
-          <select
-            value={stateFilter}
-            onChange={(e) => {
-              setStateFilter(e.target.value);
-              setDistrictFilter('ALL');
+        {stateSummary.data?.states?.length > 0 && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '12px',
             }}
-            className="select-filter"
-            aria-label="Filter by state"
           >
-            {states.map((s) => (
-              <option key={s} value={s}>
-                {s === 'ALL' ? 'All States' : s}
-              </option>
+            {stateSummary.data.states.map((st) => (
+              <div key={st.state} className="card" style={{ padding: '14px 16px', marginBottom: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                  <strong style={{ fontSize: '14px' }}>{st.state}</strong>
+                  <span className="badge badge-green">{st.total_villages} Pilot Villages</span>
+                </div>
+                <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                  <span>Mapped Geometries: <strong>{st.with_boundary}/{st.total_villages}</strong></span>
+                  <span>Verified Official: <strong>{st.with_verified_official_boundary ?? 0}/{st.total_villages}</strong></span>
+                  <span>S2 Optical: <strong>{st.sentinel2_covered}/{st.total_villages}</strong></span>
+                  <span>S1 SAR: <strong>{st.sentinel1_covered}/{st.total_villages}</strong></span>
+                </div>
+              </div>
             ))}
-          </select>
-          <select
-            value={districtFilter}
-            onChange={(e) => setDistrictFilter(e.target.value)}
-            className="select-filter"
-            aria-label="Filter by district"
-          >
-            {districts.map((d) => (
-              <option key={d} value={d}>
-                {d === 'ALL' ? 'All Districts' : `District: ${d}`}
-              </option>
-            ))}
-          </select>
-        </div>
+          </div>
+        )}
+      </section>
 
-        <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginLeft: 'auto' }}>
-          Showing <strong>{filteredVillages.length}</strong> of {villages.length} registered units
-        </span>
+      {/* Boundary & Area Provenance Notice */}
+      <div className="alert-banner alert-warning" style={{ marginBottom: 0, alignItems: 'flex-start' }}>
+        <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+        <div style={{ fontSize: '12.5px', lineHeight: 1.55 }}>
+          <strong>Boundary &amp; Area Provenance Distinction (20-Village Pilot Only):</strong>{' '}
+          All 20 pilot records currently have <code>registry_status = unverified</code>. <strong>Mapped analysis area</strong> (EPSG:6933) is distinct from a verified official administrative village boundary: <strong>Kuldhara (ID 5)</strong> is abandoned with no established official boundary (~688.85 ha project-defined mapped analysis area), <strong>Bhadla (ID 4)</strong> uses a synthetic 1.5 km analysis boundary, and <strong>Mandawa (ID 3)</strong> is excluded from Phase 4 Sentinel-1 SAR comparisons due to a 1.27% orbit-136 boundary gap.
+        </div>
       </div>
 
-      {/* Main Village Records Table */}
-      <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
-        <VillageTable
-          villages={filteredVillages}
-          selectedVillage={selectedVillage}
-          onSelectVillage={onSelectVillage}
-          onNavigateToGis={() => onNavigate('gis')}
-          onNavigateToSatellite={() => onNavigate('satellite')}
-          sceneCountsByVillage={sceneCountsByVillage}
-        />
+      {/* C & D. Master-Detail Split Layout: Directory Table (Left) + Sticky Village Inspector (Right) */}
+      <div className="registry-master-detail">
+        <section className="card registry-master-pane" style={{ marginBottom: 0 }} aria-label="Village Directory">
+          <div className="card-header">
+            <div className="card-title-group">
+              <h2 className="card-title">
+                <Layers size={17} style={{ color: 'var(--color-primary)' }} />
+                Pilot Village Directory
+              </h2>
+              <p className="card-subtitle">
+                Showing <strong>{filteredAndSortedVillages.length}</strong> of <strong>{villages.length}</strong> pilot villages &bull; Click any row to inspect details on the right
+              </p>
+            </div>
+            {hasActiveFilters && (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={handleClearFilters}>
+                <RotateCcw size={13} /> Clear Filters
+              </button>
+            )}
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+              gap: '10px',
+              marginBottom: '14px',
+              alignItems: 'end',
+            }}
+          >
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="registry-search-input">Search Village</label>
+              <div className="search-input-wrapper" style={{ minWidth: 0 }}>
+                <Search size={15} className="search-icon" aria-hidden="true" />
+                <input
+                  id="registry-search-input"
+                  type="search"
+                  className="search-input"
+                  placeholder="Name, ID, district..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="registry-state-filter">State</label>
+              <select
+                id="registry-state-filter"
+                className="form-select"
+                value={stateFilter}
+                onChange={(e) => setStateFilter(e.target.value)}
+              >
+                {states.map((s) => (
+                  <option key={s} value={s}>
+                    {s === 'ALL' ? 'All States (Pilot)' : s}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="registry-district-filter">District</label>
+              <select
+                id="registry-district-filter"
+                className="form-select"
+                value={effectiveDistrictFilter}
+                onChange={(e) => setDistrictFilter(e.target.value)}
+              >
+                {districts.map((d) => (
+                  <option key={d} value={d}>
+                    {d === 'ALL' ? 'All Districts' : d}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="registry-sensor-filter">Data Availability</label>
+              <select
+                id="registry-sensor-filter"
+                className="form-select"
+                value={sensorFilter}
+                onChange={(e) => setSensorFilter(e.target.value)}
+              >
+                <option value="ALL">All Sensor Coverage</option>
+                <option value="BOTH">Sentinel-2 + Sentinel-1 (19)</option>
+                <option value="S2_ONLY">Sentinel-2 Only</option>
+                <option value="S1_EXCLUDED">Sentinel-1 Excluded (Mandawa)</option>
+              </select>
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="registry-monitoring-filter">Monitoring</label>
+              <select
+                id="registry-monitoring-filter"
+                className="form-select"
+                value={monitoringFilter}
+                onChange={(e) => setMonitoringFilter(e.target.value)}
+              >
+                <option value="ALL">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="processing">Processing</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="idle">Pending</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="registry-verification-filter">Registry Status</label>
+              <select
+                id="registry-verification-filter"
+                className="form-select"
+                value={registryFilter}
+                onChange={(e) => setRegistryFilter(e.target.value)}
+              >
+                <option value="ALL">All Registry Statuses</option>
+                <option value="unverified">Registry Unverified</option>
+                <option value="verified">Registry Verified</option>
+                <option value="pending_review">Pending Review</option>
+                <option value="duplicate_flagged">Duplicate Flagged</option>
+              </select>
+            </div>
+          </div>
+
+          <VillageTable
+            villages={filteredAndSortedVillages}
+            scenes={scenes}
+            selectedVillage={activeDetailVillage}
+            onSelectVillage={handleSelectVillageRow}
+            onNavigateToGis={(village) => onNavigate('gis', village)}
+            sortKey={sortKey}
+            sortDirection={sortDirection}
+            onSort={handleSort}
+          />
+        </section>
+
+        {/* Mobile backdrop for slide-over inspector */}
+        {isMobileDrawerOpen && (
+          <div
+            className="registry-drawer-backdrop"
+            onClick={() => setIsMobileDrawerOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Sticky Side Inspector (Desktop) / Slide-over Drawer (Tablet & Mobile) */}
+        {activeDetailVillage && (
+          <aside
+            className={`card registry-detail-pane ${isMobileDrawerOpen ? 'is-drawer-open' : ''}`}
+            aria-label="Selected Village Details"
+          >
+            <div className="registry-detail-header">
+              <div>
+                <div className="registry-detail-eyebrow">
+                  Village #{activeDetailVillage.id} &bull; {activeDetailVillage.state}
+                </div>
+                <h2 className="registry-detail-title">{activeDetailVillage.name}</h2>
+                <p className="registry-detail-sub">
+                  {activeDetailVillage.district} &bull; {detailReg?.label}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="registry-drawer-close"
+                aria-label="Close village details"
+                onClick={() => setIsMobileDrawerOpen(false)}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Quick Workflow Actions */}
+            <div className="registry-detail-actions">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  onSelectVillage(activeDetailVillage);
+                  onNavigate('gis', activeDetailVillage);
+                }}
+              >
+                <MapPin size={14} /> GIS Explorer
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  onSelectVillage(activeDetailVillage);
+                  onNavigate('analytics', activeDetailVillage);
+                }}
+              >
+                <Activity size={14} /> Environment
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  onSelectVillage(activeDetailVillage);
+                  onNavigate('change', activeDetailVillage);
+                }}
+              >
+                <GitCompare size={14} /> Change
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  onSelectVillage(activeDetailVillage);
+                  onNavigate('reports', activeDetailVillage);
+                }}
+              >
+                <FileText size={14} /> Reports
+              </button>
+            </div>
+
+            <div className="registry-detail-sections">
+              <div className="registry-detail-block">
+                <strong className="registry-detail-block-title">Identification &amp; Coordinates</strong>
+                <div><strong>LGD Code:</strong> {detailProv?.lgdCode}</div>
+                <div><strong>Subdistrict:</strong> {detailProv?.subdistrict}</div>
+                <div>
+                  <strong>Centroid (EPSG:4326):</strong>{' '}
+                  <code>
+                    {activeDetailVillage.latitude != null && activeDetailVillage.longitude != null
+                      ? `${Number(activeDetailVillage.latitude).toFixed(4)}° N, ${Number(activeDetailVillage.longitude).toFixed(4)}° E`
+                      : 'Unavailable'}
+                  </code>
+                </div>
+              </div>
+
+              <div className="registry-detail-block">
+                <strong className="registry-detail-block-title">Analysis Area &amp; Boundary Caveats</strong>
+                <div><strong>Area:</strong> {detailArea?.primaryFormatted || 'Unavailable'} ({detailArea?.shortLabel})</div>
+                <div><strong>Geometry:</strong> {detailGeom?.label}</div>
+                <div><strong>Registry Status:</strong> {detailReg?.label}</div>
+                <div><strong>Source:</strong> {detailProv?.boundarySource} (v: {detailProv?.boundaryVersion})</div>
+                {detailArea?.limitationNote && (
+                  <div className="registry-detail-note">{detailArea.limitationNote}</div>
+                )}
+              </div>
+
+              <div className="registry-detail-block">
+                <strong className="registry-detail-block-title">Monitoring &amp; Satellite Coverage</strong>
+                <div><strong>Monitoring:</strong> {detailMon?.label}</div>
+                <div><strong>Sentinel-2 Optical:</strong> {detailSensors?.s2Label}</div>
+                <div><strong>Sentinel-1 SAR:</strong> {detailSensors?.s1Label}</div>
+                <div><strong>Scene Records:</strong> {detailScenes.length}</div>
+                {detailScenes[0]?.acquisition_date && (
+                  <div>
+                    <strong>Latest Scene:</strong> {new Date(detailScenes[0].acquisition_date).toLocaleDateString()}
+                  </div>
+                )}
+                {detailSensors?.s1Note && (
+                  <div className="registry-detail-warning">
+                    <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+                    <span>{detailSensors.s1Note}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   );
