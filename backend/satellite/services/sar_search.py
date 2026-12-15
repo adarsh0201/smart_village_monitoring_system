@@ -181,6 +181,7 @@ def search_sentinel1_sar_scenes(
         results.append({
             "scene_id": item_id,
             "satellite": "Sentinel-1",
+            "collection": collection,
             "platform": props.get("platform", "Sentinel-1"),
             "acquisition_date": props.get("datetime"),
             "orbit_state": props.get("sat:orbit_state", "unknown"),
@@ -193,6 +194,8 @@ def search_sentinel1_sar_scenes(
             "village_id": village.id,
             "village_name": village.name,
             "has_official_boundary": has_official_boundary,
+            "bbox": item.get("bbox"),
+            "geometry": item.get("geometry"),
             "assets": {
                 "vv": vv_url,
                 "vh": vh_url,

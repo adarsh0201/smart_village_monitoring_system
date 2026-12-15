@@ -16,6 +16,11 @@ from rest_framework.response import Response
 
 from .models import Village
 from .serializers import VillageSerializer
+from .services.area import (
+    compute_in_boundary_lulc_breakdown,
+    get_raster_pixel_area_hectares,
+    get_village_boundary_authority_meta,
+)
 
 # Ensure rasterio internal PROJ data directory takes precedence
 RASTERIO_PROJ_DATA = os.path.join(os.path.dirname(rasterio.__file__), "proj_data")
@@ -175,9 +180,11 @@ def build_village_data_quality_summary(
     is_rf_model=False,
     lulc_available=False,
     village_state=None,
+    village_obj=None,
 ):
     """Build satellite data provenance & 3-dimensional status summary for a village."""
     from satellite.models import SatelliteScene
+    from villages.services.coverage import assess_village_spatial_coverage
 
     optical_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "optical", f"village_{village_id}")
     provenance_path = os.path.join(optical_dir, "optical_provenance.json")
@@ -298,10 +305,62 @@ def build_village_data_quality_summary(
     else:
         model_status = "limited_validation"
 
+    # Spatial coverage assessment (strictly separated from accuracy & monitoring status)
+    spatial_coverage = None
+    v_inst = village_obj
+    if v_inst is None:
+        try:
+            v_inst = Village.objects.filter(pk=int(village_id)).first()
+        except Exception:
+            v_inst = None
+    if v_inst is not None:
+        try:
+            cov_raw = assess_village_spatial_coverage(v_inst)
+            fv_summary = cov_raw.get("feature_validation") or {}
+            spatial_coverage = {
+                "area_crs": cov_raw.get("area_crs"),
+                "boundary_area_ha": cov_raw.get("boundary_area_ha"),
+                "raster_footprint_pct": cov_raw.get("raster_footprint_pct"),
+                "s2_footprint_pct": cov_raw.get("s2_footprint_pct"),
+                "valid_optical_pct": cov_raw.get("optical_valid_pct"),
+                "valid_sar_pct": cov_raw.get("sar_valid_pct"),
+                "dem_coverage_pct": cov_raw.get("dem_valid_pct"),
+                "slope_coverage_pct": cov_raw.get("slope_valid_pct"),
+                "common_all9_pct": cov_raw.get("common_all9_pct"),
+                "predicted_coverage_pct": cov_raw.get("predicted_coverage_pct"),
+                "predicted_in_poly_ha": cov_raw.get("predicted_in_poly_ha"),
+                "pixel_centre_coverage_pct": cov_raw.get("pixel_centre_coverage_pct"),
+                "continuous_intersection_coverage_pct": cov_raw.get("continuous_intersection_coverage_pct"),
+                "continuous_intersection_coverage_ha": cov_raw.get("continuous_intersection_coverage_ha"),
+                "model_valid_coverage_pct": cov_raw.get("model_valid_coverage_pct"),
+                "nodata_pct": cov_raw.get("nodata_pct"),
+                "nodata_in_poly_ha": cov_raw.get("nodata_in_poly_ha"),
+                "feature_validation_passed": fv_summary.get("passed"),
+                "feature_validation_errors": fv_summary.get("errors", []),
+                "coverage_class": cov_raw.get("coverage_class"),
+                "coverage_note": cov_raw.get("coverage_note"),
+            }
+        except Exception:
+            spatial_coverage = None
+
+    if spatial_coverage and spatial_coverage.get("coverage_class") in ("partial_coverage", "insufficient_coverage", "unavailable_or_invalid"):
+        cc = spatial_coverage["coverage_class"]
+        pp = spatial_coverage.get("predicted_coverage_pct")
+        if lulc_available and pp is not None:
+            warnings.append(
+                f"Spatial coverage classification is '{cc}' ({pp:.2f}% of village boundary covered); "
+                f"remaining {spatial_coverage.get('nodata_pct', 0.0):.2f}% is NoData. Monitoring completion does not imply full area coverage."
+            )
+
     # Independent Dimension 3: Prediction status
     if not lulc_available:
         prediction_status = "prediction_pending"
-    elif prediction_mode == "sar_only_prediction" or satellite_status in ("optical_insufficient", "partially_cloudy") or model_status in ("limited_validation", "out_of_distribution"):
+    elif (
+        prediction_mode == "sar_only_prediction"
+        or satellite_status in ("optical_insufficient", "partially_cloudy")
+        or model_status in ("limited_validation", "out_of_distribution")
+        or (spatial_coverage and spatial_coverage.get("coverage_class") in ("partial_coverage", "insufficient_coverage"))
+    ):
         prediction_status = "prediction_requires_review"
     else:
         prediction_status = "prediction_generated"
@@ -317,6 +376,7 @@ def build_village_data_quality_summary(
         "model_status": model_status,
         "prediction_status": prediction_status,
         "validation_status": model_status,
+        "spatial_coverage": spatial_coverage,
         "latest_s2_date": latest_s2.acquisition_date.isoformat() if latest_s2 else None,
         "latest_s1_date": latest_s1.acquisition_date.isoformat() if latest_s1 else None,
         "composite_period": composite_period,
@@ -347,16 +407,29 @@ class StateDashboardSummaryView(APIView):
                     "state": st,
                     "total_villages": 0,
                     "with_boundary": 0,
+                    "with_verified_official_boundary": 0,
+                    "boundary_authority_not_established": 0,
                     "verified_registry": 0,
                     "sentinel1_covered": 0,
                     "sentinel2_covered": 0,
                     "lulc_predicted": 0,
                     "status_breakdown": {},
+                    "spatial_coverage_breakdown": {
+                        "complete_coverage": 0,
+                        "partial_coverage": 0,
+                        "insufficient_coverage": 0,
+                        "unavailable_or_invalid": 0,
+                    },
                 }
             entry = states[st]
             entry["total_villages"] += 1
+            auth_meta = get_village_boundary_authority_meta(v)
             if v.boundary is not None:
                 entry["with_boundary"] += 1
+            if auth_meta["is_official_administrative_boundary"]:
+                entry["with_verified_official_boundary"] += 1
+            if auth_meta["boundary_authority"] == "boundary_authority_not_established":
+                entry["boundary_authority_not_established"] += 1
             if v.registry_status == "verified":
                 entry["verified_registry"] += 1
 
@@ -366,6 +439,7 @@ class StateDashboardSummaryView(APIView):
                 is_rf_model=bool(pred_path and "rf_predicted_lulc.tif" in os.path.basename(pred_path)),
                 lulc_available=bool(pred_path),
                 village_state=v.state,
+                village_obj=v,
             )
             if dq["sar_available"]:
                 entry["sentinel1_covered"] += 1
@@ -375,9 +449,12 @@ class StateDashboardSummaryView(APIView):
                 entry["lulc_predicted"] += 1
             sc = dq["satellite_status"]
             entry["status_breakdown"][sc] = entry["status_breakdown"].get(sc, 0) + 1
+            cov_cls = (dq.get("spatial_coverage") or {}).get("coverage_class") or "unavailable_or_invalid"
+            entry["spatial_coverage_breakdown"][cov_cls] = entry["spatial_coverage_breakdown"].get(cov_cls, 0) + 1
 
         return Response({
             "total_villages": sum(s["total_villages"] for s in states.values()),
+            "coverage_note": "Spatial coverage measures valid pixels within village boundaries and does not represent LULC accuracy or monitoring completion.",
             "states": list(states.values()),
         })
 
@@ -399,6 +476,7 @@ class VillageLulcAnalyticsView(APIView):
         village_name = f"Village {target_id}"
         village_district = "Unknown"
         village_state = "India"
+        v = None
         try:
             v = Village.objects.filter(pk=int(target_id)).first()
             if v:
@@ -410,6 +488,10 @@ class VillageLulcAnalyticsView(APIView):
 
         raster_path = get_village_lulc_raster_path(target_id)
         if not raster_path:
+            dq_unavail = build_village_data_quality_summary(
+                target_id, lulc_available=False, village_state=village_state, village_obj=v
+            )
+            auth_meta = get_village_boundary_authority_meta(v)
             return Response({
                 "village_id": int(target_id),
                 "village_name": village_name,
@@ -418,74 +500,18 @@ class VillageLulcAnalyticsView(APIView):
                 "available": False,
                 "message": f"AI LULC prediction has not yet been computed for {village_name}.",
                 "breakdown": [],
-                "data_quality": build_village_data_quality_summary(
-                    target_id, lulc_available=False, village_state=village_state
-                ),
+                "spatial_coverage": dq_unavail.get("spatial_coverage"),
+                "data_quality": dq_unavail,
+                **auth_meta,
             }, status=200)
 
         try:
-            with rasterio.open(raster_path) as src:
-                arr = src.read(1)
-                crs = src.crs
-                bounds = src.bounds
-                tags = src.tags()
-
-            # Calculate WGS 84 bounds for Leaflet ImageOverlay: [[south, west], [north, east]]
-            if crs.to_string() == "EPSG:4326":
-                leaflet_bounds = [
-                    [round(bounds.bottom, 6), round(bounds.left, 6)],
-                    [round(bounds.top, 6), round(bounds.right, 6)],
-                ]
-            else:
-                transformer = pyproj.Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
-                west, south = transformer.transform(bounds.left, bounds.bottom)
-                east, north = transformer.transform(bounds.right, bounds.top)
-                leaflet_bounds = [
-                    [round(south, 6), round(west, 6)],
-                    [round(north, 6), round(east, 6)],
-                ]
-
-            total_grid_pixels = int(arr.size)
-            unique_classes, counts = np.unique(arr, return_counts=True)
-            class_counts = dict(zip(unique_classes, counts))
-
-            # 0 represents nodata / outside official boundary
-            background_pixels = int(class_counts.get(0, 0))
-            valid_pixels = total_grid_pixels - background_pixels
-
-            # 1 pixel = 10m x 10m = 100 m^2 = 0.01 hectares
-            total_area_hectares = round(valid_pixels * 0.01, 2)
-
-            breakdown = []
-            for cls_val in sorted(class_counts.keys()):
-                cls_int = int(cls_val)
-                if cls_int == 0:
-                    continue  # Exclude background nodata from landcover distribution
-
-                pixel_cnt = int(class_counts[cls_val])
-                hectares = round(pixel_cnt * 0.01, 2)
-                pct = round((pixel_cnt / valid_pixels * 100.0), 2) if valid_pixels > 0 else 0.0
-
-                meta = LULC_CLASSES_META.get(cls_int, {
-                    "name": f"Class {cls_int}",
-                    "color": "#607d8b",
-                    "description": "Unclassified Land Cover"
-                })
-
-                breakdown.append({
-                    "class_id": cls_int,
-                    "name": meta["name"],
-                    "pixels": pixel_cnt,
-                    "hectares": hectares,
-                    "percentage": pct,
-                    "color": meta["color"],
-                    "description": meta["description"],
-                })
-
-            # Sort breakdown by area descending
-            breakdown.sort(key=lambda x: x["hectares"], reverse=True)
-
+            lulc_summary = compute_in_boundary_lulc_breakdown(raster_path, v, LULC_CLASSES_META)
+            tags = lulc_summary["tags"]
             is_rf_model = "rf_predicted_lulc.tif" in os.path.basename(raster_path)
+            dq = build_village_data_quality_summary(
+                target_id, tags=tags, is_rf_model=is_rf_model, lulc_available=True, village_state=village_state, village_obj=v
+            )
 
             return Response({
                 "village_id": int(target_id),
@@ -493,18 +519,33 @@ class VillageLulcAnalyticsView(APIView):
                 "district": village_district,
                 "state": village_state,
                 "available": True,
-                "total_area_hectares": total_area_hectares,
-                "valid_pixels": valid_pixels,
-                "total_grid_pixels": total_grid_pixels,
-                "bounds": leaflet_bounds,
+                "monitoring_status": v.monitoring_status if v else None,
+                "area_crs": lulc_summary["area_crs"],
+                "total_area_hectares": lulc_summary["total_area_hectares"],
+                "classified_in_boundary_ha": lulc_summary["classified_in_boundary_ha"],
+                "boundary_area_hectares": lulc_summary["boundary_area_hectares"],
+                "nodata_in_boundary_ha": lulc_summary["nodata_in_boundary_ha"],
+                "analysis_area_hectares": lulc_summary["analysis_area_hectares"],
+                "official_village_area_hectares": lulc_summary["official_village_area_hectares"],
+                "boundary_authority": lulc_summary["boundary_authority"],
+                "is_official_administrative_boundary": lulc_summary["is_official_administrative_boundary"],
+                "area_scope": lulc_summary["area_scope"],
+                "area_note": lulc_summary["area_note"],
+                "valid_pixels": lulc_summary["valid_pixels"],
+                "all_touched_valid_pixels": lulc_summary["all_touched_valid_pixels"],
+                "grid_classified_pixels": lulc_summary["grid_classified_pixels"],
+                "exterior_pixels_excluded": lulc_summary["exterior_pixels_excluded"],
+                "total_grid_pixels": lulc_summary["total_grid_pixels"],
+                "pixel_resolution_m": lulc_summary["pixel_resolution_m"],
+                "pixel_area_hectares": lulc_summary["pixel_area_hectares"],
+                "bounds": lulc_summary["bounds"],
                 "predicted_map_url": f"/api/villages/{target_id}/predicted-map/",
                 "model_type": tags.get("MODEL", "RandomForestClassifier (Phase 8 Optical Fusion)" if is_rf_model else "ESA WorldCover 10m Ground Truth"),
                 "features": tags.get("FEATURES", "VV_db, VH_db, Elevation, Slope, NDVI, NDWI, OpticalValid"),
                 "raster_file": os.path.basename(raster_path),
-                "breakdown": breakdown,
-                "data_quality": build_village_data_quality_summary(
-                    target_id, tags=tags, is_rf_model=is_rf_model, lulc_available=True, village_state=village_state
-                ),
+                "breakdown": lulc_summary["breakdown"],
+                "spatial_coverage": dq.get("spatial_coverage"),
+                "data_quality": dq,
             })
 
         except Exception as exc:

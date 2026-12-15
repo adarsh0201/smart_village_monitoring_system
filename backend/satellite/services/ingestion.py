@@ -12,8 +12,14 @@ from django.utils import timezone
 from django.contrib.gis.geos import Polygon, MultiPolygon
 
 from .aoi import generate_village_monitoring_aoi
+from .concurrency import advisory_lock, atomic_temp_path, safe_update_or_create
 from .search import search_sentinel2_scenes
-from .quality import assess_scl_quality
+from .quality import (
+    REQUIRED_SENTINEL2_BANDS,
+    assess_scl_quality,
+    validate_raster_artifact,
+    validate_scene_band_artifacts,
+)
 from satellite.models import SatelliteScene, SatelliteBand
 
 
@@ -49,26 +55,26 @@ def sign_url_if_mpc(url):
 def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False):
     """
     Acquire, window-clip, and ingest a Sentinel-2 Level-2A scene for a village AOI.
-    
-    1. Checks if scene is already ingested (idempotent; prevents duplicate downloads).
-    2. Generates the monitoring AOI (provisional circular buffer or official boundary).
-    3. Fetches STAC scene assets from Earth Search or Microsoft Planetary Computer.
-    4. Clips each required band (B02, B03, B04, B08, B11, B12, SCL) to the village AOI.
-    5. Saves outputs as valid GeoTIFF files under media/satellite/villages/<village_id>/<scene_id>/.
-    6. Calculates village-specific cloud cover from the SCL layer.
-    7. Stores metadata and file paths in PostgreSQL.
     """
+    with advisory_lock("ingest_scene", f"{village.id}:{scene_id}"):
+        return _ingest_sentinel2_scene_locked(
+            village=village,
+            scene_id=scene_id,
+            buffer_km=buffer_km,
+            force_refresh=force_refresh,
+        )
+
+
+def _ingest_sentinel2_scene_locked(village, scene_id, buffer_km=2.5, force_refresh=False):
     safe_scene_id = sanitize_filename(scene_id)
 
-    # 1. Idempotency Check
+    # 1. Idempotency Check (requires completed status + all 7 valid non-corrupt GeoTIFF bands on disk)
     existing_scene = SatelliteScene.objects.filter(
         village=village, scene_id=scene_id, status='completed'
     ).first()
 
     if existing_scene and not force_refresh:
-        # Check if band files actually exist on disk
-        band_count = existing_scene.bands.count()
-        if band_count >= 6:
+        if validate_scene_band_artifacts(existing_scene, settings.MEDIA_ROOT):
             return {
                 "success": True,
                 "scene": existing_scene,
@@ -142,7 +148,8 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
     else:
         poly_geom = None
 
-    scene_record, _ = SatelliteScene.objects.update_or_create(
+    scene_record, _ = safe_update_or_create(
+        SatelliteScene,
         village=village,
         scene_id=scene_id,
         defaults={
@@ -156,7 +163,7 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
             "is_provisional_aoi": aoi_data["is_provisional"],
             "status": "downloading",
             "error_message": None,
-        }
+        },
     )
 
     # 5. Storage Directory on Disk
@@ -164,27 +171,45 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
     abs_scene_dir = os.path.join(settings.MEDIA_ROOT, rel_scene_dir)
     os.makedirs(abs_scene_dir, exist_ok=True)
 
-    # 6. Window-read and clip each spectral band
+    # 6. Window-read and clip each spectral band (reusing valid partial-failure bands)
     band_assets = scene_item.get("band_assets", {})
-    required_bands = ['B02', 'B03', 'B04', 'B08', 'B11', 'B12', 'SCL']
+    required_bands = list(REQUIRED_SENTINEL2_BANDS)
     ingested_bands = []
     aoi_cloud_cover = None
 
     try:
-        # Create Shapely AOI in WGS84
-        aoi_wgs84 = shapely.geometry.box(minx, miny, maxx, maxy)
-
         for band_key in required_bands:
             href = band_assets.get(band_key)
             if not href:
                 continue
 
-            href = sign_url_if_mpc(href)
             band_info = BAND_METADATA.get(band_key, {'resolution': 10.0, 'name': band_key})
-
             dest_filename = f"{band_key}.tif"
             rel_file_path = os.path.join(rel_scene_dir, dest_filename).replace("\\", "/")
             abs_file_path = os.path.join(abs_scene_dir, dest_filename)
+            expected_dtypes = ("uint8",) if band_key == "SCL" else ("uint16", "int16", "uint8", "float32")
+
+            # Reuse already-completed valid intermediate band file after a partial failure
+            if not force_refresh:
+                existing_band = SatelliteBand.objects.filter(scene=scene_record, band_name=band_key).first()
+                expected_shape = (
+                    (existing_band.height, existing_band.width)
+                    if existing_band and existing_band.height and existing_band.width
+                    else None
+                )
+                if existing_band and validate_raster_artifact(
+                    abs_file_path,
+                    require_crs=True,
+                    expected_dtypes=expected_dtypes,
+                    expected_shape=expected_shape,
+                ):
+                    if band_key == 'SCL':
+                        with rasterio.open(abs_file_path) as scl_ds:
+                            aoi_cloud_cover = assess_scl_quality(scl_ds.read(1))["aoi_cloud_cover_pct"]
+                    ingested_bands.append(existing_band)
+                    continue
+
+            href = sign_url_if_mpc(href)
 
             # Open remote COG using rasterio over HTTP
             with rasterio.open(href) as src:
@@ -208,9 +233,10 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
                     "compress": "deflate",
                 })
 
-                # Write clipped GeoTIFF
-                with rasterio.open(abs_file_path, "w", **out_meta) as dest:
-                    dest.write(out_image)
+                # Atomically write clipped GeoTIFF via sibling temp file
+                with atomic_temp_path(abs_file_path) as tmp_band_path:
+                    with rasterio.open(tmp_band_path, "w", **out_meta) as dest:
+                        dest.write(out_image)
 
                 file_size = os.path.getsize(abs_file_path)
 
@@ -226,8 +252,9 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
                 else:
                     crs_display = str(src_crs)[:190]
 
-                # Save Band Record in DB
-                band_record, _ = SatelliteBand.objects.update_or_create(
+                # Save Band Record in DB with uniqueness conflict safety
+                band_record, _ = safe_update_or_create(
+                    SatelliteBand,
                     scene=scene_record,
                     band_name=band_key,
                     defaults={
@@ -237,14 +264,21 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
                         "width": out_image.shape[2],
                         "height": out_image.shape[1],
                         "file_size": file_size,
-                    }
+                    },
                 )
                 ingested_bands.append(band_record)
+
+        expected_for_scene = tuple(b for b in REQUIRED_SENTINEL2_BANDS if b in band_assets)
+        if not expected_for_scene or not validate_scene_band_artifacts(
+            scene_record, settings.MEDIA_ROOT, required_bands=expected_for_scene
+        ):
+            raise RuntimeError(f"Scene {scene_id} failed post-ingestion band artifact verification.")
 
         # 7. Update Scene Status to Completed
         scene_record.status = "completed"
         scene_record.aoi_cloud_cover = aoi_cloud_cover
-        scene_record.save()
+        scene_record.error_message = None
+        scene_record.save(update_fields=["status", "aoi_cloud_cover", "error_message", "updated_at"])
 
         return {
             "success": True,
@@ -258,5 +292,5 @@ def ingest_sentinel2_scene(village, scene_id, buffer_km=2.5, force_refresh=False
     except Exception as exc:
         scene_record.status = "failed"
         scene_record.error_message = str(exc)
-        scene_record.save()
+        scene_record.save(update_fields=["status", "error_message", "updated_at"])
         raise exc

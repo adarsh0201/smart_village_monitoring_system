@@ -337,6 +337,12 @@ class MonitoringRun(models.Model):
     class Meta:
         db_table = 'satellite_monitoring_runs'
         ordering = ['-started_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['run_id', 'village'],
+                name='unique_monitoring_run_id_village',
+            )
+        ]
 
     def __str__(self):
         return f"Run {self.run_id} - {self.village.name} ({self.status})"

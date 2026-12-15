@@ -10,7 +10,10 @@ records and statistics to PostgreSQL/PostGIS.
 from django.core.management.base import BaseCommand, CommandError
 from villages.models import Village
 from satellite.services.sar_search import search_sentinel1_sar_scenes
-from satellite.services.sar_ingestion import ingest_sentinel1_sar_scene
+from satellite.services.sar_ingestion import (
+    ingest_sentinel1_sar_mosaic,
+    ingest_sentinel1_sar_scene,
+)
 
 
 class Command(BaseCommand):
@@ -66,13 +69,12 @@ class Command(BaseCommand):
         self.stdout.write(f"Collection:     {collection}")
         self.stdout.write("=" * 80)
 
-        # 1. Discover or Resolve Target Scene
-        vv_url, vh_url = None, None
+        # 1. Discover or Resolve Target Scene(s)
         if not scene_id:
-            self.stdout.write(f"Searching STAC for latest Sentinel-1 scenes over {village.name}...")
+            self.stdout.write(f"Searching STAC for full-AOI Sentinel-1 scenes over {village.name}...")
             scenes = search_sentinel1_sar_scenes(
                 village=village,
-                limit=5,
+                limit=15,
                 orbit_direction=orbit,
                 collection=collection,
                 sign_urls=True
@@ -83,7 +85,7 @@ class Command(BaseCommand):
                 collection = "sentinel-1-grd"
                 scenes = search_sentinel1_sar_scenes(
                     village=village,
-                    limit=5,
+                    limit=15,
                     orbit_direction=orbit,
                     collection=collection,
                     sign_urls=True
@@ -92,33 +94,22 @@ class Command(BaseCommand):
             if not scenes:
                 raise CommandError(f"No Sentinel-1 SAR scenes found intersecting {village.name}.")
 
-            selected_scene = scenes[0]
-            scene_id = selected_scene["scene_id"]
-            assets = selected_scene.get("assets", {})
-            vv_url = assets.get("vv") or assets.get("VV")
-            vh_url = assets.get("vh") or assets.get("VH")
             self.stdout.write(
-                f"✓ Selected latest scene: {scene_id} "
-                f"({selected_scene['acquisition_date'][:10]} | Orbit: {selected_scene['orbit_state']})"
+                f"✓ Found {len(scenes)} candidate scene(s); selecting compatible full-AOI coverage..."
             )
+            result = ingest_sentinel1_sar_mosaic(
+                village=village,
+                scene_candidates=scenes,
+                force_refresh=force_refresh,
+            )
+            scene_id = result["scene"].scene_id
         else:
             self.stdout.write(f"Using explicitly specified scene ID: {scene_id}")
-
-        # 2. Ingest & Process SAR Imagery
-        self.stdout.write(f"\nProcessing dual-pol radar imagery for {village.name}...")
-        self.stdout.write("  - Fetching official PostGIS MultiPolygon boundary...")
-        self.stdout.write("  - Streaming & clipping VV and VH Cloud-Optimized GeoTIFFs (rasterio.mask)...")
-        self.stdout.write("  - Calibrating linear DN to backscatter coefficient sigma_0 (dB)...")
-        self.stdout.write("  - Computing Dual-Pol Cross-Ratio (VH_dB - VV_dB)...")
-        self.stdout.write("  - Computing Radar Vegetation Index (RVI)...")
-
-        result = ingest_sentinel1_sar_scene(
-            village=village,
-            scene_id=scene_id,
-            vv_asset_url=vv_url,
-            vh_asset_url=vh_url,
-            force_refresh=force_refresh
-        )
+            result = ingest_sentinel1_sar_scene(
+                village=village,
+                scene_id=scene_id,
+                force_refresh=force_refresh
+            )
 
         manifest = result.get("manifest", {})
         stats = manifest.get("statistics", {})

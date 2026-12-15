@@ -188,3 +188,107 @@ class ComputeSceneIndicesView(APIView):
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
+
+class VillageEnvironmentLayersView(APIView):
+    """
+    GET /api/satellite/villages/<village_id>/environment-layers/
+    Read-only inventory of single-period environmental raster availability,
+    observation dates, display ranges, and polygon-masked interior statistics
+    for NDVI, NDWI, Sentinel-1 VV, Sentinel-1 VH, and Land Cover.
+    """
+    def get(self, request, village_id, *args, **kwargs):
+        from satellite.services.environment_raster_renderer import (
+            EnvironmentRasterError,
+            get_village_environment_layers_summary,
+        )
+
+        village = get_object_or_404(Village, pk=village_id)
+        scene_id = request.query_params.get('scene_id') or None
+        try:
+            payload = get_village_environment_layers_summary(village, scene_id=scene_id)
+            return Response(payload, status=status.HTTP_200_OK)
+        except EnvironmentRasterError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+class VillageEnvironmentRasterView(APIView):
+    """
+    GET /api/satellite/villages/<village_id>/environment-raster/?layer=ndvi&scene_id=&opacity=0.85
+    Read-only boundary-clipped RGBA PNG overlay in EPSG:3857 for Leaflet ImageOverlay.
+    """
+    def get(self, request, village_id, *args, **kwargs):
+        import json
+        from django.http import HttpResponse
+        from satellite.services.environment_raster_renderer import (
+            DEFAULT_OPACITY,
+            EnvironmentLayerUnavailableError,
+            EnvironmentRasterError,
+            SUPPORTED_ENV_LAYERS,
+            render_village_environment_layer,
+        )
+
+        village = get_object_or_404(Village, pk=village_id)
+        layer_id = (request.query_params.get('layer') or '').strip().lower()
+        if layer_id not in SUPPORTED_ENV_LAYERS:
+            return Response(
+                {
+                    "error": f"Invalid layer '{layer_id}'. Supported layers: {', '.join(SUPPORTED_ENV_LAYERS)}."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        scene_id = request.query_params.get('scene_id') or None
+        class_id_raw = request.query_params.get('class_id')
+        highlight_class_id = None
+        if class_id_raw is not None and class_id_raw != '':
+            try:
+                highlight_class_id = int(class_id_raw)
+            except ValueError:
+                return Response(
+                    {"error": "class_id must be an integer."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        opacity_raw = request.query_params.get('opacity')
+        opacity = DEFAULT_OPACITY
+        if opacity_raw is not None:
+            try:
+                opacity = float(opacity_raw)
+                if not (0.0 <= opacity <= 1.0):
+                    raise ValueError("opacity must be between 0 and 1")
+            except ValueError:
+                return Response(
+                    {"error": "opacity must be a number between 0.0 and 1.0."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        try:
+            rendered = render_village_environment_layer(
+                village=village,
+                layer_id=layer_id,
+                scene_id=scene_id,
+                opacity=opacity,
+                highlight_class_id=highlight_class_id,
+            )
+        except EnvironmentLayerUnavailableError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_404_NOT_FOUND)
+        except EnvironmentRasterError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+        response = HttpResponse(rendered.png_bytes, content_type="image/png")
+        response["Cache-Control"] = "public, max-age=300"
+        response["X-Leaflet-Bounds"] = json.dumps(rendered.bounds_wgs84_leaflet)
+        response["X-Layer-Id"] = rendered.layer_id
+        response["X-Source-CRS"] = rendered.source_crs
+        response["X-Rendering-CRS"] = rendered.rendering_crs
+        response["X-Observation-Date"] = rendered.observation_date or ""
+        response["X-Units"] = rendered.unit
+        response["X-Display-Min"] = "" if rendered.display_min is None else str(rendered.display_min)
+        response["X-Display-Max"] = "" if rendered.display_max is None else str(rendered.display_max)
+        response["Access-Control-Expose-Headers"] = (
+            "X-Leaflet-Bounds, X-Layer-Id, X-Source-CRS, X-Rendering-CRS, "
+            "X-Observation-Date, X-Units, X-Display-Min, X-Display-Max"
+        )
+        return response
+
+

@@ -10,9 +10,11 @@ import matplotlib.colors as mcolors
 
 from django.conf import settings
 from satellite.models import SatelliteScene, SatelliteBand, SpectralIndex
+from satellite.services.concurrency import advisory_lock, atomic_temp_path, safe_update_or_create
 from satellite.services.quality import (
     build_scl_quality_mask,
     assess_scl_quality,
+    validate_scene_index_artifacts,
 )
 
 RASTERIO_PROJ_DIR = os.path.join(os.path.dirname(rasterio.__file__), 'proj_data')
@@ -342,8 +344,9 @@ def export_index_geotiff(output_path, array, reference_meta, nodata=-9999.0):
     out_arr[~np.isfinite(out_arr)] = float(nodata)
 
     with rasterio.Env(PROJ_LIB=RASTERIO_PROJ_DIR, PROJ_DATA=RASTERIO_PROJ_DIR):
-        with rasterio.open(output_path, 'w', **out_meta) as dst:
-            dst.write(out_arr, 1)
+        with atomic_temp_path(output_path) as tmp_tif:
+            with rasterio.open(tmp_tif, 'w', **out_meta) as dst:
+                dst.write(out_arr, 1)
 
     return output_path
 
@@ -385,28 +388,21 @@ def render_colored_png_overlay(output_path, array, index_type, nodata=-9999.0):
     colored[~valid_mask, 3] = 0.0
     colored[valid_mask, 3] = 0.88
 
-    plt.imsave(output_path, colored, format='png')
+    with atomic_temp_path(output_path) as tmp_png:
+        plt.imsave(tmp_png, colored, format='png')
     return output_path
 
 
 def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
     """
     Orchestrate full computation of all four spectral indices (NDVI, NDWI, SAVI, MNDWI)
-    for a completed Sentinel-2 SatelliteScene.
-    
-    Steps:
-      1. Inspect and verify presence of required GeoTIFF bands (B03, B04, B08, B11, SCL).
-      2. Load 10m reference bands (B04, B08, B03) and convert to surface reflectance.
-      3. Resample 20m B11 to 10m reference grid using bilinear interpolation.
-      4. If mask_clouds is True, resample SCL (20m -> 10m nearest) and generate cloud/shadow mask.
-      5. Compute NDVI, NDWI, SAVI (L=0.5), and MNDWI rasters.
-      6. Calculate rigorous descriptive statistics for each index.
-      7. Export 32-bit floating point GeoTIFFs and RGBA PNG overlays.
-      8. Persist SpectralIndex database records with statistics and file paths.
-      
-    Returns:
-        dict: Summary of computed indices, statistics, and file paths.
+    for a completed Sentinel-2 SatelliteScene under advisory lock protection.
     """
+    with advisory_lock("compute_indices", f"{scene.village_id}:{scene.scene_id}"):
+        return _compute_scene_indices_locked(scene, mask_clouds=mask_clouds, overwrite=overwrite)
+
+
+def _compute_scene_indices_locked(scene, mask_clouds=True, overwrite=False):
     safe_scene_id = sanitize_filename(scene.scene_id)
     village_id = str(scene.village_id)
 
@@ -417,29 +413,28 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
     if missing:
         raise ValueError(f"Scene {scene.scene_id} is missing required bands: {missing}")
 
-    # Check existing indices if not overwrite
-    if not overwrite:
+    # Check existing indices AND verify on-disk GeoTIFF + PNG integrity before returning cached
+    if not overwrite and validate_scene_index_artifacts(scene, settings.MEDIA_ROOT):
         existing_completed = SpectralIndex.objects.filter(scene=scene, status='completed')
-        if existing_completed.count() == 4:
-            return {
-                "success": True,
-                "message": f"Indices already computed for scene {scene.scene_id}.",
-                "cached": True,
-                "indices": [
-                    {
-                        "index_type": idx.index_type,
-                        "mean": idx.mean,
-                        "median": idx.median,
-                        "min_value": idx.min_value,
-                        "max_value": idx.max_value,
-                        "std_dev": idx.std_dev,
-                        "valid_pixel_count": idx.valid_pixel_count,
-                        "file_path": idx.file_path,
-                        "png_path": idx.png_path,
-                    }
-                    for idx in existing_completed
-                ]
-            }
+        return {
+            "success": True,
+            "message": f"Indices already computed for scene {scene.scene_id}.",
+            "cached": True,
+            "indices": [
+                {
+                    "index_type": idx.index_type,
+                    "mean": idx.mean,
+                    "median": idx.median,
+                    "min_value": idx.min_value,
+                    "max_value": idx.max_value,
+                    "std_dev": idx.std_dev,
+                    "valid_pixel_count": idx.valid_pixel_count,
+                    "file_path": idx.file_path,
+                    "png_path": idx.png_path,
+                }
+                for idx in existing_completed
+            ],
+        }
 
     # Output directory for indices
     rel_indices_dir = os.path.join("satellite", "indices", "villages", village_id, safe_scene_id)
@@ -547,8 +542,9 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
         # Calculate statistics
         stats = calculate_index_statistics(arr)
 
-        # Database record
-        index_obj, _ = SpectralIndex.objects.update_or_create(
+        # Database record with conflict retry safety
+        index_obj, _ = safe_update_or_create(
+            SpectralIndex,
             scene=scene,
             index_type=idx_type,
             defaults={
@@ -568,7 +564,7 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
                 'status': 'completed',
                 'error_message': None,
                 'parameters': comp['params'],
-            }
+            },
         )
 
         results.append({

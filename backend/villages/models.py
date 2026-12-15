@@ -51,7 +51,7 @@ class Village(models.Model):
     )
     registry_status = models.CharField(
         max_length=32,
-        default='verified',
+        default='unverified',
         db_index=True,
         choices=[
             ('verified', 'Verified'),

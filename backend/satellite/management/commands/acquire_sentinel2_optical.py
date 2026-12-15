@@ -22,6 +22,12 @@ from django.utils import timezone
 
 from villages.models import Village
 from satellite.models import SatelliteScene, SpectralIndex
+from satellite.services.concurrency import advisory_lock
+from satellite.services.monitoring import has_valid_optical_artifacts
+from satellite.services.quality import (
+    validate_scene_band_artifacts,
+    validate_scene_index_artifacts,
+)
 from satellite.services.search import search_sentinel2_scenes
 from satellite.services.ingestion import ingest_sentinel2_scene
 from satellite.services.indices import compute_scene_indices
@@ -149,34 +155,50 @@ class Command(BaseCommand):
         cloud_buffer=0,
         force_refresh=False,
     ):
-        optical_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "optical", f"village_{village.id}")
-        ndvi_p = os.path.join(optical_dir, "NDVI.tif")
-        ndwi_p = os.path.join(optical_dir, "NDWI.tif")
-        scl_p = os.path.join(optical_dir, "SCL.tif")
-        prov_p = os.path.join(optical_dir, "optical_provenance.json")
+        with advisory_lock("optical_village", str(village.id)):
+            return self._process_village_locked(
+                village=village,
+                scene_id=scene_id,
+                max_cloud=max_cloud,
+                max_scenes=max_scenes,
+                cloud_buffer=cloud_buffer,
+                force_refresh=force_refresh,
+            )
 
-        # 1. Idempotency Check (requires provenance so stale pre-hardening rasters are refreshed)
-        has_aligned_optical = (
-            os.path.isfile(ndvi_p)
-            and os.path.isfile(ndwi_p)
-            and os.path.isfile(scl_p)
-            and os.path.isfile(prov_p)
+    def _process_village_locked(
+        self,
+        village,
+        scene_id=None,
+        max_cloud=25.0,
+        max_scenes=3,
+        cloud_buffer=0,
+        force_refresh=False,
+    ):
+        optical_dir = os.path.join(settings.MEDIA_ROOT, "satellite", "optical", f"village_{village.id}")
+
+        # 1. Idempotency Check (requires valid bands, all 4 spectral index GeoTIFFs+PNGs, & all aligned optical composites)
+        has_aligned_optical = has_valid_optical_artifacts(
+            village.id, require_provenance=True, require_obs_count=True
         )
         existing_scene = (
             SatelliteScene.objects.filter(village=village, status="completed", collection="sentinel-2-l2a").first()
             or SatelliteScene.objects.filter(village=village, status="completed", scene_id__istartswith="S2").first()
         )
 
-        if has_aligned_optical and existing_scene and not force_refresh:
-            indices_count = SpectralIndex.objects.filter(scene=existing_scene).count()
-            if indices_count >= 2:
-                self.stdout.write(
-                    self.style.SUCCESS(
-                        f"  [✓] Optical rasters (NDVI, NDWI, SCL, provenance) and {indices_count} spectral indices "
-                        f"already exist on disk for '{village.name}' (Scene: {existing_scene.scene_id})."
-                    )
+        if (
+            has_aligned_optical
+            and existing_scene
+            and not force_refresh
+            and validate_scene_band_artifacts(existing_scene, settings.MEDIA_ROOT)
+            and validate_scene_index_artifacts(existing_scene, settings.MEDIA_ROOT)
+        ):
+            self.stdout.write(
+                self.style.SUCCESS(
+                    f"  [✓] Optical rasters (NDVI, NDWI, SCL, obs_count, provenance), 7 bands, and 4 spectral indices "
+                    f"already exist on disk for '{village.name}' (Scene: {existing_scene.scene_id})."
                 )
-                return
+            )
+            return
 
         # 2. Scene Discovery
         target_scene_ids = []
@@ -209,21 +231,47 @@ class Command(BaseCommand):
             if not scenes:
                 raise CommandError(f"No Sentinel-2 Level-2A optical scenes found intersecting {village.name}.")
 
-            # Prefer scenes with required bands available, sorted by lowest scene-level cloud cover
+            # Group candidates by MGRS tile so villages crossing tile seams acquire ALL intersecting tiles
             valid_scenes = [s for s in scenes if s.get("required_bands_available", True)] or scenes
             valid_scenes.sort(key=lambda s: (s.get("cloud_cover", 100.0), s.get("acquisition_date", "")))
-            for cand in valid_scenes[: max(1, int(max_scenes))]:
+            scenes_by_tile = {}
+            for cand in valid_scenes:
+                tid = cand.get("tile_id") or cand["scene_id"]
+                scenes_by_tile.setdefault(tid, []).append(cand)
+
+            required_tiles = list(scenes_by_tile.keys())
+            budget = max(int(max_scenes), len(required_tiles))
+            selected_cands = []
+            round_idx = 0
+            while len(selected_cands) < budget:
+                added_any = False
+                for tid in required_tiles:
+                    bucket = scenes_by_tile[tid]
+                    if round_idx < len(bucket) and len(selected_cands) < budget:
+                        selected_cands.append(bucket[round_idx])
+                        added_any = True
+                if not added_any:
+                    break
+                round_idx += 1
+
+            sid_to_tile = {}
+            for cand in selected_cands:
                 target_scene_ids.append(cand["scene_id"])
+                sid_to_tile[cand["scene_id"]] = cand.get("tile_id") or cand["scene_id"]
                 self.stdout.write(
                     f"  ✓ Candidate scene: {cand['scene_id']} "
-                    f"(Date: {cand.get('acquisition_date', '')[:10]} | Scene Cloud: {cand.get('cloud_cover', 0)}%)"
+                    f"(Tile: {cand.get('tile_id', 'N/A')} | Date: {cand.get('acquisition_date', '')[:10]} | "
+                    f"Scene Cloud: {cand.get('cloud_cover', 0)}%)"
                 )
         else:
             self.stdout.write(f"Using explicitly specified Sentinel-2 scene: {scene_id}")
             target_scene_ids = [scene_id]
+            required_tiles = []
+            sid_to_tile = {}
 
-        # 3. Ingest Sentinel-2 Bands & Check Village-AOI Cloud Coverage
+        # 3. Ingest Sentinel-2 Bands & Check Village-AOI Cloud Coverage per MGRS Tile
         ingested_scenes = []
+        clean_tiles = set()
         for idx_num, sid in enumerate(target_scene_ids, start=1):
             self.stdout.write(
                 f"Downloading/verifying Sentinel-2 Level-2A bands [{idx_num}/{len(target_scene_ids)}] ({sid})..."
@@ -237,14 +285,22 @@ class Command(BaseCommand):
             scene_record = ingest_res["scene"]
             ingested_scenes.append(scene_record)
             aoi_cloud = scene_record.aoi_cloud_cover
+            if aoi_cloud is not None and aoi_cloud <= 5.0:
+                tile_tag = sid_to_tile.get(sid) or sid
+                clean_tiles.add(tile_tag)
             self.stdout.write(
                 self.style.SUCCESS(
                     f"  ✓ Scene {sid}: {scene_record.bands.count()} bands | "
                     f"Village AOI Cloud: {aoi_cloud if aoi_cloud is not None else 'N/A'}%"
                 )
             )
-            # Stop downloading additional scenes if this scene is already nearly cloud-free over the village AOI
-            if aoi_cloud is not None and aoi_cloud <= 5.0 and not scene_id:
+            # Only stop early once EVERY intersecting MGRS tile has achieved low-cloud coverage
+            if (
+                aoi_cloud is not None
+                and aoi_cloud <= 5.0
+                and not scene_id
+                and (not required_tiles or len(clean_tiles) >= len(required_tiles))
+            ):
                 break
 
         # 4. Compute Spectral Indices (NDVI, NDWI, SAVI, MNDWI) with SCL Cloud Masking
