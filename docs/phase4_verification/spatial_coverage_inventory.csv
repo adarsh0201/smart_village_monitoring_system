@@ -1,0 +1,21 @@
+village_id,name,state,district,boundary_area_ha,grid_crs,grid_width,grid_height,pixel_area_ha,s2_footprint_pct,optical_valid_pct,sar_valid_pct,dem_valid_pct,slope_valid_pct,worldcover_valid_pct,ndvi_valid_pct,ndwi_valid_pct,common_all9_pct,predicted_total_grid_ha,predicted_in_poly_ha,predicted_coverage_pct,nodata_in_poly_ha,nodata_in_poly_pct,coverage_class,s1_scene_count_db,s2_scene_count_db,db_band_missing,db_band_unreadable,db_idx_missing,db_idx_unreadable
+1,Piplantri,Rajasthan,Rajsamand,273.3032,EPSG:32643,212,204,0.01,99.9,99.9,99.93,99.93,99.93,99.93,99.9,99.9,99.9,277.13,273.1,99.93,0.2032,0.07,complete_coverage,1,2,0,0,0,0
+2,Kothariya,Rajasthan,Rajsamand,296.841,EPSG:32643,266,222,0.01,99.85,99.85,99.91,99.91,99.91,99.91,99.85,99.85,99.85,301.52,296.58,99.91,0.261,0.09,complete_coverage,1,1,0,0,0,0
+3,Mandawa,Rajasthan,Jhunjhunu,1889.4153,EPSG:32643,657,528,0.01,99.91,99.91,98.56,99.91,99.91,99.91,99.91,99.91,98.56,1873.64,1862.18,98.56,27.2353,1.44,complete_coverage,1,1,0,0,0,0
+4,Bhadla,Rajasthan,Phalodi,687.9708,EPSG:32643,301,301,0.01,100.16,100.16,100.16,100.16,100.16,100.16,100.16,100.16,100.16,694.8,689.09,100.16,0.0,0.0,complete_coverage,1,2,0,0,0,0
+5,Kuldhara,Rajasthan,Jaisalmer,688.8475,EPSG:32642,301,301,0.01,99.94,99.91,100.0,100.0,100.0,100.0,99.91,99.91,99.91,694.86,688.86,100.0,0.0,0.0,complete_coverage,1,1,0,0,0,0
+22,Gahmar,Uttar Pradesh,Ghazipur,821.8674,EPSG:32645,452,353,0.01,100.14,99.91,100.16,100.16,100.16,100.16,99.91,99.91,99.91,832.52,823.22,100.16,0.0,0.0,complete_coverage,1,4,0,0,0,0
+23,Saifai,Uttar Pradesh,Etawah,509.8468,EPSG:32644,344,339,0.01,99.85,99.8,100.02,100.02,100.02,100.02,99.8,99.8,99.8,517.66,509.93,100.02,0.0,0.0,complete_coverage,1,1,0,0,0,0
+24,Juggaur,Uttar Pradesh,Lucknow,856.9035,EPSG:32644,320,408,0.01,99.91,99.91,99.91,99.91,99.91,99.91,99.91,99.91,99.91,865.01,856.14,99.91,0.7635,0.09,complete_coverage,1,1,0,0,0,0
+25,Itaunja,Uttar Pradesh,Lucknow,242.1025,EPSG:32644,205,211,0.01,99.91,99.91,99.91,99.91,99.91,99.91,99.91,99.91,99.91,246.16,241.88,99.91,0.2225,0.09,complete_coverage,1,1,0,0,0,0
+26,Dumri Khas,Uttar Pradesh,Gorakhpur,20.1517,EPSG:32644,64,56,0.01,99.54,98.55,100.09,100.09,100.09,100.09,98.55,98.55,98.55,21.34,20.17,100.09,0.0,0.0,complete_coverage,1,1,0,0,0,0
+27,Bhatkaon,Uttar Pradesh,Gorakhpur,9.5966,EPSG:32644,61,33,0.01,100.04,99.93,26.78,100.04,100.04,100.04,99.93,99.93,26.78,2.88,2.57,26.78,7.0266,73.22,insufficient_coverage,1,1,0,0,0,0
+28,Chainpur,Uttar Pradesh,Deoria,160.135,EPSG:32645,217,119,0.01,100.08,98.83,100.14,100.14,100.14,100.14,98.83,98.83,98.83,163.88,160.36,100.14,0.0,0.0,complete_coverage,1,1,0,0,0,0
+29,Sonbarsa,Uttar Pradesh,Deoria,77.8782,EPSG:32645,110,142,0.01,100.0,92.77,100.26,100.26,100.26,100.26,92.77,92.77,92.77,80.47,78.08,100.26,0.0,0.0,complete_coverage,1,1,0,0,0,0
+30,Atirajpur,Uttar Pradesh,Etawah,312.024,EPSG:32644,220,296,0.01,100.02,100.01,100.06,100.06,100.06,100.06,100.01,100.01,100.01,317.46,312.22,100.06,0.0,0.0,complete_coverage,1,2,0,0,0,0
+31,Baidpura,Uttar Pradesh,Etawah,270.3452,EPSG:32644,274,207,0.01,83.89,83.89,99.97,20.34,20.34,99.97,83.89,83.89,20.34,56.37,54.98,20.34,215.3652,79.66,insufficient_coverage,1,1,0,0,0,0
+32,Parasana,Uttar Pradesh,Etawah,611.7751,EPSG:32644,390,310,0.01,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,619.75,611.79,100.0,0.0,0.0,complete_coverage,1,1,0,0,0,0
+33,Phoolpur,Uttar Pradesh,Etawah,232.9651,EPSG:32644,229,191,0.01,99.99,99.99,100.02,100.02,100.02,100.02,99.99,99.99,99.99,237.34,233.01,100.02,0.0,0.0,complete_coverage,1,1,0,0,0,0
+34,Tulsipur,Uttar Pradesh,Etawah,169.0423,EPSG:32644,143,225,0.01,100.0,100.0,100.05,100.05,100.05,100.05,100.0,100.0,100.0,172.65,169.12,100.05,0.0,0.0,complete_coverage,1,1,0,0,0,0
+35,Ujhiyani,Uttar Pradesh,Etawah,307.2794,EPSG:32644,217,294,0.01,89.58,89.58,99.99,3.69,3.69,99.99,89.58,89.58,3.69,11.95,11.34,3.69,295.9394,96.31,insufficient_coverage,1,1,0,0,0,0
+36,Haswapara,Uttar Pradesh,Barabanki,425.1496,EPSG:32644,256,321,0.01,99.91,99.91,99.91,99.91,99.91,99.91,99.91,99.91,99.91,430.46,424.78,99.91,0.3696,0.09,complete_coverage,1,1,0,0,0,0

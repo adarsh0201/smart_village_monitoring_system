@@ -8,7 +8,13 @@
 [![Sentinel-2 MSI](https://img.shields.io/badge/Optical-Sentinel--2_MSI-brightgreen.svg)](https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An enterprise-grade, end-to-end geospatial monitoring platform combining **Sentinel-2 Multi-Spectral Optical imagery**, **Sentinel-1 Dual-Pol Synthetic Aperture Radar (SAR)**, and official **Survey of India administrative village boundaries**. The platform provides automated biomass, water body, and infrastructure change detection across rural India, unaffected by cloud cover or seasonal weather barriers.
+A research and decision-support geospatial monitoring platform combining **Sentinel-2 Multi-Spectral Optical imagery**, **Sentinel-1 Dual-Pol Synthetic Aperture Radar (SAR)**, **Copernicus DEM terrain features**, and **PostGIS village boundaries** across a **20-village pilot in Rajasthan (5) and Uttar Pradesh (15)**.
+
+### Pilot Scope & Scientific Caveats
+- **Pilot Coverage Only:** Currently covers **20 pilot villages** (`5` in Rajasthan, `15` in Uttar Pradesh) — **not** nationwide rural India.
+- **Registry Provenance Status:** All `20` pilot villages hold valid `EPSG:4326` PostGIS MultiPolygon geometries and `monitoring_status='completed'`, but currently carry `registry_status='unverified'` because `lgd_code`, `subdistrict`, `boundary_source`, and `boundary_version` provenance have not yet been linked/verified against official administrative registries. Satellite monitoring and LULC inference run independently of registry verification status.
+- **LULC Model Performance (`hist_gb_9feat_v2`):** Evaluated via four-village geographic holdout with **Macro F1 = `0.3636`** (uncalibrated probabilities; low-confidence predictions are flagged for review rather than treated as ground-verified accuracy).
+- **Change Detection Semantics:** Long-term comparable bi-temporal change detection is **not yet established** across the 20 pilot villages (`0/20` hold two comparable multi-year seasonal composites). Static disagreement between **ESA WorldCover 2021** and current model predictions (`reference_classification_disagreement`) must **not** be interpreted as observed temporal land-cover change.
 
 ---
 
@@ -69,7 +75,7 @@ flowchart TD
 ## 🚀 Key Capabilities & Phases
 
 ### Phase 1: Multi-State Geographic Foundation
-- **Official Cadastral Boundaries**: Direct ingestion of high-resolution Survey of India village boundaries (`MultiPolygonField`).
+- **PostGIS Pilot Boundaries**: Storage of village boundary geometries (`MultiPolygonField`, `EPSG:4326`) with explicit CRS checks and auditable registry provenance fields (`lgd_code`, `subdistrict`, `boundary_source`, `boundary_version`, `registry_status`).
 - **Dynamic Metric UTM Projections**: Eliminates latitude-dependent spherical distortions by automatically projecting to appropriate UTM zones:
   - **UTM Zone 43N (`EPSG:32643`)**: Western India / Rajasthan.
   - **UTM Zone 44N (`EPSG:32644`)**: Central & Northern India / Uttar Pradesh.
@@ -79,7 +85,7 @@ flowchart TD
 ### Phase 2: Sentinel-1 SAR Acquisition & Processing
 Cloud-penetrating, day/night radar pipeline designed to maintain continuous monitoring during monsoon seasons and cloudy conditions:
 - **STAC Asset Querying**: Searches `sentinel-1-rtc` (Radiometrically Terrain Corrected) and `sentinel-1-grd` IW (Interferometric Wide Swath) products.
-- **Sub-Pixel Boundary Clipping**: Direct streaming and clipping using `rasterio.mask` against official PostGIS MultiPolygon geometries.
+- **Sub-Pixel Boundary Clipping**: Direct streaming and clipping using `rasterio.mask` against stored PostGIS MultiPolygon geometries.
 - **Radiometric Calibration**: Converts raw digital numbers (DN) to backscatter coefficient $\sigma^0$ in Decibels (dB).
 - **Dual-Pol Cross-Ratio ($VH_{\text{dB}} - VV_{\text{dB}}$)**: Measures vegetation structure, canopy roughness, and biomass density.
 - **Radar Vegetation Index (RVI)**: Dual-pol formulation estimating vegetation water content and cover.
@@ -94,22 +100,22 @@ Cloud-penetrating, day/night radar pipeline designed to maintain continuous moni
 
 ### Phase 4: Copernicus DEM (GLO-30) & Topographic Terrain Stack
 Preparation of 30m elevation and topographic features for multi-modal U-Net segmentation:
-- **STAC Asset Querying**: Searches Microsoft Planetary Computer `cop-dem-glo-30` collection intersecting official village PostGIS MultiPolygons with automated SAS token authentication.
+- **STAC Asset Querying**: Searches Microsoft Planetary Computer `cop-dem-glo-30` collection intersecting stored village PostGIS MultiPolygons with automated SAS token authentication.
 - **Boundary Precision Masking**: Clips elevation models directly via `rasterio.mask` with sub-pixel alignment.
 - **Topographic Slope Derivation (Horn 1981)**: Computes 3x3 weighted finite-difference terrain slope in degrees ($0^\circ - 90^\circ$) with Euclidean distance padding to eliminate edge nodata cliffs.
 - **Sentinel Grid Alignment**: Bilinear reprojection onto the exact UTM coordinate grid, resolution, and affine transform of existing Sentinel-1 / Sentinel-2 rasters for seamless neural network tensor stacking (`[C, H, W]`).
 
-### Phase 5: Ground Truth Labels (ESA WorldCover 10m)
-Automated extraction and alignment of categorical land cover ground truth for U-Net semantic segmentation ($y$ target mask):
+### Phase 5: Reference Land-Cover Labels (ESA WorldCover 2021, 10m)
+Automated extraction and alignment of categorical reference land-cover labels (ESA WorldCover 2021, 10m; subject to temporal and seasonal limitations rather than field-validated ground truth):
 - **STAC Querying**: Queries `esa-worldcover` 10m Land Use / Land Cover (LULC) dataset from Microsoft Planetary Computer.
 - **Nearest-Neighbor Alignment**: Uses `Resampling.nearest` during reprojection to strictly preserve integer categorical class IDs (10: Tree cover, 20: Shrubland, 30: Grassland, 40: Cropland, 50: Built-up, 60: Bare, 80: Water, 90: Wetland).
-- **Target Mask Export**: Generates `worldcover_aligned.tif` (uint8, nodata=0) exactly matching the spatial grid and dimensions of the multi-spectral and radar input stack.
+- **Reference Mask Export**: Generates `worldcover_aligned.tif` (uint8, nodata=0) matching the spatial grid and dimensions of the satellite feature stack.
 
 ---
 
-## 📍 Pilot Villages Database
+## 📍 Pilot Villages Database (20 Pilot Units — Registry Provenance Incomplete)
 
-Currently verified and loaded in PostGIS with official Survey of India boundaries:
+Currently loaded with **valid `EPSG:4326` PostGIS MultiPolygon geometries** and **`monitoring_status='completed'`**, while carrying **`registry_status='unverified'`** pending LGD code, subdistrict, `boundary_source`, and `boundary_version` verification:
 
 | State | District | Village Name | Boundary Geometry | UTM Zone |
 | :--- | :--- | :--- | :---: | :---: |
@@ -166,6 +172,9 @@ cp backend/.env.example backend/.env
 
 # Run database migrations
 python backend/manage.py migrate
+
+# Start backend API server (default development port: 8001)
+python backend/manage.py runserver 8001
 ```
 
 ### 3. Frontend Setup
@@ -188,13 +197,13 @@ python backend/manage.py seed_bulk_villages --file data/sample_villages.csv --dr
 python backend/manage.py seed_bulk_villages --file data/sample_villages.csv
 ```
 
-### Ingest Official Survey of India Boundaries
+### Ingest Village Boundaries (Legacy CLI / Registry Importer)
 ```bash
-# Ingest Rajasthan boundaries
+# Legacy Rajasthan pilot loader (adds geometry; does not populate LGD provenance)
 python backend/manage.py load_village_shapefile --geojson data/boundaries/rajasthan_pilot_villages.geojson --state "Rajasthan"
 
-# Ingest Uttar Pradesh statewide boundaries
-python backend/manage.py load_village_shapefile --geojson data/boundaries/vb_soi_up.GeoJSON --state "Uttar Pradesh"
+# Reconcile registry verification statuses safely (dry-run by default)
+python backend/manage.py reconcile_registry_statuses --dry-run --confirm-db smart_village_db
 ```
 
 ### Search Sentinel-1 SAR Imagery
@@ -221,9 +230,9 @@ python backend/manage.py acquire_dem --village Gahmar
 python backend/manage.py acquire_dem --all
 ```
 
-### Acquire & Align ESA WorldCover (10m) Ground Truth Labels
+### Acquire & Align ESA WorldCover 2021 (10m) Reference Labels
 ```bash
-# Acquire categorical ground truth mask aligned to 10m Sentinel/DEM grid
+# Acquire categorical reference mask aligned to 10m Sentinel/DEM grid
 python backend/manage.py acquire_labels --village Gahmar
 
 # Batch acquire labels across all villages
@@ -271,13 +280,13 @@ $$\text{RVI} = \frac{4 \cdot VH_{\text{linear}}}{VV_{\text{linear}} + VH_{\text{
 
 ## 🧪 Testing & Quality Assurance
 
-Run the automated test suite covering geospatial models, boundary logic, and satellite ingestion pipelines:
+Run the isolated test suites covering geospatial models, registry provenance integrity, change-detection semantics, and monitoring idempotency:
 
 ```bash
-python backend/manage.py test villages satellite --noinput
+python backend/manage.py test villages satellite ml.tests.test_phase4_scientific --noinput
 ```
 
-All 35 tests verify model integrity, spatial centroid derivations, coordinate projections, and pipeline stability.
+*(Uses Django's isolated `test_smart_village_db`; do not modify or test against production records.)*
 
 ---
 

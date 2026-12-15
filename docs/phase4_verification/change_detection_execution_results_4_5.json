@@ -1,0 +1,2515 @@
+{
+  "summary": {
+    "timestamp_utc": "2026-12-13T23:42:38.008593+00:00",
+    "s2_passed": 20,
+    "s2_failed": 0,
+    "s1_passed": 19,
+    "s1_excluded": 1,
+    "s1_failed": 0,
+    "isolated_inputs_prepared": 2,
+    "source_rasters_verified_untouched": 232,
+    "source_tamper_count": 0
+  },
+  "isolated_inputs": [
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "ndvi_2026_canonical_sha256": "bf710d5aa0e621e3f350cda64e11d3c3e89f969c78f5ed4847d05e0f6c5b92c2",
+      "ndwi_2026_canonical_sha256": "22b3867e1a4afc35c7efefdc2419135b3360bc9e4973723b5f31e03db345c981"
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "ndvi_2026_canonical_sha256": "a83cb7a0061b2d431ffb7bfbe08dd6735496947f3c1a6328bc97ab24bce51309",
+      "ndwi_2026_canonical_sha256": "774bb855b092658c3d64631a8a06fa0a2f94aa4d065347ad9b3f7fd7250a93c7"
+    }
+  ],
+  "villages": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "s2": {
+        "coverage_pct": 99.52,
+        "delta_ndvi": {
+          "mean": -0.2272,
+          "median": -0.2288,
+          "std": 0.0697,
+          "min": -0.5666,
+          "max": 0.1741,
+          "pos_pct": 0.32,
+          "neg_pct": 99.68,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0942,
+          "median": 0.0974,
+          "std": 0.0416,
+          "min": -0.1619,
+          "max": 0.4112,
+          "pos_pct": 97.67,
+          "neg_pct": 2.33,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "3d17d2e7ab2ce82d5c2190d122b61d068311d91cd0deb3011f86ffe35461312d"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "5839e7ea68cb3df542616eaca9c3d607ac283194f525568a5b6155071107807c"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.3477,
+            "median": -0.3227,
+            "std": 2.6141,
+            "min": -10.4256,
+            "max": 10.2805,
+            "pos_pct": 45.0,
+            "neg_pct": 55.0,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.3861,
+            "median": -0.3577,
+            "std": 2.6101,
+            "min": -10.735,
+            "max": 10.5538,
+            "pos_pct": 44.42,
+            "neg_pct": 55.58,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.0384,
+            "median": -0.0225,
+            "std": 3.555,
+            "min": -15.3902,
+            "max": 13.9122,
+            "pos_pct": 49.69,
+            "neg_pct": 50.31,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0062,
+            "median": 0.0,
+            "std": 0.4813,
+            "min": -1.3305,
+            "max": 1.3675,
+            "pos_pct": 49.08,
+            "neg_pct": 49.83,
+            "zero_pct": 1.09
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "2a8c27fe99e9f4451b450cd1054bd152f081a745d0ab22a88073b8aaab0a9cf7"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "bfd2a5e5830dec18646c9c67a7a4efcdee69c27ea89390344c027d6af57ab963"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "12848e945ed6827a112bd448896a843224a310249ced0fc42f2f15827397e18b"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "93b6937ea85f262e4fae757c2e23d272a798fa170866f2a1b7f9a3ad35fbe8cf"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "s2": {
+        "coverage_pct": 99.94,
+        "delta_ndvi": {
+          "mean": -0.2092,
+          "median": -0.202,
+          "std": 0.1372,
+          "min": -0.7666,
+          "max": 0.4309,
+          "pos_pct": 4.11,
+          "neg_pct": 95.89,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0947,
+          "median": 0.0848,
+          "std": 0.0931,
+          "min": -0.3685,
+          "max": 0.553,
+          "pos_pct": 90.1,
+          "neg_pct": 9.9,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "ea17881a7813e96dc6c6a70cb39a333bb6cc04be398d1b5e3c607ab347099eaa"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "02f2859748cb879f9705d4182684d54a5cc5bed8b69726dc832d1630dd7f0be0"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.6415,
+            "median": -0.6571,
+            "std": 2.7011,
+            "min": -11.0065,
+            "max": 16.8258,
+            "pos_pct": 40.1,
+            "neg_pct": 59.9,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.5585,
+            "median": -0.5319,
+            "std": 2.8589,
+            "min": -13.2892,
+            "max": 13.1073,
+            "pos_pct": 42.28,
+            "neg_pct": 57.72,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": 0.083,
+            "median": 0.0692,
+            "std": 3.6121,
+            "min": -14.2194,
+            "max": 15.5298,
+            "pos_pct": 50.75,
+            "neg_pct": 49.25,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": 0.0107,
+            "median": 0.0047,
+            "std": 0.4819,
+            "min": -1.3473,
+            "max": 1.3919,
+            "pos_pct": 50.38,
+            "neg_pct": 48.96,
+            "zero_pct": 0.65
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "7a4acf69f58adeed583005ece0b55bd3308294538e8680ca95e36f7008637b33"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "48620718be83dca35d62d5c76345d8a2c82ae632316627b72a6d5ad4a07dda06"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "3e289610bb5b8608eebdcbd3fedc9166be4f1ee0530934d60e36a1ed86b51d18"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "6e5630055a6cf379bf94cc3a094db562c3ff7719998a9d2b52b7ccf46e59b5ca"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "s2": {
+        "coverage_pct": 100.0,
+        "delta_ndvi": {
+          "mean": -0.0372,
+          "median": -0.0331,
+          "std": 0.0964,
+          "min": -0.7258,
+          "max": 0.4708,
+          "pos_pct": 34.34,
+          "neg_pct": 65.66,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0626,
+          "median": 0.0638,
+          "std": 0.0797,
+          "min": -0.5558,
+          "max": 0.758,
+          "pos_pct": 80.99,
+          "neg_pct": 19.01,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "2e9e738978fc66e08c141e53cadd0cde5a9b1f5361944d27c3eb3a10c8b6be6a"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "b03916392e87247aae2eeaa58cda67b1b6fbbec12781918873a37e3cd80d4a32"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": false,
+        "coverage_pct": 0.0,
+        "cr_def_ok": false,
+        "metrics": {},
+        "validation": {},
+        "status": "EXCLUDED_WITH_REASON"
+      }
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "s2": {
+        "coverage_pct": 99.76,
+        "delta_ndvi": {
+          "mean": -0.0319,
+          "median": -0.0228,
+          "std": 0.1074,
+          "min": -0.6078,
+          "max": 0.7227,
+          "pos_pct": 35.64,
+          "neg_pct": 64.36,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0195,
+          "median": 0.0144,
+          "std": 0.0819,
+          "min": -0.4981,
+          "max": 0.4649,
+          "pos_pct": 60.72,
+          "neg_pct": 39.28,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "4fd5ef9a2a0dc841d7b1f808ba396185bd80263b464a8c53a6620a77a8416b5f"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "85c563d2d28befe075647c3ed85d9ecfd31dad2439263045e2df32773c32e0d9"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.7357,
+            "median": -0.7115,
+            "std": 3.439,
+            "min": -17.0091,
+            "max": 17.9601,
+            "pos_pct": 41.13,
+            "neg_pct": 58.87,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -1.166,
+            "median": -1.1962,
+            "std": 3.5768,
+            "min": -18.7201,
+            "max": 22.8557,
+            "pos_pct": 35.51,
+            "neg_pct": 64.49,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.4302,
+            "median": -0.4171,
+            "std": 3.7801,
+            "min": -17.4641,
+            "max": 17.0903,
+            "pos_pct": 45.63,
+            "neg_pct": 54.37,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0532,
+            "median": -0.0487,
+            "std": 0.4886,
+            "min": -1.4181,
+            "max": 1.4267,
+            "pos_pct": 45.09,
+            "neg_pct": 53.81,
+            "zero_pct": 1.1
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "dc5dc7bbe3ce7c394a84c5849c2fa91206cadc55a10b59c26b0e3a75d43263b2"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "284b23d4aacd7e73e362640c76fee2980cff75c397ede73cdbf4d369a5e14752"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "551b6d73272a2d195d32afd2278049d088a9a10082d9c099a0a4f532432fd888"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "45e7cbba7134ec90a69b9837a48fa0948499588f9a92a0124b5a253016cf40f5"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "s2": {
+        "coverage_pct": 99.76,
+        "delta_ndvi": {
+          "mean": -0.1094,
+          "median": -0.088,
+          "std": 0.1045,
+          "min": -0.6123,
+          "max": 0.3244,
+          "pos_pct": 8.37,
+          "neg_pct": 91.63,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0889,
+          "median": 0.0736,
+          "std": 0.0821,
+          "min": -0.5644,
+          "max": 0.6397,
+          "pos_pct": 91.32,
+          "neg_pct": 8.68,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "7e04f7d0a72f979e3c1e8c6e3b8b2b3574ea5c8abfdb293a51fe1f0ff8f40e7e"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "821f21888045576a51dff74a9d39cb230d789882dedd212ad6f6bb9f66012bf5"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.9515,
+            "median": 0.8382,
+            "std": 3.3311,
+            "min": -12.2284,
+            "max": 18.4525,
+            "pos_pct": 60.61,
+            "neg_pct": 39.39,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -1.0945,
+            "median": -1.087,
+            "std": 2.9571,
+            "min": -14.7414,
+            "max": 12.6919,
+            "pos_pct": 35.24,
+            "neg_pct": 64.76,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -2.046,
+            "median": -2.0116,
+            "std": 3.8184,
+            "min": -21.1256,
+            "max": 15.9167,
+            "pos_pct": 29.47,
+            "neg_pct": 70.53,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.2162,
+            "median": -0.2033,
+            "std": 0.4246,
+            "min": -1.4803,
+            "max": 1.4369,
+            "pos_pct": 29.39,
+            "neg_pct": 70.45,
+            "zero_pct": 0.16
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "dce6e46defdec3cc48a1aedcc014812b81f6d68e7dfd0421cbd4a9f79d7bc208"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "618e0ca0ee9df89d3b0aafedf0b4e6df32fae3752297d9233efcf43485e2f30d"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "d1def6e7317922af11d85119e8886209642872bf04db35d8b0e039370dc0562c"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "f923371026cbf559827d616f0b4787fed3baa6c126cc4f865c7473602f2c0060"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "s2": {
+        "coverage_pct": 98.98,
+        "delta_ndvi": {
+          "mean": -0.0248,
+          "median": -0.0102,
+          "std": 0.1448,
+          "min": -0.7158,
+          "max": 0.8474,
+          "pos_pct": 43.54,
+          "neg_pct": 56.46,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.023,
+          "median": 0.0124,
+          "std": 0.1404,
+          "min": -0.8308,
+          "max": 0.7404,
+          "pos_pct": 57.73,
+          "neg_pct": 42.27,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "da452f3391cd9e8190e1a1247a995d5e79c25e9f666d93d9f045c76110211b67"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "b620a62b74574c5283cb4ee47937d10de13091d61dddfaffb6168db36ee54780"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.3799,
+            "median": 0.4034,
+            "std": 3.2422,
+            "min": -21.7527,
+            "max": 19.5282,
+            "pos_pct": 55.49,
+            "neg_pct": 44.51,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.1381,
+            "median": -0.1762,
+            "std": 2.8837,
+            "min": -14.0862,
+            "max": 15.0181,
+            "pos_pct": 47.43,
+            "neg_pct": 52.57,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.518,
+            "median": -0.5506,
+            "std": 3.8023,
+            "min": -17.353,
+            "max": 18.1404,
+            "pos_pct": 44.14,
+            "neg_pct": 55.86,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0636,
+            "median": -0.0535,
+            "std": 0.4735,
+            "min": -1.4172,
+            "max": 1.4138,
+            "pos_pct": 43.02,
+            "neg_pct": 54.64,
+            "zero_pct": 2.33
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "62d4b60bff80938ca09febf422308cc7ae14503276d0c279cc0969c48e8991b3"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "1ae66dadde17474d31d437ddf8911a9dde3d63b971ae5b04caf5f0486b317876"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "d382eed34a22b69e4e4dded2de8f78964f23f1ce9b14ff1febb315fc9210e49b"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "250e80a67904e7e27c8b1561c9058af9e9a60fe8bd236f50649401b43fb5607b"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "s2": {
+        "coverage_pct": 99.77,
+        "delta_ndvi": {
+          "mean": 0.0185,
+          "median": 0.0134,
+          "std": 0.1395,
+          "min": -0.5852,
+          "max": 0.5674,
+          "pos_pct": 54.42,
+          "neg_pct": 45.58,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0026,
+          "median": 0.0043,
+          "std": 0.113,
+          "min": -0.5112,
+          "max": 0.6573,
+          "pos_pct": 51.69,
+          "neg_pct": 48.31,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "56bb9dccb53ebbedec9f84fc41331e618312834d3bde755f65ce66dae15ca28b"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "01d6b42cd6552c3240e0a501792b8e845e0d5de488e655fd43fcb0da255bbd61"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.0509,
+            "median": 0.0141,
+            "std": 3.232,
+            "min": -15.2289,
+            "max": 33.1698,
+            "pos_pct": 50.18,
+            "neg_pct": 49.82,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.2579,
+            "median": -0.2328,
+            "std": 3.2197,
+            "min": -15.4255,
+            "max": 28.2296,
+            "pos_pct": 46.99,
+            "neg_pct": 53.01,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.207,
+            "median": -0.2137,
+            "std": 3.6312,
+            "min": -17.9716,
+            "max": 15.3731,
+            "pos_pct": 47.52,
+            "neg_pct": 52.48,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0239,
+            "median": -0.021,
+            "std": 0.4427,
+            "min": -1.4351,
+            "max": 1.37,
+            "pos_pct": 47.11,
+            "neg_pct": 52.12,
+            "zero_pct": 0.77
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "ffd350771f4d5878bf23f1a102c6dfb1038f4d69460c4be21227d7ef4dde0c0a"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "90f438aa238f9f96fa5f26e45b36ec05c098121fe275372c7b5e5623e5979b8f"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "cd5897a5a6e611c6d6eb3bcd8e6d05d2f42c73a083827cf37e115b9f69a4d1ac"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e57a8db00da47f6deb982033d402f579d126fb95a112d7e681a2385203c37bf2"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "s2": {
+        "coverage_pct": 99.99,
+        "delta_ndvi": {
+          "mean": 0.0807,
+          "median": 0.0828,
+          "std": 0.1198,
+          "min": -0.5667,
+          "max": 0.6278,
+          "pos_pct": 78.5,
+          "neg_pct": 21.5,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.0587,
+          "median": -0.062,
+          "std": 0.0864,
+          "min": -0.6023,
+          "max": 0.4098,
+          "pos_pct": 21.33,
+          "neg_pct": 78.67,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "61a5988df31e83b34f5aaf4e806811e2888639bf755852baa6baabaff6e36257"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "64787baee8875f6a4ed2bf9857a9240b7ceaae47b09211128c80bd81d9de464a"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.2102,
+            "median": 0.25,
+            "std": 3.2373,
+            "min": -23.0386,
+            "max": 23.4302,
+            "pos_pct": 53.23,
+            "neg_pct": 46.77,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.0034,
+            "median": 0.0349,
+            "std": 3.0044,
+            "min": -14.8766,
+            "max": 17.2953,
+            "pos_pct": 50.5,
+            "neg_pct": 49.5,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.2136,
+            "median": -0.2149,
+            "std": 3.6866,
+            "min": -22.6101,
+            "max": 17.8408,
+            "pos_pct": 47.7,
+            "neg_pct": 52.3,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0287,
+            "median": -0.0229,
+            "std": 0.4829,
+            "min": -1.4678,
+            "max": 1.4457,
+            "pos_pct": 47.21,
+            "neg_pct": 51.79,
+            "zero_pct": 1.0
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "0cde443841bd6a2edb77cc812385042e3e14555a9972410402ff90f5de456ffd"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "0498caec723cbb9a5f0e52cb7558ea98ac6e1a91ef796f5bf83bd77ca319e3f5"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e6808bcdb663ca0df609341ee8bb83e7792ca85fdddfa2cd59d84242e73eee4e"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "6739a5d04741aa94b3dd350204319aef0f37978a66843306ed682606be41bd34"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "s2": {
+        "coverage_pct": 100.0,
+        "delta_ndvi": {
+          "mean": 0.0479,
+          "median": 0.0523,
+          "std": 0.1509,
+          "min": -0.5609,
+          "max": 0.6744,
+          "pos_pct": 68.93,
+          "neg_pct": 31.07,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.0595,
+          "median": -0.0631,
+          "std": 0.113,
+          "min": -0.6921,
+          "max": 0.5909,
+          "pos_pct": 24.4,
+          "neg_pct": 75.6,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "3b1326af0130f45727fb6456636b2e3a7385a952f9c0915af26f34959171e593"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "cdeddf55b7b177a8be5a1ddc471226542ceb8c8de9486a005eeb3e95816a6a5a"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.2709,
+            "median": -0.2118,
+            "std": 3.3915,
+            "min": -17.7221,
+            "max": 16.3537,
+            "pos_pct": 47.27,
+            "neg_pct": 52.73,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.1592,
+            "median": -0.1088,
+            "std": 3.2699,
+            "min": -15.2125,
+            "max": 16.1324,
+            "pos_pct": 48.67,
+            "neg_pct": 51.33,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": 0.1116,
+            "median": 0.0828,
+            "std": 3.6653,
+            "min": -15.503,
+            "max": 18.4713,
+            "pos_pct": 50.98,
+            "neg_pct": 49.02,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": 0.0136,
+            "median": 0.0062,
+            "std": 0.4653,
+            "min": -1.4005,
+            "max": 1.4271,
+            "pos_pct": 50.57,
+            "neg_pct": 48.62,
+            "zero_pct": 0.81
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "735af0f1fdb4cd22c71e9e1939fdced31668a7fdefeca08e6d852a5cc4364f86"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "85fb319827f669187a75d2643101d93dcd2171dd61389126f35e8acb72c5bee5"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "1cc26ba8c0c5db88c1f3a3bdbf7a302a49199df3af5419cf2cdd064fb4b833b2"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "1ee137d031e77746f51656996d8066985e75306563b72aaccdbd61fa4e643a15"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "s2": {
+        "coverage_pct": 98.46,
+        "delta_ndvi": {
+          "mean": 0.3954,
+          "median": 0.4322,
+          "std": 0.1733,
+          "min": -0.4835,
+          "max": 0.7155,
+          "pos_pct": 97.53,
+          "neg_pct": 2.47,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.3068,
+          "median": -0.3372,
+          "std": 0.1261,
+          "min": -0.6634,
+          "max": 0.4178,
+          "pos_pct": 2.27,
+          "neg_pct": 97.73,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "bcbdab16cbccc431ea524971cdd71a2fbfdfbf17f3272f1868b501806b56c32d"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "2dbd89f6c920218d7e74a9ba3c20a3234ad63f4cd1a7b9708754d459e94fa0e3"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.596,
+            "median": -0.5609,
+            "std": 3.1274,
+            "min": -12.854,
+            "max": 9.8501,
+            "pos_pct": 42.29,
+            "neg_pct": 57.71,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.1864,
+            "median": -0.1046,
+            "std": 3.2235,
+            "min": -9.9744,
+            "max": 8.5802,
+            "pos_pct": 48.64,
+            "neg_pct": 51.36,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": 0.4096,
+            "median": 0.3588,
+            "std": 3.6375,
+            "min": -11.2681,
+            "max": 13.7746,
+            "pos_pct": 53.45,
+            "neg_pct": 46.55,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": 0.0552,
+            "median": 0.0432,
+            "std": 0.4624,
+            "min": -1.245,
+            "max": 1.2546,
+            "pos_pct": 53.25,
+            "neg_pct": 46.06,
+            "zero_pct": 0.69
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "936e2e4782308cddae7ca47d78df87ae6c26f0327c3e975bf91fdf88963ad45a"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "235249ad0d5b459c0fbc17d3d5e0e7b929e4c0977e2d769a6e9ad568abc88be9"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "02f15d8b28ce3036b821d57e72714a07773730d3d1fdd7811ca0deaee915b62d"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "55b1ccb05337abc05127cbc5a0596d96347ecbd827eaa4fbb5e9b92d9e80731b"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "s2": {
+        "coverage_pct": 99.9,
+        "delta_ndvi": {
+          "mean": 0.3643,
+          "median": 0.4003,
+          "std": 0.1692,
+          "min": -0.3411,
+          "max": 0.7054,
+          "pos_pct": 95.41,
+          "neg_pct": 4.59,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.3112,
+          "median": -0.3479,
+          "std": 0.1413,
+          "min": -0.5833,
+          "max": 0.3389,
+          "pos_pct": 4.69,
+          "neg_pct": 95.31,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "762ed4c95122a84cb378347005507d22c931353fcb9790b80d3dd84204d32ad6"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "95479b66fc6e0f8533833d28d4a57081b1f6589d323ee596d4cd6476e35bdfd7"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.5291,
+            "median": 0.4386,
+            "std": 3.2167,
+            "min": -9.2222,
+            "max": 10.7789,
+            "pos_pct": 56.35,
+            "neg_pct": 43.65,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.0977,
+            "median": -0.1444,
+            "std": 2.9486,
+            "min": -8.5961,
+            "max": 11.1603,
+            "pos_pct": 47.92,
+            "neg_pct": 52.08,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.6268,
+            "median": -0.6799,
+            "std": 3.6975,
+            "min": -12.3343,
+            "max": 12.4184,
+            "pos_pct": 43.02,
+            "neg_pct": 56.98,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0799,
+            "median": -0.0808,
+            "std": 0.486,
+            "min": -1.2378,
+            "max": 1.2395,
+            "pos_pct": 42.92,
+            "neg_pct": 56.56,
+            "zero_pct": 0.52
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "50833b9aa12a96e7ab58ed617b70ef6f7dc3b3363fe42da60b47621acb7fc366"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e2822a5cd9cf331fea87776a053518777e9545eda8c781c58a95f180ffefa02d"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "0cef882e7ffa168318463c3cf5fbb0ed6a60b120f8f8b197c44c13c2393bfad0"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "8a9aceef054d7e96d61821145fec718e8cde0c33043d97d40aa577672b453f53"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "s2": {
+        "coverage_pct": 98.69,
+        "delta_ndvi": {
+          "mean": 0.4663,
+          "median": 0.494,
+          "std": 0.1631,
+          "min": -0.2504,
+          "max": 0.8815,
+          "pos_pct": 98.89,
+          "neg_pct": 1.11,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.3788,
+          "median": -0.3968,
+          "std": 0.1247,
+          "min": -0.8181,
+          "max": 0.359,
+          "pos_pct": 1.03,
+          "neg_pct": 98.97,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "22be67c7e3093693a4fc234735df3a1a3805569e948df794c246998dc8d3206e"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "745af2df321377319440a2caf719c8aa61f2cca2231180967190f3aca790303e"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.3365,
+            "median": 0.329,
+            "std": 2.9504,
+            "min": -11.4826,
+            "max": 16.2471,
+            "pos_pct": 54.64,
+            "neg_pct": 45.36,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": 0.6741,
+            "median": 0.6755,
+            "std": 2.7712,
+            "min": -11.2898,
+            "max": 13.3844,
+            "pos_pct": 60.26,
+            "neg_pct": 39.74,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": 0.3376,
+            "median": 0.294,
+            "std": 3.7428,
+            "min": -13.5391,
+            "max": 15.2421,
+            "pos_pct": 53.14,
+            "neg_pct": 46.86,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": 0.0475,
+            "median": 0.0328,
+            "std": 0.4879,
+            "min": -1.3385,
+            "max": 1.4033,
+            "pos_pct": 52.58,
+            "neg_pct": 46.31,
+            "zero_pct": 1.1
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "799d3a2b50c8b2b8edc608d69047bfcc1b71cd307b151dc447364448ea3dfa56"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "64eb8a40a67126bca014ee22ddf551e458d547fc06779282d7114deb2cb74985"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "ae9ad2341d4f2c36e4459b49a39af83aeb137c84f4f7734bf9e5ca9f38310dbb"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "57beae41b35bab9dd60e801add92e35c3956d60977f8dff21ef9be64647621e8"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "s2": {
+        "coverage_pct": 92.53,
+        "delta_ndvi": {
+          "mean": 0.3377,
+          "median": 0.3687,
+          "std": 0.1715,
+          "min": -0.2222,
+          "max": 0.7395,
+          "pos_pct": 96.55,
+          "neg_pct": 3.45,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.272,
+          "median": -0.3036,
+          "std": 0.1133,
+          "min": -0.5445,
+          "max": 0.3016,
+          "pos_pct": 1.31,
+          "neg_pct": 98.69,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "642a34ad8f80f6270be207eaa1c6c6db79b7823ed702c298bde6a2ef51366875"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "4e14366f7c99a0fd42d62092fbdbf92461d07801a42eb31392fd24fcf3359ec4"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 1.6156,
+            "median": 1.6402,
+            "std": 3.1731,
+            "min": -11.8269,
+            "max": 12.9934,
+            "pos_pct": 70.43,
+            "neg_pct": 29.57,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": 2.8469,
+            "median": 2.9866,
+            "std": 3.5223,
+            "min": -13.0653,
+            "max": 13.871,
+            "pos_pct": 80.25,
+            "neg_pct": 19.75,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": 1.2312,
+            "median": 1.2198,
+            "std": 3.8923,
+            "min": -16.0586,
+            "max": 17.7818,
+            "pos_pct": 62.85,
+            "neg_pct": 37.15,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": 0.1289,
+            "median": 0.1304,
+            "std": 0.4569,
+            "min": -1.3757,
+            "max": 1.4186,
+            "pos_pct": 62.69,
+            "neg_pct": 36.83,
+            "zero_pct": 0.47
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "b355819803884cd6f72f74166a85adb8e9d573c93b02a0566228d1933053c599"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "29813f8968ba6618e44ca7637d5a7f6601a4804acf8d00aac39f2c350eb29fd5"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "3b093bd4b3dd43e9f0b1ed80b518e3a8684d2eea047f02751e6c7703becea784"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e2822d80e9e621426cdc8c49a3225138740b3ad19d832883849d9ff9c377e7a2"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "s2": {
+        "coverage_pct": 99.88,
+        "delta_ndvi": {
+          "mean": -0.0322,
+          "median": -0.0281,
+          "std": 0.1176,
+          "min": -0.6154,
+          "max": 0.4884,
+          "pos_pct": 39.38,
+          "neg_pct": 60.62,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0446,
+          "median": 0.0413,
+          "std": 0.0982,
+          "min": -0.4553,
+          "max": 0.4882,
+          "pos_pct": 68.01,
+          "neg_pct": 31.99,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "a4f1411d047f48d57832fc0952ec264083a621ae9612dcddafd7395718dd1e7d"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e45a789b292c26cfa40ccb72f7aac7efdb4a922d80d1e1c7618053fc8f47394c"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.5893,
+            "median": 0.699,
+            "std": 3.1824,
+            "min": -17.94,
+            "max": 12.8395,
+            "pos_pct": 59.14,
+            "neg_pct": 40.86,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": 0.5598,
+            "median": 0.6066,
+            "std": 3.2397,
+            "min": -13.921,
+            "max": 13.2052,
+            "pos_pct": 57.49,
+            "neg_pct": 42.51,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.0296,
+            "median": -0.0374,
+            "std": 3.6497,
+            "min": -16.6257,
+            "max": 14.0029,
+            "pos_pct": 49.66,
+            "neg_pct": 50.34,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.001,
+            "median": -0.0019,
+            "std": 0.4223,
+            "min": -1.4133,
+            "max": 1.3916,
+            "pos_pct": 49.5,
+            "neg_pct": 50.15,
+            "zero_pct": 0.34
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "c5124a6ac5506ba39bba58685e0c435f2d963656befb8e1d46c7a7e39f03aff7"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "84b010a83dad9075b954e095073cc32274d5c5013290f09968dc041c274ed482"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "d869f726cadd137ca11ea7b832575cd88c862c422eb9c5178cc552df0e813313"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "7460c9b083df29d10ef3066b88db6880ca27f74d28abe84e0aaac1c5f3490736"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "s2": {
+        "coverage_pct": 99.74,
+        "delta_ndvi": {
+          "mean": -0.072,
+          "median": -0.0835,
+          "std": 0.238,
+          "min": -0.6454,
+          "max": 0.692,
+          "pos_pct": 36.14,
+          "neg_pct": 63.86,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0881,
+          "median": 0.0938,
+          "std": 0.1783,
+          "min": -0.5285,
+          "max": 0.523,
+          "pos_pct": 68.17,
+          "neg_pct": 31.83,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "277053af4752e41a72d96ec3de6f2e402b424f3f7eea9cc270e21cdabc22af21"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "4e8a02ffeeadaaf216313b7873461a570d565bf19c11e5f49162d3daa8b4c06a"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.221,
+            "median": -0.214,
+            "std": 3.598,
+            "min": -13.7651,
+            "max": 15.191,
+            "pos_pct": 47.51,
+            "neg_pct": 52.49,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.7038,
+            "median": -0.7092,
+            "std": 3.3379,
+            "min": -14.4142,
+            "max": 12.4378,
+            "pos_pct": 41.28,
+            "neg_pct": 58.72,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.4829,
+            "median": -0.4982,
+            "std": 3.7944,
+            "min": -14.2418,
+            "max": 20.1508,
+            "pos_pct": 44.71,
+            "neg_pct": 55.29,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0483,
+            "median": -0.0475,
+            "std": 0.4138,
+            "min": -1.4013,
+            "max": 1.4596,
+            "pos_pct": 44.62,
+            "neg_pct": 55.19,
+            "zero_pct": 0.19
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "6d9c1865555755a520a2bb19f6558f2bf3ec9aa0fe13f97eabed75d44ce6e5b4"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "fc00b303f74f4e0ad529eb82ae912350587e3cb56b5a3f2a7318293094a33277"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "5d6f24dac08fe747d6edf1e5981d4ca9e91ad5d98f2ddebe025aa27cc8c334a1"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "c2abb9964cbff1e8d812410aa9a35e4bb506f7595e066c2c6029b6bc08c242d5"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "s2": {
+        "coverage_pct": 99.99,
+        "delta_ndvi": {
+          "mean": -0.297,
+          "median": -0.3179,
+          "std": 0.1826,
+          "min": -0.7139,
+          "max": 0.649,
+          "pos_pct": 4.2,
+          "neg_pct": 95.8,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.2576,
+          "median": 0.283,
+          "std": 0.1418,
+          "min": -0.4534,
+          "max": 0.5982,
+          "pos_pct": 96.21,
+          "neg_pct": 3.79,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "4a468b2081a22dd0edc4c9ea750a672b95f7375e73f2cbcd86dd3f8e63fbc8d8"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "3a00ba1c871857b6eb811f3be4a56303b372b892aeac44aeb0a5d7e21a3b7d01"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.3126,
+            "median": 0.355,
+            "std": 2.8389,
+            "min": -14.4359,
+            "max": 13.8072,
+            "pos_pct": 55.11,
+            "neg_pct": 44.89,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.1189,
+            "median": -0.0937,
+            "std": 2.8519,
+            "min": -13.9693,
+            "max": 11.8453,
+            "pos_pct": 48.67,
+            "neg_pct": 51.33,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.4316,
+            "median": -0.4522,
+            "std": 3.6012,
+            "min": -15.1552,
+            "max": 15.7837,
+            "pos_pct": 44.96,
+            "neg_pct": 55.04,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0488,
+            "median": -0.0475,
+            "std": 0.4318,
+            "min": -1.4071,
+            "max": 1.369,
+            "pos_pct": 44.71,
+            "neg_pct": 54.82,
+            "zero_pct": 0.46
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "ee1f3241699ab9fe5320de914468ee7f9e35f071c94d3e0259abfff64e83926f"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "ccd5d0ad34300a127f5cd6b27e63da0b035f4f2d7b37ec843db66aad4cd26191"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "8aa036cf48922be05ab3130b06c8de7c745f375678777fd43a3cfcb78514a621"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "781dc43c89a4a82f125f8a09219730db3ac21a694701e9be914379fd1442f7aa"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "s2": {
+        "coverage_pct": 99.92,
+        "delta_ndvi": {
+          "mean": -0.1066,
+          "median": -0.1135,
+          "std": 0.2213,
+          "min": -0.7281,
+          "max": 0.6704,
+          "pos_pct": 27.7,
+          "neg_pct": 72.3,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.1051,
+          "median": 0.1113,
+          "std": 0.1581,
+          "min": -0.5788,
+          "max": 0.5627,
+          "pos_pct": 76.56,
+          "neg_pct": 23.44,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "c4d3766d11932a1687e496672f22930a4aecb63e08dcfc756d802781f5b13121"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "76a3bc506d4ec1234b7d13619d8c73f59b914e0ca672b1bfa54d9fac381739a8"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.2975,
+            "median": -0.2749,
+            "std": 3.2385,
+            "min": -12.7355,
+            "max": 11.9478,
+            "pos_pct": 46.62,
+            "neg_pct": 53.38,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.7789,
+            "median": -0.7236,
+            "std": 3.1027,
+            "min": -13.9363,
+            "max": 11.6537,
+            "pos_pct": 40.75,
+            "neg_pct": 59.25,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.4815,
+            "median": -0.4738,
+            "std": 3.6937,
+            "min": -15.9775,
+            "max": 13.547,
+            "pos_pct": 44.77,
+            "neg_pct": 55.23,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0505,
+            "median": -0.0464,
+            "std": 0.4195,
+            "min": -1.3909,
+            "max": 1.3879,
+            "pos_pct": 44.72,
+            "neg_pct": 55.17,
+            "zero_pct": 0.11
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "d4829702d23624292743b6afdca88c89d4f187a2ee5f654aaaed9b6c9e0e41f2"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "91da422ce13d33ae2905a403127b68f8a20ee01b93e07edd842de68296461f6b"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e34442fdf86c873c9da5742e92996a808c051174abfd1dbf7cd733cafcad660e"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "4a45d2f1d99bf50efb46714c04a835dc137185b41044018b302570936d4d3408"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "s2": {
+        "coverage_pct": 99.79,
+        "delta_ndvi": {
+          "mean": -0.0795,
+          "median": -0.1078,
+          "std": 0.2877,
+          "min": -0.7512,
+          "max": 0.7322,
+          "pos_pct": 37.15,
+          "neg_pct": 62.85,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.0863,
+          "median": 0.1154,
+          "std": 0.1994,
+          "min": -0.7467,
+          "max": 0.5603,
+          "pos_pct": 67.64,
+          "neg_pct": 32.36,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "c41ed693a15f0ab046eb4bd6a0bb055339edb23061f5a11e98aee78637553900"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "d98abe31d480e0b6410f3fb7cab3e7d2865c4244ce13414cc7d2285f177eb468"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.0435,
+            "median": 0.0037,
+            "std": 3.4835,
+            "min": -15.2029,
+            "max": 12.7463,
+            "pos_pct": 50.05,
+            "neg_pct": 49.95,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -0.6607,
+            "median": -0.7105,
+            "std": 3.4498,
+            "min": -14.0456,
+            "max": 12.9589,
+            "pos_pct": 41.79,
+            "neg_pct": 58.21,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.6173,
+            "median": -0.6594,
+            "std": 3.7781,
+            "min": -14.6939,
+            "max": 15.5356,
+            "pos_pct": 43.05,
+            "neg_pct": 56.95,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0744,
+            "median": -0.0676,
+            "std": 0.4316,
+            "min": -1.3636,
+            "max": 1.4185,
+            "pos_pct": 43.01,
+            "neg_pct": 56.92,
+            "zero_pct": 0.07
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "3bc38177ce0daf966d34c6ef5324576aa0b762a11126e532d67fefddbde2ab0b"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "0445f0ef87467812ada0c89c6175a5de48e420b3eaa45fc8002b2eda4c0bf3c0"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "2b7e5e81074e3056a8446e7e67dabaf37f4d98d2438b3e6b85185dc380e39d1d"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "5bde101adc61edf340e36e2e6d8515cd4ad5756abe5aaa98ce21763cd6bbe163"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "s2": {
+        "coverage_pct": 99.8,
+        "delta_ndvi": {
+          "mean": -0.2156,
+          "median": -0.177,
+          "std": 0.1591,
+          "min": -0.6669,
+          "max": 0.5165,
+          "pos_pct": 5.38,
+          "neg_pct": 94.62,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": 0.2164,
+          "median": 0.2237,
+          "std": 0.1136,
+          "min": -0.3359,
+          "max": 0.5313,
+          "pos_pct": 96.35,
+          "neg_pct": 3.65,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "b309ef0bb03544f757a04f4c44d1a55aae743fd729e4a2a3075ad8e15470482c"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "ed2fab13a2e456201ab3b2f28be1a0df58086d7d50b45afaa3c3f94ee5a56e8a"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": 0.9802,
+            "median": 1.0592,
+            "std": 3.2686,
+            "min": -19.0431,
+            "max": 15.8647,
+            "pos_pct": 63.04,
+            "neg_pct": 36.96,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": 0.7903,
+            "median": 0.8165,
+            "std": 3.3757,
+            "min": -13.5348,
+            "max": 12.8818,
+            "pos_pct": 59.67,
+            "neg_pct": 40.33,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.19,
+            "median": -0.207,
+            "std": 3.6581,
+            "min": -15.54,
+            "max": 14.4647,
+            "pos_pct": 47.76,
+            "neg_pct": 52.24,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.019,
+            "median": -0.0214,
+            "std": 0.4335,
+            "min": -1.4153,
+            "max": 1.4048,
+            "pos_pct": 47.67,
+            "neg_pct": 52.19,
+            "zero_pct": 0.15
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "dc71749a9405fce47f1e965f47de44150d92e00d5fee39c7ba4a112ac61becde"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "c24f67addae39437f43ca14e8d2c2e5c4ab5171a64a564c6d5025994e3d9d53f"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "106ad9ef0c21c9e4a0a9179c17cde32db68f5c1effdff47e4d51da8aaaac9b09"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "0a420bbc4d315529b1287e185dd987ecdb2a42f106cc614fdb80972c15eaeebd"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "s2": {
+        "coverage_pct": 100.0,
+        "delta_ndvi": {
+          "mean": 0.0196,
+          "median": 0.0085,
+          "std": 0.1474,
+          "min": -0.5832,
+          "max": 0.7403,
+          "pos_pct": 53.43,
+          "neg_pct": 46.57,
+          "zero_pct": 0.0
+        },
+        "delta_ndwi": {
+          "mean": -0.0355,
+          "median": -0.0284,
+          "std": 0.1078,
+          "min": -0.7414,
+          "max": 0.641,
+          "pos_pct": 36.21,
+          "neg_pct": 63.79,
+          "zero_pct": 0.0
+        },
+        "validation": {
+          "ndvi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "cbff43c69e20975f25b5229115ce45445572f41e2bbfa8e5e74ce7088e41fcf0"
+          },
+          "ndwi": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "e1b86b2ef18b6e27f260c3bb68b4a6414078beb963f809a4effd5739a8dda155"
+          }
+        },
+        "status": "PASS"
+      },
+      "s1": {
+        "included": true,
+        "coverage_pct": 100.0,
+        "cr_def_ok": true,
+        "metrics": {
+          "VV_db": {
+            "mean": -0.9443,
+            "median": -0.9274,
+            "std": 3.1873,
+            "min": -15.7814,
+            "max": 14.8365,
+            "pos_pct": 38.01,
+            "neg_pct": 61.99,
+            "zero_pct": 0.0
+          },
+          "VH_db": {
+            "mean": -1.1093,
+            "median": -1.0981,
+            "std": 3.1232,
+            "min": -14.9889,
+            "max": 13.4107,
+            "pos_pct": 36.09,
+            "neg_pct": 63.91,
+            "zero_pct": 0.0
+          },
+          "SAR_CR": {
+            "mean": -0.165,
+            "median": -0.1894,
+            "std": 3.6846,
+            "min": -14.9085,
+            "max": 17.193,
+            "pos_pct": 47.94,
+            "neg_pct": 52.06,
+            "zero_pct": 0.0
+          },
+          "SAR_RVI": {
+            "mean": -0.0214,
+            "median": -0.0208,
+            "std": 0.4466,
+            "min": -1.3863,
+            "max": 1.4362,
+            "pos_pct": 47.82,
+            "neg_pct": 51.98,
+            "zero_pct": 0.2
+          }
+        },
+        "validation": {
+          "VV_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "cbd709947722469bb6b17762dd0dfe1995bfd12e65b66d5e344b5709b2f6caa0"
+          },
+          "VH_db": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "189deace887ef6fb2d305057d695dc880f93737a7e9c5530b723a23835769683"
+          },
+          "SAR_CR": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "066eadaec85d6f23335551d6e9c0477cdcf6641ce31aa394adda5e1273a86251"
+          },
+          "SAR_RVI": {
+            "aligned": true,
+            "dtype_nodata_ok": true,
+            "mask_exact_match": true,
+            "sampled_recompute_ok": true,
+            "sampled_max_abs_err": 0.0,
+            "sha256": "4614f7ce29a3e16b0a11cc613142084f58f9cf02af603f670b565325426f3cfc"
+          }
+        },
+        "status": "PASS"
+      }
+    }
+  ]
+}
