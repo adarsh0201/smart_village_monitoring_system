@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-14T17:15:50.204905+00:00",
+  "validation_status": "VALID",
+  "source_files": {
+    "phase4_8c_village_comparison.json": {
+      "path": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\docs\\phase4_verification\\phase4_8c\\phase4_8c_village_comparison.json",
+      "sha256": "a16e12874b435d0d07a23cfc1d497ced6eeccc254f0edf489130d93093ba7eb4"
+    },
+    "phase4_8c_regional_comparison.json": {
+      "path": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\docs\\phase4_verification\\phase4_8c\\phase4_8c_regional_comparison.json",
+      "sha256": "b138f8cbfae4b8889a738da35eaf13e1663faa200e0c01157d1aa70ded0aa3fd"
+    }
+  },
+  "village_count": 20,
+  "s2_eligible_count": 20,
+  "s1_eligible_count": 19,
+  "automated_status_counts": {
+    "CREDIBLE_PATTERN": 2,
+    "CONDITIONAL_PATTERN": 18
+  },
+  "human_review_counts": {
+    "AGREE_VISUALLY_INSPECTED": 7,
+    "AGREE_NOT_VISUALLY_INSPECTED": 1,
+    "UNREVIEWED": 12
+  },
+  "statistical_definitions": {
+    "accumulator_dtype": "float64",
+    "std_ddof": 0,
+    "percentile_method": "linear",
+    "near_zero_threshold": 0.05,
+    "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+  },
+  "known_caveats": [
+    "Only two comparison periods (October-November 2024 vs October-November 2026); this is not a continuous time series.",
+    "October-November seasonal alignment does not eliminate crop phenology differences.",
+    "Some acquisitions have 34-36-day intra-window day-of-year differences.",
+    "Residual thin cloud/haze and SCL classification uncertainty have not been eliminated.",
+    "Sonbarsa (ID 29) has 92.53% optical coverage and a substantial northeastern NoData/cloud-masked gap.",
+    "BOA_ADD_OFFSET correction status is UNKNOWN across all 20 villages.",
+    "Bhadla (ID 4) uses a synthetic analysis boundary.",
+    "Kuldhara (ID 5) uses a project-defined mapped analysis area; no established official boundary is available.",
+    "Mandawa (ID 3) has no eligible SAR comparison (excluded due to 1.27% orbit-136 boundary gap), while optical data remains available.",
+    "Water index (NDWI) change is not physical water volume or groundwater storage measurement.",
+    "NDVI is not a direct crop-yield, biomass-productivity, or ecological-health diagnosis measurement.",
+    "The 20-village pilot is not a statistically representative sample of Rajasthan or Uttar Pradesh.",
+    "Spatial autocorrelation means adjacent pixels are not independent village samples.",
+    "The +/-0.05 threshold is a descriptive display and summary convention, not a validated ecological significance threshold."
+  ],
+  "output_files": {
+    "phase4_8d_village_interpretation.csv": {
+      "filename": "phase4_8d_village_interpretation.csv",
+      "sha256": "026eaf2127cc6a664a2f5f5a5878c3b7d195d71b7712f910b53f421a41bbc63c"
+    },
+    "phase4_8d_regional_interpretation.json": {
+      "filename": "phase4_8d_regional_interpretation.json",
+      "sha256": "c34a36de44f59f6acfdda5d08179d670a7fdff39e07abd86716a22e12ca136ce"
+    },
+    "phase4_8d_environmental_change_report.md": {
+      "filename": "phase4_8d_environmental_change_report.md",
+      "sha256": "36ed047726ed7f496a5938a6a95ef79082e55fe94bb939ae1f581ee4b8d7db94"
+    }
+  }
+}

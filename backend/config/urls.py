@@ -28,6 +28,7 @@ urlpatterns = [
     path('api/', include('villages.urls')),
     path('api/satellite/', include('satellite.urls')),
     path('api/change-detection/villages/<int:pk>/', VillageChangeDetectionView.as_view(), name='village-change-detection'),
+    path('api/change-detection/', include('change_detection.urls')),
     path('api/reports/villages/<int:pk>/', VillageMonitoringReportView.as_view(), name='village-monitoring-report'),
 ]
 

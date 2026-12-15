@@ -26,6 +26,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 
 from villages.models import Village
+from villages.services.area import compute_in_boundary_lulc_breakdown, get_village_boundary_authority_meta
 from villages.views import build_village_data_quality_summary, LULC_CLASSES_META
 from change_detection.views import analyze_village_change_and_disagreement
 
@@ -60,23 +61,31 @@ class VillageMonitoringReportView(APIView):
 
         tags = {}
         lulc_breakdown = []
+        lulc_area_meta = None
         if raster_path:
-            with rasterio.open(raster_path) as src:
-                arr = src.read(1)
-                tags = src.tags()
-            valid = arr != 0
-            valid_px = int(np.count_nonzero(valid))
-            unique_c, counts = np.unique(arr[valid], return_counts=True)
-            for cls_v, cnt in sorted(zip(unique_c, counts), key=lambda x: -x[1]):
-                c_int = int(cls_v)
-                meta = LULC_CLASSES_META.get(c_int, {"name": f"Class {c_int}", "color": "#607d8b"})
-                ha = round(float(cnt) * 0.01, 2)
-                lulc_breakdown.append({
-                    "class_id": c_int,
-                    "name": meta["name"],
-                    "hectares": ha,
-                    "percentage": round(float(cnt) / valid_px * 100.0, 2) if valid_px else 0.0,
-                })
+            lulc_summary = compute_in_boundary_lulc_breakdown(raster_path, village, LULC_CLASSES_META)
+            tags = lulc_summary["tags"]
+            lulc_breakdown = [
+                {
+                    "class_id": row["class_id"],
+                    "name": row["name"],
+                    "pixels": row["pixels"],
+                    "hectares": row["hectares"],
+                    "percentage": row["percentage"],
+                    "boundary_percentage": row["boundary_percentage"],
+                }
+                for row in lulc_summary["breakdown"]
+            ]
+            lulc_area_meta = {
+                "area_crs": lulc_summary["area_crs"],
+                "total_area_hectares": lulc_summary["total_area_hectares"],
+                "classified_in_boundary_ha": lulc_summary["classified_in_boundary_ha"],
+                "boundary_area_hectares": lulc_summary["boundary_area_hectares"],
+                "nodata_in_boundary_ha": lulc_summary["nodata_in_boundary_ha"],
+                "area_scope": lulc_summary["area_scope"],
+                "exterior_pixels_excluded": lulc_summary["exterior_pixels_excluded"],
+            }
+        auth_meta = get_village_boundary_authority_meta(village)
 
         dq = build_village_data_quality_summary(
             village.id,
@@ -100,10 +109,23 @@ class VillageMonitoringReportView(APIView):
             "low_confidence_pct": float(tags["LOW_CONF_PCT"]) if tags.get("LOW_CONF_PCT") not in (None, "N/A") else None,
             "uncertainty_threshold": float(tags.get("UNCERTAINTY_THRESHOLD", 0.55)),
             "calibration_note": "Uncalibrated model probabilities; not a field-validated per-pixel accuracy.",
+            "probability_is_verified_accuracy": False,
+            "review_rule": "Pixels with max class probability below uncertainty_threshold are flagged for review "
+                           "(rf_review_mask.tif). Threshold selected on out-of-fold training-village predictions.",
         }
 
         dates = [d for d in (dq.get("latest_s2_date"), dq.get("latest_s1_date")) if d]
         data_cutoff = max(dates) if dates else None
+        raw_features = tags.get("FEATURES")
+        feature_schema = (
+            [f.strip() for f in raw_features.split(",") if f.strip()]
+            if raw_features
+            else None
+        )
+        provenance = dq.get("provenance") or {}
+        observation_dates = provenance.get("observation_dates") or []
+        source_scenes = provenance.get("source_scenes") or []
+        threshold_val = uncertainty["uncertainty_threshold"]
 
         report = {
             "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -112,13 +134,19 @@ class VillageMonitoringReportView(APIView):
                 "id": village.id,
                 "name": village.name,
                 "district": village.district,
-                "subdistrict": village.subdistrict,
+                "subdistrict": village.subdistrict or None,
                 "state": village.state,
                 "lgd_code": village.lgd_code,
                 "area_hectares": village.area_hectares,
+                "analysis_area_hectares": auth_meta["analysis_area_hectares"],
+                "official_village_area_hectares": auth_meta["official_village_area_hectares"],
+                "boundary_authority": auth_meta["boundary_authority"],
+                "is_official_administrative_boundary": auth_meta["is_official_administrative_boundary"],
+                "area_scope": auth_meta["area_scope"],
+                "area_note": auth_meta["area_note"],
                 "population": village.population,
-                "boundary_source": village.boundary_source or "Database MultiPolygon (EPSG:4326)",
-                "boundary_version": village.boundary_version or "v1",
+                "boundary_source": village.boundary_source or None,
+                "boundary_version": village.boundary_version or None,
                 "registry_status": village.registry_status,
                 "monitoring_status": village.monitoring_status,
                 "last_monitored_at": village.last_monitored_at.isoformat() if village.last_monitored_at else None,
@@ -126,15 +154,24 @@ class VillageMonitoringReportView(APIView):
             "status_dimensions": {
                 "satellite_status": dq.get("satellite_status"),
                 "model_status": dq.get("model_status"),
+                "validation_status": dq.get("validation_status"),
                 "prediction_status": dq.get("prediction_status"),
+            },
+            "model_metadata": {
+                "model_version": dq.get("model_version"),
+                "feature_schema": feature_schema,
+                "prediction_mode": dq.get("prediction_mode"),
+                "validation_status": dq.get("validation_status"),
             },
             "uncertainty": uncertainty,
             "data_quality": dq,
+            "spatial_coverage": dq.get("spatial_coverage"),
             "domains": {
                 "lulc": {
                     "kind": "Model-predicted" if dq.get("is_rf_prediction") else "Reference classification",
-                    "source": dq.get("model_version") or "ESA WorldCover 2021",
+                    "source": dq.get("model_version") or ("ESA WorldCover 2021" if lulc_breakdown else None),
                     "spatial_resolution": "10m",
+                    **(lulc_area_meta or {}),
                     "breakdown": lulc_breakdown,
                 },
                 "vegetation_agriculture": {
@@ -162,33 +199,58 @@ class VillageMonitoringReportView(APIView):
             "limitations": [
                 "Satellite spectral indices are remote-sensing proxies and do not directly measure soil fertility, groundwater, or crop yield.",
                 "ESA WorldCover 2021 labels vs 2026 Sentinel-2 imagery introduce seasonal/crop-rotation differences.",
-                "Model probabilities are uncalibrated; predictions with max(proba) < 0.55 require human review.",
+                f"Model probabilities are uncalibrated; predictions with max(proba) < {threshold_val:.2f} require human review.",
+                "Spatial coverage classification does not guarantee LULC classification accuracy or represent full monitoring completion when partial.",
             ],
             "warnings": dq.get("warnings", []) + change_summary.get("warnings", []),
         }
 
         if request.query_params.get("export", "").lower() == "csv":
+            cov = dq.get("spatial_coverage") or {}
             buf = io.StringIO()
             writer = csv.writer(buf)
             writer.writerow(["Section", "Metric", "Value"])
             writer.writerow(["Meta", "Generated At", report["generated_at"]])
-            writer.writerow(["Meta", "Data Cutoff Date", data_cutoff])
+            writer.writerow(["Meta", "Data Cutoff Date", data_cutoff if data_cutoff is not None else "Unavailable"])
+            writer.writerow(["Profile", "Village ID", village.id])
             writer.writerow(["Profile", "Village", f"{village.name} ({village.district}, {village.state})"])
+            writer.writerow(["Profile", "LGD Code", village.lgd_code if village.lgd_code else "Unavailable"])
+            writer.writerow(["Profile", "Boundary Source", village.boundary_source or "Unavailable"])
+            writer.writerow(["Profile", "Boundary Authority", auth_meta["boundary_authority"]])
+            writer.writerow(["Profile", "Area Scope", auth_meta["area_scope"]])
+            writer.writerow(["Profile", "Analysis Area EPSG:6933 (ha)", auth_meta["analysis_area_hectares"] if auth_meta["analysis_area_hectares"] is not None else "Unavailable"])
+            writer.writerow(["Profile", "Official Boundary Area (ha)", auth_meta["official_village_area_hectares"] if auth_meta["official_village_area_hectares"] is not None else "Unavailable"])
             writer.writerow(["Status", "Satellite Status", dq.get("satellite_status")])
             writer.writerow(["Status", "Model Status", dq.get("model_status")])
+            writer.writerow(["Status", "Validation Status", dq.get("validation_status")])
             writer.writerow(["Status", "Prediction Status", dq.get("prediction_status")])
-            writer.writerow(["Model", "Version", dq.get("model_version")])
-            writer.writerow(["Uncertainty", "Mean Max Probability", uncertainty["mean_max_probability"]])
-            writer.writerow(["Uncertainty", "Low Confidence %", uncertainty["low_confidence_pct"]])
-            writer.writerow(["Optical", "Valid Optical Coverage %", dq.get("valid_optical_coverage_pct")])
-            if ndvi_stats:
-                writer.writerow(["Vegetation", "NDVI Mean", ndvi_stats["mean"]])
-            if ndwi_stats:
-                writer.writerow(["Water", "NDWI Mean", ndwi_stats["mean"]])
-            if elev_stats:
-                writer.writerow(["Terrain", "Elevation Mean (m)", elev_stats["mean"]])
+            writer.writerow(["Provenance", "Latest S2 Date", dq.get("latest_s2_date") or "Unavailable"])
+            writer.writerow(["Provenance", "Latest S1 Date", dq.get("latest_s1_date") or "Unavailable"])
+            writer.writerow(["Provenance", "Observation Dates", "; ".join(observation_dates) if observation_dates else "Unavailable"])
+            writer.writerow(["Provenance", "Composite Period", dq.get("composite_period") or "Unavailable"])
+            writer.writerow(["Provenance", "Source Scenes", "; ".join(source_scenes) if source_scenes else "Unavailable"])
+            writer.writerow(["Provenance", "Selection Method", provenance.get("selection_method") or "Unavailable"])
+            writer.writerow(["Model", "Version", dq.get("model_version") or "Unavailable"])
+            writer.writerow(["Model", "Feature Schema", "; ".join(feature_schema) if feature_schema else "Unavailable"])
+            writer.writerow(["Model", "Prediction Mode", dq.get("prediction_mode") or "Unavailable"])
+            writer.writerow(["Uncertainty", "Mean Max Probability", uncertainty["mean_max_probability"] if uncertainty["mean_max_probability"] is not None else "Unavailable"])
+            writer.writerow(["Uncertainty", "Low Confidence %", uncertainty["low_confidence_pct"] if uncertainty["low_confidence_pct"] is not None else "Unavailable"])
+            writer.writerow(["Uncertainty", "Review Threshold", threshold_val])
+            writer.writerow(["Uncertainty", "Calibration Note", uncertainty["calibration_note"]])
+            writer.writerow(["Optical", "Valid Optical Coverage %", dq.get("valid_optical_coverage_pct") if dq.get("valid_optical_coverage_pct") is not None else "Unavailable"])
+            writer.writerow(["Coverage", "Coverage Class", cov.get("coverage_class") or "Unavailable"])
+            writer.writerow(["Coverage", "Predicted Coverage %", cov.get("predicted_coverage_pct") if cov.get("predicted_coverage_pct") is not None else "Unavailable"])
+            writer.writerow(["Coverage", "NoData %", cov.get("nodata_pct") if cov.get("nodata_pct") is not None else "Unavailable"])
+            writer.writerow(["Coverage", "Common All-9 Feature %", cov.get("common_all9_pct") if cov.get("common_all9_pct") is not None else "Unavailable"])
+            writer.writerow(["Vegetation", "NDVI Mean", ndvi_stats["mean"] if ndvi_stats else "Unavailable"])
+            writer.writerow(["Water", "NDWI Mean", ndwi_stats["mean"] if ndwi_stats else "Unavailable"])
+            writer.writerow(["Terrain", "Elevation Mean (m)", elev_stats["mean"] if elev_stats else "Unavailable"])
             for row in lulc_breakdown:
                 writer.writerow(["LULC", row["name"], f"{row['hectares']} ha ({row['percentage']}%)"])
+            for idx, lim in enumerate(report["limitations"], start=1):
+                writer.writerow(["Limitations", f"Limitation {idx}", lim])
+            for idx, warn in enumerate(report["warnings"], start=1):
+                writer.writerow(["Warnings", f"Warning {idx}", warn])
             resp = HttpResponse(buf.getvalue(), content_type="text/csv")
             resp["Content-Disposition"] = f'attachment; filename="village_{village.id}_{village.name}_report.csv"'
             return resp

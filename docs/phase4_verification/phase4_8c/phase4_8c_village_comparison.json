@@ -1,0 +1,4140 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-14T16:24:53.647492+00:00",
+  "village_count": 20,
+  "s1_included_count": 19,
+  "statistical_definitions": {
+    "accumulator_dtype": "float64",
+    "std_ddof": 0,
+    "percentile_method": "linear",
+    "near_zero_threshold": 0.05,
+    "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+  },
+  "scientific_guardrails": [
+    "NDVI and NDWI differences are spectral index differences.",
+    "They do not establish yield, biomass productivity or crop-health diagnosis.",
+    "NDWI does not directly measure water volume or groundwater.",
+    "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+    "A spectral index difference is not a confirmed LULC transition.",
+    "These are two-period comparisons (October-November 2024 vs October-November 2026), not a continuous time series.",
+    "Positive NDVI delta does not prove increased crop yield or ecological improvement.",
+    "Seasonal phenology and intra-window acquisition timing offsets (up to 34-36 days) affect interpretation.",
+    "Spatially adjacent pixels are autocorrelated and are not independent statistical samples.",
+    "Regional figures summarize selected pilot villages only, not statistically representative state-wide estimates.",
+    "Pooled-pixel statistics can be dominated by large-area villages (e.g., Mandawa in Rajasthan; Juggaur/Gahmar/Parasana in Uttar Pradesh)."
+  ],
+  "villages": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "canonical_crs": "EPSG:32643",
+      "canonical_shape": [
+        204,
+        212
+      ],
+      "aoi_denominator_px": 27310,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_43RCH_20241028_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-28",
+        "s2_2026_scene_ids": [
+          "S2A_43RCH_20261104_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-04"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241108T010149_20241108T010214_056456_06EB55_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 27180,
+          "valid_coverage_pct": 99.52,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.5787,
+            "median": 0.5925
+          },
+          "epoch_2026": {
+            "mean": 0.3515,
+            "median": 0.3441
+          },
+          "delta": {
+            "mean": -0.2272,
+            "median": -0.2288,
+            "std": 0.0697,
+            "min": -0.5666,
+            "max": 0.1741,
+            "p10": -0.3137,
+            "p25": -0.276,
+            "p75": -0.182,
+            "p90": -0.1421
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 26893,
+            "near_zero_count": 257,
+            "positive_count": 30,
+            "negative_pct": 98.94,
+            "near_zero_pct": 0.95,
+            "positive_pct": 0.11,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 27180,
+          "valid_coverage_pct": 99.52,
+          "delta_consistency_max_abs_err": 1.4901161193847656e-08,
+          "epoch_2024": {
+            "mean": -0.5668,
+            "median": -0.5765
+          },
+          "epoch_2026": {
+            "mean": -0.4726,
+            "median": -0.4761
+          },
+          "delta": {
+            "mean": 0.0942,
+            "median": 0.0974,
+            "std": 0.0416,
+            "min": -0.1619,
+            "max": 0.4112,
+            "p10": 0.0421,
+            "p25": 0.0721,
+            "p75": 0.1197,
+            "p90": 0.1404
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 98,
+            "near_zero_count": 3345,
+            "positive_count": 23737,
+            "negative_pct": 0.36,
+            "near_zero_pct": 12.31,
+            "positive_pct": 87.33,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 27310,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.3477,
+            "median": -0.3227,
+            "std": 2.6141,
+            "min": -10.4256,
+            "max": 10.2805,
+            "p10": -3.6921,
+            "p25": -2.1231,
+            "p75": 1.418,
+            "p90": 2.9559
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 27310,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.3861,
+            "median": -0.3577,
+            "std": 2.6101,
+            "min": -10.735,
+            "max": 10.5538,
+            "p10": -3.7274,
+            "p25": -2.1056,
+            "p75": 1.3582,
+            "p90": 2.914
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 27310,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0384,
+            "median": -0.0225,
+            "std": 3.555,
+            "min": -15.3902,
+            "max": 13.9122,
+            "p10": -4.5782,
+            "p25": -2.4111,
+            "p75": 2.3141,
+            "p90": 4.5022
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 27310,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0062,
+            "median": 0.0,
+            "std": 0.4813,
+            "min": -1.3305,
+            "max": 1.3675,
+            "p10": -0.6498,
+            "p25": -0.3421,
+            "p75": 0.3243,
+            "p90": 0.6366
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8117,
+        "edge_to_interior_ratio": 0.959,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.8117), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_1/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "canonical_crs": "EPSG:32643",
+      "canonical_shape": [
+        222,
+        266
+      ],
+      "aoi_denominator_px": 29658,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_43RCH_20241028_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-28",
+        "s2_2026_scene_ids": [
+          "S2A_43RCH_20261104_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-04"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "per_scene_2026_direct",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241108T010149_20241108T010214_056456_06EB55_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 29639,
+          "valid_coverage_pct": 99.94,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.5438,
+            "median": 0.5482
+          },
+          "epoch_2026": {
+            "mean": 0.3346,
+            "median": 0.3331
+          },
+          "delta": {
+            "mean": -0.2092,
+            "median": -0.202,
+            "std": 0.1372,
+            "min": -0.7666,
+            "max": 0.4309,
+            "p10": -0.3547,
+            "p25": -0.2819,
+            "p75": -0.1232,
+            "p90": -0.0569
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 26951,
+            "near_zero_count": 2123,
+            "positive_count": 565,
+            "negative_pct": 90.93,
+            "near_zero_pct": 7.16,
+            "positive_pct": 1.91,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 29639,
+          "valid_coverage_pct": 99.94,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.5453,
+            "median": -0.5531
+          },
+          "epoch_2026": {
+            "mean": -0.4507,
+            "median": -0.464
+          },
+          "delta": {
+            "mean": 0.0947,
+            "median": 0.0848,
+            "std": 0.0931,
+            "min": -0.3685,
+            "max": 0.553,
+            "p10": 0.0004,
+            "p25": 0.0404,
+            "p75": 0.1294,
+            "p90": 0.1869
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 775,
+            "near_zero_count": 7987,
+            "positive_count": 20877,
+            "negative_pct": 2.61,
+            "near_zero_pct": 26.95,
+            "positive_pct": 70.44,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 29658,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.6415,
+            "median": -0.6571,
+            "std": 2.7011,
+            "min": -11.0065,
+            "max": 16.8258,
+            "p10": -4.0331,
+            "p25": -2.3867,
+            "p75": 1.0938,
+            "p90": 2.7308
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 29658,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.5585,
+            "median": -0.5319,
+            "std": 2.8589,
+            "min": -13.2892,
+            "max": 13.1073,
+            "p10": -4.1843,
+            "p25": -2.3983,
+            "p75": 1.3288,
+            "p90": 3.0312
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 29658,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.083,
+            "median": 0.0692,
+            "std": 3.6121,
+            "min": -14.2194,
+            "max": 15.5298,
+            "p10": -4.544,
+            "p25": -2.3553,
+            "p75": 2.4937,
+            "p90": 4.7079
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 29658,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.0107,
+            "median": 0.0047,
+            "std": 0.4819,
+            "min": -1.3473,
+            "max": 1.3919,
+            "p10": -0.6274,
+            "p25": -0.3231,
+            "p75": 0.3423,
+            "p90": 0.6537
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CREDIBLE_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8891,
+        "edge_to_interior_ratio": 0.94,
+        "explanation": "Both epochs use aligned single-scene/consistent processing with high spatial coherence (neighbor corr=0.8891, edge/int ratio=0.94) and 99.9-100% overlap; S1 incidence angle remains unverified caveat."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The optical maps show a broad, spatially structured negative NDVI pattern.",
+          "No obvious boundary-only artifact.",
+          "Radar maps are highly variable and should be interpreted cautiously."
+        ],
+        "contextual_evidence": null,
+        "limitations": "Human visual assessment agrees with the observed optical spatial pattern. This does not establish its environmental cause or independently validate every radar-derived layer."
+      },
+      "limitations": [
+        "Human visual assessment agrees with the observed optical spatial pattern. This does not establish its environmental cause or independently validate every radar-derived layer.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "S2A_43RCH_20261104_0_L2A",
+        "s2_2026_acquisition_date": "2026-11-04",
+        "manifest_s2_2026_ndvi": "satellite/indices/villages/2/S2A_43RCH_20261104_0_L2A/ndvi.tif"
+      }
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "canonical_crs": "EPSG:32643",
+      "canonical_shape": [
+        528,
+        657
+      ],
+      "aoi_denominator_px": 188772,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_43REM_20241028_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-28",
+        "s2_2026_scene_ids": [
+          "S2B_43REM_20261028_1_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-10-28"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "per_scene_2026_direct",
+        "s1_2024_scene_id": "NOT_AVAILABLE",
+        "s1_2026_scene_id": "NOT_AVAILABLE"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 188772,
+          "valid_coverage_pct": 100.0,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.2697,
+            "median": 0.2612
+          },
+          "epoch_2026": {
+            "mean": 0.2325,
+            "median": 0.2242
+          },
+          "delta": {
+            "mean": -0.0372,
+            "median": -0.0331,
+            "std": 0.0964,
+            "min": -0.7258,
+            "max": 0.4708,
+            "p10": -0.1578,
+            "p25": -0.0939,
+            "p75": 0.0219,
+            "p90": 0.0754
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 79764,
+            "near_zero_count": 79252,
+            "positive_count": 29756,
+            "negative_pct": 42.25,
+            "near_zero_pct": 41.98,
+            "positive_pct": 15.76,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 188772,
+          "valid_coverage_pct": 100.0,
+          "delta_consistency_max_abs_err": 2.2351741790771484e-08,
+          "epoch_2024": {
+            "mean": -0.3985,
+            "median": -0.4041
+          },
+          "epoch_2026": {
+            "mean": -0.3359,
+            "median": -0.3376
+          },
+          "delta": {
+            "mean": 0.0626,
+            "median": 0.0638,
+            "std": 0.0797,
+            "min": -0.5558,
+            "max": 0.758,
+            "p10": -0.0338,
+            "p25": 0.0154,
+            "p75": 0.1117,
+            "p90": 0.1588
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 13887,
+            "near_zero_count": 65595,
+            "positive_count": 109290,
+            "negative_pct": 7.36,
+            "near_zero_pct": 34.75,
+            "positive_pct": 57.9,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "excluded_with_reason",
+        "available": false,
+        "exclusion_reason": "EXCLUDED_WITH_REASON: Sentinel-1 SAR excluded due to 1.27% orbit-136 boundary gap (below >=99% valid-overlap gate).",
+        "metrics": null
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "EXCLUDED_WITH_REASON",
+        "ndvi_neighbor_corr": 0.6631,
+        "edge_to_interior_ratio": 0.956,
+        "explanation": "S2 NDVI/NDWI is spatially coherent (100% overlap), while S1 SAR is EXCLUDED_WITH_REASON due to 1.27% orbit-136 boundary gap."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "S2B_43REM_20261028_1_L2A",
+        "s2_2026_acquisition_date": "2026-10-28",
+        "manifest_s2_2026_ndvi": "satellite/indices/villages/3/S2B_43REM_20261028_1_L2A/ndvi.tif"
+      }
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "canonical_crs": "EPSG:32643",
+      "canonical_shape": [
+        301,
+        301
+      ],
+      "aoi_denominator_px": 68909,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_42RYR_20241026_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-26",
+        "s2_2026_scene_ids": "NOT_AVAILABLE",
+        "s2_2026_observation_dates": "NOT_AVAILABLE",
+        "s2_2026_observation_count_stats": "NOT_AVAILABLE",
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "per_scene_2026_needs_canonical_reproject",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241113T010908_20241113T010933_056529_06EE44_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 68744,
+          "valid_coverage_pct": 99.76,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.1732,
+            "median": 0.1567
+          },
+          "epoch_2026": {
+            "mean": 0.1414,
+            "median": 0.1218
+          },
+          "delta": {
+            "mean": -0.0319,
+            "median": -0.0228,
+            "std": 0.1074,
+            "min": -0.6078,
+            "max": 0.7227,
+            "p10": -0.1565,
+            "p25": -0.0865,
+            "p75": 0.0171,
+            "p90": 0.059
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 25952,
+            "near_zero_count": 34670,
+            "positive_count": 8122,
+            "negative_pct": 37.75,
+            "near_zero_pct": 50.43,
+            "positive_pct": 11.81,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 68744,
+          "valid_coverage_pct": 99.76,
+          "delta_consistency_max_abs_err": 1.4901161193847656e-08,
+          "epoch_2024": {
+            "mean": -0.2668,
+            "median": -0.2613
+          },
+          "epoch_2026": {
+            "mean": -0.2473,
+            "median": -0.2357
+          },
+          "delta": {
+            "mean": 0.0195,
+            "median": 0.0144,
+            "std": 0.0819,
+            "min": -0.4981,
+            "max": 0.4649,
+            "p10": -0.0553,
+            "p25": -0.0206,
+            "p75": 0.0609,
+            "p90": 0.1168
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 7773,
+            "near_zero_count": 40383,
+            "positive_count": 20588,
+            "negative_pct": 11.31,
+            "near_zero_pct": 58.74,
+            "positive_pct": 29.95,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 68909,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.7357,
+            "median": -0.7115,
+            "std": 3.439,
+            "min": -17.0091,
+            "max": 17.9601,
+            "p10": -4.9994,
+            "p25": -2.8894,
+            "p75": 1.4416,
+            "p90": 3.4256
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 68909,
+            "valid_coverage_pct": 100.0,
+            "mean": -1.166,
+            "median": -1.1962,
+            "std": 3.5768,
+            "min": -18.7201,
+            "max": 22.8557,
+            "p10": -5.5536,
+            "p25": -3.4255,
+            "p75": 0.9822,
+            "p90": 3.1109
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 68909,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.4302,
+            "median": -0.4171,
+            "std": 3.7801,
+            "min": -17.4641,
+            "max": 17.0903,
+            "p10": -5.2469,
+            "p25": -2.9677,
+            "p75": 2.1031,
+            "p90": 4.3694
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 68909,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0532,
+            "median": -0.0487,
+            "std": 0.4886,
+            "min": -1.4181,
+            "max": 1.4267,
+            "p10": -0.6973,
+            "p25": -0.3919,
+            "p75": 0.2769,
+            "p90": 0.5936
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9153,
+        "edge_to_interior_ratio": 1.387,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.9153), but 2026 uses per_scene_2026_needs_canonical_reproject (composite vs single-scene diff=None) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Bhadla (ID 4) uses a synthetic analysis boundary and unverified registry status.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "S2A_42RYR_20261028_0_L2A",
+        "s2_2026_acquisition_date": "2026-10-28",
+        "manifest_s2_2026_ndvi": "satellite/indices/villages/4/S2A_42RYR_20261028_0_L2A/ndvi.tif"
+      }
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "canonical_crs": "EPSG:32642",
+      "canonical_shape": [
+        301,
+        301
+      ],
+      "aoi_denominator_px": 68886,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_42RXQ_20241011_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-11",
+        "s2_2026_scene_ids": [
+          "S2A_42RXQ_20261028_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-10-28"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241118T011735_20241118T011800_056602_06F130_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 68721,
+          "valid_coverage_pct": 99.76,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.2095,
+            "median": 0.1839
+          },
+          "epoch_2026": {
+            "mean": 0.1001,
+            "median": 0.0831
+          },
+          "delta": {
+            "mean": -0.1094,
+            "median": -0.088,
+            "std": 0.1045,
+            "min": -0.6123,
+            "max": 0.3244,
+            "p10": -0.2534,
+            "p25": -0.163,
+            "p75": -0.0298,
+            "p90": -0.0031
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 45549,
+            "near_zero_count": 22449,
+            "positive_count": 723,
+            "negative_pct": 66.28,
+            "near_zero_pct": 32.67,
+            "positive_pct": 1.05,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 68721,
+          "valid_coverage_pct": 99.76,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.3064,
+            "median": -0.2869
+          },
+          "epoch_2026": {
+            "mean": -0.2175,
+            "median": -0.2073
+          },
+          "delta": {
+            "mean": 0.0889,
+            "median": 0.0736,
+            "std": 0.0821,
+            "min": -0.5644,
+            "max": 0.6397,
+            "p10": 0.0026,
+            "p25": 0.0266,
+            "p75": 0.1357,
+            "p90": 0.2073
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 582,
+            "near_zero_count": 25523,
+            "positive_count": 42616,
+            "negative_pct": 0.85,
+            "near_zero_pct": 37.14,
+            "positive_pct": 62.01,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 68886,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.9515,
+            "median": 0.8382,
+            "std": 3.3311,
+            "min": -12.2284,
+            "max": 18.4525,
+            "p10": -3.1529,
+            "p25": -1.2598,
+            "p75": 3.0116,
+            "p90": 5.1841
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 68886,
+            "valid_coverage_pct": 100.0,
+            "mean": -1.0945,
+            "median": -1.087,
+            "std": 2.9571,
+            "min": -14.7414,
+            "max": 12.6919,
+            "p10": -4.8481,
+            "p25": -3.0448,
+            "p75": 0.8685,
+            "p90": 2.6589
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 68886,
+            "valid_coverage_pct": 100.0,
+            "mean": -2.046,
+            "median": -2.0116,
+            "std": 3.8184,
+            "min": -21.1256,
+            "max": 15.9167,
+            "p10": -6.9238,
+            "p25": -4.5556,
+            "p75": 0.5124,
+            "p90": 2.7775
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 68886,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.2162,
+            "median": -0.2033,
+            "std": 0.4246,
+            "min": -1.4803,
+            "max": 1.4369,
+            "p10": -0.7778,
+            "p25": -0.4834,
+            "p75": 0.052,
+            "p90": 0.3058
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9029,
+        "edge_to_interior_ratio": 1.099,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.9029), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Kuldhara (ID 5) uses a project-defined mapped analysis area, not an official administrative boundary.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_5/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32645",
+      "canonical_shape": [
+        353,
+        452
+      ],
+      "aoi_denominator_px": 82322,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_44RQP_20241031_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-31",
+        "s2_2026_scene_ids": "NOT_AVAILABLE",
+        "s2_2026_observation_dates": "NOT_AVAILABLE",
+        "s2_2026_observation_count_stats": "NOT_AVAILABLE",
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "per_scene_2026_needs_canonical_reproject",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241107T002032_20241107T002057_056441_06EABB_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 81484,
+          "valid_coverage_pct": 98.98,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.4907,
+            "median": 0.6507
+          },
+          "epoch_2026": {
+            "mean": 0.4659,
+            "median": 0.6408
+          },
+          "delta": {
+            "mean": -0.0248,
+            "median": -0.0102,
+            "std": 0.1448,
+            "min": -0.7158,
+            "max": 0.8474,
+            "p10": -0.1468,
+            "p25": -0.0586,
+            "p75": 0.0319,
+            "p90": 0.0858
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 23083,
+            "near_zero_count": 43999,
+            "positive_count": 14402,
+            "negative_pct": 28.33,
+            "near_zero_pct": 54.0,
+            "positive_pct": 17.67,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 81484,
+          "valid_coverage_pct": 98.98,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.4537,
+            "median": -0.6164
+          },
+          "epoch_2026": {
+            "mean": -0.4306,
+            "median": -0.5929
+          },
+          "delta": {
+            "mean": 0.023,
+            "median": 0.0124,
+            "std": 0.1404,
+            "min": -0.8308,
+            "max": 0.7404,
+            "p10": -0.1086,
+            "p25": -0.0348,
+            "p75": 0.057,
+            "p90": 0.1205
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 16468,
+            "near_zero_count": 42030,
+            "positive_count": 22986,
+            "negative_pct": 20.21,
+            "near_zero_pct": 51.58,
+            "positive_pct": 28.21,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 82322,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.3799,
+            "median": 0.4034,
+            "std": 3.2422,
+            "min": -21.7527,
+            "max": 19.5282,
+            "p10": -3.5716,
+            "p25": -1.6169,
+            "p75": 2.4265,
+            "p90": 4.3391
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 82322,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.1381,
+            "median": -0.1762,
+            "std": 2.8837,
+            "min": -14.0862,
+            "max": 15.0181,
+            "p10": -3.7406,
+            "p25": -2.0575,
+            "p75": 1.7447,
+            "p90": 3.5195
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 82322,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.518,
+            "median": -0.5506,
+            "std": 3.8023,
+            "min": -17.353,
+            "max": 18.1404,
+            "p10": -5.3274,
+            "p25": -3.0561,
+            "p75": 1.9806,
+            "p90": 4.335
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 82322,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0636,
+            "median": -0.0535,
+            "std": 0.4735,
+            "min": -1.4172,
+            "max": 1.4138,
+            "p10": -0.6908,
+            "p25": -0.3838,
+            "p75": 0.2424,
+            "p90": 0.5627
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9188,
+        "edge_to_interior_ratio": 1.227,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.9188), but 2026 uses per_scene_2026_needs_canonical_reproject (composite vs single-scene diff=None) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "S2B_44RQP_20261026_0_L2A",
+        "s2_2026_acquisition_date": "2026-10-26",
+        "manifest_s2_2026_ndvi": "satellite/indices/villages/22/S2B_44RQP_20261026_0_L2A/ndvi.tif"
+      }
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        339,
+        344
+      ],
+      "aoi_denominator_px": 50993,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241101_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-01",
+        "s2_2026_scene_ids": [
+          "S2B_44RKQ_20261111_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-11"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 50877,
+          "valid_coverage_pct": 99.77,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.3059,
+            "median": 0.2712
+          },
+          "epoch_2026": {
+            "mean": 0.3244,
+            "median": 0.3007
+          },
+          "delta": {
+            "mean": 0.0185,
+            "median": 0.0134,
+            "std": 0.1395,
+            "min": -0.5852,
+            "max": 0.5674,
+            "p10": -0.1523,
+            "p25": -0.0669,
+            "p75": 0.1033,
+            "p90": 0.1979
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 14813,
+            "near_zero_count": 16543,
+            "positive_count": 19521,
+            "negative_pct": 29.12,
+            "near_zero_pct": 32.52,
+            "positive_pct": 38.37,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 50877,
+          "valid_coverage_pct": 99.77,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.3314,
+            "median": -0.3222
+          },
+          "epoch_2026": {
+            "mean": -0.3288,
+            "median": -0.3175
+          },
+          "delta": {
+            "mean": 0.0026,
+            "median": 0.0043,
+            "std": 0.113,
+            "min": -0.5112,
+            "max": 0.6573,
+            "p10": -0.1415,
+            "p25": -0.0675,
+            "p75": 0.0732,
+            "p90": 0.1471
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 15374,
+            "near_zero_count": 19260,
+            "positive_count": 16243,
+            "negative_pct": 30.22,
+            "near_zero_pct": 37.86,
+            "positive_pct": 31.93,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 50993,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0509,
+            "median": 0.0141,
+            "std": 3.232,
+            "min": -15.2289,
+            "max": 33.1698,
+            "p10": -4.1087,
+            "p25": -2.0748,
+            "p75": 2.0238,
+            "p90": 3.8497
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 50993,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.2579,
+            "median": -0.2328,
+            "std": 3.2197,
+            "min": -15.4255,
+            "max": 28.2296,
+            "p10": -4.3007,
+            "p25": -2.2953,
+            "p75": 1.7954,
+            "p90": 3.6952
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 50993,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.207,
+            "median": -0.2137,
+            "std": 3.6312,
+            "min": -17.9716,
+            "max": 15.3731,
+            "p10": -4.8043,
+            "p25": -2.582,
+            "p75": 2.1829,
+            "p90": 4.3954
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 50993,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0239,
+            "median": -0.021,
+            "std": 0.4427,
+            "min": -1.4351,
+            "max": 1.37,
+            "p10": -0.5981,
+            "p25": -0.3045,
+            "p75": 0.2555,
+            "p90": 0.552
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.7365,
+        "edge_to_interior_ratio": 1.049,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.7365), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_23/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        408,
+        320
+      ],
+      "aoi_denominator_px": 85614,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_44RMQ_20241123_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-23",
+        "s2_2026_scene_ids": [
+          "S2C_44RNQ_20261123_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-23"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241124T002812_20241124T002837_056689_06F4A4_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 85609,
+          "valid_coverage_pct": 99.99,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.3136,
+            "median": 0.3018
+          },
+          "epoch_2026": {
+            "mean": 0.3943,
+            "median": 0.3918
+          },
+          "delta": {
+            "mean": 0.0807,
+            "median": 0.0828,
+            "std": 0.1198,
+            "min": -0.5667,
+            "max": 0.6278,
+            "p10": -0.057,
+            "p25": 0.0123,
+            "p75": 0.1532,
+            "p90": 0.2187
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 9443,
+            "near_zero_count": 22872,
+            "positive_count": 53294,
+            "negative_pct": 11.03,
+            "near_zero_pct": 26.72,
+            "positive_pct": 62.25,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 85609,
+          "valid_coverage_pct": 99.99,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.352,
+            "median": -0.3549
+          },
+          "epoch_2026": {
+            "mean": -0.4107,
+            "median": -0.4162
+          },
+          "delta": {
+            "mean": -0.0587,
+            "median": -0.062,
+            "std": 0.0864,
+            "min": -0.6023,
+            "max": 0.4098,
+            "p10": -0.1584,
+            "p25": -0.111,
+            "p75": -0.0099,
+            "p90": 0.044
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 48138,
+            "near_zero_count": 29809,
+            "positive_count": 7662,
+            "negative_pct": 56.23,
+            "near_zero_pct": 34.82,
+            "positive_pct": 8.95,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 85614,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.2102,
+            "median": 0.25,
+            "std": 3.2373,
+            "min": -23.0386,
+            "max": 23.4302,
+            "p10": -3.8321,
+            "p25": -1.8337,
+            "p75": 2.327,
+            "p90": 4.2093
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 85614,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0034,
+            "median": 0.0349,
+            "std": 3.0044,
+            "min": -14.8766,
+            "max": 17.2953,
+            "p10": -3.8083,
+            "p25": -1.9547,
+            "p75": 1.9945,
+            "p90": 3.7503
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 85614,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.2136,
+            "median": -0.2149,
+            "std": 3.6866,
+            "min": -22.6101,
+            "max": 17.8408,
+            "p10": -4.8991,
+            "p25": -2.6489,
+            "p75": 2.2372,
+            "p90": 4.4488
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 85614,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0287,
+            "median": -0.0229,
+            "std": 0.4829,
+            "min": -1.4678,
+            "max": 1.4457,
+            "p10": -0.6715,
+            "p25": -0.3607,
+            "p75": 0.3015,
+            "p90": 0.6046
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8197,
+        "edge_to_interior_ratio": 0.823,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.8197), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_24/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        211,
+        205
+      ],
+      "aoi_denominator_px": 24188,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RMR_20241128_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-28",
+        "s2_2026_scene_ids": [
+          "S2C_44RMR_20261123_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-23"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "per_scene_2026_direct",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241121T123840_20241121T123905_056653_06F339_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 24188,
+          "valid_coverage_pct": 100.0,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.349,
+            "median": 0.33
+          },
+          "epoch_2026": {
+            "mean": 0.3969,
+            "median": 0.3748
+          },
+          "delta": {
+            "mean": 0.0479,
+            "median": 0.0523,
+            "std": 0.1509,
+            "min": -0.5609,
+            "max": 0.6744,
+            "p10": -0.1298,
+            "p25": -0.0212,
+            "p75": 0.138,
+            "p90": 0.2111
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 4615,
+            "near_zero_count": 7289,
+            "positive_count": 12284,
+            "negative_pct": 19.08,
+            "near_zero_pct": 30.13,
+            "positive_pct": 50.79,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 24188,
+          "valid_coverage_pct": 100.0,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.3629,
+            "median": -0.3586
+          },
+          "epoch_2026": {
+            "mean": -0.4224,
+            "median": -0.4159
+          },
+          "delta": {
+            "mean": -0.0595,
+            "median": -0.0631,
+            "std": 0.113,
+            "min": -0.6921,
+            "max": 0.5909,
+            "p10": -0.1851,
+            "p25": -0.1306,
+            "p75": -0.0019,
+            "p90": 0.0787
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 13372,
+            "near_zero_count": 7560,
+            "positive_count": 3256,
+            "negative_pct": 55.28,
+            "near_zero_pct": 31.26,
+            "positive_pct": 13.46,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 24188,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.2709,
+            "median": -0.2118,
+            "std": 3.3915,
+            "min": -17.7221,
+            "max": 16.3537,
+            "p10": -4.5094,
+            "p25": -2.3875,
+            "p75": 1.9325,
+            "p90": 3.8318
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 24188,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.1592,
+            "median": -0.1088,
+            "std": 3.2699,
+            "min": -15.2125,
+            "max": 16.1324,
+            "p10": -4.2376,
+            "p25": -2.2287,
+            "p75": 1.9676,
+            "p90": 3.8716
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 24188,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.1116,
+            "median": 0.0828,
+            "std": 3.6653,
+            "min": -15.503,
+            "max": 18.4713,
+            "p10": -4.4927,
+            "p25": -2.355,
+            "p75": 2.5371,
+            "p90": 4.8001
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 24188,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.0136,
+            "median": 0.0062,
+            "std": 0.4653,
+            "min": -1.4005,
+            "max": 1.4271,
+            "p10": -0.5925,
+            "p25": -0.2932,
+            "p75": 0.3175,
+            "p90": 0.6263
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CREDIBLE_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8615,
+        "edge_to_interior_ratio": 0.857,
+        "explanation": "Both epochs use aligned single-scene/consistent processing with high spatial coherence (neighbor corr=0.8615, edge/int ratio=0.857) and 99.9-100% overlap; S1 incidence angle remains unverified caveat."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The optical maps show spatially structured, field-like patches of positive and negative NDVI differences rather than a uniform village-wide pattern.",
+          "No obvious boundary-only artifact.",
+          "Radar maps are highly variable and should be interpreted cautiously."
+        ],
+        "contextual_evidence": null,
+        "limitations": "Human assessment agrees with the heterogeneous optical spatial pattern. Do not describe the village as having uniform vegetation improvement or decline."
+      },
+      "limitations": [
+        "Human assessment agrees with the heterogeneous optical spatial pattern. Do not describe the village as having uniform vegetation improvement or decline.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "S2C_44RMR_20261123_0_L2A",
+        "s2_2026_acquisition_date": "2026-11-23",
+        "manifest_s2_2026_ndvi": "satellite/indices/villages/25/S2C_44RMR_20261123_0_L2A/ndvi.tif"
+      }
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        56,
+        64
+      ],
+      "aoi_denominator_px": 2017,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_44RQQ_20241130_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-30",
+        "s2_2026_scene_ids": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-10-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241124T002812_20241124T002837_056689_06F4A4_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 1986,
+          "valid_coverage_pct": 98.46,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.2839,
+            "median": 0.2162
+          },
+          "epoch_2026": {
+            "mean": 0.6794,
+            "median": 0.703
+          },
+          "delta": {
+            "mean": 0.3954,
+            "median": 0.4322,
+            "std": 0.1733,
+            "min": -0.4835,
+            "max": 0.7155,
+            "p10": 0.1687,
+            "p25": 0.272,
+            "p75": 0.5334,
+            "p90": 0.586
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 29,
+            "near_zero_count": 46,
+            "positive_count": 1911,
+            "negative_pct": 1.46,
+            "near_zero_pct": 2.32,
+            "positive_pct": 96.22,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 1986,
+          "valid_coverage_pct": 98.46,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.335,
+            "median": -0.295
+          },
+          "epoch_2026": {
+            "mean": -0.6419,
+            "median": -0.6557
+          },
+          "delta": {
+            "mean": -0.3068,
+            "median": -0.3372,
+            "std": 0.1261,
+            "min": -0.6634,
+            "max": 0.4178,
+            "p10": -0.4349,
+            "p25": -0.4007,
+            "p75": -0.2346,
+            "p90": -0.1467
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 1912,
+            "near_zero_count": 41,
+            "positive_count": 33,
+            "negative_pct": 96.27,
+            "near_zero_pct": 2.06,
+            "positive_pct": 1.66,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 2017,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.596,
+            "median": -0.5609,
+            "std": 3.1274,
+            "min": -12.854,
+            "max": 9.8501,
+            "p10": -4.6169,
+            "p25": -2.7358,
+            "p75": 1.453,
+            "p90": 3.4598
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 2017,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.1864,
+            "median": -0.1046,
+            "std": 3.2235,
+            "min": -9.9744,
+            "max": 8.5802,
+            "p10": -4.3395,
+            "p25": -2.4353,
+            "p75": 1.9563,
+            "p90": 3.9368
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 2017,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.4096,
+            "median": 0.3588,
+            "std": 3.6375,
+            "min": -11.2681,
+            "max": 13.7746,
+            "p10": -4.2638,
+            "p25": -2.0748,
+            "p75": 2.9092,
+            "p90": 5.1629
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 2017,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.0552,
+            "median": 0.0432,
+            "std": 0.4624,
+            "min": -1.245,
+            "max": 1.2546,
+            "p10": -0.527,
+            "p25": -0.261,
+            "p75": 0.372,
+            "p90": 0.6692
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8637,
+        "edge_to_interior_ratio": 0.879,
+        "explanation": "Strong uniform positive Delta NDVI (+0.3954, neighbor corr=0.8637); likely reflects 36-day Rabi crop-emergence offset (2024-11-30 vs 2026-10-26) rather than permanent land-cover change."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The optical maps show a widespread, spatially structured positive NDVI pattern and predominantly negative NDWI differences.",
+          "Several localized NoData areas are visible.",
+          "No obvious boundary-only artifact.",
+          "Radar maps show large block-like and highly variable patterns that should be investigated at native raster resolution and interpreted cautiously."
+        ],
+        "contextual_evidence": null,
+        "limitations": "36-day intra-window crop-phenology offset (2024-11-30 vs 2026-10-26); localized NoData areas and block-like radar patterns require native-resolution investigation and cautious interpretation."
+      },
+      "limitations": [
+        "36-day intra-window crop-phenology offset (2024-11-30 vs 2026-10-26); localized NoData areas and block-like radar patterns require native-resolution investigation and cautious interpretation.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_26/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        33,
+        61
+      ],
+      "aoi_denominator_px": 960,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_44RQQ_20241130_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-30",
+        "s2_2026_scene_ids": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-10-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241031T002838_20241031T002903_056339_06E6AD_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 959,
+          "valid_coverage_pct": 99.9,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.2341,
+            "median": 0.1715
+          },
+          "epoch_2026": {
+            "mean": 0.5984,
+            "median": 0.6093
+          },
+          "delta": {
+            "mean": 0.3643,
+            "median": 0.4003,
+            "std": 0.1692,
+            "min": -0.3411,
+            "max": 0.7054,
+            "p10": 0.1282,
+            "p25": 0.2797,
+            "p75": 0.4804,
+            "p90": 0.5375
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 31,
+            "near_zero_count": 30,
+            "positive_count": 898,
+            "negative_pct": 3.23,
+            "near_zero_pct": 3.13,
+            "positive_pct": 93.64,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 959,
+          "valid_coverage_pct": 99.9,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.274,
+            "median": -0.2325
+          },
+          "epoch_2026": {
+            "mean": -0.5853,
+            "median": -0.601
+          },
+          "delta": {
+            "mean": -0.3112,
+            "median": -0.3479,
+            "std": 0.1413,
+            "min": -0.5833,
+            "max": 0.3389,
+            "p10": -0.4477,
+            "p25": -0.4019,
+            "p75": -0.2545,
+            "p90": -0.1199
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 897,
+            "near_zero_count": 34,
+            "positive_count": 28,
+            "negative_pct": 93.53,
+            "near_zero_pct": 3.55,
+            "positive_pct": 2.92,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 960,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.5291,
+            "median": 0.4386,
+            "std": 3.2167,
+            "min": -9.2222,
+            "max": 10.7789,
+            "p10": -3.5251,
+            "p25": -1.4296,
+            "p75": 2.6352,
+            "p90": 4.5948
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 960,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0977,
+            "median": -0.1444,
+            "std": 2.9486,
+            "min": -8.5961,
+            "max": 11.1603,
+            "p10": -3.8041,
+            "p25": -2.1786,
+            "p75": 1.8451,
+            "p90": 3.6087
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 960,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.6268,
+            "median": -0.6799,
+            "std": 3.6975,
+            "min": -12.3343,
+            "max": 12.4184,
+            "p10": -4.985,
+            "p25": -3.1379,
+            "p75": 1.7138,
+            "p90": 4.1349
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 960,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0799,
+            "median": -0.0808,
+            "std": 0.486,
+            "min": -1.2378,
+            "max": 1.2395,
+            "p10": -0.6826,
+            "p25": -0.4265,
+            "p75": 0.2422,
+            "p90": 0.5808
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.7582,
+        "edge_to_interior_ratio": 1.016,
+        "explanation": "Strong uniform positive Delta NDVI (+0.3643, neighbor corr=0.7582); likely reflects 36-day Rabi crop-emergence offset (2024-11-30 vs 2026-10-26) rather than permanent land-cover change."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The optical maps show a predominantly positive NDVI pattern and negative NDWI pattern across much of the mapped village.",
+          "There is spatial variation, particularly toward the southwest.",
+          "No obvious boundary-only artifact.",
+          "Radar maps show substantial patchy variation and should be interpreted cautiously.",
+          "The relatively small valid sample of 959 pixels makes spatial representativeness an important concern."
+        ],
+        "contextual_evidence": {
+          "valid_s2_pixels": 959,
+          "aoi_denominator_pixels": 960,
+          "valid_coverage_pct": 99.9
+        },
+        "limitations": "Relatively small valid sample of 959 pixels makes spatial representativeness an important concern; 36-day crop-phenology offset applies."
+      },
+      "limitations": [
+        "Relatively small valid sample of 959 pixels makes spatial representativeness an important concern; 36-day crop-phenology offset applies.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_27/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32645",
+      "canonical_shape": [
+        119,
+        217
+      ],
+      "aoi_denominator_px": 16036,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_44RQQ_20241130_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-30",
+        "s2_2026_scene_ids": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-10-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241119T002006_20241119T002031_056616_06F1BC_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 15826,
+          "valid_coverage_pct": 98.69,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.2141,
+            "median": 0.2014
+          },
+          "epoch_2026": {
+            "mean": 0.6804,
+            "median": 0.7091
+          },
+          "delta": {
+            "mean": 0.4663,
+            "median": 0.494,
+            "std": 0.1631,
+            "min": -0.2504,
+            "max": 0.8815,
+            "p10": 0.2471,
+            "p25": 0.3697,
+            "p75": 0.589,
+            "p90": 0.6511
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 70,
+            "near_zero_count": 259,
+            "positive_count": 15497,
+            "negative_pct": 0.44,
+            "near_zero_pct": 1.64,
+            "positive_pct": 97.92,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 15826,
+          "valid_coverage_pct": 98.69,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.2704,
+            "median": -0.2672
+          },
+          "epoch_2026": {
+            "mean": -0.6493,
+            "median": -0.6628
+          },
+          "delta": {
+            "mean": -0.3788,
+            "median": -0.3968,
+            "std": 0.1247,
+            "min": -0.8181,
+            "max": 0.359,
+            "p10": -0.5204,
+            "p25": -0.463,
+            "p75": -0.3134,
+            "p90": -0.2221
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 15502,
+            "near_zero_count": 245,
+            "positive_count": 79,
+            "negative_pct": 97.95,
+            "near_zero_pct": 1.55,
+            "positive_pct": 0.5,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 16036,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.3365,
+            "median": 0.329,
+            "std": 2.9504,
+            "min": -11.4826,
+            "max": 16.2471,
+            "p10": -3.4272,
+            "p25": -1.6397,
+            "p75": 2.2905,
+            "p90": 4.0832
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 16036,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.6741,
+            "median": 0.6755,
+            "std": 2.7712,
+            "min": -11.2898,
+            "max": 13.3844,
+            "p10": -2.8457,
+            "p25": -1.1371,
+            "p75": 2.5096,
+            "p90": 4.193
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 16036,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.3376,
+            "median": 0.294,
+            "std": 3.7428,
+            "min": -13.5391,
+            "max": 15.2421,
+            "p10": -4.3898,
+            "p25": -2.1622,
+            "p75": 2.8805,
+            "p90": 5.1293
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 16036,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.0475,
+            "median": 0.0328,
+            "std": 0.4879,
+            "min": -1.3385,
+            "max": 1.4033,
+            "p10": -0.5957,
+            "p25": -0.2892,
+            "p75": 0.3902,
+            "p90": 0.7007
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9076,
+        "edge_to_interior_ratio": 0.967,
+        "explanation": "Strong uniform positive Delta NDVI (+0.4663, neighbor corr=0.9076); likely reflects 36-day Rabi crop-emergence offset (2024-11-30 vs 2026-10-26) rather than permanent land-cover change."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The optical maps show a broad, structured positive NDVI pattern and negative NDWI pattern.",
+          "No obvious boundary artifact.",
+          "Radar maps are highly variable.",
+          "A 34-36 day crop-phenology offset is an important interpretive caveat."
+        ],
+        "contextual_evidence": {
+          "source": "Vill.co.in (Chainpur, Baitalpur block, Deoria district, Uttar Pradesh; Census village code 189877)",
+          "net_sown_area_ha": 95.72,
+          "irrigated_land_ha": 94.52,
+          "canal_irrigated_area_ha": 94.52,
+          "irrigated_to_net_sown_ratio_pct": 98.75,
+          "reported_crops": [
+            "sugarcane",
+            "paddy",
+            "wheat"
+          ]
+        },
+        "limitations": "Treat this as historical contextual information, not verified irrigation or crop-distribution data for the 2024 and 2026 satellite acquisition dates. Do not use it to establish the cause of the observed differences."
+      },
+      "limitations": [
+        "Treat this as historical contextual information, not verified irrigation or crop-distribution data for the 2024 and 2026 satellite acquisition dates. Do not use it to establish the cause of the observed differences.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_28/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32645",
+      "canonical_shape": [
+        142,
+        110
+      ],
+      "aoi_denominator_px": 7808,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2A_44RQQ_20241130_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-30",
+        "s2_2026_scene_ids": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-10-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241119T002006_20241119T002031_056616_06F1BC_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 7225,
+          "valid_coverage_pct": 92.53,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.1642,
+            "median": 0.1323
+          },
+          "epoch_2026": {
+            "mean": 0.5019,
+            "median": 0.515
+          },
+          "delta": {
+            "mean": 0.3377,
+            "median": 0.3687,
+            "std": 0.1715,
+            "min": -0.2222,
+            "max": 0.7395,
+            "p10": 0.0637,
+            "p25": 0.2348,
+            "p75": 0.4463,
+            "p90": 0.5482
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 60,
+            "near_zero_count": 578,
+            "positive_count": 6587,
+            "negative_pct": 0.83,
+            "near_zero_pct": 8.0,
+            "positive_pct": 91.17,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 7225,
+          "valid_coverage_pct": 92.53,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.2367,
+            "median": -0.208
+          },
+          "epoch_2026": {
+            "mean": -0.5087,
+            "median": -0.5355
+          },
+          "delta": {
+            "mean": -0.272,
+            "median": -0.3036,
+            "std": 0.1133,
+            "min": -0.5445,
+            "max": 0.3016,
+            "p10": -0.3859,
+            "p25": -0.3514,
+            "p75": -0.2118,
+            "p90": -0.0852
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 6786,
+            "near_zero_count": 403,
+            "positive_count": 36,
+            "negative_pct": 93.92,
+            "near_zero_pct": 5.58,
+            "positive_pct": 0.5,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 7808,
+            "valid_coverage_pct": 100.0,
+            "mean": 1.6156,
+            "median": 1.6402,
+            "std": 3.1731,
+            "min": -11.8269,
+            "max": 12.9934,
+            "p10": -2.3723,
+            "p25": -0.4474,
+            "p75": 3.6638,
+            "p90": 5.5915
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 7808,
+            "valid_coverage_pct": 100.0,
+            "mean": 2.8469,
+            "median": 2.9866,
+            "std": 3.5223,
+            "min": -13.0653,
+            "max": 13.871,
+            "p10": -1.6105,
+            "p25": 0.6428,
+            "p75": 5.2536,
+            "p90": 7.1166
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 7808,
+            "valid_coverage_pct": 100.0,
+            "mean": 1.2312,
+            "median": 1.2198,
+            "std": 3.8923,
+            "min": -16.0586,
+            "max": 17.7818,
+            "p10": -3.7531,
+            "p25": -1.3987,
+            "p75": 3.8304,
+            "p90": 6.164
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 7808,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.1289,
+            "median": 0.1304,
+            "std": 0.4569,
+            "min": -1.3757,
+            "max": 1.4186,
+            "p10": -0.4677,
+            "p25": -0.1532,
+            "p75": 0.422,
+            "p90": 0.7106
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9382,
+        "edge_to_interior_ratio": 1.055,
+        "explanation": "S2 overlap 92.53% passes 90% gate but is below strict 95% threshold (Sonbarsa partial cloud/mask edge)."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The valid optical pixels show a widespread, field-like positive NDVI pattern and predominantly negative NDWI differences.",
+          "A substantial northeastern NoData/cloud-masked region is visible, limiting interpretation of the entire village.",
+          "No obvious boundary-only artifact.",
+          "Radar maps are highly variable and should be interpreted cautiously."
+        ],
+        "contextual_evidence": {
+          "valid_s2_pixels": 7225,
+          "aoi_denominator_pixels": 7808,
+          "valid_coverage_pct": 92.53
+        },
+        "limitations": "Reported valid coverage is 92.53%, below the 95% strict coverage threshold. Do not imply complete village coverage."
+      },
+      "limitations": [
+        "Reported valid coverage is 92.53%, below the 95% strict coverage threshold. Do not imply complete village coverage.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_29/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        296,
+        220
+      ],
+      "aoi_denominator_px": 31222,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241101_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-01",
+        "s2_2026_scene_ids": [
+          "S2B_44RKQ_20261111_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-11"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 31185,
+          "valid_coverage_pct": 99.88,
+          "delta_consistency_max_abs_err": 2.2351741790771484e-08,
+          "epoch_2024": {
+            "mean": 0.2933,
+            "median": 0.2821
+          },
+          "epoch_2026": {
+            "mean": 0.2611,
+            "median": 0.2501
+          },
+          "delta": {
+            "mean": -0.0322,
+            "median": -0.0281,
+            "std": 0.1176,
+            "min": -0.6154,
+            "max": 0.4884,
+            "p10": -0.1835,
+            "p25": -0.1083,
+            "p75": 0.0412,
+            "p90": 0.1125
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 13288,
+            "near_zero_count": 10863,
+            "positive_count": 7034,
+            "negative_pct": 42.61,
+            "near_zero_pct": 34.83,
+            "positive_pct": 22.56,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 31185,
+          "valid_coverage_pct": 99.88,
+          "delta_consistency_max_abs_err": 1.4901161193847656e-08,
+          "epoch_2024": {
+            "mean": -0.3308,
+            "median": -0.3443
+          },
+          "epoch_2026": {
+            "mean": -0.2862,
+            "median": -0.2864
+          },
+          "delta": {
+            "mean": 0.0446,
+            "median": 0.0413,
+            "std": 0.0982,
+            "min": -0.4553,
+            "max": 0.4882,
+            "p10": -0.0749,
+            "p25": -0.018,
+            "p75": 0.1083,
+            "p90": 0.172
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 4769,
+            "near_zero_count": 11976,
+            "positive_count": 14440,
+            "negative_pct": 15.29,
+            "near_zero_pct": 38.4,
+            "positive_pct": 46.3,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 31222,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.5893,
+            "median": 0.699,
+            "std": 3.1824,
+            "min": -17.94,
+            "max": 12.8395,
+            "p10": -3.4339,
+            "p25": -1.389,
+            "p75": 2.7118,
+            "p90": 4.5427
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 31222,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.5598,
+            "median": 0.6066,
+            "std": 3.2397,
+            "min": -13.921,
+            "max": 13.2052,
+            "p10": -3.5607,
+            "p25": -1.5513,
+            "p75": 2.7229,
+            "p90": 4.6853
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 31222,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0296,
+            "median": -0.0374,
+            "std": 3.6497,
+            "min": -16.6257,
+            "max": 14.0029,
+            "p10": -4.6698,
+            "p25": -2.4887,
+            "p75": 2.4297,
+            "p90": 4.6356
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 31222,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.001,
+            "median": -0.0019,
+            "std": 0.4223,
+            "min": -1.4133,
+            "max": 1.3916,
+            "p10": -0.5342,
+            "p25": -0.2674,
+            "p75": 0.2644,
+            "p90": 0.536
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.796,
+        "edge_to_interior_ratio": 1.143,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.796), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_30/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        207,
+        274
+      ],
+      "aoi_denominator_px": 27026,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241022_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-22",
+        "s2_2026_scene_ids": [
+          "S2C_44RLQ_20261126_0_L2A",
+          "S2C_44RKQ_20261126_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 26957,
+          "valid_coverage_pct": 99.74,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.391,
+            "median": 0.3769
+          },
+          "epoch_2026": {
+            "mean": 0.319,
+            "median": 0.2546
+          },
+          "delta": {
+            "mean": -0.072,
+            "median": -0.0835,
+            "std": 0.238,
+            "min": -0.6454,
+            "max": 0.692,
+            "p10": -0.384,
+            "p25": -0.2389,
+            "p75": 0.0723,
+            "p90": 0.2446
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 14991,
+            "near_zero_count": 4429,
+            "positive_count": 7537,
+            "negative_pct": 55.61,
+            "near_zero_pct": 16.43,
+            "positive_pct": 27.96,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 26957,
+          "valid_coverage_pct": 99.74,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.448,
+            "median": -0.4628
+          },
+          "epoch_2026": {
+            "mean": -0.3599,
+            "median": -0.3218
+          },
+          "delta": {
+            "mean": 0.0881,
+            "median": 0.0938,
+            "std": 0.1783,
+            "min": -0.5285,
+            "max": 0.523,
+            "p10": -0.1465,
+            "p25": -0.0316,
+            "p75": 0.2256,
+            "p90": 0.3196
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 5859,
+            "near_zero_count": 5711,
+            "positive_count": 15387,
+            "negative_pct": 21.73,
+            "near_zero_pct": 21.19,
+            "positive_pct": 57.08,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 27026,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.221,
+            "median": -0.214,
+            "std": 3.598,
+            "min": -13.7651,
+            "max": 15.191,
+            "p10": -4.7706,
+            "p25": -2.5699,
+            "p75": 2.158,
+            "p90": 4.3454
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 27026,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.7038,
+            "median": -0.7092,
+            "std": 3.3379,
+            "min": -14.4142,
+            "max": 12.4378,
+            "p10": -4.9367,
+            "p25": -2.8917,
+            "p75": 1.4756,
+            "p90": 3.4987
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 27026,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.4829,
+            "median": -0.4982,
+            "std": 3.7944,
+            "min": -14.2418,
+            "max": 20.1508,
+            "p10": -5.325,
+            "p25": -3.0479,
+            "p75": 2.0561,
+            "p90": 4.3595
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 27026,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0483,
+            "median": -0.0475,
+            "std": 0.4138,
+            "min": -1.4013,
+            "max": 1.4596,
+            "p10": -0.5727,
+            "p25": -0.3056,
+            "p75": 0.2026,
+            "p90": 0.4718
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9092,
+        "edge_to_interior_ratio": 0.929,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.9092), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0083) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_31/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        310,
+        390
+      ],
+      "aoi_denominator_px": 61179,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241022_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-22",
+        "s2_2026_scene_ids": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 61172,
+          "valid_coverage_pct": 99.99,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.5559,
+            "median": 0.5841
+          },
+          "epoch_2026": {
+            "mean": 0.259,
+            "median": 0.1976
+          },
+          "delta": {
+            "mean": -0.297,
+            "median": -0.3179,
+            "std": 0.1826,
+            "min": -0.7139,
+            "max": 0.649,
+            "p10": -0.5268,
+            "p25": -0.4501,
+            "p75": -0.1383,
+            "p90": -0.0577
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 55723,
+            "near_zero_count": 4212,
+            "positive_count": 1237,
+            "negative_pct": 91.09,
+            "near_zero_pct": 6.89,
+            "positive_pct": 2.02,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 61172,
+          "valid_coverage_pct": 99.99,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.5595,
+            "median": -0.5777
+          },
+          "epoch_2026": {
+            "mean": -0.3019,
+            "median": -0.2558
+          },
+          "delta": {
+            "mean": 0.2576,
+            "median": 0.283,
+            "std": 0.1418,
+            "min": -0.4534,
+            "max": 0.5982,
+            "p10": 0.0483,
+            "p25": 0.1482,
+            "p75": 0.3756,
+            "p90": 0.4238
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 670,
+            "near_zero_count": 5621,
+            "positive_count": 54881,
+            "negative_pct": 1.1,
+            "near_zero_pct": 9.19,
+            "positive_pct": 89.72,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 61179,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.3126,
+            "median": 0.355,
+            "std": 2.8389,
+            "min": -14.4359,
+            "max": 13.8072,
+            "p10": -3.2728,
+            "p25": -1.5238,
+            "p75": 2.2141,
+            "p90": 3.8688
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 61179,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.1189,
+            "median": -0.0937,
+            "std": 2.8519,
+            "min": -13.9693,
+            "max": 11.8453,
+            "p10": -3.7221,
+            "p25": -1.9983,
+            "p75": 1.7991,
+            "p90": 3.4858
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 61179,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.4316,
+            "median": -0.4522,
+            "std": 3.6012,
+            "min": -15.1552,
+            "max": 15.7837,
+            "p10": -5.0066,
+            "p25": -2.8558,
+            "p75": 1.9713,
+            "p90": 4.2008
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 61179,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0488,
+            "median": -0.0475,
+            "std": 0.4318,
+            "min": -1.4071,
+            "max": 1.369,
+            "p10": -0.6029,
+            "p25": -0.3253,
+            "p75": 0.224,
+            "p90": 0.5058
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9278,
+        "edge_to_interior_ratio": 1.081,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.9278), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": true,
+        "review_status": "AGREE_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "The optical maps show a widespread, spatially structured negative NDVI pattern and predominantly positive NDWI differences.",
+          "The patterns appear field-like rather than random.",
+          "No obvious boundary-only artifact or major internal NoData gap.",
+          "Radar maps show substantial fine-grained variation and should be interpreted cautiously.",
+          "The seasonal crop-phenology difference should be considered before assigning an environmental explanation."
+        ],
+        "contextual_evidence": null,
+        "limitations": "34-day seasonal crop-phenology difference (2024-10-22 vs 2026-11-26) must be considered before assigning an environmental explanation."
+      },
+      "limitations": [
+        "34-day seasonal crop-phenology difference (2024-10-22 vs 2026-11-26) must be considered before assigning an environmental explanation.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_32/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        191,
+        229
+      ],
+      "aoi_denominator_px": 23301,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241022_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-22",
+        "s2_2026_scene_ids": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 23283,
+          "valid_coverage_pct": 99.92,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.4305,
+            "median": 0.4094
+          },
+          "epoch_2026": {
+            "mean": 0.3239,
+            "median": 0.2583
+          },
+          "delta": {
+            "mean": -0.1066,
+            "median": -0.1135,
+            "std": 0.2213,
+            "min": -0.7281,
+            "max": 0.6704,
+            "p10": -0.3897,
+            "p25": -0.2492,
+            "p75": 0.0143,
+            "p90": 0.175
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 14612,
+            "near_zero_count": 4141,
+            "positive_count": 4530,
+            "negative_pct": 62.76,
+            "near_zero_pct": 17.79,
+            "positive_pct": 19.46,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 23283,
+          "valid_coverage_pct": 99.92,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.4793,
+            "median": -0.4802
+          },
+          "epoch_2026": {
+            "mean": -0.3741,
+            "median": -0.3341
+          },
+          "delta": {
+            "mean": 0.1051,
+            "median": 0.1113,
+            "std": 0.1581,
+            "min": -0.5788,
+            "max": 0.5627,
+            "p10": -0.096,
+            "p25": 0.0065,
+            "p75": 0.2161,
+            "p90": 0.3029
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 3408,
+            "near_zero_count": 4971,
+            "positive_count": 14904,
+            "negative_pct": 14.64,
+            "near_zero_pct": 21.35,
+            "positive_pct": 64.01,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 23301,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.2975,
+            "median": -0.2749,
+            "std": 3.2385,
+            "min": -12.7355,
+            "max": 11.9478,
+            "p10": -4.44,
+            "p25": -2.4637,
+            "p75": 1.8456,
+            "p90": 3.786
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 23301,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.7789,
+            "median": -0.7236,
+            "std": 3.1027,
+            "min": -13.9363,
+            "max": 11.6537,
+            "p10": -4.7914,
+            "p25": -2.8167,
+            "p75": 1.3136,
+            "p90": 3.113
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 23301,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.4815,
+            "median": -0.4738,
+            "std": 3.6937,
+            "min": -15.9775,
+            "max": 13.547,
+            "p10": -5.2056,
+            "p25": -2.9914,
+            "p75": 2.0113,
+            "p90": 4.2794
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 23301,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0505,
+            "median": -0.0464,
+            "std": 0.4195,
+            "min": -1.3909,
+            "max": 1.3879,
+            "p10": -0.5853,
+            "p25": -0.3132,
+            "p75": 0.2116,
+            "p90": 0.4797
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8817,
+        "edge_to_interior_ratio": 0.95,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.8817), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_33/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        225,
+        143
+      ],
+      "aoi_denominator_px": 16912,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241022_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-22",
+        "s2_2026_scene_ids": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 16877,
+          "valid_coverage_pct": 99.79,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.4271,
+            "median": 0.4466
+          },
+          "epoch_2026": {
+            "mean": 0.3476,
+            "median": 0.2894
+          },
+          "delta": {
+            "mean": -0.0795,
+            "median": -0.1078,
+            "std": 0.2877,
+            "min": -0.7512,
+            "max": 0.7322,
+            "p10": -0.4244,
+            "p25": -0.3083,
+            "p75": 0.1015,
+            "p90": 0.3299
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 9647,
+            "near_zero_count": 2049,
+            "positive_count": 5181,
+            "negative_pct": 57.16,
+            "near_zero_pct": 12.14,
+            "positive_pct": 30.7,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 16877,
+          "valid_coverage_pct": 99.79,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.4749,
+            "median": -0.4983
+          },
+          "epoch_2026": {
+            "mean": -0.3887,
+            "median": -0.361
+          },
+          "delta": {
+            "mean": 0.0863,
+            "median": 0.1154,
+            "std": 0.1994,
+            "min": -0.7467,
+            "max": 0.5603,
+            "p10": -0.197,
+            "p25": -0.0456,
+            "p75": 0.2411,
+            "p90": 0.3223
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 4115,
+            "near_zero_count": 2724,
+            "positive_count": 10038,
+            "negative_pct": 24.38,
+            "near_zero_pct": 16.14,
+            "positive_pct": 59.48,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 16912,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0435,
+            "median": 0.0037,
+            "std": 3.4835,
+            "min": -15.2029,
+            "max": 12.7463,
+            "p10": -4.5287,
+            "p25": -2.3222,
+            "p75": 2.3015,
+            "p90": 4.2463
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 16912,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.6607,
+            "median": -0.7105,
+            "std": 3.4498,
+            "min": -14.0456,
+            "max": 12.9589,
+            "p10": -5.048,
+            "p25": -2.9966,
+            "p75": 1.6295,
+            "p90": 3.8145
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 16912,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.6173,
+            "median": -0.6594,
+            "std": 3.7781,
+            "min": -14.6939,
+            "max": 15.5356,
+            "p10": -5.4303,
+            "p25": -3.1294,
+            "p75": 1.8624,
+            "p90": 4.2314
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 16912,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0744,
+            "median": -0.0676,
+            "std": 0.4316,
+            "min": -1.3636,
+            "max": 1.4185,
+            "p10": -0.636,
+            "p25": -0.3418,
+            "p75": 0.1898,
+            "p90": 0.4645
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9229,
+        "edge_to_interior_ratio": 0.879,
+        "explanation": "High spatial variability (Delta NDVI std=0.2877, IQR=0.4098) reflects mixed positive/negative field patches rather than a uniform shift."
+      },
+      "human_review": {
+        "human_decision": "AGREE",
+        "visual_inspection_completed": false,
+        "review_status": "AGREE_NOT_VISUALLY_INSPECTED",
+        "reviewer_observations": [
+          "Reviewer explicitly agreed with the interpretation for Tulsipur, but did not upload or inspect the Tulsipur map pair during this review."
+        ],
+        "contextual_evidence": {
+          "mean_delta_ndvi": -0.0795,
+          "std_delta_ndvi": 0.2877
+        },
+        "limitations": "Not visually inspected during this review; must not be represented as a completed map-based visual inspection. High variability (std = 0.2877) warrants cautious interpretation."
+      },
+      "limitations": [
+        "Not visually inspected during this review; must not be represented as a completed map-based visual inspection. High variability (std = 0.2877) warrants cautious interpretation.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_34/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        294,
+        217
+      ],
+      "aoi_denominator_px": 30724,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RKQ_20241022_0_L2A",
+        "s2_2024_acquisition_date": "2024-10-22",
+        "s2_2026_scene_ids": [
+          "S2C_44RLQ_20261126_0_L2A",
+          "S2C_44RKQ_20261126_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-26"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241122T004451_20241122T004516_056660_06F382_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 30663,
+          "valid_coverage_pct": 99.8,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.4258,
+            "median": 0.4094
+          },
+          "epoch_2026": {
+            "mean": 0.2103,
+            "median": 0.1633
+          },
+          "delta": {
+            "mean": -0.2156,
+            "median": -0.177,
+            "std": 0.1591,
+            "min": -0.6669,
+            "max": 0.5165,
+            "p10": -0.4581,
+            "p25": -0.3223,
+            "p75": -0.1056,
+            "p90": -0.04
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 27165,
+            "near_zero_count": 2873,
+            "positive_count": 625,
+            "negative_pct": 88.59,
+            "near_zero_pct": 9.37,
+            "positive_pct": 2.04,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 30663,
+          "valid_coverage_pct": 99.8,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.4735,
+            "median": -0.4675
+          },
+          "epoch_2026": {
+            "mean": -0.2571,
+            "median": -0.2241
+          },
+          "delta": {
+            "mean": 0.2164,
+            "median": 0.2237,
+            "std": 0.1136,
+            "min": -0.3359,
+            "max": 0.5313,
+            "p10": 0.056,
+            "p25": 0.1515,
+            "p75": 0.2856,
+            "p90": 0.3604
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 365,
+            "near_zero_count": 2471,
+            "positive_count": 27827,
+            "negative_pct": 1.19,
+            "near_zero_pct": 8.06,
+            "positive_pct": 90.75,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 30724,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.9802,
+            "median": 1.0592,
+            "std": 3.2686,
+            "min": -19.0431,
+            "max": 15.8647,
+            "p10": -3.2394,
+            "p25": -1.0882,
+            "p75": 3.1987,
+            "p90": 5.0646
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 30724,
+            "valid_coverage_pct": 100.0,
+            "mean": 0.7903,
+            "median": 0.8165,
+            "std": 3.3757,
+            "min": -13.5348,
+            "max": 12.8818,
+            "p10": -3.5506,
+            "p25": -1.4753,
+            "p75": 3.0946,
+            "p90": 5.1115
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 30724,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.19,
+            "median": -0.207,
+            "std": 3.6581,
+            "min": -15.54,
+            "max": 14.4647,
+            "p10": -4.8511,
+            "p25": -2.6459,
+            "p75": 2.2636,
+            "p90": 4.4959
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 30724,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.019,
+            "median": -0.0214,
+            "std": 0.4335,
+            "min": -1.4153,
+            "max": 1.4048,
+            "p10": -0.5703,
+            "p25": -0.2895,
+            "p75": 0.248,
+            "p90": 0.5385
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.9199,
+        "edge_to_interior_ratio": 1.062,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.9199), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0103) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_35/NDVI.tif"
+      }
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "canonical_crs": "EPSG:32644",
+      "canonical_shape": [
+        321,
+        256
+      ],
+      "aoi_denominator_px": 42478,
+      "statistical_definitions": {
+        "accumulator_dtype": "float64",
+        "std_ddof": 0,
+        "percentile_method": "linear",
+        "delta_consistency_atol": 1e-05,
+        "near_zero_threshold": 0.05,
+        "near_zero_note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+      },
+      "provenance": {
+        "s2_2024_scene_id": "S2B_44RMR_20241128_0_L2A",
+        "s2_2024_acquisition_date": "2024-11-28",
+        "s2_2026_scene_ids": [
+          "S2B_44RMR_20261118_0_L2A"
+        ],
+        "s2_2026_observation_dates": [
+          "2026-11-18"
+        ],
+        "s2_2026_observation_count_stats": {
+          "min_obs": 1,
+          "median_obs": 1.0,
+          "max_obs": 1
+        },
+        "boa_add_offset_corrected": "UNKNOWN",
+        "s2_2026_source_mode": "optical_composite_2026",
+        "s1_2024_scene_id": "S1A_IW_GRDH_1SDV_20241121T123840_20241121T123905_056653_06F339_rtc",
+        "s1_2026_scene_id": "S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc"
+      },
+      "s2": {
+        "ndvi": {
+          "valid_pixel_count": 42478,
+          "valid_coverage_pct": 100.0,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": 0.3092,
+            "median": 0.2855
+          },
+          "epoch_2026": {
+            "mean": 0.3288,
+            "median": 0.2841
+          },
+          "delta": {
+            "mean": 0.0196,
+            "median": 0.0085,
+            "std": 0.1474,
+            "min": -0.5832,
+            "max": 0.7403,
+            "p10": -0.1597,
+            "p25": -0.0667,
+            "p75": 0.1093,
+            "p90": 0.2062
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 12525,
+            "near_zero_count": 14214,
+            "positive_count": 15739,
+            "negative_pct": 29.49,
+            "near_zero_pct": 33.46,
+            "positive_pct": 37.05,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        },
+        "ndwi": {
+          "valid_pixel_count": 42478,
+          "valid_coverage_pct": 100.0,
+          "delta_consistency_max_abs_err": 2.9802322387695312e-08,
+          "epoch_2024": {
+            "mean": -0.324,
+            "median": -0.3107
+          },
+          "epoch_2026": {
+            "mean": -0.3594,
+            "median": -0.3295
+          },
+          "delta": {
+            "mean": -0.0355,
+            "median": -0.0284,
+            "std": 0.1078,
+            "min": -0.7414,
+            "max": 0.641,
+            "p10": -0.1736,
+            "p25": -0.1016,
+            "p75": 0.0296,
+            "p90": 0.0925
+          },
+          "distribution": {
+            "near_zero_threshold": 0.05,
+            "negative_count": 17196,
+            "near_zero_count": 17193,
+            "positive_count": 8089,
+            "negative_pct": 40.48,
+            "near_zero_pct": 40.48,
+            "positive_pct": 19.04,
+            "note": "The near-zero threshold is a descriptive display and summary convention, not a universal scientific threshold or proof of no environmental change."
+          }
+        }
+      },
+      "s1": {
+        "status": "available",
+        "available": true,
+        "exclusion_reason": null,
+        "metrics": {
+          "delta_vv_db": {
+            "valid_pixel_count": 42478,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.9443,
+            "median": -0.9274,
+            "std": 3.1873,
+            "min": -15.7814,
+            "max": 14.8365,
+            "p10": -4.9964,
+            "p25": -3.0482,
+            "p75": 1.154,
+            "p90": 3.0746
+          },
+          "delta_vh_db": {
+            "valid_pixel_count": 42478,
+            "valid_coverage_pct": 100.0,
+            "mean": -1.1093,
+            "median": -1.0981,
+            "std": 3.1232,
+            "min": -14.9889,
+            "max": 13.4107,
+            "p10": -5.1092,
+            "p25": -3.1845,
+            "p75": 0.9734,
+            "p90": 2.8372
+          },
+          "delta_cr_db": {
+            "valid_pixel_count": 42478,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.165,
+            "median": -0.1894,
+            "std": 3.6846,
+            "min": -14.9085,
+            "max": 17.193,
+            "p10": -4.8349,
+            "p25": -2.6275,
+            "p75": 2.2952,
+            "p90": 4.5039
+          },
+          "delta_rvi": {
+            "valid_pixel_count": 42478,
+            "valid_coverage_pct": 100.0,
+            "mean": -0.0214,
+            "median": -0.0208,
+            "std": 0.4466,
+            "min": -1.3863,
+            "max": 1.4362,
+            "p10": -0.6013,
+            "p25": -0.3075,
+            "p75": 0.2656,
+            "p90": 0.5507
+          }
+        }
+      },
+      "scientific_audit": {
+        "phase4_6_classification": "CONDITIONAL_PATTERN",
+        "technical_s2_status": "PASS",
+        "technical_s1_status": "PASS",
+        "ndvi_neighbor_corr": 0.8683,
+        "edge_to_interior_ratio": 0.995,
+        "explanation": "Spatially coherent pattern (neighbor corr=0.8683), but 2026 uses optical_composite_2026 (composite vs single-scene diff=0.0) and/or S1 incidence angle is unverified."
+      },
+      "human_review": {
+        "human_decision": null,
+        "visual_inspection_completed": false,
+        "review_status": "UNREVIEWED",
+        "reviewer_observations": [],
+        "contextual_evidence": null,
+        "limitations": "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only."
+      },
+      "limitations": [
+        "Not yet human-reviewed in Phase 4.6.2; automated Phase 4.6 scientific interpretation only.",
+        "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+        "Human agreement with observed spatial patterns does not prove environmental causation.",
+        "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+        "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+        "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+      ],
+      "scientific_guardrails": [
+        "NDVI and NDWI differences are spectral index differences.",
+        "They do not establish yield, biomass productivity or crop-health diagnosis.",
+        "NDWI does not directly measure water volume or groundwater.",
+        "These two epochs (October-November 2024 vs October-November 2026) do not establish a long-term trend.",
+        "A spectral index difference is not a confirmed LULC transition."
+      ],
+      "registry_status": "unverified",
+      "boundary_caveat": "Unverified administrative registry status; valid EPSG:4326 geometry.",
+      "manifest_provenance": {
+        "source": "change_detection_execution_manifest_4_4.csv",
+        "s2_2026_scene_id": "NOT_AVAILABLE",
+        "s2_2026_acquisition_date": "NOT_AVAILABLE",
+        "manifest_s2_2026_ndvi": "satellite/optical/village_36/NDVI.tif"
+      }
+    }
+  ]
+}
