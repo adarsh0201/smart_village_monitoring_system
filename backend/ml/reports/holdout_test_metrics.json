@@ -1,0 +1,191 @@
+{
+  "model_version": "hist_gb_9feat_v2",
+  "holdout_villages": [
+    {
+      "id": 2,
+      "name": "Kothariya",
+      "state": "Rajasthan",
+      "pixels": 30152
+    },
+    {
+      "id": 4,
+      "name": "Bhadla",
+      "state": "Rajasthan",
+      "pixels": 69480
+    },
+    {
+      "id": 23,
+      "name": "Saifai",
+      "state": "Uttar Pradesh",
+      "pixels": 51766
+    },
+    {
+      "id": 30,
+      "name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "pixels": 31746
+    }
+  ],
+  "total_holdout_pixels": 183144,
+  "overall": {
+    "overall_accuracy": 0.5745,
+    "balanced_accuracy": 0.4238,
+    "macro_f1": 0.3636,
+    "weighted_f1": 0.5727
+  },
+  "per_class": {
+    "10": {
+      "class_name": "Tree cover",
+      "support": 11051,
+      "precision": 0.383,
+      "recall": 0.4678,
+      "f1": 0.4212,
+      "commission_error": 0.617,
+      "omission_error": 0.5322
+    },
+    "20": {
+      "class_name": "Shrubland",
+      "support": 24773,
+      "precision": 0.4237,
+      "recall": 0.5016,
+      "f1": 0.4594,
+      "commission_error": 0.5763,
+      "omission_error": 0.4984
+    },
+    "30": {
+      "class_name": "Grassland",
+      "support": 18112,
+      "precision": 0.1922,
+      "recall": 0.1506,
+      "f1": 0.1689,
+      "commission_error": 0.8078,
+      "omission_error": 0.8494
+    },
+    "40": {
+      "class_name": "Cropland",
+      "support": 62837,
+      "precision": 0.7776,
+      "recall": 0.6599,
+      "f1": 0.714,
+      "commission_error": 0.2224,
+      "omission_error": 0.3401
+    },
+    "50": {
+      "class_name": "Built-up",
+      "support": 22906,
+      "precision": 0.4712,
+      "recall": 0.396,
+      "f1": 0.4304,
+      "commission_error": 0.5288,
+      "omission_error": 0.604
+    },
+    "60": {
+      "class_name": "Bare / sparse veg",
+      "support": 43462,
+      "precision": 0.6525,
+      "recall": 0.7905,
+      "f1": 0.7149,
+      "commission_error": 0.3475,
+      "omission_error": 0.2095
+    },
+    "80": {
+      "class_name": "Permanent water",
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0
+    },
+    "90": {
+      "class_name": "Herbaceous wetland",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true_class": "Grassland (30)",
+      "predicted_class": "Shrubland (20)",
+      "pixel_count": 9197
+    },
+    {
+      "true_class": "Cropland (40)",
+      "predicted_class": "Grassland (30)",
+      "pixel_count": 8611
+    },
+    {
+      "true_class": "Shrubland (20)",
+      "predicted_class": "Bare / sparse veg (60)",
+      "pixel_count": 7233
+    },
+    {
+      "true_class": "Built-up (50)",
+      "predicted_class": "Bare / sparse veg (60)",
+      "pixel_count": 6613
+    },
+    {
+      "true_class": "Cropland (40)",
+      "predicted_class": "Built-up (50)",
+      "pixel_count": 4891
+    },
+    {
+      "true_class": "Bare / sparse veg (60)",
+      "predicted_class": "Cropland (40)",
+      "pixel_count": 3603
+    },
+    {
+      "true_class": "Bare / sparse veg (60)",
+      "predicted_class": "Shrubland (20)",
+      "pixel_count": 3425
+    },
+    {
+      "true_class": "Cropland (40)",
+      "predicted_class": "Tree cover (10)",
+      "pixel_count": 3176
+    },
+    {
+      "true_class": "Cropland (40)",
+      "predicted_class": "Bare / sparse veg (60)",
+      "pixel_count": 3169
+    },
+    {
+      "true_class": "Shrubland (20)",
+      "predicted_class": "Cropland (40)",
+      "pixel_count": 2984
+    },
+    {
+      "true_class": "Built-up (50)",
+      "predicted_class": "Tree cover (10)",
+      "pixel_count": 2907
+    },
+    {
+      "true_class": "Built-up (50)",
+      "predicted_class": "Cropland (40)",
+      "pixel_count": 2457
+    },
+    {
+      "true_class": "Tree cover (10)",
+      "predicted_class": "Shrubland (20)",
+      "pixel_count": 2441
+    },
+    {
+      "true_class": "Grassland (30)",
+      "predicted_class": "Cropland (40)",
+      "pixel_count": 2270
+    },
+    {
+      "true_class": "Bare / sparse veg (60)",
+      "predicted_class": "Built-up (50)",
+      "pixel_count": 1757
+    }
+  ],
+  "artifacts": {
+    "confusion_matrix_csv": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\backend\\ml\\reports\\holdout_confusion_matrix.csv",
+    "confusion_matrix_png": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\backend\\ml\\reports\\holdout_confusion_matrix.png"
+  }
+}

@@ -323,10 +323,104 @@ def run_scientific_audit():
     with open(md_p, "w", encoding="utf-8") as mf:
         mf.write("\n".join(lines) + "\n")
 
+    export_holdout_confusion_artifacts(report)
     print(f"Audit complete -> {json_p}")
     print(f"Overall Acc={overall_metrics['overall_accuracy']} BalancedAcc={overall_metrics['balanced_accuracy']} MacroF1={overall_metrics['macro_f1']}")
     print(f"Calibration: Brier={calibration['brier_score_multiclass']} LogLoss={calibration['log_loss']} ECE={calibration['expected_calibration_error']}")
     return report
+
+
+def export_holdout_confusion_artifacts(report=None, out_dir=None):
+    """Export final independent holdout confusion matrix (CSV + PNG) and metrics (JSON)."""
+    import csv
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    if out_dir is None:
+        out_dir = os.path.join(BACKEND_DIR, "ml", "reports")
+    os.makedirs(out_dir, exist_ok=True)
+
+    if report is None:
+        rep_path = os.path.join(out_dir, "phase4_model_validation_report.json")
+        with open(rep_path, "r", encoding="utf-8") as f:
+            report = json.load(f)
+
+    overall = report["holdout_evaluation"]["overall"]
+    labels = overall["labels"]
+    label_names = overall["label_names"]
+    cm = np.asarray(overall["confusion_matrix"], dtype=np.int64)
+
+    # 1. Confusion matrix CSV (actual pixel counts)
+    csv_path = os.path.join(out_dir, "holdout_confusion_matrix.csv")
+    with open(csv_path, "w", newline="", encoding="utf-8") as cf:
+        writer = csv.writer(cf)
+        writer.writerow(["True \\ Predicted"] + label_names)
+        for idx, row in enumerate(cm.tolist()):
+            writer.writerow([label_names[idx]] + row)
+
+    # 2. Confusion matrix PNG (annotated with actual pixel counts)
+    png_path = os.path.join(out_dir, "holdout_confusion_matrix.png")
+    fig, ax = plt.subplots(figsize=(10, 8), dpi=160)
+    im = ax.imshow(cm, interpolation="nearest", cmap="Blues")
+    fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04, label="Pixel Count")
+    ax.set(
+        xticks=np.arange(len(label_names)),
+        yticks=np.arange(len(label_names)),
+        xticklabels=label_names,
+        yticklabels=label_names,
+        ylabel="True ESA WorldCover 2021 Class",
+        xlabel="Predicted LULC Class (hist_gb_9feat_v2)",
+        title="Final Independent Holdout Confusion Matrix (4 Villages, n=183,144 pixels)",
+    )
+    plt.setp(ax.get_xticklabels(), rotation=35, ha="right", rotation_mode="anchor")
+    thresh = cm.max() / 2.0 if cm.size else 0
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            val = int(cm[i, j])
+            ax.text(
+                j, i, f"{val:,}",
+                ha="center", va="center", fontsize=8,
+                color="white" if val > thresh else "black",
+            )
+    fig.tight_layout()
+    fig.savefig(png_path, bbox_inches="tight")
+    plt.close(fig)
+
+    # 3. Top off-diagonal confusion pairs + per-class metrics JSON
+    off_diag = []
+    for i, t_name in enumerate(label_names):
+        for j, p_name in enumerate(label_names):
+            if i != j and cm[i, j] > 0:
+                off_diag.append({
+                    "true_class": t_name,
+                    "predicted_class": p_name,
+                    "pixel_count": int(cm[i, j]),
+                })
+    off_diag.sort(key=lambda x: x["pixel_count"], reverse=True)
+
+    metrics_path = os.path.join(out_dir, "holdout_test_metrics.json")
+    metrics_payload = {
+        "model_version": report.get("model_version"),
+        "holdout_villages": report["geographic_scope"]["holdout_villages"],
+        "total_holdout_pixels": report["geographic_scope"]["total_holdout_pixels"],
+        "overall": {
+            "overall_accuracy": overall["overall_accuracy"],
+            "balanced_accuracy": overall["balanced_accuracy"],
+            "macro_f1": overall["macro_f1"],
+            "weighted_f1": overall["weighted_f1"],
+        },
+        "per_class": overall["per_class"],
+        "top_confusions": off_diag[:15],
+        "artifacts": {
+            "confusion_matrix_csv": csv_path,
+            "confusion_matrix_png": png_path,
+        },
+    }
+    with open(metrics_path, "w", encoding="utf-8") as mf:
+        json.dump(metrics_payload, mf, indent=2)
+
+    return {"csv": csv_path, "png": png_path, "json": metrics_path, "top_confusions": off_diag[:10]}
 
 
 if __name__ == "__main__":

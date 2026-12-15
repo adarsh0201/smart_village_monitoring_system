@@ -30,6 +30,7 @@ import os
 import re
 import sys
 import json
+import math
 import datetime
 import logging
 import argparse
@@ -715,9 +716,69 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
     )
 
     predicted_flat = np.zeros(h * w, dtype=np.uint8)
+    max_prob_flat = np.full(h * w, -9999.0, dtype=np.float32)
+    review_flat = np.full(h * w, 255, dtype=np.uint8)  # 255 = nodata, 0 = accepted, 1 = requires review
     mean_max_prob = None
     low_conf_pct = None
-    uncertainty_threshold = 0.55
+    def _validate_thr(val, label):
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise TypeError(f"{label} must be numeric, got {type(val).__name__}")
+        fval = float(val)
+        if not math.isfinite(fval) or not (0.0 <= fval <= 1.0):
+            raise ValueError(f"{label} must be finite and within [0, 1], got {fval!r}")
+        return fval
+
+    HARD_FALLBACK_THRESHOLD = 0.55
+
+    expected_model_version = payload.get("model_version")
+    has_usable_model_version = isinstance(expected_model_version, str) and bool(expected_model_version.strip())
+
+    # Policy: if model_version is missing, non-string, or blank, enforce a hard 0.55 fallback
+    # regardless of payload.review_threshold or calibration_report.json.
+    if not has_usable_model_version:
+        logger.warning(
+            "Loaded model payload has missing or empty model_version (%r); ignoring payload.review_threshold "
+            "and calibration_report.json, and using hard fallback review threshold %.2f.",
+            expected_model_version,
+            HARD_FALLBACK_THRESHOLD,
+        )
+        uncertainty_threshold = HARD_FALLBACK_THRESHOLD
+    else:
+        default_thr = HARD_FALLBACK_THRESHOLD
+        if "review_threshold" in payload and payload["review_threshold"] is not None:
+            try:
+                default_thr = _validate_thr(payload["review_threshold"], "payload.review_threshold")
+            except (TypeError, ValueError) as exc:
+                logger.warning("Invalid model payload review_threshold (%s); falling back to %.2f.", exc, HARD_FALLBACK_THRESHOLD)
+                default_thr = HARD_FALLBACK_THRESHOLD
+
+        # Review threshold selected on out-of-fold training-village predictions (ml/calibration_analysis.py);
+        # falls back to validated model payload threshold (or 0.55) if calibration_report.json is missing, stale, or invalid.
+        uncertainty_threshold = default_thr
+        _cal_path = os.path.join(base_dir, "ml", "reports", "calibration_report.json")
+        if os.path.isfile(_cal_path):
+            try:
+                with open(_cal_path, "r", encoding="utf-8") as _cf:
+                    cal_data = json.load(_cf)
+                if not isinstance(cal_data, dict):
+                    raise ValueError("calibration_report.json root must be a JSON object")
+                cal_version = cal_data.get("model_version")
+                if cal_version != expected_model_version:
+                    raise ValueError(
+                        f"calibration_report.json model_version {cal_version!r} != loaded model {expected_model_version!r}"
+                    )
+                if "selected_review_threshold" not in cal_data or cal_data["selected_review_threshold"] is None:
+                    raise ValueError("calibration_report.json missing 'selected_review_threshold'")
+                uncertainty_threshold = _validate_thr(
+                    cal_data["selected_review_threshold"], "selected_review_threshold"
+                )
+            except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+                logger.warning(
+                    "Ignoring calibration_report.json (%s); using fallback review threshold %.2f.",
+                    exc,
+                    default_thr,
+                )
+                uncertainty_threshold = default_thr
     if np.any(valid):
         medians = payload.get("optical_imputation_medians") or [0.0, 0.0]
         X_valid = X_full[valid].copy()
@@ -729,6 +790,8 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
         if hasattr(model, "predict_proba"):
             proba = model.predict_proba(X_valid)
             max_p = np.max(proba, axis=1)
+            max_prob_flat[valid] = max_p.astype(np.float32)
+            review_flat[valid] = (max_p < uncertainty_threshold).astype(np.uint8)
             mean_max_prob = round(float(np.mean(max_p)), 4)
             low_conf_pct = round(float(np.mean(max_p < uncertainty_threshold) * 100.0), 2)
 
@@ -749,21 +812,58 @@ def predict_village_lulc_raster(village, model_path=None, output_path=None):
         "compress": "deflate"
     })
 
-    with rasterio.open(output_path, "w", **meta) as dst:
-        dst.write(predicted_2d, 1)
-        dst.update_tags(
-            MODEL=payload.get("model_version", "RandomForestClassifier"),
-            VARIABLE="Predicted LULC Classification Map",
-            VILLAGE=v.name,
-            FEATURES=", ".join(model_features),
-            PREDICTION_MODE=prediction_mode,
-            OPTICAL_VALID_PCT=f"{optical_valid_in_aoi:.2f}",
-            MEAN_MAX_PROB=f"{mean_max_prob:.4f}" if mean_max_prob is not None else "N/A",
-            LOW_CONF_PCT=f"{low_conf_pct:.2f}" if low_conf_pct is not None else "N/A",
-            UNCERTAINTY_THRESHOLD=f"{uncertainty_threshold:.2f}",
-            CLOUD_MASK="SCL classes 0,1,3,7,8,9,10; missing optical indices imputed from training medians with OpticalValid flag",
-            TRAINING_DATASET="Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) + ESA WorldCover Ground Truth"
-        )
+    from satellite.services.concurrency import atomic_write_geotiff_group
+
+    out_dir_final = os.path.dirname(output_path)
+    prob_path = os.path.join(out_dir_final, "rf_max_probability.tif")
+    review_path = os.path.join(out_dir_final, "rf_review_mask.tif")
+    prob_meta = {**meta, "dtype": "float32", "nodata": -9999.0}
+    review_meta = {**meta, "dtype": "uint8", "nodata": 255}
+
+    # Pre-validates all three temp GeoTIFFs (dimensions, CRS, transform, dtype, NoData, readability)
+    # before publishing via sequential os.replace() swaps. Note: sequential replacement is not a
+    # multi-file OS transaction; a mid-loop replace failure can leave files partially updated.
+    atomic_write_geotiff_group(
+        [
+            {
+                "target_path": output_path,
+                "data": predicted_2d,
+                "meta": meta,
+                "tags": {
+                    "MODEL": payload.get("model_version", "RandomForestClassifier"),
+                    "VARIABLE": "Predicted LULC Classification Map",
+                    "VILLAGE": v.name,
+                    "FEATURES": ", ".join(model_features),
+                    "PREDICTION_MODE": prediction_mode,
+                    "OPTICAL_VALID_PCT": f"{optical_valid_in_aoi:.2f}",
+                    "MEAN_MAX_PROB": f"{mean_max_prob:.4f}" if mean_max_prob is not None else "N/A",
+                    "LOW_CONF_PCT": f"{low_conf_pct:.2f}" if low_conf_pct is not None else "N/A",
+                    "UNCERTAINTY_THRESHOLD": f"{uncertainty_threshold:.2f}",
+                    "CLOUD_MASK": "SCL classes 0,1,3,7,8,9,10; missing optical indices imputed from training medians with OpticalValid flag",
+                    "TRAINING_DATASET": "Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) + ESA WorldCover Ground Truth",
+                },
+            },
+            {
+                "target_path": prob_path,
+                "data": max_prob_flat.reshape((h, w)),
+                "meta": prob_meta,
+                "tags": {
+                    "VARIABLE": "Uncalibrated maximum class probability (model score, NOT verified accuracy)",
+                    "MODEL": payload.get("model_version", "unknown"),
+                },
+            },
+            {
+                "target_path": review_path,
+                "data": review_flat.reshape((h, w)),
+                "meta": review_meta,
+                "tags": {
+                    "VARIABLE": "Review flag: 1 = max probability below threshold (requires review), 0 = accepted, 255 = nodata",
+                    "UNCERTAINTY_THRESHOLD": f"{uncertainty_threshold:.2f}",
+                },
+            },
+        ],
+        require_crs=True,
+    )
 
     return output_path
 

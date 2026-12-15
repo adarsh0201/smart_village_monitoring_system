@@ -1,0 +1,9 @@
+True \ Predicted,Tree cover (10),Shrubland (20),Grassland (30),Cropland (40),Built-up (50),Bare / sparse veg (60),Permanent water (80),Herbaceous wetland (90)
+Tree cover (10),1585,2436,244,8,43,173,198,0
+Shrubland (20),760,12425,501,2972,712,7233,150,0
+Grassland (30),279,9146,1064,151,183,1016,181,0
+Cropland (40),519,1360,326,876,54,3022,70,0
+Built-up (50),146,388,358,1128,739,6376,121,39
+Bare / sparse veg (60),39,3407,101,3272,1458,34308,64,1
+Permanent water (80),0,0,0,0,0,0,0,0
+Herbaceous wetland (90),0,0,0,0,0,0,0,0

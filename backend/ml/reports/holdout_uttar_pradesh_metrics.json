@@ -1,0 +1,259 @@
+{
+  "region": "Uttar Pradesh",
+  "model_version": "hist_gb_9feat_v2",
+  "holdout_villages": [
+    {
+      "id": 23,
+      "name": "Saifai",
+      "state": "Uttar Pradesh",
+      "pixels": 51766
+    },
+    {
+      "id": 30,
+      "name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "pixels": 31746
+    }
+  ],
+  "n_samples": 83512,
+  "accuracy": 0.6493,
+  "balanced_accuracy": 0.3178,
+  "macro_f1_all_8_labels": 0.2569,
+  "macro_f1_present_classes": 0.2936,
+  "weighted_f1": 0.681,
+  "labels": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    80,
+    90
+  ],
+  "label_names": [
+    "Tree cover (10)",
+    "Shrubland (20)",
+    "Grassland (30)",
+    "Cropland (40)",
+    "Built-up (50)",
+    "Bare / sparse veg (60)",
+    "Permanent water (80)",
+    "Herbaceous wetland (90)"
+  ],
+  "confusion_matrix": [
+    [
+      3585,
+      5,
+      679,
+      535,
+      1548,
+      8,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      12,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1127,
+      51,
+      1664,
+      2119,
+      1043,
+      82,
+      6,
+      0
+    ],
+    [
+      2657,
+      65,
+      8285,
+      40592,
+      4837,
+      147,
+      24,
+      3
+    ],
+    [
+      2761,
+      21,
+      885,
+      1329,
+      8332,
+      237,
+      46,
+      0
+    ],
+    [
+      39,
+      18,
+      77,
+      331,
+      299,
+      48,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "per_class": {
+    "10": {
+      "class_name": "Tree cover",
+      "support": 6364,
+      "precision": 0.3525,
+      "recall": 0.5633,
+      "f1": 0.4337,
+      "commission_error": 0.6475,
+      "omission_error": 0.4367,
+      "predicted_count": 10169,
+      "true_positive": 3585
+    },
+    "20": {
+      "class_name": "Shrubland",
+      "support": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0,
+      "predicted_count": 160,
+      "true_positive": 0
+    },
+    "30": {
+      "class_name": "Grassland",
+      "support": 6092,
+      "precision": 0.1435,
+      "recall": 0.2731,
+      "f1": 0.1881,
+      "commission_error": 0.8565,
+      "omission_error": 0.7269,
+      "predicted_count": 11597,
+      "true_positive": 1664
+    },
+    "40": {
+      "class_name": "Cropland",
+      "support": 56610,
+      "precision": 0.9037,
+      "recall": 0.717,
+      "f1": 0.7996,
+      "commission_error": 0.0963,
+      "omission_error": 0.283,
+      "predicted_count": 44920,
+      "true_positive": 40592
+    },
+    "50": {
+      "class_name": "Built-up",
+      "support": 13611,
+      "precision": 0.5188,
+      "recall": 0.6122,
+      "f1": 0.5616,
+      "commission_error": 0.4812,
+      "omission_error": 0.3878,
+      "predicted_count": 16060,
+      "true_positive": 8332
+    },
+    "60": {
+      "class_name": "Bare / sparse veg",
+      "support": 812,
+      "precision": 0.0918,
+      "recall": 0.0591,
+      "f1": 0.0719,
+      "commission_error": 0.9082,
+      "omission_error": 0.9409,
+      "predicted_count": 523,
+      "true_positive": 48
+    },
+    "80": {
+      "class_name": "Permanent water",
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0,
+      "predicted_count": 80,
+      "true_positive": 0
+    },
+    "90": {
+      "class_name": "Herbaceous wetland",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0,
+      "predicted_count": 3,
+      "true_positive": 0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Cropland (40)",
+      "predicted": "Grassland (30)",
+      "pixel_count": 8285
+    },
+    {
+      "true": "Cropland (40)",
+      "predicted": "Built-up (50)",
+      "pixel_count": 4837
+    },
+    {
+      "true": "Built-up (50)",
+      "predicted": "Tree cover (10)",
+      "pixel_count": 2761
+    },
+    {
+      "true": "Cropland (40)",
+      "predicted": "Tree cover (10)",
+      "pixel_count": 2657
+    },
+    {
+      "true": "Grassland (30)",
+      "predicted": "Cropland (40)",
+      "pixel_count": 2119
+    },
+    {
+      "true": "Tree cover (10)",
+      "predicted": "Built-up (50)",
+      "pixel_count": 1548
+    },
+    {
+      "true": "Built-up (50)",
+      "predicted": "Cropland (40)",
+      "pixel_count": 1329
+    },
+    {
+      "true": "Grassland (30)",
+      "predicted": "Tree cover (10)",
+      "pixel_count": 1127
+    }
+  ],
+  "note": "macro_f1_all_8_labels averages over all 8 model labels including zero-support classes (scores 0); macro_f1_present_classes averages only classes with reference support > 0."
+}
