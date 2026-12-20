@@ -26,6 +26,7 @@ from rasterio.warp import Resampling, calculate_default_transform, reproject
 
 from change_detection.services.phase4_metadata_service import (
     Phase4MetadataError,
+    get_village_change_detection_record,
     load_phase4_metadata_artifact,
 )
 from change_detection.services.raster_inventory import (
@@ -202,23 +203,42 @@ def render_difference_layer_png(
     if isinstance(village_id, bool) or not isinstance(village_id, int) or village_id <= 0:
         raise UnknownVillageOrLayerError(f"Invalid village_id: {village_id!r}")
 
-    # Resolve village metadata (name, optional exclusions) if metadata artifact exists
+    # Resolve village metadata (name, cohort, optional exclusions) if metadata artifact exists
     village_name = f"Village {village_id}"
+    cohort = None
+    exclusion_reason = None
     if metadata_path is not None or Path(__file__).resolve().parents[1].joinpath("data", "phase4_metadata.json").is_file():
         try:
-            artifact = load_phase4_metadata_artifact(metadata_path=metadata_path)
-            vrec = artifact["villages"].get(str(village_id))
-            if vrec is None:
-                raise UnknownVillageOrLayerError(f"Unknown village_id: {village_id}")
-            village_name = vrec["village_name"]
+            if metadata_path is not None:
+                artifact = load_phase4_metadata_artifact(metadata_path=metadata_path)
+                vrec = artifact["villages"].get(str(village_id))
+                if vrec is None:
+                    raise UnknownVillageOrLayerError(f"Unknown village_id: {village_id}")
+                village_name = vrec["village_name"]
+                cohort = "original_pilot_20"
+            else:
+                resolved = get_village_change_detection_record(village_id)
+                if resolved is None:
+                    raise UnknownVillageOrLayerError(f"Unknown village_id: {village_id}")
+                cohort = resolved["cohort"]
+                vrec = resolved["record"]
+                village_name = vrec["village_name"]
+                if cohort == "expanded_monitoring_100":
+                    exclusion_reason = (
+                        vrec.get("s1_exclusion_reason")
+                        if layer_id in S1_LAYER_IDS
+                        else vrec.get("s2_exclusion_reason")
+                    )
         except Phase4MetadataError:
             pass
 
-    if village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
-        reason = EXCLUDED_S1_VILLAGE_IDS[village_id]
+    if exclusion_reason is None and village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
+        exclusion_reason = EXCLUDED_S1_VILLAGE_IDS[village_id]
+
+    if exclusion_reason is not None:
         raise LayerExcludedError(
-            f"Layer {layer_id} is excluded for {village_name} (ID {village_id}): {reason}",
-            exclusion_reason=reason,
+            f"Layer {layer_id} is excluded for {village_name} (ID {village_id}): {exclusion_reason}",
+            exclusion_reason=exclusion_reason,
         )
 
     try:
@@ -227,11 +247,14 @@ def render_difference_layer_png(
             village_name=village_name,
             layer_id=layer_id,
             media_root=media_root,
+            cohort=cohort,
+            exclusion_reason=exclusion_reason,
         )
         raster_path = resolve_controlled_raster_path(
             village_id=village_id,
             layer_id=layer_id,
             media_root=media_root,
+            cohort=cohort,
         )
     except RasterPathSecurityError as exc:
         raise UnknownVillageOrLayerError(str(exc)) from exc

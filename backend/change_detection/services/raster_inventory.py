@@ -36,10 +36,17 @@ def get_change_detection_media_root(media_root: Optional[str] = None) -> Path:
     return (base / "satellite" / "change_detection").resolve()
 
 
+def get_change_detection_v2_media_root(media_root: Optional[str] = None) -> Path:
+    """Return the controlled root directory for Phase 7.8 expanded change-detection rasters."""
+    base = Path(media_root) if media_root is not None else Path(settings.MEDIA_ROOT)
+    return (base / "satellite" / "change_detection_v2").resolve()
+
+
 def resolve_controlled_raster_path(
     village_id: int,
     layer_id: str,
     media_root: Optional[str] = None,
+    cohort: Optional[str] = None,
 ) -> Path:
     """
     Resolve the exact GeoTIFF path from allowlisted village_id (int) and layer_id (enum).
@@ -53,7 +60,10 @@ def resolve_controlled_raster_path(
         raise RasterPathSecurityError(f"Unsupported layer_id: {layer_id!r}")
 
     cfg = LAYER_VISUALIZATION_CONFIGS[layer_id]
-    root = get_change_detection_media_root(media_root=media_root)
+    if cohort == "expanded_monitoring_100":
+        root = get_change_detection_v2_media_root(media_root=media_root)
+    else:
+        root = get_change_detection_media_root(media_root=media_root)
     candidate = (root / f"village_{village_id}" / cfg.subfolder / cfg.filename).resolve()
 
     try:
@@ -93,21 +103,27 @@ def inspect_raster_file(
     layer_id: str,
     media_root: Optional[str] = None,
     valid_coverage_pct: Optional[float] = None,
+    cohort: Optional[str] = None,
+    exclusion_reason: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Inspect a single Phase 4.5 difference raster safely without modifying it.
+    Inspect a single Phase 4.5 / 7.8 difference raster safely without modifying it.
 
     Returns explicit status ('available', 'excluded_with_reason', 'missing', or 'corrupted').
     Never substitutes another village's raster.
     """
-    if village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
+    effective_exclusion = exclusion_reason
+    if effective_exclusion is None and village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
+        effective_exclusion = EXCLUDED_S1_VILLAGE_IDS[village_id]
+
+    if effective_exclusion is not None:
         return {
             "village_id": village_id,
             "village_name": village_name,
             "layer_id": layer_id,
             "status": "excluded_with_reason",
             "available": False,
-            "exclusion_reason": EXCLUDED_S1_VILLAGE_IDS[village_id],
+            "exclusion_reason": effective_exclusion,
             "raster_path": None,
             "exists": False,
             "crs": None,
@@ -120,8 +136,9 @@ def inspect_raster_file(
             "sha256": None,
         }
 
-    path = resolve_controlled_raster_path(village_id, layer_id, media_root=media_root)
-    rel_path = f"satellite/change_detection/village_{village_id}/{LAYER_VISUALIZATION_CONFIGS[layer_id].subfolder}/{LAYER_VISUALIZATION_CONFIGS[layer_id].filename}"
+    path = resolve_controlled_raster_path(village_id, layer_id, media_root=media_root, cohort=cohort)
+    folder_name = "change_detection_v2" if cohort == "expanded_monitoring_100" else "change_detection"
+    rel_path = f"satellite/{folder_name}/village_{village_id}/{LAYER_VISUALIZATION_CONFIGS[layer_id].subfolder}/{LAYER_VISUALIZATION_CONFIGS[layer_id].filename}"
 
     if not path.is_file():
         return {
@@ -202,17 +219,24 @@ def build_village_raster_inventory(
     media_root: Optional[str] = None,
     s2_coverage_pct: Optional[float] = None,
     s1_coverage_pct: Optional[float] = None,
+    cohort: Optional[str] = None,
+    s2_exclusion_reason: Optional[str] = None,
+    s1_exclusion_reason: Optional[str] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Inspect all 6 difference layers for a single village."""
     inventory: Dict[str, Dict[str, Any]] = {}
     for layer_id in EXPECTED_LAYER_IDS:
-        cov = s1_coverage_pct if layer_id in S1_LAYER_IDS else s2_coverage_pct
+        is_s1 = layer_id in S1_LAYER_IDS
+        cov = s1_coverage_pct if is_s1 else s2_coverage_pct
+        excl = s1_exclusion_reason if is_s1 else s2_exclusion_reason
         inventory[layer_id] = inspect_raster_file(
             village_id=village_id,
             village_name=village_name,
             layer_id=layer_id,
             media_root=media_root,
             valid_coverage_pct=cov,
+            cohort=cohort,
+            exclusion_reason=excl,
         )
     return inventory
 

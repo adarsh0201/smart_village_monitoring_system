@@ -18,7 +18,9 @@ from rest_framework.views import APIView
 
 from change_detection.services.phase4_metadata_service import (
     Phase4MetadataError,
+    get_village_change_detection_record,
     get_village_phase4_bundle,
+    load_expanded_change_detection_artifact,
     load_phase4_metadata_artifact,
 )
 from change_detection.services.phase4_report_service import (
@@ -126,11 +128,15 @@ class Phase4MetadataOverviewView(APIView):
 
         villages_compact: List[Dict[str, Any]] = []
         for rec in artifact["villages"].values():
+            vid = rec["village_id"]
             villages_compact.append(
                 {
-                    "village_id": rec["village_id"],
+                    "village_id": vid,
                     "village_name": rec["village_name"],
                     "state": rec["state"],
+                    "cohort": "original_pilot_20",
+                    "s2_available": rec["technical_s2_status"] == "PASS",
+                    "s1_available": vid not in EXCLUDED_S1_VILLAGE_IDS and rec["technical_s1_status"] == "PASS",
                     "technical_s2_status": rec["technical_s2_status"],
                     "technical_s1_status": rec["technical_s1_status"],
                     "phase4_6_classification": rec["phase4_6_classification"],
@@ -140,6 +146,9 @@ class Phase4MetadataOverviewView(APIView):
             )
         villages_compact.sort(key=lambda item: item["village_id"])
 
+        expanded = load_expanded_change_detection_artifact()
+        expanded_villages: List[Dict[str, Any]] = []
+        expanded_counts = None
         exclusions = [
             {
                 "village_id": vid,
@@ -150,6 +159,61 @@ class Phase4MetadataOverviewView(APIView):
             }
             for vid, reason in sorted(EXCLUDED_S1_VILLAGE_IDS.items())
         ]
+
+        if expanded is not None:
+            for erec in expanded.get("villages", []):
+                expanded_villages.append(
+                    {
+                        "village_id": erec["village_id"],
+                        "village_name": erec["village_name"],
+                        "state": erec["state"],
+                        "cohort": "expanded_monitoring_100",
+                        "s2_available": bool(erec.get("s2_available")),
+                        "s1_available": bool(erec.get("s1_available")),
+                        "s2_2024_dates": erec.get("s2_2024_dates", []),
+                        "s2_2026_dates": erec.get("s2_2026_dates", []),
+                        "s1_2024_date": erec.get("s1_2024_date"),
+                        "s1_2026_date": erec.get("s1_2026_date"),
+                        "technical_s2_status": erec["technical_s2_status"],
+                        "technical_s1_status": erec["technical_s1_status"],
+                        "phase4_6_classification": erec["scientific_interpretation_status"],
+                        "review_status": erec.get("human_review_status", "UNREVIEWED"),
+                        "visual_inspection_completed": False,
+                    }
+                )
+                if erec.get("s2_exclusion_reason"):
+                    exclusions.append(
+                        {
+                            "village_id": erec["village_id"],
+                            "village_name": erec["village_name"],
+                            "sensor": "Sentinel-2",
+                            "status": "EXCLUDED_WITH_REASON",
+                            "reason": erec["s2_exclusion_reason"],
+                        }
+                    )
+                if erec.get("s1_exclusion_reason"):
+                    exclusions.append(
+                        {
+                            "village_id": erec["village_id"],
+                            "village_name": erec["village_name"],
+                            "sensor": "Sentinel-1",
+                            "status": "EXCLUDED_WITH_REASON",
+                            "reason": erec["s1_exclusion_reason"],
+                        }
+                    )
+            expanded_villages.sort(key=lambda item: item["village_id"])
+            expanded_counts = {
+                "total_villages": expanded.get("total_villages", 0),
+                "s2_available_count": expanded.get("s2_available_count", 0),
+                "s1_available_count": expanded.get("s1_available_count", 0),
+                "complete_both_count": expanded.get("complete_both_count", 0),
+                "credible_pattern": expanded.get("credible_count", 0),
+                "conditional_pattern": expanded.get("conditional_count", 0),
+                "insufficient_evidence": expanded.get("insufficient_count", 0),
+                "unreviewed": expanded.get("total_villages", 0),
+            }
+
+        all_monitoring_villages = sorted(villages_compact + expanded_villages, key=lambda item: item["village_id"])
 
         comp = artifact["comparison_design"]
         return Response(
@@ -167,10 +231,14 @@ class Phase4MetadataOverviewView(APIView):
                     "warning": comp["limitation"],
                 },
                 "record_counts": artifact["record_counts"],
+                "expanded_record_counts": expanded_counts,
+                "total_monitoring_locations": len(all_monitoring_villages),
                 "exclusions": exclusions,
                 "layer_configs": get_all_layer_configs_dict(),
                 "review_limitations": artifact.get("review_limitations", []),
                 "villages": villages_compact,
+                "expanded_villages": expanded_villages,
+                "all_monitoring_villages": all_monitoring_villages,
             },
             status=status.HTTP_200_OK,
         )
@@ -185,14 +253,26 @@ class VillagePhase4SummaryView(APIView):
         except Phase4MetadataError:
             return Response(
                 {
-                    "error": "Phase 4 metadata artifact is unavailable or failed validation.",
+                    "error": "Change detection metadata artifact is unavailable or failed validation.",
                 },
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
-        if str(village_id) not in artifact["villages"]:
+        resolved = None
+        if str(village_id) in artifact["villages"]:
+            resolved = {"cohort": "original_pilot_20", "record": artifact["villages"][str(village_id)], "artifact": artifact}
+        else:
+            try:
+                resolved = get_village_change_detection_record(village_id)
+            except Phase4MetadataError:
+                return Response(
+                    {"error": "Expanded change detection metadata artifact failed validation."},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                )
+
+        if resolved is None:
             return Response(
-                {"error": f"Village ID {village_id} not found in Phase 4 metadata."},
+                {"error": f"No historical change-detection comparison is available for Village ID {village_id}."},
                 status=status.HTTP_404_NOT_FOUND,
             )
 
@@ -200,16 +280,97 @@ class VillagePhase4SummaryView(APIView):
             bundle = get_village_phase4_bundle(village_id)
         except Phase4MetadataError:
             return Response(
-                {"error": "Failed to assemble Phase 4 village summary."},
+                {"error": "Failed to assemble village change-detection summary."},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
-        vrec = artifact["villages"][str(village_id)]
-        metrics = vrec.get("phase4_5_metrics") or {}
+        cohort = resolved["cohort"]
+        vrec = resolved["record"]
         inv = bundle["raster_inventory"]
-
         optical_layers = {lid: _sanitize_layer_entry(inv[lid]) for lid in S2_LAYER_IDS}
         sar_layers = {lid: _sanitize_layer_entry(inv[lid]) for lid in S1_LAYER_IDS}
+
+        if cohort == "expanded_monitoring_100":
+            metrics = bundle.get("phase4_5_metrics") or {}
+            s2_excl = vrec.get("s2_exclusion_reason")
+            s1_excl = vrec.get("s1_exclusion_reason")
+            s2_ok = bool(vrec.get("s2_available"))
+            s1_ok = bool(vrec.get("s1_available"))
+            caveats = list(vrec.get("caveats") or [])
+            if bundle["human_review"].get("limitations"):
+                caveats.append(bundle["human_review"]["limitations"])
+            comp = bundle["comparison_design"]
+            exp_total = resolved["artifact"].get("total_villages", 82)
+            return Response(
+                {
+                    "cohort": cohort,
+                    "village_identity": _build_village_identity(
+                        village_id=bundle["village_id"],
+                        village_name=bundle["village_name"],
+                        state=bundle["state"],
+                    ),
+                    "temporal_comparison": {
+                        "baseline_period": comp["epoch_t1"],
+                        "comparison_period": comp["epoch_t2"],
+                        "difference_convention": "2026 minus 2024",
+                        "two_period_only": True,
+                        "warning": comp["limitation"],
+                        "observation_dates": bundle.get("observation_dates"),
+                    },
+                    "optical_layers": {
+                        "available": s2_ok and all(optical_layers[lid]["available"] for lid in S2_LAYER_IDS),
+                        "status": "AVAILABLE" if s2_ok else "EXCLUDED_WITH_REASON",
+                        "exclusion_reason": s2_excl,
+                        "layers": optical_layers,
+                    },
+                    "sar_layers": {
+                        "available": s1_ok and all(sar_layers[lid]["available"] for lid in S1_LAYER_IDS),
+                        "status": "AVAILABLE" if s1_ok else "EXCLUDED_WITH_REASON",
+                        "exclusion_reason": s1_excl,
+                        "layers": sar_layers,
+                    },
+                    "automated_scientific_interpretation": {
+                        **bundle["scientific_audit"],
+                        "causal_limitation": (
+                            "Automated interpretation evaluates spatial coherence and "
+                            "technical comparability; it does not establish environmental causation."
+                        ),
+                    },
+                    "human_review": {
+                        **bundle["human_review"],
+                        "cohort_accounting": {
+                            "total_villages": exp_total,
+                            "reviewed_villages": 0,
+                            "agree_visually_inspected": 0,
+                            "agree_not_visually_inspected": 0,
+                            "unreviewed_villages": exp_total,
+                        },
+                    },
+                    "coverage_and_quality_caveats": {
+                        "s2_coverage_pct": metrics.get("s2_coverage_pct"),
+                        "s1_coverage_pct": metrics.get("s1_coverage_pct"),
+                        "s1_included": metrics.get("s1_included"),
+                        "aoi_denominator_px": metrics.get("aoi_denominator_px"),
+                        "s2_valid_px": metrics.get("s2_valid_px"),
+                        "s1_valid_px": metrics.get("s1_valid_px"),
+                        "metrics": metrics,
+                        "caveats": caveats,
+                        "review_limitations": bundle["review_limitations"],
+                    },
+                    "display_configuration": {
+                        "renderer_version": RENDERER_VERSION,
+                        "rendering_crs": RENDERING_CRS,
+                        "neutral_zero_color": NEUTRAL_ZERO_COLOR,
+                        "nodata_value": NODATA_VALUE,
+                        "layers": bundle["layer_configs"],
+                    },
+                    "metadata_provenance": bundle["metadata_provenance"],
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        artifact = resolved["artifact"]
+        metrics = vrec.get("phase4_5_metrics") or {}
         sar_excluded = village_id in EXCLUDED_S1_VILLAGE_IDS
 
         caveats: List[str] = []
@@ -230,6 +391,7 @@ class VillagePhase4SummaryView(APIView):
 
         return Response(
             {
+                "cohort": cohort,
                 "village_identity": _build_village_identity(
                     village_id=bundle["village_id"],
                     village_name=bundle["village_name"],
@@ -458,6 +620,26 @@ class Phase4ReportMetadataView(APIView):
         return Response(payload, status=status.HTTP_200_OK)
 
 
+def _build_expanded_state_summary(villages: List[Dict[str, Any]], label: str) -> Dict[str, Any]:
+    s2_vals = [v["layers"]["delta_ndvi"]["mean"] for v in villages if v.get("s2_available") and v.get("layers", {}).get("delta_ndvi")]
+    ndwi_vals = [v["layers"]["delta_ndwi"]["mean"] for v in villages if v.get("s2_available") and v.get("layers", {}).get("delta_ndwi")]
+    vv_vals = [v["layers"]["delta_vv_db"]["mean"] for v in villages if v.get("s1_available") and v.get("layers", {}).get("delta_vv_db")]
+    vh_vals = [v["layers"]["delta_vh_db"]["mean"] for v in villages if v.get("s1_available") and v.get("layers", {}).get("delta_vh_db")]
+    return {
+        "region_label": label,
+        "village_count": len(villages),
+        "s2_available_count": sum(1 for v in villages if v.get("s2_available")),
+        "s1_available_count": sum(1 for v in villages if v.get("s1_available")),
+        "credible_count": sum(1 for v in villages if v.get("scientific_interpretation_status") == "CREDIBLE_PATTERN"),
+        "conditional_count": sum(1 for v in villages if v.get("scientific_interpretation_status") == "CONDITIONAL_PATTERN"),
+        "unreviewed_count": len(villages),
+        "equal_village_mean_delta_ndvi": round(sum(s2_vals) / len(s2_vals), 5) if s2_vals else None,
+        "equal_village_mean_delta_ndwi": round(sum(ndwi_vals) / len(ndwi_vals), 5) if ndwi_vals else None,
+        "equal_village_mean_delta_vv_db": round(sum(vv_vals) / len(vv_vals), 5) if vv_vals else None,
+        "equal_village_mean_delta_vh_db": round(sum(vh_vals) / len(vh_vals), 5) if vh_vals else None,
+    }
+
+
 class Phase4ReportRegionsView(APIView):
     """GET /api/change-detection/phase4/reports/regions/"""
 
@@ -469,6 +651,19 @@ class Phase4ReportRegionsView(APIView):
                 {"error": "Phase 4.8D regional interpretation artifact is unavailable or failed validation."},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
+        expanded = load_expanded_change_detection_artifact()
+        if expanded is not None:
+            by_state: Dict[str, List[Dict[str, Any]]] = {}
+            for v in expanded.get("villages", []):
+                by_state.setdefault(v["state"], []).append(v)
+            expanded_regions = {
+                st: _build_expanded_state_summary(vlist, st)
+                for st, vlist in sorted(by_state.items())
+            }
+            expanded_regions["all_expanded_villages"] = _build_expanded_state_summary(
+                expanded.get("villages", []), "All Expanded Administrative Villages"
+            )
+            payload = {**payload, "expanded_regions": expanded_regions}
         return Response(payload, status=status.HTTP_200_OK)
 
 
@@ -478,14 +673,45 @@ class VillagePhase4ReportView(APIView):
     def get(self, request, village_id: int):
         try:
             payload = get_village_report(village_id)
-        except Phase4ReportNotFoundError as exc:
-            return Response({"error": str(exc)}, status=status.HTTP_404_NOT_FOUND)
+            return Response(payload, status=status.HTTP_200_OK)
+        except Phase4ReportNotFoundError:
+            resolved = get_village_change_detection_record(village_id)
+            if resolved is not None and resolved["cohort"] == "expanded_monitoring_100":
+                vrec = resolved["record"]
+                layers = vrec.get("layers") or {}
+                return Response(
+                    {
+                        "cohort": "expanded_monitoring_100",
+                        "village_id": vrec["village_id"],
+                        "village_name": vrec["village_name"],
+                        "state": vrec["state"],
+                        "district": vrec.get("district"),
+                        "comparison_period": "October–November 2024 vs October–November 2026 (2026 − 2024)",
+                        "aoi_area_ha_6933": vrec.get("aoi_area_ha_6933"),
+                        "s2_available": vrec.get("s2_available"),
+                        "s1_available": vrec.get("s1_available"),
+                        "s2_coverage_pct": vrec.get("s2_coverage_pct"),
+                        "s1_coverage_pct": vrec.get("s1_coverage_pct"),
+                        "s2_2024_dates": vrec.get("s2_2024_dates", []),
+                        "s2_2026_dates": vrec.get("s2_2026_dates", []),
+                        "s1_2024_date": vrec.get("s1_2024_date"),
+                        "s1_2026_date": vrec.get("s1_2026_date"),
+                        "scientific_interpretation_status": vrec.get("scientific_interpretation_status"),
+                        "human_review_status": vrec.get("human_review_status", "UNREVIEWED"),
+                        "caveats": vrec.get("caveats", []),
+                        "layers": layers,
+                    },
+                    status=status.HTTP_200_OK,
+                )
+            return Response(
+                {"error": f"No historical comparison report available for Village ID {village_id}."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
         except Phase4ReportError:
             return Response(
-                {"error": "Phase 4.8C/4.8D village report artifacts are unavailable or failed validation."},
+                {"error": "Village comparison report artifacts are unavailable or failed validation."},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
-        return Response(payload, status=status.HTTP_200_OK)
 
 
 class _BasePhase4ReportDownloadView(APIView):
