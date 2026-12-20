@@ -1,0 +1,103 @@
+village_id,village_name,state,district,existing_2025_s2,existing_2025_s1,acquisition_needed_s2,acquisition_needed_s1,notes
+1,Piplantri,Rajasthan,Rajsamand,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+2,Kothariya,Rajasthan,Rajsamand,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+3,Mandawa,Rajasthan,Jhunjhunu,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+4,Bhadla,Rajasthan,Phalodi,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+5,Kuldhara,Rajasthan,Jaisalmer,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+22,Gahmar,Uttar Pradesh,Ghazipur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+23,Saifai,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+24,Juggaur,Uttar Pradesh,Lucknow,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+25,Itaunja,Uttar Pradesh,Lucknow,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+26,Dumri Khas,Uttar Pradesh,Gorakhpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+27,Bhatkaon,Uttar Pradesh,Gorakhpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+28,Chainpur,Uttar Pradesh,Deoria,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+29,Sonbarsa,Uttar Pradesh,Deoria,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+30,Atirajpur,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+31,Baidpura,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+32,Parasana,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+33,Phoolpur,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+34,Tulsipur,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+35,Ujhiyani,Uttar Pradesh,Etawah,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+36,Haswapara,Uttar Pradesh,Barabanki,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+42,Neemra,Rajasthan,Ajmer,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+43,Ramderiya West,Rajasthan,Barmer,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+44,Phuleta,Rajasthan,Bundi,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+45,Pidawali,Rajasthan,Dholpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+46,Khatepura,Rajasthan,Jaipur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+47,Hanutpura,Rajasthan,Jhunjhunu,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+48,Hirasani,Rajasthan,Nagaur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+49,Mahudiya Barod,Madhya Pradesh,Agar Malwa,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+50,Dhamariya,Madhya Pradesh,Barwani,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+51,Kudail Kudel,Madhya Pradesh,Chhatarpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+52,Sardarpur,Madhya Pradesh,Dhar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+53,Kalisarai,Madhya Pradesh,Harda,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+54,Chiragpura,Madhya Pradesh,Khargone,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+55,Khamghat,Madhya Pradesh,Narsinghpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+56,Dob,Madhya Pradesh,Rajgarh,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+57,Kannod Mirzi,Madhya Pradesh,Sehore,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+58,Gora,Madhya Pradesh,Shivpuri,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+59,Khizarpura,Punjab,Amritsar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+60,Seman,Punjab,Bathinda,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+61,Dubhali,Punjab,Fatehgarh Sahib,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+62,Malhe Shahwala,Punjab,Ferozepur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+63,Nassran,Punjab,Hoshiarpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+64,Miani Bola,Punjab,Kapurthala,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+65,Banawala,Punjab,Mansa,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+66,Gugran,Punjab,Pathankot,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+67,Ghamirpur,Punjab,Rupnagar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+68,Deh Kalan,Punjab,Sangrur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+69,Manoharpur,Maharashtra,Ahmednagar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+70,Khodegaon,Maharashtra,Aurangabad,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+71,Sawargaon Jahagir,Maharashtra,Buldhana,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+72,Yedampayli Kh,Maharashtra,Gadchiroli,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+73,Tandali,Maharashtra,Jalgaon,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+74,Ajansonda Kh,Maharashtra,Latur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+75,Wadfali,Maharashtra,Nandurbar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+76,Vasuri Kh,Maharashtra,Palghar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+77,Usar,Maharashtra,Raigad,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+78,Varne,Maharashtra,Satara,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+79,Valthera,Gujarat,Ahmadabad,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+80,Mau Navalpur,Gujarat,Arvalli,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+81,Chonda,Gujarat,Bhavnagar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+82,Chankhal,Gujarat,Dang,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+83,Sherisa,Gujarat,Gandhinagar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+84,Sodvadar,Gujarat,Junagadh,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+85,Paldi,Gujarat,Mahesana,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+86,Kantipani,Gujarat,Narmada,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+87,Sipur,Gujarat,Patan,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+88,Chorivad,Gujarat,Sabar Kantha,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+89,Bhalugadia,Odisha,Anugul,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+90,Khairpali,Odisha,Bargarh,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+91,Sriram,Odisha,Cuttack,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+92,Jaganathpur,Odisha,Gajapati,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+93,Routara,Odisha,Jajapur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+94,Magadigam,Odisha,Kandhamal,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+95,Nariso,Odisha,Khordha,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+96,Andhari,Odisha,Mayurbhanj,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+97,Sikuan Kala,Odisha,Nuapada,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+98,Pathuria,Odisha,Sambalpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+99,Gudur S C,Karnataka,Bagalkote,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+100,Narasaihna Agrahara,Karnataka,Bengaluru Rural,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+101,Yalakkur,Karnataka,Chamarajanagara,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+102,Kodagavalli,Karnataka,Chitradurga,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+103,Belegali,Karnataka,Dharwad,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+104,Timmenahalli,Karnataka,Haveri,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+105,Doddnahalli,Karnataka,Kolar,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+106,Nijaganahalli,Karnataka,Mysuru,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+107,Honnesara,Karnataka,Shivamogga,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+108,Sampakhanda,Karnataka,Uttara Kannada,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+109,Pathraha,Bihar,Araria,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+110,Tola Nimia,Bihar,Banka,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+111,Behea,Bihar,Bhojpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+112,Rauda,Bihar,Gaya,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+113,Pandui,Bihar,Jehanabad,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+114,Dharhara,Bihar,Khagaria,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+115,Madhukar Chak Parmanandpur,Bihar,Madhepura,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+116,Kanahauli Bishundat,Bihar,Muzaffarpur,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+117,Santpur Parsauni,Bihar,Pashchim Champaran,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+118,Bairia,Bihar,Purnia,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+119,Majdia,Assam,Baksa,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+120,Choto Ladanguri,Assam,Chirang,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+121,Birsing Halanga Char Pt I,Assam,Goalpara,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+122,Kamarpur Pahar,Assam,Kamrup Metro,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.
+123,Bangaldhara,Assam,Marigaon,False,False,True,True,No existing Oct-Nov 2025 observation found; new acquisition required.

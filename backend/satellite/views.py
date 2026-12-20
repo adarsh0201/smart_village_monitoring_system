@@ -1,6 +1,8 @@
+import json
 from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 
 from villages.models import Village
@@ -301,5 +303,159 @@ class VillageEnvironmentRasterView(APIView):
             "X-Observation-Date, X-Units, X-Display-Min, X-Display-Max, X-Model-Id"
         )
         return response
+
+
+class VillageObservationInventoryView(APIView):
+    """GET /api/satellite/villages/<int:village_id>/observations/"""
+
+    def get(self, request, village_id):
+        from satellite.services.observation_comparison import (
+            InvalidComparisonRequestError,
+            _sanitize_observations,
+            get_village_sentinel2_observations,
+        )
+
+        try:
+            inv = get_village_sentinel2_observations(village_id)
+        except InvalidComparisonRequestError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_404_NOT_FOUND)
+
+        return Response(
+            {**inv, "observations": _sanitize_observations(inv["observations"])},
+            status=status.HTTP_200_OK,
+        )
+
+
+class VillageObservationCompareView(APIView):
+    """GET /api/satellite/villages/<int:village_id>/compare/?from_obs=<id>&to_obs=<id>"""
+
+    def get(self, request, village_id):
+        from satellite.services.observation_comparison import (
+            InvalidComparisonRequestError,
+            ObservationUnavailableError,
+            compare_village_observations,
+        )
+
+        from_obs = request.query_params.get("from_obs", "").strip()
+        to_obs = request.query_params.get("to_obs", "").strip()
+        try:
+            result = compare_village_observations(village_id, from_obs, to_obs)
+        except InvalidComparisonRequestError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        except ObservationUnavailableError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_409_CONFLICT)
+
+        return Response(result, status=status.HTTP_200_OK)
+
+
+class VillageObservationCompareMapView(APIView):
+    """GET /api/satellite/villages/<int:village_id>/compare-map/"""
+
+    def get(self, request, village_id):
+        from satellite.services.observation_comparison import (
+            InvalidComparisonRequestError,
+            ObservationUnavailableError,
+            render_comparison_layer_png,
+        )
+
+        from_obs = request.query_params.get("from_obs", "").strip()
+        to_obs = request.query_params.get("to_obs", "").strip()
+        index_type = request.query_params.get("index", "ndvi").strip().lower()
+        mode = request.query_params.get("mode", "difference").strip().lower()
+        highlight = request.query_params.get("highlight")
+        opacity_raw = request.query_params.get("opacity", "0.85")
+        try:
+            opacity = float(opacity_raw)
+            if not (0.0 <= opacity <= 1.0):
+                raise ValueError()
+        except ValueError:
+            return Response({"error": "opacity must be between 0.0 and 1.0."}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            rendered = render_comparison_layer_png(
+                village_id=village_id,
+                from_obs_id=from_obs,
+                to_obs_id=to_obs,
+                index_type=index_type,
+                mode=mode,
+                opacity=opacity,
+                highlight=highlight,
+            )
+        except InvalidComparisonRequestError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        except ObservationUnavailableError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_409_CONFLICT)
+
+        resp = HttpResponse(rendered["png_bytes"], content_type="image/png")
+        resp["Cache-Control"] = "public, max-age=300"
+        resp["X-Bounds-Wgs84"] = json.dumps(rendered["bounds_wgs84"])
+        resp["X-Valid-Pixels"] = str(rendered["valid_pixels"])
+        resp["X-Width"] = str(rendered["width"])
+        resp["X-Height"] = str(rendered["height"])
+        resp["Access-Control-Expose-Headers"] = "X-Bounds-Wgs84, X-Valid-Pixels, X-Width, X-Height"
+        return resp
+
+
+class VillageObservationCompareProbeView(APIView):
+    """GET /api/satellite/villages/<int:village_id>/compare-probe/"""
+
+    def get(self, request, village_id):
+        from satellite.services.observation_comparison import (
+            InvalidComparisonRequestError,
+            ObservationUnavailableError,
+            probe_comparison_pixel,
+        )
+
+        from_obs = request.query_params.get("from_obs", "").strip()
+        to_obs = request.query_params.get("to_obs", "").strip()
+        index_type = request.query_params.get("index", "ndvi").strip().lower()
+        try:
+            lat = float(request.query_params.get("lat"))
+            lon = float(request.query_params.get("lon"))
+        except (TypeError, ValueError):
+            return Response({"error": "Valid lat and lon parameters are required."}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            probe = probe_comparison_pixel(village_id, from_obs, to_obs, index_type, lat, lon)
+        except InvalidComparisonRequestError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        except ObservationUnavailableError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_409_CONFLICT)
+
+        return Response(probe, status=status.HTTP_200_OK)
+
+
+class VillageObservationCompareExportView(APIView):
+    """GET /api/satellite/villages/<int:village_id>/compare-export/?export_format=csv|json"""
+
+    def get(self, request, village_id):
+        from satellite.services.observation_comparison import (
+            InvalidComparisonRequestError,
+            ObservationUnavailableError,
+            compare_village_observations,
+            export_comparison_csv,
+        )
+
+        from_obs = request.query_params.get("from_obs", "").strip()
+        to_obs = request.query_params.get("to_obs", "").strip()
+        fmt = request.query_params.get("export_format", "csv").strip().lower()
+
+        try:
+            comp = compare_village_observations(village_id, from_obs, to_obs)
+        except InvalidComparisonRequestError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        except ObservationUnavailableError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_409_CONFLICT)
+
+        if fmt == "json":
+            resp = HttpResponse(json.dumps(comp, indent=2), content_type="application/json; charset=utf-8")
+            resp["Content-Disposition"] = f'attachment; filename="village_{village_id}_observation_comparison.json"'
+        else:
+            csv_text = export_comparison_csv(comp)
+            resp = HttpResponse(csv_text, content_type="text/csv; charset=utf-8")
+            resp["Content-Disposition"] = f'attachment; filename="village_{village_id}_observation_comparison.csv"'
+        resp["X-Content-Type-Options"] = "nosniff"
+        return resp
+
 
 

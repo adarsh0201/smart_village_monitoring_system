@@ -1,0 +1,19 @@
+artifact_group,path,files,size_mb,size_gb,runtime_required,notes
+database,PostgreSQL+PostGIS (smart_village_db),all_tables,18.19,0.0178,yes,Contains 102 village geometries/metadata/scenes/analytics
+runtime_rasters,backend/media/satellite/change_detection,120,23.15,0.0226,yes,20 pilot villages Phase 4 difference GeoTIFFs
+runtime_rasters,backend/media/satellite/change_detection_v2,486,100.46,0.0981,yes,82 expanded villages Phase 7.8 difference GeoTIFFs
+runtime_rasters,backend/media/satellite/indices,320,75.21,0.0734,yes,20 pilot NDVI/NDWI GeoTIFFs
+runtime_rasters,backend/media/satellite/sar,156,32.76,0.0320,yes,20 pilot Sentinel-1 VV/VH GeoTIFFs
+runtime_rasters,backend/media/satellite/villages,336,43.04,0.0420,yes,20 pilot HGB LULC predictions and clipped village rasters
+runtime_rasters,backend/media/experimental_phase6_unet/corrected_shadow_predictions,80,10.71,0.0105,yes,20 pilot corrected U-Net predictions (predicted_lulc.tif required)
+runtime_rasters,backend/media/monitoring_100_villages/*/acquisition_meta.json,82,1.24,0.0012,yes,82 expanded village canonical grid metadata
+runtime_rasters,backend/media/monitoring_100_villages/*/s2/(NDVI|NDWI) & s1/(VV_db|VH_db),328,159.27,0.1555,yes,82 expanded village environmental layers
+runtime_rasters,backend/media/monitoring_100_villages/*/predictions/hist_gb_9feat_v2/predicted_lulc.tif,82,2.40,0.0023,yes,82 expanded village HGB predictions
+runtime_rasters,backend/media/monitoring_100_villages/*/predictions/unet_dice_v1/predicted_lulc.tif,82,1.12,0.0011,yes,82 expanded village U-Net predictions
+runtime_manifests,backend/change_detection/data,2,0.39,0.0004,yes,phase4_metadata.json and expanded_change_detection_metadata.json
+runtime_manifests,docs/phase4_verification/phase4_8c & phase4_8d,8,1.00,0.0010,yes,Phase 4 report service JSON/CSV/MD artifacts
+non_runtime,backend/media/monitoring_100_villages (raw bands/seasons/temporal/dem/uncertainty),7462,3470.82,3.3895,no,Training and feature engineering rasters only
+non_runtime,backend/media/authoritative_village_boundaries,20,2604.49,2.5434,no,Raw NWDP/Survey of India shapefiles already imported into PostGIS
+non_runtime,backend/ml/models,7,558.63,0.5455,no,Training/offline inference joblib weights (not needed for read-only serving)
+non_runtime,backend/media/experimental_phase5_* & phase6_expansion,6833,856.08,0.8360,no,Offline ML experiment datasets
+non_runtime,backend/media/satellite/change_detection_v2_inputs & optical/dem/labels,211,38.55,0.0376,no,Intermediate acquisition inputs

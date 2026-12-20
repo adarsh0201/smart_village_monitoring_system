@@ -18,6 +18,7 @@ from rasterio.windows import Window
 from change_detection.services.phase4_metadata_service import (
     Phase4MetadataError,
     get_village_change_detection_record,
+    get_village_year_pair_record,
     load_phase4_metadata_artifact,
 )
 from change_detection.services.raster_inventory import (
@@ -64,6 +65,7 @@ def probe_difference_pixel(
     longitude: float,
     media_root: Optional[str] = None,
     metadata_path: Optional[Path] = None,
+    pair_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Sample a single pixel from the original Phase 4.5 float32 GeoTIFF.
@@ -86,7 +88,15 @@ def probe_difference_pixel(
     cohort = None
     exclusion_reason = None
     default_meta = Path(__file__).resolve().parents[1] / "data" / "phase4_metadata.json"
-    if metadata_path is not None or default_meta.is_file():
+    if pair_id in ("2024_2025", "2025_2026"):
+        yr_rec = get_village_year_pair_record(village_id, pair_id)
+        if yr_rec is None:
+            raise UnknownVillageOrLayerError(f"Unsupported year pair {pair_id} for village {village_id}")
+        village_name = yr_rec["village_entry"]["village_name"]
+        cohort = yr_rec["village_entry"]["cohort"]
+        pdata = yr_rec["pair_data"]
+        exclusion_reason = pdata.get("s1_exclusion_reason") if layer_id in S1_LAYER_IDS else pdata.get("s2_exclusion_reason")
+    elif metadata_path is not None or default_meta.is_file():
         try:
             if metadata_path is not None:
                 artifact = load_phase4_metadata_artifact(metadata_path=metadata_path)
@@ -111,7 +121,7 @@ def probe_difference_pixel(
         except Phase4MetadataError:
             pass
 
-    if exclusion_reason is None and village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
+    if exclusion_reason is None and pair_id in (None, "2024_2026") and village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
         exclusion_reason = EXCLUDED_S1_VILLAGE_IDS[village_id]
 
     if exclusion_reason is not None:
@@ -128,12 +138,14 @@ def probe_difference_pixel(
             media_root=media_root,
             cohort=cohort,
             exclusion_reason=exclusion_reason,
+            pair_id=pair_id,
         )
         raster_path = resolve_controlled_raster_path(
             village_id=village_id,
             layer_id=layer_id,
             media_root=media_root,
             cohort=cohort,
+            pair_id=pair_id,
         )
     except RasterPathSecurityError as exc:
         raise UnknownVillageOrLayerError(str(exc)) from exc

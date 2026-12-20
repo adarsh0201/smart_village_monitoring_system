@@ -248,12 +248,13 @@ export function ImmersiveGisHero({
                       <span className="gis-zoom__headline-accent">Smart Village Monitoring</span>
                     </h1>
                     <p className="gis-zoom__lead">
-                      See how your village is changing from space.
+                      See Every Village. Understand Every Change.
                     </p>
                     <p className="gis-zoom__description">
-                      Gram Darpan turns satellite photos into clear, everyday insights about
-                      farmland, greenery, water sources, and village growth across Rajasthan and
-                      Uttar Pradesh—helping communities and planners make better local decisions.
+                      Gram Darpan transforms satellite observations into meaningful insights about
+                      farmland, vegetation, surface water, land cover and environmental changes
+                      across rural India — helping communities, researchers and planners make
+                      informed local decisions.
                     </p>
                     <div className="gis-zoom__actions">
                       <button
@@ -261,7 +262,7 @@ export function ImmersiveGisHero({
                         className="gis-zoom__cta-primary"
                         onClick={onNavigateRegistry}
                       >
-                        Open village registry
+                        Explore Village Registry
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </button>
                     </div>

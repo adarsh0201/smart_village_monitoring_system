@@ -168,8 +168,25 @@ export async function getPhase4MetadataOverview({ signal } = {}) {
   return response.data;
 }
 
-export async function getVillagePhase4Summary(villageId, { signal } = {}) {
+export async function getYearPairsRegistry(villageId = null, { signal } = {}) {
+  const params = {};
+  if (villageId !== null && villageId !== undefined && villageId !== '') {
+    params.village_id = validateVillageId(villageId);
+  }
+  const response = await api.get('change-detection/year-pairs/', { params, signal });
+  return assertObjectPayload(response?.data, 'year pairs registry');
+}
+
+function buildYearPairParams(fromYear, toYear) {
+  if (fromYear !== undefined && fromYear !== null && toYear !== undefined && toYear !== null) {
+    return { from_year: Number(fromYear), to_year: Number(toYear) };
+  }
+  return {};
+}
+
+export async function getVillagePhase4Summary(villageId, { fromYear, toYear, signal } = {}) {
   const response = await api.get(`change-detection/villages/${villageId}/phase4-summary/`, {
+    params: buildYearPairParams(fromYear, toYear),
     signal,
   });
   return response.data;
@@ -178,10 +195,10 @@ export async function getVillagePhase4Summary(villageId, { signal } = {}) {
 export async function fetchPhase4DeltaMap(
   villageId,
   layerId,
-  { opacity = 0.85, signal } = {}
+  { opacity = 0.85, fromYear, toYear, signal } = {}
 ) {
   const response = await api.get(`change-detection/villages/${villageId}/delta-map/`, {
-    params: { layer: layerId, opacity },
+    params: { layer: layerId, opacity, ...buildYearPairParams(fromYear, toYear) },
     responseType: 'blob',
     signal,
   });
@@ -223,7 +240,7 @@ export async function probePhase4DeltaPixel(
   layerId,
   latitude,
   longitude,
-  { signal } = {}
+  { fromYear, toYear, signal } = {}
 ) {
   const validVillageId = validateVillageId(villageId);
   const validLayerId = validateLayerId(layerId);
@@ -232,7 +249,7 @@ export async function probePhase4DeltaPixel(
   const response = await api.get(
     `change-detection/villages/${validVillageId}/delta-probe/`,
     {
-      params: { layer: validLayerId, lat, lon },
+      params: { layer: validLayerId, lat, lon, ...buildYearPairParams(fromYear, toYear) },
       signal,
     }
   );
@@ -249,11 +266,14 @@ export async function getPhase4RegionalReport({ signal } = {}) {
   return assertObjectPayload(response?.data, 'Phase 4 regional report');
 }
 
-export async function getVillagePhase4Report(villageId, { signal } = {}) {
+export async function getVillagePhase4Report(villageId, { fromYear, toYear, signal } = {}) {
   const validVillageId = validateVillageId(villageId);
   const response = await api.get(
     `change-detection/villages/${validVillageId}/phase4-report/`,
-    { signal }
+    {
+      params: buildYearPairParams(fromYear, toYear),
+      signal,
+    }
   );
   return assertObjectPayload(response?.data, 'village Phase 4 report');
 }

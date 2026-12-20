@@ -13,10 +13,12 @@ from change_detection.phase4_views import (
     VillageDeltaProbeView,
     VillagePhase4ReportView,
     VillagePhase4SummaryView,
+    YearPairsRegistryView,
 )
 
 urlpatterns = [
     path("phase4/metadata/", Phase4MetadataOverviewView.as_view(), name="phase4-metadata-overview"),
+    path("year-pairs/", YearPairsRegistryView.as_view(), name="year-pairs-registry"),
     path("phase4/reports/metadata/", Phase4ReportMetadataView.as_view(), name="phase4-report-metadata"),
     path("phase4/reports/regions/", Phase4ReportRegionsView.as_view(), name="phase4-report-regions"),
     path("phase4/reports/villages.csv", Phase4ReportVillagesCsvDownloadView.as_view(), name="phase4-report-villages-csv"),

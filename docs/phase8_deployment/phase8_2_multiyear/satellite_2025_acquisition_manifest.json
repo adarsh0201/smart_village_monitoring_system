@@ -1,0 +1,6162 @@
+{
+  "generated_at": "2026-12-20T10:25:36.343638+00:00",
+  "window": "2025-10-01 to 2025-11-30",
+  "total_locations": 102,
+  "s2_ok_count": 102,
+  "s1_ok_count": 102,
+  "both_ok_count": 102,
+  "villages": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 27310,
+      "aoi_area_ha_6933": 273.3,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-12"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RCH_20251112_0_L2A"
+      ],
+      "s2_coverage_pct": 99.91,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.53369,
+          "median": 0.54389,
+          "std": 0.10104
+        },
+        "ndwi": {
+          "mean": -0.54313,
+          "median": -0.55112,
+          "std": 0.06722
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010138_20251127T010203_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.5426,
+          "median": -8.47969,
+          "std": 2.15532
+        },
+        "vh_db": {
+          "mean": -13.94177,
+          "median": -13.8998,
+          "std": 2.29347
+        },
+        "sar_cr": {
+          "mean": -5.39917,
+          "median": -5.41087,
+          "std": 2.54621
+        },
+        "sar_rvi": {
+          "mean": 0.95557,
+          "median": 0.89364,
+          "std": 0.41091
+        }
+      },
+      "duration_s": 58.4
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 29658,
+      "aoi_area_ha_6933": 296.84,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-12"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RCH_20251112_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.55571,
+          "median": 0.58852,
+          "std": 0.17099
+        },
+        "ndwi": {
+          "mean": -0.55345,
+          "median": -0.58077,
+          "std": 0.11296
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010138_20251127T010203_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.21941,
+          "median": -8.17506,
+          "std": 2.53518
+        },
+        "vh_db": {
+          "mean": -14.36298,
+          "median": -14.29262,
+          "std": 2.67223
+        },
+        "sar_cr": {
+          "mean": -6.14357,
+          "median": -6.11942,
+          "std": 2.68191
+        },
+        "sar_rvi": {
+          "mean": 0.84902,
+          "median": 0.78554,
+          "std": 0.39557
+        }
+      },
+      "duration_s": 60.38
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "district": "Jhunjhunu",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 188772,
+      "aoi_area_ha_6933": 1889.42,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-12"
+      ],
+      "s2_scene_ids": [
+        "S2B_43REM_20251112_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.29371,
+          "median": 0.28012,
+          "std": 0.11687
+        },
+        "ndwi": {
+          "mean": -0.43138,
+          "median": -0.43199,
+          "std": 0.10444
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010048_20251127T010113_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.48516,
+          "median": -11.66024,
+          "std": 2.75461
+        },
+        "vh_db": {
+          "mean": -17.17365,
+          "median": -17.35853,
+          "std": 2.80507
+        },
+        "sar_cr": {
+          "mean": -5.68849,
+          "median": -5.67453,
+          "std": 2.79403
+        },
+        "sar_rvi": {
+          "mean": 0.92172,
+          "median": 0.85222,
+          "std": 0.43096
+        }
+      },
+      "duration_s": 60.43
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "district": "Phalodi",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 68909,
+      "aoi_area_ha_6933": 687.97,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-20"
+      ],
+      "s2_scene_ids": [
+        "S2C_42RYR_20251120_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.15271,
+          "median": 0.12769,
+          "std": 0.08618
+        },
+        "ndwi": {
+          "mean": -0.25707,
+          "median": -0.24476,
+          "std": 0.07867
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T131941_20251129T132006_062093_07C50D_rtc",
+      "s1_relative_orbit": 71,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -13.73866,
+          "median": -14.05103,
+          "std": 3.80306
+        },
+        "vh_db": {
+          "mean": -20.40126,
+          "median": -20.74421,
+          "std": 3.93565
+        },
+        "sar_cr": {
+          "mean": -6.66261,
+          "median": -6.58116,
+          "std": 2.85265
+        },
+        "sar_rvi": {
+          "mean": 0.78382,
+          "median": 0.72058,
+          "std": 0.38818
+        }
+      },
+      "duration_s": 68.4
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "district": "Jaisalmer",
+      "crs": "EPSG:32642",
+      "aoi_pixels": 68886,
+      "aoi_area_ha_6933": 688.85,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-20"
+      ],
+      "s2_scene_ids": [
+        "S2C_42RXQ_20251120_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.12679,
+          "median": 0.10673,
+          "std": 0.06216
+        },
+        "ndwi": {
+          "mean": -0.24612,
+          "median": -0.23338,
+          "std": 0.052
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T131941_20251129T132006_062093_07C50D_rtc",
+      "s1_relative_orbit": 71,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.94943,
+          "median": -11.84102,
+          "std": 2.86498
+        },
+        "vh_db": {
+          "mean": -18.24153,
+          "median": -18.23902,
+          "std": 2.57745
+        },
+        "sar_cr": {
+          "mean": -6.2921,
+          "median": -6.291,
+          "std": 2.82403
+        },
+        "sar_rvi": {
+          "mean": 0.83452,
+          "median": 0.76089,
+          "std": 0.41285
+        }
+      },
+      "duration_s": 60.27
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "district": "Ghazipur",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 82322,
+      "aoi_area_ha_6933": 821.87,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2A_44RQP_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 99.77,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.42541,
+          "median": 0.58157,
+          "std": 0.40416
+        },
+        "ndwi": {
+          "mean": -0.41022,
+          "median": -0.57119,
+          "std": 0.39217
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002021_20251126T002046_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.68853,
+          "median": -8.81578,
+          "std": 4.69636
+        },
+        "vh_db": {
+          "mean": -16.03675,
+          "median": -15.22683,
+          "std": 3.65808
+        },
+        "sar_cr": {
+          "mean": -6.34823,
+          "median": -6.2239,
+          "std": 3.26706
+        },
+        "sar_rvi": {
+          "mean": 0.84755,
+          "median": 0.77046,
+          "std": 0.45349
+        }
+      },
+      "duration_s": 62.31
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 50993,
+      "aoi_area_ha_6933": 509.85,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.35792,
+          "median": 0.31512,
+          "std": 0.17872
+        },
+        "ndwi": {
+          "mean": -0.39697,
+          "median": -0.37262,
+          "std": 0.13971
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.24528,
+          "median": -9.42344,
+          "std": 3.19075
+        },
+        "vh_db": {
+          "mean": -15.98131,
+          "median": -15.99674,
+          "std": 3.26922
+        },
+        "sar_cr": {
+          "mean": -6.73603,
+          "median": -6.71807,
+          "std": 2.87318
+        },
+        "sar_rvi": {
+          "mean": 0.77472,
+          "median": 0.70214,
+          "std": 0.39482
+        }
+      },
+      "duration_s": 59.25
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 85614,
+      "aoi_area_ha_6933": 856.9,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-28"
+      ],
+      "s2_scene_ids": [
+        "S2C_44RNQ_20251128_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.39359,
+          "median": 0.38351,
+          "std": 0.18323
+        },
+        "ndwi": {
+          "mean": -0.41866,
+          "median": -0.4228,
+          "std": 0.15663
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-28",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251128T123829_20251128T123854_062078_07C47A_rtc",
+      "s1_relative_orbit": 56,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.82944,
+          "median": -9.88745,
+          "std": 2.93287
+        },
+        "vh_db": {
+          "mean": -15.52819,
+          "median": -15.52128,
+          "std": 2.81906
+        },
+        "sar_cr": {
+          "mean": -5.69874,
+          "median": -5.64061,
+          "std": 2.83731
+        },
+        "sar_rvi": {
+          "mean": 0.92166,
+          "median": 0.85747,
+          "std": 0.42955
+        }
+      },
+      "duration_s": 51.31
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 24188,
+      "aoi_area_ha_6933": 242.1,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-18"
+      ],
+      "s2_scene_ids": [
+        "S2C_44RMR_20251118_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.37683,
+          "median": 0.34111,
+          "std": 0.19887
+        },
+        "ndwi": {
+          "mean": -0.39547,
+          "median": -0.38863,
+          "std": 0.1504
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-28",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251128T123829_20251128T123854_062078_07C47A_rtc",
+      "s1_relative_orbit": 56,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.02861,
+          "median": -9.03743,
+          "std": 2.96955
+        },
+        "vh_db": {
+          "mean": -15.12871,
+          "median": -15.03099,
+          "std": 3.11815
+        },
+        "sar_cr": {
+          "mean": -6.1001,
+          "median": -6.12403,
+          "std": 2.74672
+        },
+        "sar_rvi": {
+          "mean": 0.85851,
+          "median": 0.78487,
+          "std": 0.4116
+        }
+      },
+      "duration_s": 42.25
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 2017,
+      "aoi_area_ha_6933": 20.15,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2A_44RQQ_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.43851,
+          "median": 0.38786,
+          "std": 0.17854
+        },
+        "ndwi": {
+          "mean": -0.49104,
+          "median": -0.46362,
+          "std": 0.1301
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T001956_20251126T002021_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.09484,
+          "median": -11.38757,
+          "std": 2.5441
+        },
+        "vh_db": {
+          "mean": -17.10918,
+          "median": -17.26101,
+          "std": 2.43582
+        },
+        "sar_cr": {
+          "mean": -6.01434,
+          "median": -5.87535,
+          "std": 2.19515
+        },
+        "sar_rvi": {
+          "mean": 0.84727,
+          "median": 0.82162,
+          "std": 0.31938
+        }
+      },
+      "duration_s": 26.95
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 960,
+      "aoi_area_ha_6933": 9.6,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2A_44RQQ_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.51538,
+          "median": 0.50144,
+          "std": 0.16108
+        },
+        "ndwi": {
+          "mean": -0.54719,
+          "median": -0.53889,
+          "std": 0.11142
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T001956_20251126T002021_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.18777,
+          "median": -10.28601,
+          "std": 2.35528
+        },
+        "vh_db": {
+          "mean": -18.07502,
+          "median": -18.51408,
+          "std": 3.2928
+        },
+        "sar_cr": {
+          "mean": -7.88725,
+          "median": -7.86849,
+          "std": 2.44418
+        },
+        "sar_rvi": {
+          "mean": 0.61245,
+          "median": 0.56169,
+          "std": 0.28914
+        }
+      },
+      "duration_s": 25.84
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 16036,
+      "aoi_area_ha_6933": 160.13,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2A_44RQQ_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.46908,
+          "median": 0.46833,
+          "std": 0.11465
+        },
+        "ndwi": {
+          "mean": -0.52221,
+          "median": -0.53295,
+          "std": 0.0915
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T001956_20251126T002021_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.55963,
+          "median": -8.58254,
+          "std": 2.46636
+        },
+        "vh_db": {
+          "mean": -15.3298,
+          "median": -15.26192,
+          "std": 2.14253
+        },
+        "sar_cr": {
+          "mean": -6.77018,
+          "median": -6.6858,
+          "std": 2.80987
+        },
+        "sar_rvi": {
+          "mean": 0.76674,
+          "median": 0.70645,
+          "std": 0.37541
+        }
+      },
+      "duration_s": 20.31
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 7808,
+      "aoi_area_ha_6933": 77.88,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2A_44RQQ_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.36667,
+          "median": 0.35866,
+          "std": 0.18464
+        },
+        "ndwi": {
+          "mean": -0.4186,
+          "median": -0.42971,
+          "std": 0.13371
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T001956_20251126T002021_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.87942,
+          "median": -11.04118,
+          "std": 2.57212
+        },
+        "vh_db": {
+          "mean": -19.70142,
+          "median": -20.45935,
+          "std": 3.81337
+        },
+        "sar_cr": {
+          "mean": -8.822,
+          "median": -8.9688,
+          "std": 3.24091
+        },
+        "sar_rvi": {
+          "mean": 0.54888,
+          "median": 0.45012,
+          "std": 0.36242
+        }
+      },
+      "duration_s": 15.2
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 31222,
+      "aoi_area_ha_6933": 312.02,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.27857,
+          "median": 0.20654,
+          "std": 0.17441
+        },
+        "ndwi": {
+          "mean": -0.33174,
+          "median": -0.28164,
+          "std": 0.13059
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.4955,
+          "median": -9.58899,
+          "std": 2.63034
+        },
+        "vh_db": {
+          "mean": -16.93911,
+          "median": -17.08334,
+          "std": 2.81127
+        },
+        "sar_cr": {
+          "mean": -7.44362,
+          "median": -7.43247,
+          "std": 2.72734
+        },
+        "sar_rvi": {
+          "mean": 0.67674,
+          "median": 0.61193,
+          "std": 0.34495
+        }
+      },
+      "duration_s": 19.31
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 27026,
+      "aoi_area_ha_6933": 270.35,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.35118,
+          "median": 0.27484,
+          "std": 0.19427
+        },
+        "ndwi": {
+          "mean": -0.38898,
+          "median": -0.33855,
+          "std": 0.1438
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.53036,
+          "median": -9.61626,
+          "std": 2.8045
+        },
+        "vh_db": {
+          "mean": -17.06206,
+          "median": -17.13895,
+          "std": 2.87745
+        },
+        "sar_cr": {
+          "mean": -7.5317,
+          "median": -7.47963,
+          "std": 2.86315
+        },
+        "sar_rvi": {
+          "mean": 0.67123,
+          "median": 0.60633,
+          "std": 0.34919
+        }
+      },
+      "duration_s": 16.64
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 61179,
+      "aoi_area_ha_6933": 611.78,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A",
+        "S2B_44RLQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.26713,
+          "median": 0.22502,
+          "std": 0.13668
+        },
+        "ndwi": {
+          "mean": -0.32346,
+          "median": -0.29935,
+          "std": 0.11138
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.08742,
+          "median": -9.06277,
+          "std": 2.31943
+        },
+        "vh_db": {
+          "mean": -15.99352,
+          "median": -15.91683,
+          "std": 2.60459
+        },
+        "sar_cr": {
+          "mean": -6.90609,
+          "median": -6.94743,
+          "std": 2.77047
+        },
+        "sar_rvi": {
+          "mean": 0.74784,
+          "median": 0.67209,
+          "std": 0.38003
+        }
+      },
+      "duration_s": 43.58
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 23301,
+      "aoi_area_ha_6933": 232.97,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.36561,
+          "median": 0.29637,
+          "std": 0.18882
+        },
+        "ndwi": {
+          "mean": -0.40098,
+          "median": -0.35793,
+          "std": 0.13586
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.43989,
+          "median": -9.49078,
+          "std": 2.66343
+        },
+        "vh_db": {
+          "mean": -16.56895,
+          "median": -16.5826,
+          "std": 2.76697
+        },
+        "sar_cr": {
+          "mean": -7.12906,
+          "median": -7.14857,
+          "std": 2.75081
+        },
+        "sar_rvi": {
+          "mean": 0.71745,
+          "median": 0.64659,
+          "std": 0.36174
+        }
+      },
+      "duration_s": 22.53
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 16912,
+      "aoi_area_ha_6933": 169.04,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.39368,
+          "median": 0.31997,
+          "std": 0.2177
+        },
+        "ndwi": {
+          "mean": -0.43068,
+          "median": -0.39459,
+          "std": 0.15613
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.07845,
+          "median": -9.03543,
+          "std": 2.62733
+        },
+        "vh_db": {
+          "mean": -16.50535,
+          "median": -16.4778,
+          "std": 2.75865
+        },
+        "sar_cr": {
+          "mean": -7.4269,
+          "median": -7.4298,
+          "std": 2.67017
+        },
+        "sar_rvi": {
+          "mean": 0.67667,
+          "median": 0.61225,
+          "std": 0.33836
+        }
+      },
+      "duration_s": 20.17
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 30724,
+      "aoi_area_ha_6933": 307.28,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_44RKQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.29288,
+          "median": 0.21882,
+          "std": 0.1776
+        },
+        "ndwi": {
+          "mean": -0.32801,
+          "median": -0.28063,
+          "std": 0.13169
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004425_20251129T004450_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.28223,
+          "median": -10.3872,
+          "std": 2.52292
+        },
+        "vh_db": {
+          "mean": -17.64236,
+          "median": -17.82097,
+          "std": 2.79511
+        },
+        "sar_cr": {
+          "mean": -7.36013,
+          "median": -7.37528,
+          "std": 2.67923
+        },
+        "sar_rvi": {
+          "mean": 0.68535,
+          "median": 0.61879,
+          "std": 0.34503
+        }
+      },
+      "duration_s": 28.41
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "district": "Barabanki",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 42478,
+      "aoi_area_ha_6933": 425.15,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-28"
+      ],
+      "s2_scene_ids": [
+        "S2C_44RNR_20251128_1_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.38042,
+          "median": 0.34369,
+          "std": 0.18705
+        },
+        "ndwi": {
+          "mean": -0.38932,
+          "median": -0.36622,
+          "std": 0.14649
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-28",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251128T123829_20251128T123854_062078_07C47A_rtc",
+      "s1_relative_orbit": 56,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.8354,
+          "median": -9.82752,
+          "std": 2.5511
+        },
+        "vh_db": {
+          "mean": -16.31044,
+          "median": -16.30852,
+          "std": 2.64016
+        },
+        "sar_cr": {
+          "mean": -6.47504,
+          "median": -6.46988,
+          "std": 2.71522
+        },
+        "sar_rvi": {
+          "mean": 0.80343,
+          "median": 0.73584,
+          "std": 0.38788
+        }
+      },
+      "duration_s": 47.64
+    },
+    {
+      "village_id": 42,
+      "village_name": "Neemra",
+      "state": "Rajasthan",
+      "district": "Ajmer",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 128680,
+      "aoi_area_ha_6933": 1287.87,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26",
+        "2025-11-29"
+      ],
+      "s2_scene_ids": [
+        "S2A_43RDJ_20251129_1_L2A",
+        "S2A_43REJ_20251126_0_L2A",
+        "S2A_43RDJ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.32628,
+          "median": 0.30929,
+          "std": 0.10396
+        },
+        "ndwi": {
+          "mean": -0.29587,
+          "median": -0.29117,
+          "std": 0.08371
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010113_20251127T010138_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.68315,
+          "median": -9.41826,
+          "std": 2.82898
+        },
+        "vh_db": {
+          "mean": -16.33694,
+          "median": -16.29794,
+          "std": 2.53492
+        },
+        "sar_cr": {
+          "mean": -6.65378,
+          "median": -6.66884,
+          "std": 2.92316
+        },
+        "sar_rvi": {
+          "mean": 0.78879,
+          "median": 0.70873,
+          "std": 0.4132
+        }
+      },
+      "duration_s": 94.16
+    },
+    {
+      "village_id": 43,
+      "village_name": "Ramderiya West",
+      "state": "Rajasthan",
+      "district": "Barmer",
+      "crs": "EPSG:32642",
+      "aoi_pixels": 56159,
+      "aoi_area_ha_6933": 561.51,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-20"
+      ],
+      "s2_scene_ids": [
+        "S2C_42RYN_20251120_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.2778,
+          "median": 0.2491,
+          "std": 0.14029
+        },
+        "ndwi": {
+          "mean": -0.35989,
+          "median": -0.34007,
+          "std": 0.09941
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T131912_20251129T131941_062093_07C50D_rtc",
+      "s1_relative_orbit": 71,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.35433,
+          "median": -11.35695,
+          "std": 2.4933
+        },
+        "vh_db": {
+          "mean": -17.31277,
+          "median": -17.21166,
+          "std": 2.67924
+        },
+        "sar_cr": {
+          "mean": -5.95844,
+          "median": -5.91234,
+          "std": 2.77898
+        },
+        "sar_rvi": {
+          "mean": 0.8806,
+          "median": 0.81607,
+          "std": 0.41357
+        }
+      },
+      "duration_s": 69.13
+    },
+    {
+      "village_id": 44,
+      "village_name": "Phuleta",
+      "state": "Rajasthan",
+      "district": "Bundi",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 105542,
+      "aoi_area_ha_6933": 1056.07,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43REJ_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.15875,
+          "median": 0.24815,
+          "std": 0.33771
+        },
+        "ndwi": {
+          "mean": -0.13976,
+          "median": -0.32222,
+          "std": 0.41242
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005312_20251122T005337_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.74175,
+          "median": -9.54493,
+          "std": 5.74514
+        },
+        "vh_db": {
+          "mean": -18.08986,
+          "median": -17.1009,
+          "std": 4.16451
+        },
+        "sar_cr": {
+          "mean": -6.34811,
+          "median": -6.4387,
+          "std": 3.24359
+        },
+        "sar_rvi": {
+          "mean": 0.84792,
+          "median": 0.74016,
+          "std": 0.47926
+        }
+      },
+      "duration_s": 61.83
+    },
+    {
+      "village_id": 45,
+      "village_name": "Pidawali",
+      "state": "Rajasthan",
+      "district": "Dholpur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 45471,
+      "aoi_area_ha_6933": 454.18,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RGK_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.3282,
+          "median": 0.29136,
+          "std": 0.14025
+        },
+        "ndwi": {
+          "mean": -0.42744,
+          "median": -0.41423,
+          "std": 0.09042
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004450_20251129T004515_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.61985,
+          "median": -9.67371,
+          "std": 2.36145
+        },
+        "vh_db": {
+          "mean": -17.03193,
+          "median": -17.09791,
+          "std": 2.27084
+        },
+        "sar_cr": {
+          "mean": -7.41208,
+          "median": -7.3653,
+          "std": 2.53902
+        },
+        "sar_rvi": {
+          "mean": 0.67219,
+          "median": 0.61999,
+          "std": 0.31403
+        }
+      },
+      "duration_s": 91.52
+    },
+    {
+      "village_id": 46,
+      "village_name": "Khatepura",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 46156,
+      "aoi_area_ha_6933": 461.93,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-29"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RFK_20251129_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.41593,
+          "median": 0.4062,
+          "std": 0.11018
+        },
+        "ndwi": {
+          "mean": -0.45806,
+          "median": -0.45275,
+          "std": 0.06535
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005247_20251122T005312_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.28023,
+          "median": -10.30055,
+          "std": 2.53586
+        },
+        "vh_db": {
+          "mean": -17.40684,
+          "median": -17.38699,
+          "std": 2.60549
+        },
+        "sar_cr": {
+          "mean": -7.12661,
+          "median": -7.07636,
+          "std": 2.79068
+        },
+        "sar_rvi": {
+          "mean": 0.7196,
+          "median": 0.65566,
+          "std": 0.36361
+        }
+      },
+      "duration_s": 107.67
+    },
+    {
+      "village_id": 47,
+      "village_name": "Hanutpura",
+      "state": "Rajasthan",
+      "district": "Jhunjhunu",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 71624,
+      "aoi_area_ha_6933": 716.73,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-24"
+      ],
+      "s2_scene_ids": [
+        "S2C_43REM_20251124_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.3542,
+          "median": 0.31723,
+          "std": 0.15811
+        },
+        "ndwi": {
+          "mean": -0.45146,
+          "median": -0.4363,
+          "std": 0.1124
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010048_20251127T010113_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.177,
+          "median": -10.27055,
+          "std": 2.69343
+        },
+        "vh_db": {
+          "mean": -16.78779,
+          "median": -16.87712,
+          "std": 2.78675
+        },
+        "sar_cr": {
+          "mean": -6.61079,
+          "median": -6.50458,
+          "std": 3.1546
+        },
+        "sar_rvi": {
+          "mean": 0.80601,
+          "median": 0.73105,
+          "std": 0.43356
+        }
+      },
+      "duration_s": 98.56
+    },
+    {
+      "village_id": 48,
+      "village_name": "Hirasani",
+      "state": "Rajasthan",
+      "district": "Nagaur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 50134,
+      "aoi_area_ha_6933": 501.79,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-12"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RDL_20251112_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.29636,
+          "median": 0.27848,
+          "std": 0.09608
+        },
+        "ndwi": {
+          "mean": -0.42302,
+          "median": -0.41683,
+          "std": 0.06117
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010048_20251127T010113_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.71416,
+          "median": -11.7518,
+          "std": 2.44942
+        },
+        "vh_db": {
+          "mean": -17.9402,
+          "median": -18.00084,
+          "std": 2.78066
+        },
+        "sar_cr": {
+          "mean": -6.22604,
+          "median": -6.21857,
+          "std": 2.76224
+        },
+        "sar_rvi": {
+          "mean": 0.84102,
+          "median": 0.77122,
+          "std": 0.40492
+        }
+      },
+      "duration_s": 48.42
+    },
+    {
+      "village_id": 49,
+      "village_name": "Mahudiya Barod",
+      "state": "Madhya Pradesh",
+      "district": "Agar Malwa",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 108782,
+      "aoi_area_ha_6933": 1088.6,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QEG_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.49423,
+          "median": 0.50373,
+          "std": 0.17839
+        },
+        "ndwi": {
+          "mean": -0.50303,
+          "median": -0.51043,
+          "std": 0.11813
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005337_20251122T005402_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.67755,
+          "median": -8.65073,
+          "std": 2.38247
+        },
+        "vh_db": {
+          "mean": -16.53192,
+          "median": -16.44279,
+          "std": 2.53293
+        },
+        "sar_cr": {
+          "mean": -7.85438,
+          "median": -7.80791,
+          "std": 2.83262
+        },
+        "sar_rvi": {
+          "mean": 0.63283,
+          "median": 0.56846,
+          "std": 0.3366
+        }
+      },
+      "duration_s": 54.37
+    },
+    {
+      "village_id": 50,
+      "village_name": "Dhamariya",
+      "state": "Madhya Pradesh",
+      "district": "Barwani",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 63417,
+      "aoi_area_ha_6933": 634.57,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-14"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QDE_20251114_0_L2A"
+      ],
+      "s2_coverage_pct": 99.13,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.39918,
+          "median": 0.38201,
+          "std": 0.17952
+        },
+        "ndwi": {
+          "mean": -0.41774,
+          "median": -0.4169,
+          "std": 0.14757
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005427_20251122T005452_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.72382,
+          "median": -9.61049,
+          "std": 2.68674
+        },
+        "vh_db": {
+          "mean": -16.6178,
+          "median": -16.586,
+          "std": 2.73353
+        },
+        "sar_cr": {
+          "mean": -6.89398,
+          "median": -6.87468,
+          "std": 2.74644
+        },
+        "sar_rvi": {
+          "mean": 0.74816,
+          "median": 0.68151,
+          "std": 0.37201
+        }
+      },
+      "duration_s": 63.2
+    },
+    {
+      "village_id": 51,
+      "village_name": "Kudail Kudel",
+      "state": "Madhya Pradesh",
+      "district": "Chhatarpur",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 51609,
+      "aoi_area_ha_6933": 516.27,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-03",
+        "2025-11-06",
+        "2025-11-11",
+        "2025-11-16"
+      ],
+      "s2_scene_ids": [
+        "S2A_44RLN_20251103_1_L2A",
+        "S2B_44RLN_20251106_0_L2A",
+        "S2C_44RLN_20251111_0_L2A",
+        "S2B_44RLN_20251116_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.306,
+          "median": 0.29532,
+          "std": 0.17584
+        },
+        "ndwi": {
+          "mean": -0.32975,
+          "median": -0.3629,
+          "std": 0.19185
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-24",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251124T003659_20251124T003724_062012_07C1E3_rtc",
+      "s1_relative_orbit": 165,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.62762,
+          "median": -8.97277,
+          "std": 3.8364
+        },
+        "vh_db": {
+          "mean": -16.75103,
+          "median": -16.31813,
+          "std": 3.42005
+        },
+        "sar_cr": {
+          "mean": -7.12341,
+          "median": -7.11624,
+          "std": 2.77824
+        },
+        "sar_rvi": {
+          "mean": 0.71975,
+          "median": 0.65064,
+          "std": 0.36739
+        }
+      },
+      "duration_s": 160.97
+    },
+    {
+      "village_id": 52,
+      "village_name": "Sardarpur",
+      "state": "Madhya Pradesh",
+      "district": "Dhar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 149110,
+      "aoi_area_ha_6933": 1492.35,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QEF_20251119_0_L2A",
+        "S2B_43QDF_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.45295,
+          "median": 0.45,
+          "std": 0.18892
+        },
+        "ndwi": {
+          "mean": -0.46745,
+          "median": -0.48512,
+          "std": 0.13672
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005402_20251122T005427_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.97612,
+          "median": -10.0371,
+          "std": 2.68074
+        },
+        "vh_db": {
+          "mean": -16.75998,
+          "median": -16.72061,
+          "std": 2.5629
+        },
+        "sar_cr": {
+          "mean": -6.78386,
+          "median": -6.69468,
+          "std": 2.90326
+        },
+        "sar_rvi": {
+          "mean": 0.76908,
+          "median": 0.70527,
+          "std": 0.38681
+        }
+      },
+      "duration_s": 104.24
+    },
+    {
+      "village_id": 53,
+      "village_name": "Kalisarai",
+      "state": "Madhya Pradesh",
+      "district": "Harda",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 15788,
+      "aoi_area_ha_6933": 157.83,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-21"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QFE_20251121_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": -0.02961,
+          "median": -0.1924,
+          "std": 0.29544
+        },
+        "ndwi": {
+          "mean": 0.15441,
+          "median": 0.37701,
+          "std": 0.3668
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004605_20251129T004630_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -15.49777,
+          "median": -17.41193,
+          "std": 5.18705
+        },
+        "vh_db": {
+          "mean": -19.80776,
+          "median": -20.65653,
+          "std": 3.66336
+        },
+        "sar_cr": {
+          "mean": -4.31,
+          "median": -4.23725,
+          "std": 3.13977
+        },
+        "sar_rvi": {
+          "mean": 1.16408,
+          "median": 1.09501,
+          "std": 0.54457
+        }
+      },
+      "duration_s": 62.39
+    },
+    {
+      "village_id": 54,
+      "village_name": "Chiragpura",
+      "state": "Madhya Pradesh",
+      "district": "Khargone",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 131530,
+      "aoi_area_ha_6933": 1315.94,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QFE_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 99.92,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.40539,
+          "median": 0.40852,
+          "std": 0.18122
+        },
+        "ndwi": {
+          "mean": -0.44433,
+          "median": -0.46574,
+          "std": 0.16261
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004605_20251129T004630_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.31096,
+          "median": -10.16368,
+          "std": 2.78413
+        },
+        "vh_db": {
+          "mean": -16.78583,
+          "median": -16.7252,
+          "std": 2.62619
+        },
+        "sar_cr": {
+          "mean": -6.47488,
+          "median": -6.45818,
+          "std": 2.77229
+        },
+        "sar_rvi": {
+          "mean": 0.80596,
+          "median": 0.73746,
+          "std": 0.39407
+        }
+      },
+      "duration_s": 67.36
+    },
+    {
+      "village_id": 55,
+      "village_name": "Khamghat",
+      "state": "Madhya Pradesh",
+      "district": "Narsinghpur",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 79474,
+      "aoi_area_ha_6933": 794.47,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-16",
+        "2025-11-21"
+      ],
+      "s2_scene_ids": [
+        "S2B_44QLL_20251116_0_L2A",
+        "S2C_44QLL_20251121_0_L2A",
+        "S2C_44QKL_20251121_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.40763,
+          "median": 0.45063,
+          "std": 0.17084
+        },
+        "ndwi": {
+          "mean": -0.40231,
+          "median": -0.43481,
+          "std": 0.11742
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-24",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251124T003724_20251124T003749_062012_07C1E3_rtc",
+      "s1_relative_orbit": 165,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.63286,
+          "median": -8.63044,
+          "std": 2.23015
+        },
+        "vh_db": {
+          "mean": -15.27143,
+          "median": -15.19453,
+          "std": 2.24864
+        },
+        "sar_cr": {
+          "mean": -6.63857,
+          "median": -6.60199,
+          "std": 2.72746
+        },
+        "sar_rvi": {
+          "mean": 0.78144,
+          "median": 0.71775,
+          "std": 0.37785
+        }
+      },
+      "duration_s": 123.37
+    },
+    {
+      "village_id": 56,
+      "village_name": "Dob",
+      "state": "Madhya Pradesh",
+      "district": "Rajgarh",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 34002,
+      "aoi_area_ha_6933": 340.18,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QFG_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.29874,
+          "median": 0.30491,
+          "std": 0.27427
+        },
+        "ndwi": {
+          "mean": -0.3448,
+          "median": -0.40208,
+          "std": 0.31835
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005337_20251122T005402_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.93675,
+          "median": -8.14179,
+          "std": 3.87193
+        },
+        "vh_db": {
+          "mean": -16.48362,
+          "median": -16.13454,
+          "std": 2.79311
+        },
+        "sar_cr": {
+          "mean": -7.54687,
+          "median": -7.68973,
+          "std": 3.09794
+        },
+        "sar_rvi": {
+          "mean": 0.68315,
+          "median": 0.58186,
+          "std": 0.4091
+        }
+      },
+      "duration_s": 58.24
+    },
+    {
+      "village_id": 57,
+      "village_name": "Kannod Mirzi",
+      "state": "Madhya Pradesh",
+      "district": "Sehore",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 96318,
+      "aoi_area_ha_6933": 963.28,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-21"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QFF_20251121_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.37546,
+          "median": 0.35337,
+          "std": 0.16855
+        },
+        "ndwi": {
+          "mean": -0.42129,
+          "median": -0.41442,
+          "std": 0.15014
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004540_20251129T004605_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.73443,
+          "median": -9.69197,
+          "std": 2.45779
+        },
+        "vh_db": {
+          "mean": -17.46781,
+          "median": -17.49457,
+          "std": 2.60215
+        },
+        "sar_cr": {
+          "mean": -7.73338,
+          "median": -7.73963,
+          "std": 2.76754
+        },
+        "sar_rvi": {
+          "mean": 0.64428,
+          "median": 0.57617,
+          "std": 0.33758
+        }
+      },
+      "duration_s": 139.27
+    },
+    {
+      "village_id": 58,
+      "village_name": "Gora",
+      "state": "Madhya Pradesh",
+      "district": "Shivpuri",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 58187,
+      "aoi_area_ha_6933": 581.32,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-21"
+      ],
+      "s2_scene_ids": [
+        "S2C_43RGJ_20251121_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.55222,
+          "median": 0.55282,
+          "std": 0.15304
+        },
+        "ndwi": {
+          "mean": -0.60134,
+          "median": -0.60398,
+          "std": 0.10059
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004515_20251129T004540_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.32278,
+          "median": -10.14093,
+          "std": 2.52873
+        },
+        "vh_db": {
+          "mean": -16.17632,
+          "median": -16.02322,
+          "std": 2.5956
+        },
+        "sar_cr": {
+          "mean": -5.85355,
+          "median": -5.85079,
+          "std": 2.56982
+        },
+        "sar_rvi": {
+          "mean": 0.88677,
+          "median": 0.82532,
+          "std": 0.39353
+        }
+      },
+      "duration_s": 53.56
+    },
+    {
+      "village_id": 59,
+      "village_name": "Khizarpura",
+      "state": "Punjab",
+      "district": "Amritsar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 19906,
+      "aoi_area_ha_6933": 199.15,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-12"
+      ],
+      "s2_scene_ids": [
+        "S2B_43SDR_20251112_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.22075,
+          "median": 0.16075,
+          "std": 0.13998
+        },
+        "ndwi": {
+          "mean": -0.30662,
+          "median": -0.26689,
+          "std": 0.10586
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005958_20251127T010023_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.92847,
+          "median": -11.1669,
+          "std": 2.86134
+        },
+        "vh_db": {
+          "mean": -17.56177,
+          "median": -17.78165,
+          "std": 2.69684
+        },
+        "sar_cr": {
+          "mean": -6.6333,
+          "median": -6.60179,
+          "std": 2.69177
+        },
+        "sar_rvi": {
+          "mean": 0.77956,
+          "median": 0.71778,
+          "std": 0.37036
+        }
+      },
+      "duration_s": 49.86
+    },
+    {
+      "village_id": 60,
+      "village_name": "Seman",
+      "state": "Punjab",
+      "district": "Bathinda",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 82701,
+      "aoi_area_ha_6933": 827.72,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43REP_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.2198,
+          "median": 0.18962,
+          "std": 0.1046
+        },
+        "ndwi": {
+          "mean": -0.30335,
+          "median": -0.28238,
+          "std": 0.08166
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005958_20251127T010023_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.12384,
+          "median": -11.30985,
+          "std": 2.68526
+        },
+        "vh_db": {
+          "mean": -19.28552,
+          "median": -19.52583,
+          "std": 2.67903
+        },
+        "sar_cr": {
+          "mean": -8.16167,
+          "median": -8.13707,
+          "std": 2.80789
+        },
+        "sar_rvi": {
+          "mean": 0.59677,
+          "median": 0.53249,
+          "std": 0.32044
+        }
+      },
+      "duration_s": 64.11
+    },
+    {
+      "village_id": 61,
+      "village_name": "Dubhali",
+      "state": "Punjab",
+      "district": "Fatehgarh Sahib",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 28372,
+      "aoi_area_ha_6933": 283.71,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RFP_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.25307,
+          "median": 0.19626,
+          "std": 0.14797
+        },
+        "ndwi": {
+          "mean": -0.33824,
+          "median": -0.30615,
+          "std": 0.09574
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T125603_20251126T125628_062049_07C351_rtc",
+      "s1_relative_orbit": 27,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.72578,
+          "median": -9.84372,
+          "std": 2.71544
+        },
+        "vh_db": {
+          "mean": -17.4412,
+          "median": -17.50791,
+          "std": 2.83186
+        },
+        "sar_cr": {
+          "mean": -7.71542,
+          "median": -7.73583,
+          "std": 2.6958
+        },
+        "sar_rvi": {
+          "mean": 0.64333,
+          "median": 0.5766,
+          "std": 0.3352
+        }
+      },
+      "duration_s": 107.09
+    },
+    {
+      "village_id": 62,
+      "village_name": "Malhe Shahwala",
+      "state": "Punjab",
+      "district": "Ferozepur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 22227,
+      "aoi_area_ha_6933": 222.41,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-02"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RDQ_20251102_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.19591,
+          "median": 0.18712,
+          "std": 0.08447
+        },
+        "ndwi": {
+          "mean": -0.29829,
+          "median": -0.30534,
+          "std": 0.08555
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005958_20251127T010023_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.26032,
+          "median": -11.72394,
+          "std": 3.09823
+        },
+        "vh_db": {
+          "mean": -19.49889,
+          "median": -19.93871,
+          "std": 2.9541
+        },
+        "sar_cr": {
+          "mean": -8.23857,
+          "median": -8.16389,
+          "std": 2.986
+        },
+        "sar_rvi": {
+          "mean": 0.59544,
+          "median": 0.52964,
+          "std": 0.32932
+        }
+      },
+      "duration_s": 85.88
+    },
+    {
+      "village_id": 63,
+      "village_name": "Nassran",
+      "state": "Punjab",
+      "district": "Hoshiarpur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 15415,
+      "aoi_area_ha_6933": 154.3,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43REQ_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.48289,
+          "median": 0.50543,
+          "std": 0.20735
+        },
+        "ndwi": {
+          "mean": -0.51228,
+          "median": -0.52442,
+          "std": 0.14716
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005958_20251127T010023_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.89336,
+          "median": -9.13447,
+          "std": 3.03034
+        },
+        "vh_db": {
+          "mean": -16.45953,
+          "median": -16.30357,
+          "std": 2.64857
+        },
+        "sar_cr": {
+          "mean": -7.56617,
+          "median": -7.51123,
+          "std": 3.03692
+        },
+        "sar_rvi": {
+          "mean": 0.67636,
+          "median": 0.60259,
+          "std": 0.37117
+        }
+      },
+      "duration_s": 74.15
+    },
+    {
+      "village_id": 64,
+      "village_name": "Miani Bola",
+      "state": "Punjab",
+      "district": "Kapurthala",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 25934,
+      "aoi_area_ha_6933": 259.4,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43REQ_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.33529,
+          "median": 0.29054,
+          "std": 0.17183
+        },
+        "ndwi": {
+          "mean": -0.35699,
+          "median": -0.32885,
+          "std": 0.11836
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005958_20251127T010023_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.52128,
+          "median": -9.7758,
+          "std": 3.1382
+        },
+        "vh_db": {
+          "mean": -17.3219,
+          "median": -17.34953,
+          "std": 2.80854
+        },
+        "sar_cr": {
+          "mean": -7.80063,
+          "median": -7.6228,
+          "std": 3.06015
+        },
+        "sar_rvi": {
+          "mean": 0.64764,
+          "median": 0.58956,
+          "std": 0.34651
+        }
+      },
+      "duration_s": 161.49
+    },
+    {
+      "village_id": 65,
+      "village_name": "Banawala",
+      "state": "Punjab",
+      "district": "Mansa",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 96375,
+      "aoi_area_ha_6933": 964.37,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43REP_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.3535,
+          "median": 0.29922,
+          "std": 0.23329
+        },
+        "ndwi": {
+          "mean": -0.41806,
+          "median": -0.38102,
+          "std": 0.20106
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010023_20251127T010048_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.53681,
+          "median": -9.77335,
+          "std": 3.80668
+        },
+        "vh_db": {
+          "mean": -16.28636,
+          "median": -16.19893,
+          "std": 3.30698
+        },
+        "sar_cr": {
+          "mean": -6.74955,
+          "median": -6.56508,
+          "std": 3.30785
+        },
+        "sar_rvi": {
+          "mean": 0.79252,
+          "median": 0.72277,
+          "std": 0.42665
+        }
+      },
+      "duration_s": 34.81
+    },
+    {
+      "village_id": 66,
+      "village_name": "Gugran",
+      "state": "Punjab",
+      "district": "Pathankot",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 18383,
+      "aoi_area_ha_6933": 183.87,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2C_43SER_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.30837,
+          "median": 0.26838,
+          "std": 0.19834
+        },
+        "ndwi": {
+          "mean": -0.35105,
+          "median": -0.35549,
+          "std": 0.17165
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005933_20251127T005958_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.93896,
+          "median": -9.95201,
+          "std": 2.95556
+        },
+        "vh_db": {
+          "mean": -17.03956,
+          "median": -17.15553,
+          "std": 2.95337
+        },
+        "sar_cr": {
+          "mean": -7.1006,
+          "median": -7.10365,
+          "std": 2.8276
+        },
+        "sar_rvi": {
+          "mean": 0.72497,
+          "median": 0.65222,
+          "std": 0.37509
+        }
+      },
+      "duration_s": 40.56
+    },
+    {
+      "village_id": 67,
+      "village_name": "Ghamirpur",
+      "state": "Punjab",
+      "district": "Rupnagar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 25690,
+      "aoi_area_ha_6933": 256.92,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-29"
+      ],
+      "s2_scene_ids": [
+        "S2B_43RFQ_20251129_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.56091,
+          "median": 0.62173,
+          "std": 0.22316
+        },
+        "ndwi": {
+          "mean": -0.52983,
+          "median": -0.57621,
+          "std": 0.19
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T125603_20251126T125628_062049_07C351_rtc",
+      "s1_relative_orbit": 27,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.54532,
+          "median": -8.46624,
+          "std": 2.74627
+        },
+        "vh_db": {
+          "mean": -15.05694,
+          "median": -14.84187,
+          "std": 2.94622
+        },
+        "sar_cr": {
+          "mean": -6.51162,
+          "median": -6.38265,
+          "std": 2.96777
+        },
+        "sar_rvi": {
+          "mean": 0.81032,
+          "median": 0.74798,
+          "std": 0.41027
+        }
+      },
+      "duration_s": 46.93
+    },
+    {
+      "village_id": 68,
+      "village_name": "Deh Kalan",
+      "state": "Punjab",
+      "district": "Sangrur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 78574,
+      "aoi_area_ha_6933": 786.36,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43REP_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.29484,
+          "median": 0.25301,
+          "std": 0.13413
+        },
+        "ndwi": {
+          "mean": -0.34042,
+          "median": -0.31552,
+          "std": 0.09646
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T005958_20251127T010023_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.9955,
+          "median": -10.41918,
+          "std": 3.30236
+        },
+        "vh_db": {
+          "mean": -17.7684,
+          "median": -18.11289,
+          "std": 3.00345
+        },
+        "sar_cr": {
+          "mean": -7.7729,
+          "median": -7.71527,
+          "std": 2.8652
+        },
+        "sar_rvi": {
+          "mean": 0.64339,
+          "median": 0.57894,
+          "std": 0.34072
+        }
+      },
+      "duration_s": 20.27
+    },
+    {
+      "village_id": 69,
+      "village_name": "Manoharpur",
+      "state": "Maharashtra",
+      "district": "Ahmednagar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 46567,
+      "aoi_area_ha_6933": 466.11,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-14",
+        "2025-11-19",
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QDB_20251119_0_L2A",
+        "S2C_43QCB_20251114_0_L2A",
+        "S2A_43QDB_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 99.06,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.44999,
+          "median": 0.44025,
+          "std": 0.18954
+        },
+        "ndwi": {
+          "mean": -0.49617,
+          "median": -0.50112,
+          "std": 0.12724
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005452_20251122T005517_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.97864,
+          "median": -9.09395,
+          "std": 2.72031
+        },
+        "vh_db": {
+          "mean": -16.78126,
+          "median": -16.73163,
+          "std": 2.62023
+        },
+        "sar_cr": {
+          "mean": -7.80262,
+          "median": -7.66804,
+          "std": 3.16197
+        },
+        "sar_rvi": {
+          "mean": 0.65361,
+          "median": 0.58435,
+          "std": 0.36834
+        }
+      },
+      "duration_s": 132.17
+    },
+    {
+      "village_id": 70,
+      "village_name": "Khodegaon",
+      "state": "Maharashtra",
+      "district": "Aurangabad",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 159510,
+      "aoi_area_ha_6933": 1596.47,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QEB_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.59362,
+          "median": 0.60987,
+          "std": 0.15399
+        },
+        "ndwi": {
+          "mean": -0.59186,
+          "median": -0.60315,
+          "std": 0.11069
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005452_20251122T005517_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.50094,
+          "median": -8.38236,
+          "std": 2.56253
+        },
+        "vh_db": {
+          "mean": -15.20478,
+          "median": -14.89454,
+          "std": 2.67389
+        },
+        "sar_cr": {
+          "mean": -6.70384,
+          "median": -6.62234,
+          "std": 2.80036
+        },
+        "sar_rvi": {
+          "mean": 0.77543,
+          "median": 0.71499,
+          "std": 0.37822
+        }
+      },
+      "duration_s": 54.58
+    },
+    {
+      "village_id": 71,
+      "village_name": "Sawargaon Jahagir",
+      "state": "Maharashtra",
+      "district": "Buldhana",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 60425,
+      "aoi_area_ha_6933": 604.69,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2A_43QFD_20251126_1_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.51697,
+          "median": 0.56089,
+          "std": 0.20734
+        },
+        "ndwi": {
+          "mean": -0.52524,
+          "median": -0.55634,
+          "std": 0.14373
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004630_20251129T004655_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.22162,
+          "median": -9.18212,
+          "std": 2.18623
+        },
+        "vh_db": {
+          "mean": -15.85883,
+          "median": -15.68218,
+          "std": 2.66928
+        },
+        "sar_cr": {
+          "mean": -6.63721,
+          "median": -6.54997,
+          "std": 2.91744
+        },
+        "sar_rvi": {
+          "mean": 0.79064,
+          "median": 0.72483,
+          "std": 0.39923
+        }
+      },
+      "duration_s": 51.17
+    },
+    {
+      "village_id": 72,
+      "village_name": "Yedampayli Kh",
+      "state": "Maharashtra",
+      "district": "Gadchiroli",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 64278,
+      "aoi_area_ha_6933": 643.16,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-13"
+      ],
+      "s2_scene_ids": [
+        "S2B_44QMH_20251113_0_L2A"
+      ],
+      "s2_coverage_pct": 99.86,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.76425,
+          "median": 0.7743,
+          "std": 0.05435
+        },
+        "ndwi": {
+          "mean": -0.67401,
+          "median": -0.68,
+          "std": 0.04134
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-19",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251119T003008_20251119T003033_061939_07BF0A_rtc",
+      "s1_relative_orbit": 92,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.52319,
+          "median": -7.4559,
+          "std": 2.08098
+        },
+        "vh_db": {
+          "mean": -14.15177,
+          "median": -14.09285,
+          "std": 2.00284
+        },
+        "sar_cr": {
+          "mean": -6.62858,
+          "median": -6.63212,
+          "std": 2.51575
+        },
+        "sar_rvi": {
+          "mean": 0.77334,
+          "median": 0.71367,
+          "std": 0.35255
+        }
+      },
+      "duration_s": 45.56
+    },
+    {
+      "village_id": 73,
+      "village_name": "Tandali",
+      "state": "Maharashtra",
+      "district": "Jalgaon",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 58390,
+      "aoi_area_ha_6933": 584.36,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-06"
+      ],
+      "s2_scene_ids": [
+        "S2A_43QDD_20251106_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.47103,
+          "median": 0.47888,
+          "std": 0.23282
+        },
+        "ndwi": {
+          "mean": -0.4792,
+          "median": -0.50016,
+          "std": 0.19677
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005427_20251122T005452_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.97081,
+          "median": -8.85171,
+          "std": 2.59992
+        },
+        "vh_db": {
+          "mean": -16.50298,
+          "median": -16.43879,
+          "std": 2.79102
+        },
+        "sar_cr": {
+          "mean": -7.53218,
+          "median": -7.45703,
+          "std": 3.02335
+        },
+        "sar_rvi": {
+          "mean": 0.68028,
+          "median": 0.60901,
+          "std": 0.37411
+        }
+      },
+      "duration_s": 44.62
+    },
+    {
+      "village_id": 74,
+      "village_name": "Ajansonda Kh",
+      "state": "Maharashtra",
+      "district": "Latur",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 38259,
+      "aoi_area_ha_6933": 382.55,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-11"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QFA_20251111_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.54817,
+          "median": 0.58755,
+          "std": 0.21008
+        },
+        "ndwi": {
+          "mean": -0.55657,
+          "median": -0.57612,
+          "std": 0.13503
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004655_20251129T004720_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.67458,
+          "median": -8.72428,
+          "std": 2.29944
+        },
+        "vh_db": {
+          "mean": -15.63915,
+          "median": -15.55236,
+          "std": 2.43914
+        },
+        "sar_cr": {
+          "mean": -6.96457,
+          "median": -6.89691,
+          "std": 2.98755
+        },
+        "sar_rvi": {
+          "mean": 0.75014,
+          "median": 0.67862,
+          "std": 0.3955
+        }
+      },
+      "duration_s": 43.82
+    },
+    {
+      "village_id": 75,
+      "village_name": "Wadfali",
+      "state": "Maharashtra",
+      "district": "Nandurbar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 23725,
+      "aoi_area_ha_6933": 237.3,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QCE_20251122_1_L2A"
+      ],
+      "s2_coverage_pct": 99.02,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.50031,
+          "median": 0.53779,
+          "std": 0.17516
+        },
+        "ndwi": {
+          "mean": -0.49872,
+          "median": -0.52089,
+          "std": 0.11574
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010228_20251127T010253_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.9911,
+          "median": -7.98416,
+          "std": 2.31437
+        },
+        "vh_db": {
+          "mean": -14.91054,
+          "median": -14.86335,
+          "std": 2.3666
+        },
+        "sar_cr": {
+          "mean": -6.91944,
+          "median": -6.88791,
+          "std": 2.76148
+        },
+        "sar_rvi": {
+          "mean": 0.74547,
+          "median": 0.67979,
+          "std": 0.37178
+        }
+      },
+      "duration_s": 63.07
+    },
+    {
+      "village_id": 76,
+      "village_name": "Vasuri Kh",
+      "state": "Maharashtra",
+      "district": "Palghar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 29135,
+      "aoi_area_ha_6933": 291.25,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QBB_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 99.48,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.39147,
+          "median": 0.40262,
+          "std": 0.14299
+        },
+        "ndwi": {
+          "mean": -0.4213,
+          "median": -0.44964,
+          "std": 0.11862
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010253_20251127T010318_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.59768,
+          "median": -7.76874,
+          "std": 3.05095
+        },
+        "vh_db": {
+          "mean": -13.77805,
+          "median": -13.83421,
+          "std": 2.65229
+        },
+        "sar_cr": {
+          "mean": -6.18038,
+          "median": -6.1138,
+          "std": 2.80685
+        },
+        "sar_rvi": {
+          "mean": 0.84802,
+          "median": 0.78635,
+          "std": 0.40271
+        }
+      },
+      "duration_s": 55.09
+    },
+    {
+      "village_id": 77,
+      "village_name": "Usar",
+      "state": "Maharashtra",
+      "district": "Raigad",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 70099,
+      "aoi_area_ha_6933": 700.88,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QBA_20251122_0_L2A"
+      ],
+      "s2_coverage_pct": 99.68,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.7369,
+          "median": 0.80186,
+          "std": 0.17965
+        },
+        "ndwi": {
+          "mean": -0.66245,
+          "median": -0.69595,
+          "std": 0.15319
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010318_20251127T010343_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -6.54798,
+          "median": -6.37413,
+          "std": 2.98487
+        },
+        "vh_db": {
+          "mean": -13.2343,
+          "median": -13.09682,
+          "std": 2.57468
+        },
+        "sar_cr": {
+          "mean": -6.68631,
+          "median": -6.6875,
+          "std": 2.64667
+        },
+        "sar_rvi": {
+          "mean": 0.77121,
+          "median": 0.70623,
+          "std": 0.36809
+        }
+      },
+      "duration_s": 47.98
+    },
+    {
+      "village_id": 78,
+      "village_name": "Varne",
+      "state": "Maharashtra",
+      "district": "Satara",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 158673,
+      "aoi_area_ha_6933": 1587.71,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QCV_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 99.56,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.54506,
+          "median": 0.54633,
+          "std": 0.16769
+        },
+        "ndwi": {
+          "mean": -0.57589,
+          "median": -0.58417,
+          "std": 0.10882
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T005517_20251122T005542_061983_07C0BF_rtc",
+      "s1_relative_orbit": 136,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.23302,
+          "median": -9.27017,
+          "std": 2.57663
+        },
+        "vh_db": {
+          "mean": -15.97065,
+          "median": -15.91868,
+          "std": 2.44576
+        },
+        "sar_cr": {
+          "mean": -6.73763,
+          "median": -6.67431,
+          "std": 2.79485
+        },
+        "sar_rvi": {
+          "mean": 0.77062,
+          "median": 0.70799,
+          "std": 0.37738
+        }
+      },
+      "duration_s": 69.1
+    },
+    {
+      "village_id": 79,
+      "village_name": "Valthera",
+      "state": "Gujarat",
+      "district": "Ahmadabad",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 152900,
+      "aoi_area_ha_6933": 1527.51,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QBF_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 99.97,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.3471,
+          "median": 0.32484,
+          "std": 0.13706
+        },
+        "ndwi": {
+          "mean": -0.40087,
+          "median": -0.41204,
+          "std": 0.11562
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010228_20251127T010253_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.35432,
+          "median": -9.33171,
+          "std": 2.8806
+        },
+        "vh_db": {
+          "mean": -16.58234,
+          "median": -16.50537,
+          "std": 2.94322
+        },
+        "sar_cr": {
+          "mean": -7.22802,
+          "median": -7.14942,
+          "std": 2.9654
+        },
+        "sar_rvi": {
+          "mean": 0.71445,
+          "median": 0.64649,
+          "std": 0.3771
+        }
+      },
+      "duration_s": 52.62
+    },
+    {
+      "village_id": 80,
+      "village_name": "Mau Navalpur",
+      "state": "Gujarat",
+      "district": "Arvalli",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 151115,
+      "aoi_area_ha_6933": 1511.09,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-09"
+      ],
+      "s2_scene_ids": [
+        "S2A_43QCG_20251109_0_L2A"
+      ],
+      "s2_coverage_pct": 99.85,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.42038,
+          "median": 0.44625,
+          "std": 0.23296
+        },
+        "ndwi": {
+          "mean": -0.42993,
+          "median": -0.48285,
+          "std": 0.24004
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010203_20251127T010228_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.06402,
+          "median": -9.53695,
+          "std": 4.02484
+        },
+        "vh_db": {
+          "mean": -16.9392,
+          "median": -16.68111,
+          "std": 3.58367
+        },
+        "sar_cr": {
+          "mean": -6.87518,
+          "median": -6.76746,
+          "std": 3.28466
+        },
+        "sar_rvi": {
+          "mean": 0.77648,
+          "median": 0.69558,
+          "std": 0.43567
+        }
+      },
+      "duration_s": 69.16
+    },
+    {
+      "village_id": 81,
+      "village_name": "Chonda",
+      "state": "Gujarat",
+      "district": "Bhavnagar",
+      "crs": "EPSG:32642",
+      "aoi_pixels": 64216,
+      "aoi_area_ha_6933": 641.43,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-09"
+      ],
+      "s2_scene_ids": [
+        "S2A_42QYJ_20251109_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.29754,
+          "median": 0.41056,
+          "std": 0.32109
+        },
+        "ndwi": {
+          "mean": -0.2592,
+          "median": -0.43185,
+          "std": 0.37352
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-20",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251120T011039_20251120T011104_061954_07BF99_rtc",
+      "s1_relative_orbit": 107,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.27466,
+          "median": -9.4702,
+          "std": 5.23871
+        },
+        "vh_db": {
+          "mean": -16.67338,
+          "median": -15.86587,
+          "std": 3.69751
+        },
+        "sar_cr": {
+          "mean": -5.39871,
+          "median": -5.51083,
+          "std": 3.16165
+        },
+        "sar_rvi": {
+          "mean": 0.98403,
+          "median": 0.87777,
+          "std": 0.51381
+        }
+      },
+      "duration_s": 48.77
+    },
+    {
+      "village_id": 82,
+      "village_name": "Chankhal",
+      "state": "Gujarat",
+      "district": "Dang",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 87729,
+      "aoi_area_ha_6933": 877.54,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QCD_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 99.33,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.7008,
+          "median": 0.7535,
+          "std": 0.13848
+        },
+        "ndwi": {
+          "mean": -0.66085,
+          "median": -0.68055,
+          "std": 0.07677
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010253_20251127T010318_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.45966,
+          "median": -7.30924,
+          "std": 2.93581
+        },
+        "vh_db": {
+          "mean": -14.0247,
+          "median": -13.85102,
+          "std": 2.73722
+        },
+        "sar_cr": {
+          "mean": -6.56504,
+          "median": -6.54906,
+          "std": 2.61952
+        },
+        "sar_rvi": {
+          "mean": 0.78659,
+          "median": 0.72495,
+          "std": 0.36672
+        }
+      },
+      "duration_s": 46.39
+    },
+    {
+      "village_id": 83,
+      "village_name": "Sherisa",
+      "state": "Gujarat",
+      "district": "Gandhinagar",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 118405,
+      "aoi_area_ha_6933": 1182.94,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2C_43QBF_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.49569,
+          "median": 0.52142,
+          "std": 0.19028
+        },
+        "ndwi": {
+          "mean": -0.49645,
+          "median": -0.52723,
+          "std": 0.16142
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010203_20251127T010228_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.23318,
+          "median": -9.01495,
+          "std": 3.17811
+        },
+        "vh_db": {
+          "mean": -15.78185,
+          "median": -15.55585,
+          "std": 3.01754
+        },
+        "sar_cr": {
+          "mean": -6.54866,
+          "median": -6.48192,
+          "std": 2.90129
+        },
+        "sar_rvi": {
+          "mean": 0.80151,
+          "median": 0.73418,
+          "std": 0.4014
+        }
+      },
+      "duration_s": 29.43
+    },
+    {
+      "village_id": 84,
+      "village_name": "Sodvadar",
+      "state": "Gujarat",
+      "district": "Junagadh",
+      "crs": "EPSG:32642",
+      "aoi_pixels": 52985,
+      "aoi_area_ha_6933": 529.8,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-15"
+      ],
+      "s2_scene_ids": [
+        "S2B_42QXJ_20251115_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.35193,
+          "median": 0.28884,
+          "std": 0.15868
+        },
+        "ndwi": {
+          "mean": -0.40321,
+          "median": -0.36575,
+          "std": 0.11035
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-20",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251120T011104_20251120T011129_061954_07BF99_rtc",
+      "s1_relative_orbit": 107,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.84271,
+          "median": -9.70963,
+          "std": 2.5211
+        },
+        "vh_db": {
+          "mean": -17.30502,
+          "median": -17.31966,
+          "std": 2.79725
+        },
+        "sar_cr": {
+          "mean": -7.46231,
+          "median": -7.42548,
+          "std": 2.85969
+        },
+        "sar_rvi": {
+          "mean": 0.68118,
+          "median": 0.61277,
+          "std": 0.36006
+        }
+      },
+      "duration_s": 47.52
+    },
+    {
+      "village_id": 85,
+      "village_name": "Paldi",
+      "state": "Gujarat",
+      "district": "Mahesana",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 34548,
+      "aoi_area_ha_6933": 345.21,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QBG_20251122_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.50074,
+          "median": 0.51248,
+          "std": 0.18215
+        },
+        "ndwi": {
+          "mean": -0.51848,
+          "median": -0.53364,
+          "std": 0.12783
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010203_20251127T010228_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.01809,
+          "median": -9.00139,
+          "std": 2.76802
+        },
+        "vh_db": {
+          "mean": -15.75211,
+          "median": -15.57291,
+          "std": 2.81315
+        },
+        "sar_cr": {
+          "mean": -6.73402,
+          "median": -6.70029,
+          "std": 2.86553
+        },
+        "sar_rvi": {
+          "mean": 0.77471,
+          "median": 0.70451,
+          "std": 0.39151
+        }
+      },
+      "duration_s": 73.27
+    },
+    {
+      "village_id": 86,
+      "village_name": "Kantipani",
+      "state": "Gujarat",
+      "district": "Narmada",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 20886,
+      "aoi_area_ha_6933": 208.93,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-09"
+      ],
+      "s2_scene_ids": [
+        "S2A_43QCD_20251109_1_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.53756,
+          "median": 0.56537,
+          "std": 0.17004
+        },
+        "ndwi": {
+          "mean": -0.56419,
+          "median": -0.57746,
+          "std": 0.09581
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010228_20251127T010253_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.57041,
+          "median": -8.5682,
+          "std": 2.13916
+        },
+        "vh_db": {
+          "mean": -15.36385,
+          "median": -15.27848,
+          "std": 2.33329
+        },
+        "sar_cr": {
+          "mean": -6.79344,
+          "median": -6.75928,
+          "std": 2.68264
+        },
+        "sar_rvi": {
+          "mean": 0.75854,
+          "median": 0.69667,
+          "std": 0.36596
+        }
+      },
+      "duration_s": 52.3
+    },
+    {
+      "village_id": 87,
+      "village_name": "Sipur",
+      "state": "Gujarat",
+      "district": "Patan",
+      "crs": "EPSG:32642",
+      "aoi_pixels": 177242,
+      "aoi_area_ha_6933": 1770.63,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2A_42QYM_20251122_1_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.34001,
+          "median": 0.28942,
+          "std": 0.20007
+        },
+        "ndwi": {
+          "mean": -0.39829,
+          "median": -0.36842,
+          "std": 0.16057
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-20",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251120T011014_20251120T011039_061954_07BF99_rtc",
+      "s1_relative_orbit": 107,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.60281,
+          "median": -9.48041,
+          "std": 2.3504
+        },
+        "vh_db": {
+          "mean": -16.96558,
+          "median": -16.91308,
+          "std": 2.4502
+        },
+        "sar_cr": {
+          "mean": -7.36277,
+          "median": -7.37423,
+          "std": 2.85133
+        },
+        "sar_rvi": {
+          "mean": 0.69307,
+          "median": 0.61892,
+          "std": 0.36718
+        }
+      },
+      "duration_s": 71.25
+    },
+    {
+      "village_id": 88,
+      "village_name": "Chorivad",
+      "state": "Gujarat",
+      "district": "Sabar Kantha",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 130429,
+      "aoi_area_ha_6933": 1304.07,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2B_43QCG_20251122_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.32609,
+          "median": 0.25629,
+          "std": 0.15609
+        },
+        "ndwi": {
+          "mean": -0.42306,
+          "median": -0.39749,
+          "std": 0.10238
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T010203_20251127T010228_062056_07C396_rtc",
+      "s1_relative_orbit": 34,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.22235,
+          "median": -10.34298,
+          "std": 2.96293
+        },
+        "vh_db": {
+          "mean": -17.83343,
+          "median": -18.0472,
+          "std": 3.06329
+        },
+        "sar_cr": {
+          "mean": -7.61107,
+          "median": -7.48076,
+          "std": 3.13209
+        },
+        "sar_rvi": {
+          "mean": 0.67423,
+          "median": 0.60619,
+          "std": 0.37228
+        }
+      },
+      "duration_s": 58.35
+    },
+    {
+      "village_id": 89,
+      "village_name": "Bhalugadia",
+      "state": "Odisha",
+      "district": "Anugul",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 27352,
+      "aoi_area_ha_6933": 273.4,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2B_45QTD_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.34329,
+          "median": 0.28294,
+          "std": 0.29428
+        },
+        "ndwi": {
+          "mean": -0.34567,
+          "median": -0.32008,
+          "std": 0.26441
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-21",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251121T001329_20251121T001354_061968_07C02A_rtc",
+      "s1_relative_orbit": 121,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.58116,
+          "median": -9.28299,
+          "std": 4.20394
+        },
+        "vh_db": {
+          "mean": -16.5494,
+          "median": -16.25352,
+          "std": 3.70798
+        },
+        "sar_cr": {
+          "mean": -6.96824,
+          "median": -6.86949,
+          "std": 3.04106
+        },
+        "sar_rvi": {
+          "mean": 0.75204,
+          "median": 0.68219,
+          "std": 0.40128
+        }
+      },
+      "duration_s": 58.49
+    },
+    {
+      "village_id": 90,
+      "village_name": "Khairpali",
+      "state": "Odisha",
+      "district": "Bargarh",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 32212,
+      "aoi_area_ha_6933": 321.8,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2A_44QQJ_20251127_1_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.5032,
+          "median": 0.50803,
+          "std": 0.12857
+        },
+        "ndwi": {
+          "mean": -0.54583,
+          "median": -0.55799,
+          "std": 0.08739
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002136_20251126T002201_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.22264,
+          "median": -8.15897,
+          "std": 2.29119
+        },
+        "vh_db": {
+          "mean": -13.99096,
+          "median": -13.92718,
+          "std": 2.09574
+        },
+        "sar_cr": {
+          "mean": -5.76833,
+          "median": -5.75331,
+          "std": 2.65633
+        },
+        "sar_rvi": {
+          "mean": 0.90335,
+          "median": 0.84012,
+          "std": 0.40611
+        }
+      },
+      "duration_s": 52.78
+    },
+    {
+      "village_id": 91,
+      "village_name": "Sriram",
+      "state": "Odisha",
+      "district": "Cuttack",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 29645,
+      "aoi_area_ha_6933": 296.51,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2B_45QUC_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.46009,
+          "median": 0.48295,
+          "std": 0.15378
+        },
+        "ndwi": {
+          "mean": -0.45503,
+          "median": -0.46928,
+          "std": 0.10244
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122020_20251130T122045_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.05678,
+          "median": -8.83222,
+          "std": 2.73692
+        },
+        "vh_db": {
+          "mean": -15.07345,
+          "median": -14.58074,
+          "std": 3.13685
+        },
+        "sar_cr": {
+          "mean": -6.01667,
+          "median": -5.93731,
+          "std": 2.84983
+        },
+        "sar_rvi": {
+          "mean": 0.87529,
+          "median": 0.81234,
+          "std": 0.41923
+        }
+      },
+      "duration_s": 70.45
+    },
+    {
+      "village_id": 92,
+      "village_name": "Jaganathpur",
+      "state": "Odisha",
+      "district": "Gajapati",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 51097,
+      "aoi_area_ha_6933": 510.27,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2B_44QRG_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 99.89,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.75764,
+          "median": 0.80471,
+          "std": 0.13344
+        },
+        "ndwi": {
+          "mean": -0.69274,
+          "median": -0.71906,
+          "std": 0.10124
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-21",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251121T001354_20251121T001419_061968_07C02A_rtc",
+      "s1_relative_orbit": 121,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.8278,
+          "median": -7.75958,
+          "std": 2.56269
+        },
+        "vh_db": {
+          "mean": -14.054,
+          "median": -14.00569,
+          "std": 2.32949
+        },
+        "sar_cr": {
+          "mean": -6.22621,
+          "median": -6.23671,
+          "std": 2.64505
+        },
+        "sar_rvi": {
+          "mean": 0.83547,
+          "median": 0.76863,
+          "std": 0.38896
+        }
+      },
+      "duration_s": 65.5
+    },
+    {
+      "village_id": 93,
+      "village_name": "Routara",
+      "state": "Odisha",
+      "district": "Jajapur",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 17423,
+      "aoi_area_ha_6933": 174.38,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2B_45QVD_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 99.33,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.28246,
+          "median": 0.28056,
+          "std": 0.24471
+        },
+        "ndwi": {
+          "mean": -0.30864,
+          "median": -0.36917,
+          "std": 0.25352
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122020_20251130T122045_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.21249,
+          "median": -10.60024,
+          "std": 4.39712
+        },
+        "vh_db": {
+          "mean": -16.93801,
+          "median": -16.95841,
+          "std": 3.59549
+        },
+        "sar_cr": {
+          "mean": -5.72553,
+          "median": -5.80428,
+          "std": 3.08396
+        },
+        "sar_rvi": {
+          "mean": 0.93,
+          "median": 0.83235,
+          "std": 0.48375
+        }
+      },
+      "duration_s": 49.34
+    },
+    {
+      "village_id": 94,
+      "village_name": "Magadigam",
+      "state": "Odisha",
+      "district": "Kandhamal",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 30794,
+      "aoi_area_ha_6933": 307.51,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2B_44QRH_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.78047,
+          "median": 0.82077,
+          "std": 0.11054
+        },
+        "ndwi": {
+          "mean": -0.73241,
+          "median": -0.75022,
+          "std": 0.06217
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002136_20251126T002201_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.45467,
+          "median": -7.39121,
+          "std": 2.18341
+        },
+        "vh_db": {
+          "mean": -14.02015,
+          "median": -13.96273,
+          "std": 2.06256
+        },
+        "sar_cr": {
+          "mean": -6.56548,
+          "median": -6.5521,
+          "std": 2.32783
+        },
+        "sar_rvi": {
+          "mean": 0.7739,
+          "median": 0.72454,
+          "std": 0.32639
+        }
+      },
+      "duration_s": 44.58
+    },
+    {
+      "village_id": 95,
+      "village_name": "Nariso",
+      "state": "Odisha",
+      "district": "Khordha",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 58569,
+      "aoi_area_ha_6933": 586.12,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-27"
+      ],
+      "s2_scene_ids": [
+        "S2B_45QUC_20251127_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.53618,
+          "median": 0.53089,
+          "std": 0.09445
+        },
+        "ndwi": {
+          "mean": -0.49654,
+          "median": -0.49376,
+          "std": 0.07193
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122020_20251130T122045_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.09582,
+          "median": -9.09451,
+          "std": 2.54771
+        },
+        "vh_db": {
+          "mean": -13.9587,
+          "median": -13.85361,
+          "std": 2.1806
+        },
+        "sar_cr": {
+          "mean": -4.86287,
+          "median": -4.83988,
+          "std": 2.79277
+        },
+        "sar_rvi": {
+          "mean": 1.05337,
+          "median": 0.98819,
+          "std": 0.46636
+        }
+      },
+      "duration_s": 39.74
+    },
+    {
+      "village_id": 96,
+      "village_name": "Andhari",
+      "state": "Odisha",
+      "district": "Mayurbhanj",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 19515,
+      "aoi_area_ha_6933": 195.3,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2C_45QVE_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.6621,
+          "median": 0.62637,
+          "std": 0.14429
+        },
+        "ndwi": {
+          "mean": -0.65857,
+          "median": -0.65382,
+          "std": 0.07284
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122045_20251130T122110_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.32387,
+          "median": -10.37001,
+          "std": 2.84892
+        },
+        "vh_db": {
+          "mean": -15.81372,
+          "median": -15.80677,
+          "std": 2.3405
+        },
+        "sar_cr": {
+          "mean": -5.48984,
+          "median": -5.46763,
+          "std": 2.61831
+        },
+        "sar_rvi": {
+          "mean": 0.94477,
+          "median": 0.88461,
+          "std": 0.41456
+        }
+      },
+      "duration_s": 45.52
+    },
+    {
+      "village_id": 97,
+      "village_name": "Sikuan Kala",
+      "state": "Odisha",
+      "district": "Nuapada",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 40652,
+      "aoi_area_ha_6933": 406.62,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-10"
+      ],
+      "s2_scene_ids": [
+        "S2B_44QPH_20251110_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.51413,
+          "median": 0.51648,
+          "std": 0.13311
+        },
+        "ndwi": {
+          "mean": -0.51064,
+          "median": -0.51461,
+          "std": 0.09559
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002201_20251126T002226_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.69895,
+          "median": -7.62061,
+          "std": 2.37938
+        },
+        "vh_db": {
+          "mean": -13.65906,
+          "median": -13.59742,
+          "std": 2.32777
+        },
+        "sar_cr": {
+          "mean": -5.96011,
+          "median": -5.94382,
+          "std": 2.69531
+        },
+        "sar_rvi": {
+          "mean": 0.87653,
+          "median": 0.81138,
+          "std": 0.40748
+        }
+      },
+      "duration_s": 49.33
+    },
+    {
+      "village_id": 98,
+      "village_name": "Pathuria",
+      "state": "Odisha",
+      "district": "Sambalpur",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 18722,
+      "aoi_area_ha_6933": 187.15,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2B_45QTD_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 99.87,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.80114,
+          "median": 0.8335,
+          "std": 0.10611
+        },
+        "ndwi": {
+          "mean": -0.72593,
+          "median": -0.7426,
+          "std": 0.07326
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002111_20251126T002136_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -6.93399,
+          "median": -6.90254,
+          "std": 2.09602
+        },
+        "vh_db": {
+          "mean": -13.68741,
+          "median": -13.62106,
+          "std": 2.01119
+        },
+        "sar_cr": {
+          "mean": -6.75342,
+          "median": -6.7179,
+          "std": 2.24905
+        },
+        "sar_rvi": {
+          "mean": 0.74521,
+          "median": 0.70217,
+          "std": 0.30646
+        }
+      },
+      "duration_s": 48.45
+    },
+    {
+      "village_id": 99,
+      "village_name": "Gudur S C",
+      "state": "Karnataka",
+      "district": "Bagalkote",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 43131,
+      "aoi_area_ha_6933": 431.38,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-11"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PFT_20251111_0_L2A"
+      ],
+      "s2_coverage_pct": 99.68,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.56167,
+          "median": 0.60531,
+          "std": 0.2397
+        },
+        "ndwi": {
+          "mean": -0.60096,
+          "median": -0.63982,
+          "std": 0.16743
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004745_20251129T004810_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.5457,
+          "median": -9.46765,
+          "std": 2.34718
+        },
+        "vh_db": {
+          "mean": -15.79394,
+          "median": -15.66816,
+          "std": 2.52664
+        },
+        "sar_cr": {
+          "mean": -6.24824,
+          "median": -6.1999,
+          "std": 2.76299
+        },
+        "sar_rvi": {
+          "mean": 0.83762,
+          "median": 0.7739,
+          "std": 0.40027
+        }
+      },
+      "duration_s": 62.38
+    },
+    {
+      "village_id": 100,
+      "village_name": "Narasaihna Agrahara",
+      "state": "Karnataka",
+      "district": "Bengaluru Rural",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 21588,
+      "aoi_area_ha_6933": 215.59,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-10"
+      ],
+      "s2_scene_ids": [
+        "S2A_43PGQ_20251110_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.65863,
+          "median": 0.69252,
+          "std": 0.14862
+        },
+        "ndwi": {
+          "mean": -0.6284,
+          "median": -0.6392,
+          "std": 0.0938
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-24",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251124T004019_20251124T004044_062012_07C1E3_rtc",
+      "s1_relative_orbit": 165,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.46916,
+          "median": -7.43942,
+          "std": 2.15205
+        },
+        "vh_db": {
+          "mean": -13.52011,
+          "median": -13.44686,
+          "std": 2.1393
+        },
+        "sar_cr": {
+          "mean": -6.05096,
+          "median": -5.98398,
+          "std": 2.66987
+        },
+        "sar_rvi": {
+          "mean": 0.86183,
+          "median": 0.80541,
+          "std": 0.39423
+        }
+      },
+      "duration_s": 41.13
+    },
+    {
+      "village_id": 101,
+      "village_name": "Yalakkur",
+      "state": "Karnataka",
+      "district": "Chamarajanagara",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 66896,
+      "aoi_area_ha_6933": 668.81,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-13"
+      ],
+      "s2_scene_ids": [
+        "S2B_43PGP_20251113_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.5208,
+          "median": 0.53691,
+          "std": 0.18925
+        },
+        "ndwi": {
+          "mean": -0.50069,
+          "median": -0.52559,
+          "std": 0.16486
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-24",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251124T004044_20251124T004109_062012_07C1E3_rtc",
+      "s1_relative_orbit": 165,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.3766,
+          "median": -9.27814,
+          "std": 2.76208
+        },
+        "vh_db": {
+          "mean": -15.60795,
+          "median": -15.49437,
+          "std": 2.61392
+        },
+        "sar_cr": {
+          "mean": -6.23135,
+          "median": -6.18271,
+          "std": 2.69861
+        },
+        "sar_rvi": {
+          "mean": 0.83699,
+          "median": 0.77638,
+          "std": 0.39045
+        }
+      },
+      "duration_s": 74.91
+    },
+    {
+      "village_id": 102,
+      "village_name": "Kodagavalli",
+      "state": "Karnataka",
+      "district": "Chitradurga",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 47026,
+      "aoi_area_ha_6933": 470.38,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-01"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PFR_20251101_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.48779,
+          "median": 0.52564,
+          "std": 0.23127
+        },
+        "ndwi": {
+          "mean": -0.50455,
+          "median": -0.54952,
+          "std": 0.22657
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004810_20251129T004835_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.48273,
+          "median": -9.12398,
+          "std": 3.58999
+        },
+        "vh_db": {
+          "mean": -16.032,
+          "median": -15.84738,
+          "std": 2.69252
+        },
+        "sar_cr": {
+          "mean": -6.54927,
+          "median": -6.50202,
+          "std": 3.06074
+        },
+        "sar_rvi": {
+          "mean": 0.80775,
+          "median": 0.73141,
+          "std": 0.42051
+        }
+      },
+      "duration_s": 48.12
+    },
+    {
+      "village_id": 103,
+      "village_name": "Belegali",
+      "state": "Karnataka",
+      "district": "Dharwad",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 41246,
+      "aoi_area_ha_6933": 412.9,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-11"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PES_20251111_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.46973,
+          "median": 0.47459,
+          "std": 0.17074
+        },
+        "ndwi": {
+          "mean": -0.48341,
+          "median": -0.48815,
+          "std": 0.11568
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004745_20251129T004810_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.09988,
+          "median": -9.22854,
+          "std": 2.67973
+        },
+        "vh_db": {
+          "mean": -15.92927,
+          "median": -15.996,
+          "std": 2.75616
+        },
+        "sar_cr": {
+          "mean": -6.82938,
+          "median": -6.81164,
+          "std": 2.84419
+        },
+        "sar_rvi": {
+          "mean": 0.7601,
+          "median": 0.68976,
+          "std": 0.38179
+        }
+      },
+      "duration_s": 49.15
+    },
+    {
+      "village_id": 104,
+      "village_name": "Timmenahalli",
+      "state": "Karnataka",
+      "district": "Haveri",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 16970,
+      "aoi_area_ha_6933": 169.78,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-11"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PES_20251111_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.42316,
+          "median": 0.38678,
+          "std": 0.18209
+        },
+        "ndwi": {
+          "mean": -0.49045,
+          "median": -0.47308,
+          "std": 0.09445
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004810_20251129T004835_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.44723,
+          "median": -9.45774,
+          "std": 2.16701
+        },
+        "vh_db": {
+          "mean": -16.31449,
+          "median": -16.24461,
+          "std": 2.44599
+        },
+        "sar_cr": {
+          "mean": -6.86727,
+          "median": -6.84076,
+          "std": 2.89091
+        },
+        "sar_rvi": {
+          "mean": 0.75832,
+          "median": 0.68594,
+          "std": 0.39098
+        }
+      },
+      "duration_s": 42.63
+    },
+    {
+      "village_id": 105,
+      "village_name": "Doddnahalli",
+      "state": "Karnataka",
+      "district": "Kolar",
+      "crs": "EPSG:32644",
+      "aoi_pixels": 24794,
+      "aoi_area_ha_6933": 247.56,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-10"
+      ],
+      "s2_scene_ids": [
+        "S2A_44PKV_20251110_0_L2A",
+        "S2A_43PHQ_20251110_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.57248,
+          "median": 0.61357,
+          "std": 0.16972
+        },
+        "ndwi": {
+          "mean": -0.55151,
+          "median": -0.58262,
+          "std": 0.13949
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-24",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251124T004019_20251124T004044_062012_07C1E3_rtc",
+      "s1_relative_orbit": 165,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.56242,
+          "median": -8.46299,
+          "std": 2.49468
+        },
+        "vh_db": {
+          "mean": -14.49286,
+          "median": -14.35712,
+          "std": 2.21131
+        },
+        "sar_cr": {
+          "mean": -5.93045,
+          "median": -5.84124,
+          "std": 2.60827
+        },
+        "sar_rvi": {
+          "mean": 0.87637,
+          "median": 0.82676,
+          "std": 0.38009
+        }
+      },
+      "duration_s": 96.51
+    },
+    {
+      "village_id": 106,
+      "village_name": "Nijaganahalli",
+      "state": "Karnataka",
+      "district": "Mysuru",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 25143,
+      "aoi_area_ha_6933": 251.46,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-01"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PFP_20251101_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.519,
+          "median": 0.52254,
+          "std": 0.22298
+        },
+        "ndwi": {
+          "mean": -0.54869,
+          "median": -0.56179,
+          "std": 0.16554
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004835_20251129T004900_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.26958,
+          "median": -8.29378,
+          "std": 2.53531
+        },
+        "vh_db": {
+          "mean": -14.91015,
+          "median": -14.83503,
+          "std": 2.15882
+        },
+        "sar_cr": {
+          "mean": -6.64057,
+          "median": -6.56784,
+          "std": 2.81217
+        },
+        "sar_rvi": {
+          "mean": 0.78474,
+          "median": 0.72239,
+          "std": 0.38289
+        }
+      },
+      "duration_s": 59.73
+    },
+    {
+      "village_id": 107,
+      "village_name": "Honnesara",
+      "state": "Karnataka",
+      "district": "Shivamogga",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 36802,
+      "aoi_area_ha_6933": 368.44,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-21"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PER_20251121_0_L2A"
+      ],
+      "s2_coverage_pct": 99.82,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.74941,
+          "median": 0.78851,
+          "std": 0.1181
+        },
+        "ndwi": {
+          "mean": -0.67322,
+          "median": -0.69305,
+          "std": 0.07784
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004810_20251129T004835_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.01571,
+          "median": -6.86903,
+          "std": 2.37605
+        },
+        "vh_db": {
+          "mean": -13.50232,
+          "median": -13.37886,
+          "std": 2.31542
+        },
+        "sar_cr": {
+          "mean": -6.48662,
+          "median": -6.48606,
+          "std": 2.63166
+        },
+        "sar_rvi": {
+          "mean": 0.79802,
+          "median": 0.73361,
+          "std": 0.37463
+        }
+      },
+      "duration_s": 76.11
+    },
+    {
+      "village_id": 108,
+      "village_name": "Sampakhanda",
+      "state": "Karnataka",
+      "district": "Uttara Kannada",
+      "crs": "EPSG:32643",
+      "aoi_pixels": 48660,
+      "aoi_area_ha_6933": 486.86,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-21"
+      ],
+      "s2_scene_ids": [
+        "S2C_43PDS_20251121_0_L2A"
+      ],
+      "s2_coverage_pct": 99.93,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.7133,
+          "median": 0.72712,
+          "std": 0.06274
+        },
+        "ndwi": {
+          "mean": -0.62506,
+          "median": -0.62921,
+          "std": 0.03988
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T004810_20251129T004835_062085_07C4BE_rtc",
+      "s1_relative_orbit": 63,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -6.99188,
+          "median": -6.89891,
+          "std": 2.34947
+        },
+        "vh_db": {
+          "mean": -13.41987,
+          "median": -13.3441,
+          "std": 2.21191
+        },
+        "sar_cr": {
+          "mean": -6.42799,
+          "median": -6.44066,
+          "std": 2.57374
+        },
+        "sar_rvi": {
+          "mean": 0.80369,
+          "median": 0.73989,
+          "std": 0.37018
+        }
+      },
+      "duration_s": 69.83
+    },
+    {
+      "village_id": 109,
+      "village_name": "Pathraha",
+      "state": "Bihar",
+      "district": "Araria",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 75714,
+      "aoi_area_ha_6933": 757.91,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-17"
+      ],
+      "s2_scene_ids": [
+        "S2B_45RVK_20251117_0_L2A",
+        "S2B_45RWK_20251117_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.34437,
+          "median": 0.33809,
+          "std": 0.17945
+        },
+        "ndwi": {
+          "mean": -0.37728,
+          "median": -0.40377,
+          "std": 0.14557
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-25",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251125T121329_20251125T121354_062034_07C2B8_rtc",
+      "s1_relative_orbit": 12,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.5059,
+          "median": -8.55422,
+          "std": 2.80831
+        },
+        "vh_db": {
+          "mean": -15.61962,
+          "median": -15.46504,
+          "std": 2.95176
+        },
+        "sar_cr": {
+          "mean": -7.11373,
+          "median": -7.09951,
+          "std": 2.94224
+        },
+        "sar_rvi": {
+          "mean": 0.72822,
+          "median": 0.65274,
+          "std": 0.38697
+        }
+      },
+      "duration_s": 88.82
+    },
+    {
+      "village_id": 110,
+      "village_name": "Tola Nimia",
+      "state": "Bihar",
+      "district": "Banka",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 28364,
+      "aoi_area_ha_6933": 283.78,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2B_45RVH_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.57677,
+          "median": 0.59348,
+          "std": 0.12565
+        },
+        "ndwi": {
+          "mean": -0.55272,
+          "median": -0.56355,
+          "std": 0.08269
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122135_20251130T122200_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.36606,
+          "median": -9.3644,
+          "std": 2.20744
+        },
+        "vh_db": {
+          "mean": -16.32715,
+          "median": -16.35088,
+          "std": 2.39209
+        },
+        "sar_cr": {
+          "mean": -6.9611,
+          "median": -6.96673,
+          "std": 2.7155
+        },
+        "sar_rvi": {
+          "mean": 0.73799,
+          "median": 0.66961,
+          "std": 0.36775
+        }
+      },
+      "duration_s": 80.51
+    },
+    {
+      "village_id": 111,
+      "village_name": "Behea",
+      "state": "Bihar",
+      "district": "Bhojpur",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 45993,
+      "aoi_area_ha_6933": 459.56,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-25"
+      ],
+      "s2_scene_ids": [
+        "S2C_45RTJ_20251125_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.41502,
+          "median": 0.39635,
+          "std": 0.16681
+        },
+        "ndwi": {
+          "mean": -0.46968,
+          "median": -0.47143,
+          "std": 0.1292
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002021_20251126T002046_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.82091,
+          "median": -8.22352,
+          "std": 3.48564
+        },
+        "vh_db": {
+          "mean": -15.39901,
+          "median": -15.32706,
+          "std": 2.57485
+        },
+        "sar_cr": {
+          "mean": -7.5781,
+          "median": -7.27415,
+          "std": 3.44552
+        },
+        "sar_rvi": {
+          "mean": 0.69243,
+          "median": 0.63107,
+          "std": 0.39267
+        }
+      },
+      "duration_s": 65.04
+    },
+    {
+      "village_id": 112,
+      "village_name": "Rauda",
+      "state": "Bihar",
+      "district": "Gaya",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 26101,
+      "aoi_area_ha_6933": 261.06,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-25"
+      ],
+      "s2_scene_ids": [
+        "S2C_44RRN_20251125_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.34638,
+          "median": 0.32367,
+          "std": 0.09601
+        },
+        "ndwi": {
+          "mean": -0.41434,
+          "median": -0.40964,
+          "std": 0.06866
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-26",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251126T002021_20251126T002046_062041_07C2FD_rtc",
+      "s1_relative_orbit": 19,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.27355,
+          "median": -9.43998,
+          "std": 2.74101
+        },
+        "vh_db": {
+          "mean": -16.24529,
+          "median": -16.20233,
+          "std": 2.16684
+        },
+        "sar_cr": {
+          "mean": -6.97174,
+          "median": -6.87321,
+          "std": 2.99289
+        },
+        "sar_rvi": {
+          "mean": 0.74801,
+          "median": 0.6817,
+          "std": 0.38472
+        }
+      },
+      "duration_s": 51.35
+    },
+    {
+      "village_id": 113,
+      "village_name": "Pandui",
+      "state": "Bihar",
+      "district": "Jehanabad",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 33135,
+      "aoi_area_ha_6933": 331.39,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-30"
+      ],
+      "s2_scene_ids": [
+        "S2B_45RTH_20251130_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.38826,
+          "median": 0.35801,
+          "std": 0.15164
+        },
+        "ndwi": {
+          "mean": -0.43244,
+          "median": -0.42808,
+          "std": 0.1107
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122135_20251130T122200_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.5919,
+          "median": -8.54374,
+          "std": 2.24481
+        },
+        "vh_db": {
+          "mean": -15.3861,
+          "median": -15.3556,
+          "std": 2.43979
+        },
+        "sar_cr": {
+          "mean": -6.7942,
+          "median": -6.78578,
+          "std": 2.8127
+        },
+        "sar_rvi": {
+          "mean": 0.76455,
+          "median": 0.69316,
+          "std": 0.38573
+        }
+      },
+      "duration_s": 51.95
+    },
+    {
+      "village_id": 114,
+      "village_name": "Dharhara",
+      "state": "Bihar",
+      "district": "Khagaria",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 79634,
+      "aoi_area_ha_6933": 796.93,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-07"
+      ],
+      "s2_scene_ids": [
+        "S2B_45RVJ_20251107_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.27103,
+          "median": 0.30097,
+          "std": 0.27693
+        },
+        "ndwi": {
+          "mean": -0.28429,
+          "median": -0.32796,
+          "std": 0.25343
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122135_20251130T122200_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -11.92325,
+          "median": -11.25344,
+          "std": 3.64137
+        },
+        "vh_db": {
+          "mean": -20.45548,
+          "median": -20.43022,
+          "std": 3.02825
+        },
+        "sar_cr": {
+          "mean": -8.53223,
+          "median": -8.66667,
+          "std": 2.95781
+        },
+        "sar_rvi": {
+          "mean": 0.56499,
+          "median": 0.47867,
+          "std": 0.34057
+        }
+      },
+      "duration_s": 88.61
+    },
+    {
+      "village_id": 115,
+      "village_name": "Madhukar Chak Parmanandpur",
+      "state": "Bihar",
+      "district": "Madhepura",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 116194,
+      "aoi_area_ha_6933": 1162.96,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-14",
+        "2025-11-17",
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2C_45RWJ_20251122_0_L2A",
+        "S2B_45RWJ_20251117_0_L2A",
+        "S2A_45RVJ_20251114_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.30106,
+          "median": 0.27023,
+          "std": 0.16118
+        },
+        "ndwi": {
+          "mean": -0.32406,
+          "median": -0.32943,
+          "std": 0.12456
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122135_20251130T122200_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -9.71352,
+          "median": -9.83867,
+          "std": 2.81804
+        },
+        "vh_db": {
+          "mean": -17.01673,
+          "median": -17.18122,
+          "std": 3.20957
+        },
+        "sar_cr": {
+          "mean": -7.3032,
+          "median": -7.32084,
+          "std": 2.72601
+        },
+        "sar_rvi": {
+          "mean": 0.6947,
+          "median": 0.62538,
+          "std": 0.35405
+        }
+      },
+      "duration_s": 165.13
+    },
+    {
+      "village_id": 116,
+      "village_name": "Kanahauli Bishundat",
+      "state": "Bihar",
+      "district": "Muzaffarpur",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 37640,
+      "aoi_area_ha_6933": 376.64,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-14",
+        "2025-11-17",
+        "2025-11-22"
+      ],
+      "s2_scene_ids": [
+        "S2C_45RUK_20251122_0_L2A",
+        "S2A_45RUK_20251114_0_L2A",
+        "S2B_45RUK_20251117_0_L2A",
+        "S2A_45RUJ_20251114_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.30453,
+          "median": 0.27424,
+          "std": 0.16102
+        },
+        "ndwi": {
+          "mean": -0.27564,
+          "median": -0.25679,
+          "std": 0.13813
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122200_20251130T122225_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.34907,
+          "median": -8.25252,
+          "std": 3.0448
+        },
+        "vh_db": {
+          "mean": -14.63751,
+          "median": -14.39944,
+          "std": 3.03211
+        },
+        "sar_cr": {
+          "mean": -6.28845,
+          "median": -6.24457,
+          "std": 2.91214
+        },
+        "sar_rvi": {
+          "mean": 0.83855,
+          "median": 0.7675,
+          "std": 0.41896
+        }
+      },
+      "duration_s": 218.43
+    },
+    {
+      "village_id": 117,
+      "village_name": "Santpur Parsauni",
+      "state": "Bihar",
+      "district": "Pashchim Champaran",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 26770,
+      "aoi_area_ha_6933": 267.27,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-15"
+      ],
+      "s2_scene_ids": [
+        "S2C_45RTK_20251115_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.42009,
+          "median": 0.38621,
+          "std": 0.14639
+        },
+        "ndwi": {
+          "mean": -0.46786,
+          "median": -0.45608,
+          "std": 0.09583
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-30",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251130T122200_20251130T122225_062107_07C58F_rtc",
+      "s1_relative_orbit": 85,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.3096,
+          "median": -8.2008,
+          "std": 2.29654
+        },
+        "vh_db": {
+          "mean": -15.17687,
+          "median": -15.13262,
+          "std": 2.32391
+        },
+        "sar_cr": {
+          "mean": -6.86726,
+          "median": -6.87816,
+          "std": 2.57481
+        },
+        "sar_rvi": {
+          "mean": 0.74382,
+          "median": 0.68106,
+          "std": 0.35181
+        }
+      },
+      "duration_s": 106.42
+    },
+    {
+      "village_id": 118,
+      "village_name": "Bairia",
+      "state": "Bihar",
+      "district": "Purnia",
+      "crs": "EPSG:32645",
+      "aoi_pixels": 57813,
+      "aoi_area_ha_6933": 578.56,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-19"
+      ],
+      "s2_scene_ids": [
+        "S2C_45RWJ_20251119_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.22604,
+          "median": 0.13949,
+          "std": 0.25479
+        },
+        "ndwi": {
+          "mean": -0.28252,
+          "median": -0.23134,
+          "std": 0.23129
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-28",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251128T000337_20251128T000402_062070_07C422_rtc",
+      "s1_relative_orbit": 48,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.56375,
+          "median": -10.6224,
+          "std": 3.33028
+        },
+        "vh_db": {
+          "mean": -18.64225,
+          "median": -19.05364,
+          "std": 3.36157
+        },
+        "sar_cr": {
+          "mean": -8.0785,
+          "median": -8.12152,
+          "std": 2.84695
+        },
+        "sar_rvi": {
+          "mean": 0.60837,
+          "median": 0.53414,
+          "std": 0.33797
+        }
+      },
+      "duration_s": 52.87
+    },
+    {
+      "village_id": 119,
+      "village_name": "Majdia",
+      "state": "Assam",
+      "district": "Baksa",
+      "crs": "EPSG:32646",
+      "aoi_pixels": 22449,
+      "aoi_area_ha_6933": 224.56,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-28"
+      ],
+      "s2_scene_ids": [
+        "S2A_46RCQ_20251128_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.44525,
+          "median": 0.37195,
+          "std": 0.18673
+        },
+        "ndwi": {
+          "mean": -0.48746,
+          "median": -0.46101,
+          "std": 0.12376
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T234703_20251129T234728_062099_07C54F_rtc",
+      "s1_relative_orbit": 77,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.30743,
+          "median": -8.47518,
+          "std": 2.66728
+        },
+        "vh_db": {
+          "mean": -14.10401,
+          "median": -14.06245,
+          "std": 2.19288
+        },
+        "sar_cr": {
+          "mean": -5.79658,
+          "median": -5.74961,
+          "std": 2.7837
+        },
+        "sar_rvi": {
+          "mean": 0.90492,
+          "median": 0.84068,
+          "std": 0.42097
+        }
+      },
+      "duration_s": 69.43
+    },
+    {
+      "village_id": 120,
+      "village_name": "Choto Ladanguri",
+      "state": "Assam",
+      "district": "Chirang",
+      "crs": "EPSG:32646",
+      "aoi_pixels": 20527,
+      "aoi_area_ha_6933": 205.1,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26"
+      ],
+      "s2_scene_ids": [
+        "S2C_46RBQ_20251126_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.70305,
+          "median": 0.78457,
+          "std": 0.19124
+        },
+        "ndwi": {
+          "mean": -0.6411,
+          "median": -0.69689,
+          "std": 0.14748
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-27",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251127T115730_20251127T115755_062063_07C3D5_rtc",
+      "s1_relative_orbit": 41,
+      "s1_orbit_state": "ascending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -7.39907,
+          "median": -7.29618,
+          "std": 2.81155
+        },
+        "vh_db": {
+          "mean": -14.05886,
+          "median": -13.90476,
+          "std": 2.49534
+        },
+        "sar_cr": {
+          "mean": -6.65979,
+          "median": -6.6598,
+          "std": 2.65725
+        },
+        "sar_rvi": {
+          "mean": 0.77538,
+          "median": 0.70994,
+          "std": 0.36896
+        }
+      },
+      "duration_s": 59.33
+    },
+    {
+      "village_id": 121,
+      "village_name": "Birsing Halanga Char Pt I",
+      "state": "Assam",
+      "district": "Goalpara",
+      "crs": "EPSG:32646",
+      "aoi_pixels": 31627,
+      "aoi_area_ha_6933": 316.06,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-28"
+      ],
+      "s2_scene_ids": [
+        "S2A_45RZJ_20251128_0_L2A"
+      ],
+      "s2_coverage_pct": 99.95,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.38731,
+          "median": 0.41096,
+          "std": 0.32594
+        },
+        "ndwi": {
+          "mean": -0.35381,
+          "median": -0.4033,
+          "std": 0.29196
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-22",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251122T235521_20251122T235546_061997_07C14C_rtc",
+      "s1_relative_orbit": 150,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -10.32985,
+          "median": -9.53554,
+          "std": 4.08249
+        },
+        "vh_db": {
+          "mean": -16.97084,
+          "median": -15.94053,
+          "std": 4.10032
+        },
+        "sar_cr": {
+          "mean": -6.64099,
+          "median": -6.66579,
+          "std": 2.93878
+        },
+        "sar_rvi": {
+          "mean": 0.79138,
+          "median": 0.70914,
+          "std": 0.41456
+        }
+      },
+      "duration_s": 63.39
+    },
+    {
+      "village_id": 122,
+      "village_name": "Kamarpur Pahar",
+      "state": "Assam",
+      "district": "Kamrup Metro",
+      "crs": "EPSG:32646",
+      "aoi_pixels": 24966,
+      "aoi_area_ha_6933": 249.79,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-26",
+        "2025-11-28"
+      ],
+      "s2_scene_ids": [
+        "S2A_46RCP_20251128_0_L2A",
+        "S2C_46RCP_20251126_0_L2A",
+        "S2A_46RCQ_20251128_0_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.54644,
+          "median": 0.59302,
+          "std": 0.18611
+        },
+        "ndwi": {
+          "mean": -0.51674,
+          "median": -0.55947,
+          "std": 0.15449
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T234703_20251129T234728_062099_07C54F_rtc",
+      "s1_relative_orbit": 77,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.6267,
+          "median": -8.52439,
+          "std": 2.51817
+        },
+        "vh_db": {
+          "mean": -14.50051,
+          "median": -14.37195,
+          "std": 2.52055
+        },
+        "sar_cr": {
+          "mean": -5.87381,
+          "median": -5.82639,
+          "std": 2.63129
+        },
+        "sar_rvi": {
+          "mean": 0.88655,
+          "median": 0.829,
+          "std": 0.39833
+        }
+      },
+      "duration_s": 82.6
+    },
+    {
+      "village_id": 123,
+      "village_name": "Bangaldhara",
+      "state": "Assam",
+      "district": "Marigaon",
+      "crs": "EPSG:32646",
+      "aoi_pixels": 25503,
+      "aoi_area_ha_6933": 255.09,
+      "s2_ok": true,
+      "s2_dates": [
+        "2025-11-28"
+      ],
+      "s2_scene_ids": [
+        "S2A_46RDP_20251128_1_L2A"
+      ],
+      "s2_coverage_pct": 100.0,
+      "s2_reason": null,
+      "s2_stats": {
+        "ndvi": {
+          "mean": 0.48971,
+          "median": 0.55122,
+          "std": 0.22707
+        },
+        "ndwi": {
+          "mean": -0.46664,
+          "median": -0.53732,
+          "std": 0.2281
+        }
+      },
+      "s1_ok": true,
+      "s1_date": "2025-11-29",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251129T234703_20251129T234728_062099_07C54F_rtc",
+      "s1_relative_orbit": 77,
+      "s1_orbit_state": "descending",
+      "s1_coverage_pct": 100.0,
+      "s1_reason": null,
+      "s1_stats": {
+        "vv_db": {
+          "mean": -8.37242,
+          "median": -7.84961,
+          "std": 3.09193
+        },
+        "vh_db": {
+          "mean": -13.34551,
+          "median": -12.76582,
+          "std": 3.12838
+        },
+        "sar_cr": {
+          "mean": -4.97309,
+          "median": -4.97476,
+          "std": 2.60713
+        },
+        "sar_rvi": {
+          "mean": 1.02697,
+          "median": 0.96526,
+          "std": 0.43665
+        }
+      },
+      "duration_s": 41.13
+    }
+  ]
+}
