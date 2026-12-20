@@ -199,14 +199,18 @@ class VillageEnvironmentLayersView(APIView):
     def get(self, request, village_id, *args, **kwargs):
         from satellite.services.environment_raster_renderer import (
             EnvironmentRasterError,
+            InvalidEnvironmentModelError,
             get_village_environment_layers_summary,
         )
 
         village = get_object_or_404(Village, pk=village_id)
         scene_id = request.query_params.get('scene_id') or None
+        model_id = request.query_params.get('model') or None
         try:
-            payload = get_village_environment_layers_summary(village, scene_id=scene_id)
+            payload = get_village_environment_layers_summary(village, scene_id=scene_id, model_id=model_id)
             return Response(payload, status=status.HTTP_200_OK)
+        except InvalidEnvironmentModelError as exc:
+            return Response({"error": str(exc), "model_id": model_id}, status=status.HTTP_400_BAD_REQUEST)
         except EnvironmentRasterError as exc:
             return Response({"error": str(exc)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
@@ -223,6 +227,7 @@ class VillageEnvironmentRasterView(APIView):
             DEFAULT_OPACITY,
             EnvironmentLayerUnavailableError,
             EnvironmentRasterError,
+            InvalidEnvironmentModelError,
             SUPPORTED_ENV_LAYERS,
             render_village_environment_layer,
         )
@@ -238,6 +243,7 @@ class VillageEnvironmentRasterView(APIView):
             )
 
         scene_id = request.query_params.get('scene_id') or None
+        model_id = request.query_params.get('model') or None
         class_id_raw = request.query_params.get('class_id')
         highlight_class_id = None
         if class_id_raw is not None and class_id_raw != '':
@@ -269,7 +275,10 @@ class VillageEnvironmentRasterView(APIView):
                 scene_id=scene_id,
                 opacity=opacity,
                 highlight_class_id=highlight_class_id,
+                model_id=model_id,
             )
+        except InvalidEnvironmentModelError as exc:
+            return Response({"error": str(exc), "model_id": model_id}, status=status.HTTP_400_BAD_REQUEST)
         except EnvironmentLayerUnavailableError as exc:
             return Response({"error": str(exc)}, status=status.HTTP_404_NOT_FOUND)
         except EnvironmentRasterError as exc:
@@ -285,9 +294,11 @@ class VillageEnvironmentRasterView(APIView):
         response["X-Units"] = rendered.unit
         response["X-Display-Min"] = "" if rendered.display_min is None else str(rendered.display_min)
         response["X-Display-Max"] = "" if rendered.display_max is None else str(rendered.display_max)
+        if rendered.model_id:
+            response["X-Model-Id"] = rendered.model_id
         response["Access-Control-Expose-Headers"] = (
             "X-Leaflet-Bounds, X-Layer-Id, X-Source-CRS, X-Rendering-CRS, "
-            "X-Observation-Date, X-Units, X-Display-Min, X-Display-Max"
+            "X-Observation-Date, X-Units, X-Display-Min, X-Display-Max, X-Model-Id"
         )
         return response
 

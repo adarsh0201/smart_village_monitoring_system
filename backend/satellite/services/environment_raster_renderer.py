@@ -37,9 +37,10 @@ from shapely.ops import transform as shapely_transform
 
 from django.conf import settings
 
+from ml.model_registry import get_model_spec, resolve_village_model_raster
 from satellite.models import SatelliteScene, SpectralIndex
 from villages.models import Village
-from villages.views import LULC_COLOR_PALETTE, get_village_lulc_raster_path
+from villages.views import LULC_COLOR_PALETTE
 
 RENDERING_CRS = "EPSG:3857"
 FLOAT_NODATA = -9999.0
@@ -123,6 +124,10 @@ class EnvironmentLayerUnavailableError(EnvironmentRasterError):
     """Raised when a requested village or layer has no valid raster on disk."""
 
 
+class InvalidEnvironmentModelError(EnvironmentRasterError):
+    """Raised when an unknown or invalid classification model_id is requested."""
+
+
 @dataclass(frozen=True)
 class RenderedEnvironmentMap:
     village_id: int
@@ -138,6 +143,10 @@ class RenderedEnvironmentMap:
     scene_id: Optional[str]
     unit: str
     display_min: Optional[float]
+    display_max: Optional[float] = None
+    stats: Optional[Dict[str, Any]] = None
+    source_path: Optional[str] = None
+    model_id: Optional[str] = None
     display_max: Optional[float]
     stats: Dict[str, Any]
     source_path: str
@@ -253,6 +262,7 @@ def resolve_environment_raster_source(
     village: Village,
     layer_id: str,
     scene_id: Optional[str] = None,
+    model_id: Optional[str] = None,
 ) -> Tuple[Optional[Path], Optional[str], Optional[str]]:
     """
     Resolve (raster_path, observation_date_iso, scene_identifier) for a village + layer.
@@ -270,6 +280,12 @@ def resolve_environment_raster_source(
             qs = qs.filter(scene_id=scene_id)
         rec = qs.order_by("-scene__acquisition_date").first()
         if not rec or not rec.file_path:
+            # Expanded monitoring_100_villages fallback (manifest-backed)
+            exp_dir = media_root / "monitoring_100_villages" / f"village_{village.id}"
+            exp_idx = exp_dir / "s2" / f"{idx_type}.tif"
+            if (exp_dir / "acquisition_meta.json").is_file() and exp_idx.is_file():
+                meta = json.loads((exp_dir / "acquisition_meta.json").read_text(encoding="utf-8"))
+                return _safe_media_path(exp_idx), meta.get("s2_date") or None, f"s2_{village.id}"
             return None, None, None
         candidate = _safe_media_path(media_root / rec.file_path)
         if not candidate.is_file():
@@ -300,17 +316,33 @@ def resolve_environment_raster_source(
             matches = sorted(sar_dir.glob(f"*/{tif_name}"), reverse=True)
             if matches:
                 return _safe_media_path(matches[0]), None, matches[0].parent.name
+
+        # Expanded monitoring_100_villages fallback (manifest-backed)
+        exp_dir = media_root / "monitoring_100_villages" / f"village_{village.id}"
+        exp_sar = exp_dir / "s1" / tif_name
+        if (exp_dir / "acquisition_meta.json").is_file() and exp_sar.is_file():
+            meta = json.loads((exp_dir / "acquisition_meta.json").read_text(encoding="utf-8"))
+            return _safe_media_path(exp_sar), meta.get("s1_date") or None, f"s1_{village.id}"
         return None, None, None
 
     if layer_id == "lulc":
-        lulc_path_str = get_village_lulc_raster_path(village.id)
-        if not lulc_path_str:
+        try:
+            resolved = resolve_village_model_raster(village.id, model_id=model_id)
+        except ValueError as exc:
+            raise InvalidEnvironmentModelError(str(exc)) from exc
+
+        if not resolved["available"] or not resolved["raster_path"]:
             return None, None, None
-        candidate = _safe_media_path(Path(lulc_path_str))
+        candidate = _safe_media_path(resolved["raster_path"])
         if not candidate.is_file():
             return None, None, None
-        is_rf = "rf_predicted_lulc" in candidate.name
-        return candidate, ("2026 (ML Exploratory)" if is_rf else "2021 (ESA WorldCover)"), candidate.stem
+        if resolved["model_id"] == "unet_dice_v1":
+            obs_label = "2026 (U-Net Experimental)"
+        elif resolved["is_ml_prediction"]:
+            obs_label = "2026 (ML Exploratory)"
+        else:
+            obs_label = "2021 (ESA WorldCover)"
+        return candidate, obs_label, candidate.stem
 
     raise EnvironmentRasterError(f"Unsupported environmental layer: {layer_id!r}")
 
@@ -437,16 +469,29 @@ def render_village_environment_layer(
     scene_id: Optional[str] = None,
     opacity: float = DEFAULT_OPACITY,
     highlight_class_id: Optional[int] = None,
+    model_id: Optional[str] = None,
 ) -> RenderedEnvironmentMap:
     if layer_id not in SUPPORTED_ENV_LAYERS:
         raise EnvironmentRasterError(f"Unsupported layer_id: {layer_id!r}")
+
+    resolved_model_id: Optional[str] = None
+    if layer_id == "lulc":
+        try:
+            resolved_model_id = str(get_model_spec(model_id)["model_id"])
+        except ValueError as exc:
+            raise InvalidEnvironmentModelError(str(exc)) from exc
+
     if not village.boundary:
         raise EnvironmentLayerUnavailableError(f"Village {village.id} has no registered boundary geometry.")
 
     raster_path, obs_date, resolved_scene_id = resolve_environment_raster_source(
-        village, layer_id, scene_id=scene_id
+        village, layer_id, scene_id=scene_id, model_id=resolved_model_id
     )
     if raster_path is None:
+        if layer_id == "lulc" and resolved_model_id:
+            raise EnvironmentLayerUnavailableError(
+                f"Layer 'lulc' for model '{resolved_model_id}' is not available for village {village.name} (ID {village.id})."
+            )
         raise EnvironmentLayerUnavailableError(
             f"Layer {layer_id!r} is not available for village {village.name} (ID {village.id})."
         )
@@ -454,7 +499,15 @@ def render_village_environment_layer(
     mtime_ns = raster_path.stat().st_mtime_ns
     opacity_key = round(max(0.0, min(1.0, float(opacity))), 3)
     class_key = int(highlight_class_id) if (layer_id == "lulc" and highlight_class_id is not None) else None
-    cache_key = (village.id, layer_id, str(raster_path), mtime_ns, opacity_key, class_key)
+    cache_key = (
+        village.id,
+        layer_id,
+        resolved_model_id if layer_id == "lulc" else None,
+        str(raster_path),
+        mtime_ns,
+        opacity_key,
+        class_key,
+    )
 
     with _CACHE_LOCK:
         cached = _RENDER_CACHE.get(cache_key)
@@ -489,6 +542,7 @@ def render_village_environment_layer(
         display_max=spec["vmax"],
         stats=stats,
         source_path=str(raster_path.relative_to(Path(settings.MEDIA_ROOT).resolve())),
+        model_id=resolved_model_id,
     )
 
     with _CACHE_LOCK:
@@ -502,11 +556,19 @@ def render_village_environment_layer(
 def get_village_environment_layers_summary(
     village: Village,
     scene_id: Optional[str] = None,
+    model_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Return single-period availability, observation dates, display ranges,
     and polygon-masked interior statistics for all 5 environmental layers.
+    Model selection applies strictly to 'lulc'; NDVI, NDWI, VV, and VH are model-independent.
     """
+    try:
+        model_spec = get_model_spec(model_id)
+    except ValueError as exc:
+        raise InvalidEnvironmentModelError(str(exc)) from exc
+
+    resolved_model_id = str(model_spec["model_id"])
     layers_out: Dict[str, Any] = {}
     for layer_id in SUPPORTED_ENV_LAYERS:
         spec = LAYER_SPECS[layer_id]
@@ -516,8 +578,9 @@ def get_village_environment_layers_summary(
                 layer_id=layer_id,
                 scene_id=scene_id if layer_id in ("ndvi", "ndwi") else None,
                 opacity=DEFAULT_OPACITY,
+                model_id=resolved_model_id if layer_id == "lulc" else None,
             )
-            layers_out[layer_id] = {
+            layer_entry: Dict[str, Any] = {
                 "available": True,
                 "layer_id": layer_id,
                 "label": spec["label"],
@@ -535,8 +598,16 @@ def get_village_environment_layers_summary(
                 "stats": rendered.stats,
                 "reason": None,
             }
+            if layer_id == "lulc":
+                layer_entry["model_id"] = resolved_model_id
+                layer_entry["model_display_name"] = model_spec["display_name"]
+                layer_entry["scientific_validation"] = model_spec["scientific_validation"]
+                layer_entry["raster_url"] = (
+                    f"/api/satellite/villages/{village.id}/environment-raster/?layer=lulc&model={resolved_model_id}"
+                )
+            layers_out[layer_id] = layer_entry
         except EnvironmentLayerUnavailableError as exc:
-            layers_out[layer_id] = {
+            layer_entry = {
                 "available": False,
                 "layer_id": layer_id,
                 "label": spec["label"],
@@ -554,11 +625,18 @@ def get_village_environment_layers_summary(
                 "stats": None,
                 "reason": str(exc),
             }
+            if layer_id == "lulc":
+                layer_entry["model_id"] = resolved_model_id
+                layer_entry["model_display_name"] = model_spec["display_name"]
+                layer_entry["scientific_validation"] = model_spec["scientific_validation"]
+                layer_entry["raster_url"] = None
+            layers_out[layer_id] = layer_entry
 
     return {
         "village_id": village.id,
         "village_name": village.name,
         "district": village.district,
         "state": village.state,
+        "selected_model_id": resolved_model_id,
         "layers": layers_out,
     }
