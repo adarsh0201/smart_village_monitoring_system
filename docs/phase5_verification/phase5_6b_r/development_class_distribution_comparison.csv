@@ -1,0 +1,9 @@
+class_code,class_name,orig_16_pixels,expanded_36_pixels,absolute_increase,pct_increase,orig_sites,expanded_sites
+10,Tree Cover,48344,164126,115782,239.5,16,36
+20,Shrubland,91592,116182,24590,26.85,9,26
+30,Grassland,33170,66546,33376,100.62,16,34
+40,Cropland,401820,462442,60622,15.09,16,34
+50,Built-up,66587,243633,177046,265.89,15,32
+60,Bare / Sparse,60336,70357,10021,16.61,13,29
+80,Water Bodies,12451,34933,22482,180.56,7,19
+90,Herbaceous Wetland,30,6111,6081,20270.0,2,6

@@ -1,0 +1,21 @@
+village_id,village_name,state,split,height,width,total_pixels,worldcover_nonzero_pixels,valid_pixels,excluded_pixels,optical_valid_pixels,optical_valid_pct,has_optical_assets,sar_nodata_or_nan,dem_nodata_or_nan,scl_cloud_shadow_invalid_in_wc
+1,Piplantri,Rajasthan,development,204,212,43248,27738,27713,15535,27697,99.94,True,0,15535,16
+2,Kothariya,Rajasthan,holdout,222,266,59052,30172,30152,28900,30100,99.83,True,0,28900,59
+3,Mandawa,Rajasthan,development,528,657,346896,190056,187364,159532,187334,99.98,True,159495,156878,33
+4,Bhadla,Rajasthan,holdout,301,301,90601,69496,69480,21121,69480,100.0,True,0,21121,0
+5,Kuldhara,Rajasthan,development,301,301,90601,69498,69486,21115,69391,99.86,True,0,21115,96
+22,Gahmar,Uttar Pradesh,development,353,452,159556,83282,83252,76304,83018,99.72,True,0,76304,234
+23,Saifai,Uttar Pradesh,holdout,339,344,116616,51795,51766,64850,51631,99.74,True,0,64850,139
+24,Juggaur,Uttar Pradesh,development,408,320,130560,86523,86501,44059,86491,99.99,True,0,44059,12
+25,Itaunja,Uttar Pradesh,development,211,205,43255,24630,24616,18639,24602,99.94,True,0,18639,14
+26,Dumri Khas,Uttar Pradesh,development,56,64,3584,2140,2134,1450,2089,97.89,True,0,1450,47
+27,Bhatkaon,Uttar Pradesh,development,33,61,2013,1055,1048,965,1044,99.62,True,0,965,4
+28,Chainpur,Uttar Pradesh,development,119,217,25823,16405,16388,9435,16166,98.65,True,0,9435,222
+29,Sonbarsa,Uttar Pradesh,development,142,110,15620,8055,8047,7573,7439,92.44,True,0,7573,610
+30,Atirajpur,Uttar Pradesh,holdout,296,220,65120,31765,31746,33374,31713,99.9,True,0,33374,33
+31,Baidpura,Uttar Pradesh,development,207,274,56718,27572,27550,29168,27476,99.73,True,0,29168,75
+32,Parasana,Uttar Pradesh,development,310,390,120900,62007,61975,58925,61965,99.98,True,0,58925,10
+33,Phoolpur,Uttar Pradesh,development,191,229,43739,23740,23734,20005,23718,99.93,True,0,20005,16
+34,Tulsipur,Uttar Pradesh,development,225,143,32175,17272,17265,14910,17249,99.91,True,0,14910,16
+35,Ujhiyani,Uttar Pradesh,development,294,217,63798,31287,31262,32536,31209,99.83,True,0,32536,67
+36,Haswapara,Uttar Pradesh,development,321,256,82176,43070,43046,39130,43043,99.99,True,0,39130,7

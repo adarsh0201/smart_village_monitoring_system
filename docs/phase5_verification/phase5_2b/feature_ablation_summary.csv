@@ -1,0 +1,9 @@
+experiment,n_features,normalized,model,cv_mean_accuracy,cv_std_accuracy,cv_mean_macro_f1
+Exp_A_Baseline_9f,9,False,xgboost,0.4168,0.1273,0.2461
+Exp_A_Baseline_9f,9,False,random_forest,0.4236,0.1156,0.2426
+Exp_B_Preprocessed_9f,9,True,xgboost,0.4175,0.127,0.2451
+Exp_B_Preprocessed_9f,9,True,random_forest,0.4239,0.1157,0.2427
+Exp_C_Spatial_3x3_19f,19,True,xgboost,0.4696,0.1389,0.2782
+Exp_C_Spatial_3x3_19f,19,True,random_forest,0.4778,0.097,0.2707
+Exp_D_Spatial_3x3_5x5_29f,29,True,xgboost,0.4879,0.1547,0.2876
+Exp_D_Spatial_3x3_5x5_29f,29,True,random_forest,0.5038,0.0862,0.2825

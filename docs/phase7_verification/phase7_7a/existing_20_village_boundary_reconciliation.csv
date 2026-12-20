@@ -1,0 +1,21 @@
+village_id,existing_name,district,state,matched_vlcode,matched_village,matched_district,matched_subdistrict,match_confidence,orig_area_ha,auth_area_ha,intersection_ha,boundary_iou,area_diff_ha,existing_raster_cov_pct,imagery_requirement
+1,Piplantri,Rajsamand,Rajasthan,097085,Piplantri Khurd,Rajsamand,Rajsamand,MEDIUM_GEOM_MATCH,273.3,273.3,273.3,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+2,Kothariya,Rajsamand,Rajasthan,097350,Kothariya Chak A,Rajsamand,Nathdwara,MEDIUM_GEOM_MATCH,296.84,296.84,296.84,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+3,Mandawa,Jhunjhunu,Rajasthan,248682,Mandawa,Jhunjhunu,Jhunjhunun,HIGH_EXACT_MATCH,1889.42,1889.42,1889.42,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+4,Bhadla,Phalodi,Rajasthan,083964,Bhadlachuhron Ki Basti,Jodhpur,Bap,UNRESOLVED,687.97,10784.14,600.52,0.0552,10096.17,7.07,NEW_ACQUISITION_REQUIRED
+5,Kuldhara,Jaisalmer,Rajasthan,086127,Ganeshdas Ki Dhani,Jaisalmer,Jaisalmer,UNRESOLVED,688.85,3771.91,462.25,0.1156,3083.06,14.74,NEW_ACQUISITION_REQUIRED
+22,Gahmar,Ghazipur,Uttar Pradesh,206714,Gahmar,Ghazipur,Zamania,HIGH_EXACT_MATCH,821.87,821.87,821.87,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+23,Saifai,Etawah,Uttar Pradesh,147452,Saifai,Etawah,Saifai,HIGH_EXACT_MATCH,509.85,509.85,509.85,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+24,Juggaur,Lucknow,Uttar Pradesh,143453,Jugor,Lucknow,Sadar,MEDIUM_GEOM_MATCH,856.9,856.9,856.9,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+25,Itaunja,Lucknow,Uttar Pradesh,249232,Itaunja,Lucknow,Bakshi Ka Talab,HIGH_EXACT_MATCH,242.1,242.1,242.1,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+26,Dumri Khas,Gorakhpur,Uttar Pradesh,185068,Dumri,Gorakhpur,Sahjanwa,MEDIUM_GEOM_MATCH,20.15,20.15,20.15,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+27,Bhatkaon,Gorakhpur,Uttar Pradesh,186622,Bhatkauli,Gorakhpur,Bansgaon,MEDIUM_GEOM_MATCH,9.6,9.6,9.6,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+28,Chainpur,Deoria,Uttar Pradesh,189877,Chainpur,Deoria,Deoria,HIGH_EXACT_MATCH,160.13,160.13,160.13,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+29,Sonbarsa,Deoria,Uttar Pradesh,190615,Sonbarsa,Deoria,Rudrapur,HIGH_EXACT_MATCH,77.88,77.88,77.88,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+30,Atirajpur,Etawah,Uttar Pradesh,147450,Atirajpur,Etawah,Saifai,HIGH_EXACT_MATCH,312.02,312.02,312.02,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+31,Baidpura,Etawah,Uttar Pradesh,147444,Baidpura,Etawah,Saifai,HIGH_EXACT_MATCH,270.35,270.35,270.35,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+32,Parasana,Etawah,Uttar Pradesh,147460,Parasana,Etawah,Saifai,HIGH_EXACT_MATCH,611.78,611.78,611.78,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+33,Phoolpur,Etawah,Uttar Pradesh,147447,Phoolpur,Etawah,Saifai,HIGH_EXACT_MATCH,232.97,232.97,232.97,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+34,Tulsipur,Etawah,Uttar Pradesh,147473,Tulsipur,Etawah,Saifai,HIGH_EXACT_MATCH,169.04,169.04,169.04,1.0,-0.0,100.0,FULL_REUSE_POSSIBLE
+35,Ujhiyani,Etawah,Uttar Pradesh,147453,Ujhiyani,Etawah,Saifai,HIGH_EXACT_MATCH,307.28,307.28,307.28,1.0,0.0,100.0,FULL_REUSE_POSSIBLE
+36,Haswapara,Barabanki,Uttar Pradesh,163834,Haswapara,Barabanki,Fatehpur,HIGH_EXACT_MATCH,425.15,425.15,425.15,1.0,0.0,100.0,FULL_REUSE_POSSIBLE

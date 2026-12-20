@@ -1,0 +1,682 @@
+{
+  "gahmar_shape": [
+    353,
+    452
+  ],
+  "gahmar_discontinuity": {
+    "edge_pairs": 4731,
+    "edge_discontinuities": 1808,
+    "edge_discontinuity_rate": 0.3822,
+    "interior_pairs": 313576,
+    "interior_discontinuities": 9691,
+    "interior_discontinuity_rate": 0.0309,
+    "edge_to_interior_ratio": 12.37
+  },
+  "class_mapping_verified": {
+    "WORLDCOVER_CLASSES": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      90
+    ],
+    "WORLDCOVER_TO_SEG": {
+      "10": 0,
+      "20": 1,
+      "30": 2,
+      "40": 3,
+      "50": 4,
+      "60": 5,
+      "80": 6,
+      "90": 7
+    }
+  },
+  "normalization_mismatch_summary": [
+    {
+      "idx": 0,
+      "feature": "VV_db",
+      "train_mean": -578.4734,
+      "train_std": 2315.0779,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 1,
+      "feature": "VH_db",
+      "train_mean": -584.5407,
+      "train_std": 2313.5854,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 2,
+      "feature": "SAR_CR",
+      "train_mean": -6.0673,
+      "train_std": 3.4161,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 3,
+      "feature": "rel_elev",
+      "train_mean": -1542.9235,
+      "train_std": 4205.1035,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 4,
+      "feature": "tpi",
+      "train_mean": -0.0,
+      "train_std": 0.1411,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 5,
+      "feature": "slope",
+      "train_mean": -1937.9022,
+      "train_std": 3955.374,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 6,
+      "feature": "NDVI",
+      "train_mean": 0.3216,
+      "train_std": 0.2749,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 7,
+      "feature": "NDWI",
+      "train_mean": -0.3461,
+      "train_std": 0.2709,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 8,
+      "feature": "optical_valid",
+      "train_mean": 0.9559,
+      "train_std": 0.2053,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 9,
+      "feature": "B02",
+      "train_mean": 0.0757,
+      "train_std": 0.0358,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 10,
+      "feature": "B03",
+      "train_mean": 0.1006,
+      "train_std": 0.0418,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 11,
+      "feature": "B04",
+      "train_mean": 0.1104,
+      "train_std": 0.0581,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 12,
+      "feature": "B05",
+      "train_mean": 0.1422,
+      "train_std": 0.0541,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 13,
+      "feature": "B06",
+      "train_mean": 0.1933,
+      "train_std": 0.0599,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    },
+    {
+      "idx": 14,
+      "feature": "B07",
+      "train_mean": 0.2147,
+      "train_std": 0.0679,
+      "shadow_inference_mean": 0.0,
+      "shadow_inference_std": 1.0
+    }
+  ],
+  "normalization_all_41_max_mean_abs": 1937.9022,
+  "all_20_screening": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "shape": [
+        204,
+        212
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 38.46,
+      "cropland_pct": 38.46,
+      "built_up_pct": 24.35,
+      "water_pct": 8.61,
+      "mean_max_prob": 0.4844,
+      "hgb_agreement_pct": 1.22,
+      "patch_discontinuity": {
+        "edge_pairs": 1248,
+        "edge_discontinuities": 278,
+        "edge_discontinuity_rate": 0.2228,
+        "interior_pairs": 84832,
+        "interior_discontinuities": 2424,
+        "interior_discontinuity_rate": 0.0286,
+        "edge_to_interior_ratio": 7.8
+      }
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "shape": [
+        222,
+        266
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 30.56,
+      "cropland_pct": 30.56,
+      "built_up_pct": 20.02,
+      "water_pct": 19.49,
+      "mean_max_prob": 0.4451,
+      "hgb_agreement_pct": 0.61,
+      "patch_discontinuity": {
+        "edge_pairs": 1686,
+        "edge_discontinuities": 480,
+        "edge_discontinuity_rate": 0.2847,
+        "interior_pairs": 115930,
+        "interior_discontinuities": 3193,
+        "interior_discontinuity_rate": 0.0275,
+        "edge_to_interior_ratio": 10.34
+      }
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "shape": [
+        528,
+        657
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 90.2,
+      "cropland_pct": 90.2,
+      "built_up_pct": 9.67,
+      "water_pct": 0.0,
+      "mean_max_prob": 0.8128,
+      "hgb_agreement_pct": 13.28,
+      "patch_discontinuity": {
+        "edge_pairs": 10536,
+        "edge_discontinuities": 551,
+        "edge_discontinuity_rate": 0.0523,
+        "interior_pairs": 682071,
+        "interior_discontinuities": 2341,
+        "interior_discontinuity_rate": 0.0034,
+        "edge_to_interior_ratio": 15.24
+      }
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "shape": [
+        301,
+        301
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 62.61,
+      "cropland_pct": 62.61,
+      "built_up_pct": 8.91,
+      "water_pct": 0.57,
+      "mean_max_prob": 0.58,
+      "hgb_agreement_pct": 11.9,
+      "patch_discontinuity": {
+        "edge_pairs": 2408,
+        "edge_discontinuities": 161,
+        "edge_discontinuity_rate": 0.0669,
+        "interior_pairs": 178192,
+        "interior_discontinuities": 2928,
+        "interior_discontinuity_rate": 0.0164,
+        "edge_to_interior_ratio": 4.07
+      }
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "shape": [
+        301,
+        301
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 62.36,
+      "cropland_pct": 62.36,
+      "built_up_pct": 11.82,
+      "water_pct": 0.52,
+      "mean_max_prob": 0.5852,
+      "hgb_agreement_pct": 3.7,
+      "patch_discontinuity": {
+        "edge_pairs": 2408,
+        "edge_discontinuities": 153,
+        "edge_discontinuity_rate": 0.0635,
+        "interior_pairs": 178192,
+        "interior_discontinuities": 3320,
+        "interior_discontinuity_rate": 0.0186,
+        "edge_to_interior_ratio": 3.41
+      }
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "shape": [
+        353,
+        452
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 36.8,
+      "cropland_pct": 36.8,
+      "built_up_pct": 12.9,
+      "water_pct": 19.95,
+      "mean_max_prob": 0.4733,
+      "hgb_agreement_pct": 22.22,
+      "patch_discontinuity": {
+        "edge_pairs": 4731,
+        "edge_discontinuities": 1808,
+        "edge_discontinuity_rate": 0.3822,
+        "interior_pairs": 313576,
+        "interior_discontinuities": 9691,
+        "interior_discontinuity_rate": 0.0309,
+        "edge_to_interior_ratio": 12.37
+      }
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "shape": [
+        339,
+        344
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Water Bodies",
+      "dominant_class_pct": 44.53,
+      "cropland_pct": 37.66,
+      "built_up_pct": 2.95,
+      "water_pct": 44.53,
+      "mean_max_prob": 0.6769,
+      "hgb_agreement_pct": 35.49,
+      "patch_discontinuity": {
+        "edge_pairs": 3415,
+        "edge_discontinuities": 1574,
+        "edge_discontinuity_rate": 0.4609,
+        "interior_pairs": 229134,
+        "interior_discontinuities": 6164,
+        "interior_discontinuity_rate": 0.0269,
+        "edge_to_interior_ratio": 17.13
+      }
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "shape": [
+        408,
+        320
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 60.11,
+      "cropland_pct": 60.11,
+      "built_up_pct": 5.34,
+      "water_pct": 14.5,
+      "mean_max_prob": 0.5777,
+      "hgb_agreement_pct": 20.13,
+      "patch_discontinuity": {
+        "edge_pairs": 3552,
+        "edge_discontinuities": 644,
+        "edge_discontinuity_rate": 0.1813,
+        "interior_pairs": 256840,
+        "interior_discontinuities": 4042,
+        "interior_discontinuity_rate": 0.0157,
+        "edge_to_interior_ratio": 11.52
+      }
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "shape": [
+        211,
+        205
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 44.9,
+      "cropland_pct": 44.9,
+      "built_up_pct": 10.41,
+      "water_pct": 8.94,
+      "mean_max_prob": 0.4627,
+      "hgb_agreement_pct": 24.29,
+      "patch_discontinuity": {
+        "edge_pairs": 1248,
+        "edge_discontinuities": 207,
+        "edge_discontinuity_rate": 0.1659,
+        "interior_pairs": 84846,
+        "interior_discontinuities": 1969,
+        "interior_discontinuity_rate": 0.0232,
+        "edge_to_interior_ratio": 7.15
+      }
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "shape": [
+        56,
+        64
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 55.25,
+      "cropland_pct": 55.25,
+      "built_up_pct": 0.0,
+      "water_pct": 0.03,
+      "mean_max_prob": 0.4804,
+      "hgb_agreement_pct": 40.58,
+      "patch_discontinuity": {
+        "edge_pairs": 0,
+        "edge_discontinuities": 0,
+        "edge_discontinuity_rate": 0.0,
+        "interior_pairs": 7048,
+        "interior_discontinuities": 244,
+        "interior_discontinuity_rate": 0.0346,
+        "edge_to_interior_ratio": 0.0
+      }
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "shape": [
+        33,
+        61
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Grassland",
+      "dominant_class_pct": 58.92,
+      "cropland_pct": 40.54,
+      "built_up_pct": 0.55,
+      "water_pct": 0.0,
+      "mean_max_prob": 0.4541,
+      "hgb_agreement_pct": 33.59,
+      "patch_discontinuity": {
+        "edge_pairs": 0,
+        "edge_discontinuities": 0,
+        "edge_discontinuity_rate": 0.0,
+        "interior_pairs": 3932,
+        "interior_discontinuities": 190,
+        "interior_discontinuity_rate": 0.0483,
+        "edge_to_interior_ratio": 0.0
+      }
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "shape": [
+        119,
+        217
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 46.81,
+      "cropland_pct": 46.81,
+      "built_up_pct": 12.81,
+      "water_pct": 0.05,
+      "mean_max_prob": 0.4236,
+      "hgb_agreement_pct": 51.48,
+      "patch_discontinuity": {
+        "edge_pairs": 574,
+        "edge_discontinuities": 33,
+        "edge_discontinuity_rate": 0.0575,
+        "interior_pairs": 50736,
+        "interior_discontinuities": 1212,
+        "interior_discontinuity_rate": 0.0239,
+        "edge_to_interior_ratio": 2.41
+      }
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "shape": [
+        142,
+        110
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Grassland",
+      "dominant_class_pct": 50.67,
+      "cropland_pct": 38.91,
+      "built_up_pct": 0.76,
+      "water_pct": 0.03,
+      "mean_max_prob": 0.4751,
+      "hgb_agreement_pct": 46.3,
+      "patch_discontinuity": {
+        "edge_pairs": 362,
+        "edge_discontinuities": 51,
+        "edge_discontinuity_rate": 0.1409,
+        "interior_pairs": 30626,
+        "interior_discontinuities": 844,
+        "interior_discontinuity_rate": 0.0276,
+        "edge_to_interior_ratio": 5.11
+      }
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "shape": [
+        296,
+        220
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Grassland",
+      "dominant_class_pct": 38.36,
+      "cropland_pct": 28.73,
+      "built_up_pct": 1.25,
+      "water_pct": 26.62,
+      "mean_max_prob": 0.5878,
+      "hgb_agreement_pct": 45.89,
+      "patch_discontinuity": {
+        "edge_pairs": 1768,
+        "edge_discontinuities": 859,
+        "edge_discontinuity_rate": 0.4859,
+        "interior_pairs": 127956,
+        "interior_discontinuities": 4578,
+        "interior_discontinuity_rate": 0.0358,
+        "edge_to_interior_ratio": 13.58
+      }
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "shape": [
+        207,
+        274
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 39.06,
+      "cropland_pct": 39.06,
+      "built_up_pct": 3.04,
+      "water_pct": 37.05,
+      "mean_max_prob": 0.6418,
+      "hgb_agreement_pct": 61.31,
+      "patch_discontinuity": {
+        "edge_pairs": 1650,
+        "edge_discontinuities": 957,
+        "edge_discontinuity_rate": 0.58,
+        "interior_pairs": 111305,
+        "interior_discontinuities": 4286,
+        "interior_discontinuity_rate": 0.0385,
+        "edge_to_interior_ratio": 15.06
+      }
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "shape": [
+        310,
+        390
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 39.9,
+      "cropland_pct": 39.9,
+      "built_up_pct": 11.38,
+      "water_pct": 17.15,
+      "mean_max_prob": 0.4918,
+      "hgb_agreement_pct": 58.61,
+      "patch_discontinuity": {
+        "edge_pairs": 3420,
+        "edge_discontinuities": 994,
+        "edge_discontinuity_rate": 0.2906,
+        "interior_pairs": 237680,
+        "interior_discontinuities": 5866,
+        "interior_discontinuity_rate": 0.0247,
+        "edge_to_interior_ratio": 11.78
+      }
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "shape": [
+        191,
+        229
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 39.7,
+      "cropland_pct": 39.7,
+      "built_up_pct": 10.73,
+      "water_pct": 14.06,
+      "mean_max_prob": 0.4697,
+      "hgb_agreement_pct": 38.98,
+      "patch_discontinuity": {
+        "edge_pairs": 1031,
+        "edge_discontinuities": 220,
+        "edge_discontinuity_rate": 0.2134,
+        "interior_pairs": 86027,
+        "interior_discontinuities": 5364,
+        "interior_discontinuity_rate": 0.0624,
+        "edge_to_interior_ratio": 3.42
+      }
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "shape": [
+        225,
+        143
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 39.18,
+      "cropland_pct": 39.18,
+      "built_up_pct": 12.39,
+      "water_pct": 12.12,
+      "mean_max_prob": 0.4777,
+      "hgb_agreement_pct": 57.93,
+      "patch_discontinuity": {
+        "edge_pairs": 879,
+        "edge_discontinuities": 221,
+        "edge_discontinuity_rate": 0.2514,
+        "interior_pairs": 63103,
+        "interior_discontinuities": 1872,
+        "interior_discontinuity_rate": 0.0297,
+        "edge_to_interior_ratio": 8.48
+      }
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "shape": [
+        294,
+        217
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 37.01,
+      "cropland_pct": 37.01,
+      "built_up_pct": 0.5,
+      "water_pct": 32.6,
+      "mean_max_prob": 0.634,
+      "hgb_agreement_pct": 57.41,
+      "patch_discontinuity": {
+        "edge_pairs": 1750,
+        "edge_discontinuities": 791,
+        "edge_discontinuity_rate": 0.452,
+        "interior_pairs": 125335,
+        "interior_discontinuities": 3885,
+        "interior_discontinuity_rate": 0.031,
+        "edge_to_interior_ratio": 14.58
+      }
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "shape": [
+        321,
+        256
+      ],
+      "valid_coverage_pct": 100.0,
+      "dominant_class": "Cropland",
+      "dominant_class_pct": 40.35,
+      "cropland_pct": 40.35,
+      "built_up_pct": 12.24,
+      "water_pct": 23.73,
+      "mean_max_prob": 0.4831,
+      "hgb_agreement_pct": 44.97,
+      "patch_discontinuity": {
+        "edge_pairs": 2243,
+        "edge_discontinuities": 916,
+        "edge_discontinuity_rate": 0.4084,
+        "interior_pairs": 161532,
+        "interior_discontinuities": 3890,
+        "interior_discontinuity_rate": 0.0241,
+        "edge_to_interior_ratio": 16.96
+      }
+    }
+  ]
+}

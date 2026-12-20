@@ -1,0 +1,9 @@
+{
+  "base_weights": {
+    "HIGHER": 1.0,
+    "MODERATE": 0.6,
+    "LOW": 0.25,
+    "UNRESOLVED_INVALID": 0.0
+  },
+  "lt2_seasons_factor": 0.85
+}

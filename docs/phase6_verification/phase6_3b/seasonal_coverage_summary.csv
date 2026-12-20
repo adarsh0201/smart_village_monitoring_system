@@ -1,0 +1,51 @@
+exp_id,code,site_name,state,status,wc_valid_pixels,duration_s
+202,RJ_17,Sambhar_Margin,Rajasthan,OK,22500,1446.19
+203,RJ_18,Ranthambore_Edge,Rajasthan,OK,22500,1824.94
+201,RJ_16,Tal_Chhapar,Rajasthan,OK,22500,1026.17
+204,RJ_19,Jawai_Bandh,Rajasthan,OK,22500,1765.4
+206,UP_26,Sur_Sarovar,Uttar Pradesh,OK,22500,1233.56
+205,RJ_20,Hanumangarh_Agri,Rajasthan,OK,22500,862.46
+207,UP_27,Samaspur,Uttar Pradesh,OK,22500,872.11
+208,UP_28,Pilibhit_Terai,Uttar Pradesh,OK,22500,2898.93
+209,UP_29,Mirzapur_Vindhya,Uttar Pradesh,OK,22500,2510.57
+211,MP_11,Bhoj_Wetland,Madhya Pradesh,OK,22500,1434.89
+210,UP_30,Muzaffarnagar_Agri,Uttar Pradesh,OK,22500,1768.08
+212,MP_12,Pench_Buffer,Madhya Pradesh,OK,22500,307.23
+213,MP_13,Gandhi_Sagar,Madhya Pradesh,OK,22500,999.46
+214,MP_14,Satna_Agri,Madhya Pradesh,OK,22500,1675.83
+216,PB_11,Keshopur_Miani,Punjab,OK,22500,1640.01
+215,MP_15,Kuno_Scrub,Madhya Pradesh,OK,22500,1611.7
+217,PB_12,Nangal_Wetland,Punjab,OK,22500,1689.34
+219,PB_14,Mansa_Cotton,Punjab,OK,22500,1956.33
+220,PB_15,Nawanshahr_Agri,Punjab,OK,22500,1436.76
+218,PB_13,Ferozepur_Sutlej,Punjab,OK,22500,1478.67
+223,MH_13,Bhimashankar_Edge,Maharashtra,OK,22500,1952.6
+221,MH_11,Lonar_Crater,Maharashtra,OK,22500,1694.39
+222,MH_12,Jayakwadi,Maharashtra,OK,22500,1642.79
+224,MH_14,Yavatmal_Rainfed,Maharashtra,OK,22500,1773.48
+226,GJ_01,Banni_Grassland,Gujarat,OK,22500,1026.11
+228,GJ_03,Velavadar,Gujarat,OK,22500,1623.34
+229,GJ_04,Gir_Buffer,Gujarat,OK,22500,1192.02
+227,GJ_02,Nalsarovar,Gujarat,OK,22500,1435.21
+225,MH_15,Nagpur_Rural,Maharashtra,OK,22500,1576.69
+230,GJ_05,Anand_Irrigated,Gujarat,OK,22500,906.54
+232,OD_02,Bhitarkanika_Edge,Odisha,OK,22500,464.24
+231,OD_01,Chilika_Margin,Odisha,OK,22500,1025.47
+233,OD_03,Simlipal_Buffer,Odisha,OK,22500,1269.77
+236,KA_01,Bandipur_Edge,Karnataka,OK,22500,1069.11
+235,OD_05,Cuttack_Delta,Odisha,OK,22500,1384.45
+237,KA_02,Ranganathittu,Karnataka,OK,22500,1215.85
+238,KA_03,Haveri_Rainfed,Karnataka,OK,22500,1302.26
+239,KA_04,Raichur_Irrigated,Karnataka,OK,22500,1417.43
+240,KA_05,Chitradurga_Scrub,Karnataka,OK,22500,1424.23
+241,BR_01,Kabartal,Bihar,OK,22500,1251.39
+242,BR_02,Valmiki_Buffer,Bihar,OK,22500,1361.09
+243,BR_03,Gaya_Rainfed,Bihar,OK,22500,1417.05
+244,BR_04,Darbhanga_Floodplain,Bihar,OK,22500,1262.98
+245,BR_05,Rohtas_Plateau,Bihar,OK,22500,1256.15
+246,AS_01,Deepor_Beel,Assam,OK,22500,1072.99
+248,AS_03,Manas_Buffer,Assam,OK,22500,1276.74
+247,AS_02,Kaziranga_Floodplain,Assam,OK,22500,1426.86
+250,AS_05,Dibrugarh_Tea,Assam,OK,22500,782.74
+249,AS_04,Majuli_Riverine,Assam,OK,22500,1161.94
+234,OD_04,Hirakud_Shore,Odisha,OK,22500,685.78

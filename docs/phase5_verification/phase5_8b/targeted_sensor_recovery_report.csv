@@ -1,0 +1,5 @@
+site_id,name,season,sensor_file,preserved_on_disk
+22,Gahmar,monsoon,VV_db.tif,True
+23,Saifai,winter,VV_db.tif,True
+25,Itaunja,pre_monsoon,NDVI.tif,True
+121,Hoshiarpur,winter,NDVI.tif,True

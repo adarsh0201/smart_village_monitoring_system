@@ -1,0 +1,310 @@
+{
+  "new_development_sites": 50,
+  "total_development_sites": 86,
+  "historical_holdout_sites": 4,
+  "independent_eval_sites": 10,
+  "total_study_sites": 100,
+  "sha256": "3a8c8c5f9142327bb5ac66767c73fcc8ba2b45c7c441507b2164f0e8ddb67c11",
+  "records": [
+    {
+      "exp_id": 201,
+      "site_name": "Tal_Chhapar",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 202,
+      "site_name": "Sambhar_Margin",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 203,
+      "site_name": "Ranthambore_Edge",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 204,
+      "site_name": "Jawai_Bandh",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 205,
+      "site_name": "Hanumangarh_Agri",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 206,
+      "site_name": "Sur_Sarovar",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 207,
+      "site_name": "Samaspur",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 208,
+      "site_name": "Pilibhit_Terai",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 209,
+      "site_name": "Mirzapur_Vindhya",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 210,
+      "site_name": "Muzaffarnagar_Agri",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 211,
+      "site_name": "Bhoj_Wetland",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 212,
+      "site_name": "Pench_Buffer",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 213,
+      "site_name": "Gandhi_Sagar",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 214,
+      "site_name": "Satna_Agri",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 215,
+      "site_name": "Kuno_Scrub",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 216,
+      "site_name": "Keshopur_Miani",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 217,
+      "site_name": "Nangal_Wetland",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 218,
+      "site_name": "Ferozepur_Sutlej",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 219,
+      "site_name": "Mansa_Cotton",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 220,
+      "site_name": "Nawanshahr_Agri",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 221,
+      "site_name": "Lonar_Crater",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 222,
+      "site_name": "Jayakwadi",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 223,
+      "site_name": "Bhimashankar_Edge",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 224,
+      "site_name": "Yavatmal_Rainfed",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 225,
+      "site_name": "Nagpur_Rural",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 226,
+      "site_name": "Banni_Grassland",
+      "state": "Gujarat",
+      "split": "development"
+    },
+    {
+      "exp_id": 227,
+      "site_name": "Nalsarovar",
+      "state": "Gujarat",
+      "split": "development"
+    },
+    {
+      "exp_id": 228,
+      "site_name": "Velavadar",
+      "state": "Gujarat",
+      "split": "development"
+    },
+    {
+      "exp_id": 229,
+      "site_name": "Gir_Buffer",
+      "state": "Gujarat",
+      "split": "development"
+    },
+    {
+      "exp_id": 230,
+      "site_name": "Anand_Irrigated",
+      "state": "Gujarat",
+      "split": "development"
+    },
+    {
+      "exp_id": 231,
+      "site_name": "Chilika_Margin",
+      "state": "Odisha",
+      "split": "development"
+    },
+    {
+      "exp_id": 232,
+      "site_name": "Bhitarkanika_Edge",
+      "state": "Odisha",
+      "split": "development"
+    },
+    {
+      "exp_id": 233,
+      "site_name": "Simlipal_Buffer",
+      "state": "Odisha",
+      "split": "development"
+    },
+    {
+      "exp_id": 234,
+      "site_name": "Hirakud_Shore",
+      "state": "Odisha",
+      "split": "development"
+    },
+    {
+      "exp_id": 235,
+      "site_name": "Cuttack_Delta",
+      "state": "Odisha",
+      "split": "development"
+    },
+    {
+      "exp_id": 236,
+      "site_name": "Bandipur_Edge",
+      "state": "Karnataka",
+      "split": "development"
+    },
+    {
+      "exp_id": 237,
+      "site_name": "Ranganathittu",
+      "state": "Karnataka",
+      "split": "development"
+    },
+    {
+      "exp_id": 238,
+      "site_name": "Haveri_Rainfed",
+      "state": "Karnataka",
+      "split": "development"
+    },
+    {
+      "exp_id": 239,
+      "site_name": "Raichur_Irrigated",
+      "state": "Karnataka",
+      "split": "development"
+    },
+    {
+      "exp_id": 240,
+      "site_name": "Chitradurga_Scrub",
+      "state": "Karnataka",
+      "split": "development"
+    },
+    {
+      "exp_id": 241,
+      "site_name": "Kabartal",
+      "state": "Bihar",
+      "split": "development"
+    },
+    {
+      "exp_id": 242,
+      "site_name": "Valmiki_Buffer",
+      "state": "Bihar",
+      "split": "development"
+    },
+    {
+      "exp_id": 243,
+      "site_name": "Gaya_Rainfed",
+      "state": "Bihar",
+      "split": "development"
+    },
+    {
+      "exp_id": 244,
+      "site_name": "Darbhanga_Floodplain",
+      "state": "Bihar",
+      "split": "development"
+    },
+    {
+      "exp_id": 245,
+      "site_name": "Rohtas_Plateau",
+      "state": "Bihar",
+      "split": "development"
+    },
+    {
+      "exp_id": 246,
+      "site_name": "Deepor_Beel",
+      "state": "Assam",
+      "split": "development"
+    },
+    {
+      "exp_id": 247,
+      "site_name": "Kaziranga_Floodplain",
+      "state": "Assam",
+      "split": "development"
+    },
+    {
+      "exp_id": 248,
+      "site_name": "Manas_Buffer",
+      "state": "Assam",
+      "split": "development"
+    },
+    {
+      "exp_id": 249,
+      "site_name": "Majuli_Riverine",
+      "state": "Assam",
+      "split": "development"
+    },
+    {
+      "exp_id": 250,
+      "site_name": "Dibrugarh_Tea",
+      "state": "Assam",
+      "split": "development"
+    }
+  ]
+}

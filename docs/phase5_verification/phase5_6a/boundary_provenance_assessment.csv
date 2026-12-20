@@ -1,0 +1,4 @@
+source,license,reliability,status
+DataMeet / LGD India Village Boundaries,CC-BY-4.0 / Open,Moderate-High (requires LGD code verification),RECOMMENDED_PRIMARY
+Census of India 2011 Shapefiles,Public / Academic,"High administrative match, 2011 vintage",COMPLEMENTARY
+OSM Administrative Boundaries,ODbL,Incomplete at Gram Panchayat/village level,SUPPLEMENTARY_ONLY

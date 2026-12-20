@@ -1,0 +1,8 @@
+{
+  "hgb_joblib": "rf_lulc.joblib",
+  "unet_checkpoint_sha256": "6a391af979de129c6ce50792860f5a2f5d99db1315132d82ef74285e12e04275",
+  "unet_norm_sha256": "68e49260429b6690905810c6b388e004074d1fb584a3f70bb47d6eca8bf2e4e9",
+  "total_hgb_available": 100,
+  "total_unet_available": 100,
+  "runtime_s": 290.86
+}

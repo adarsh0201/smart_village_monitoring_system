@@ -1,0 +1,5 @@
+{
+  "torch_version": "2.16.0+cpu",
+  "isolated_path": "backend/ml/experiments/phase6/.exp_torch",
+  "unet_params_w16": 488328
+}

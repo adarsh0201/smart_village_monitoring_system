@@ -1,0 +1,21 @@
+village_id,village_name,state,mean_pmax,mean_margin,mean_entropy
+1,Piplantri,Rajasthan,0.4873,0.2809,0.7264
+2,Kothariya,Rajasthan,0.4093,0.2158,0.7954
+3,Mandawa,Rajasthan,0.4548,0.29,0.753
+4,Bhadla,Rajasthan,0.4627,0.286,0.7573
+5,Kuldhara,Rajasthan,0.5372,0.3821,0.698
+22,Gahmar,Uttar Pradesh,0.3473,0.1815,0.8594
+23,Saifai,Uttar Pradesh,0.3647,0.2153,0.8646
+24,Juggaur,Uttar Pradesh,0.3317,0.1706,0.8823
+25,Itaunja,Uttar Pradesh,0.3536,0.1894,0.8692
+26,Dumri Khas,Uttar Pradesh,0.2586,0.1006,0.9263
+27,Bhatkaon,Uttar Pradesh,0.244,0.0975,0.9402
+28,Chainpur,Uttar Pradesh,0.2221,0.0579,0.9494
+29,Sonbarsa,Uttar Pradesh,0.2235,0.0352,0.9359
+30,Atirajpur,Uttar Pradesh,0.288,0.1409,0.9208
+31,Baidpura,Uttar Pradesh,0.3915,0.2526,0.8529
+32,Parasana,Uttar Pradesh,0.2599,0.1053,0.9336
+33,Phoolpur,Uttar Pradesh,0.3755,0.2187,0.859
+34,Tulsipur,Uttar Pradesh,0.3822,0.2525,0.8657
+35,Ujhiyani,Uttar Pradesh,0.2534,0.0979,0.9376
+36,Haswapara,Uttar Pradesh,0.3631,0.226,0.8745

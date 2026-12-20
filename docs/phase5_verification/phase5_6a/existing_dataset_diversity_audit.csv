@@ -1,0 +1,21 @@
+village_id,village_name,state,district,split
+1,Piplantri,Rajasthan,Rajsamand,development
+2,Kothariya,Rajasthan,Rajsamand,historical_holdout
+3,Mandawa,Rajasthan,Jhunjhunu,development
+4,Bhadla,Rajasthan,Phalodi,historical_holdout
+5,Kuldhara,Rajasthan,Jaisalmer,development
+22,Gahmar,Uttar Pradesh,Ghazipur,development
+23,Saifai,Uttar Pradesh,Etawah,historical_holdout
+24,Juggaur,Uttar Pradesh,Lucknow,development
+25,Itaunja,Uttar Pradesh,Lucknow,development
+26,Dumri Khas,Uttar Pradesh,Gorakhpur,development
+27,Bhatkaon,Uttar Pradesh,Gorakhpur,development
+28,Chainpur,Uttar Pradesh,Deoria,development
+29,Sonbarsa,Uttar Pradesh,Deoria,development
+30,Atirajpur,Uttar Pradesh,Etawah,historical_holdout
+31,Baidpura,Uttar Pradesh,Etawah,development
+32,Parasana,Uttar Pradesh,Etawah,development
+33,Phoolpur,Uttar Pradesh,Etawah,development
+34,Tulsipur,Uttar Pradesh,Etawah,development
+35,Ujhiyani,Uttar Pradesh,Etawah,development
+36,Haswapara,Uttar Pradesh,Barabanki,development

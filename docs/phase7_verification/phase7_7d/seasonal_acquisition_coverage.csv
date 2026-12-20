@@ -1,0 +1,329 @@
+village_id,village_name,state,season,s2_buf_cov_pct,s1_buf_cov_pct
+42,Neemra,Rajasthan,winter,100.0,100.0
+42,Neemra,Rajasthan,pre_monsoon,100.0,100.0
+42,Neemra,Rajasthan,monsoon,100.0,100.0
+42,Neemra,Rajasthan,post_monsoon,100.0,100.0
+43,Ramderiya West,Rajasthan,winter,100.0,100.0
+43,Ramderiya West,Rajasthan,pre_monsoon,100.0,100.0
+43,Ramderiya West,Rajasthan,monsoon,100.0,100.0
+43,Ramderiya West,Rajasthan,post_monsoon,100.0,100.0
+44,Phuleta,Rajasthan,winter,99.99,100.0
+44,Phuleta,Rajasthan,pre_monsoon,100.0,100.0
+44,Phuleta,Rajasthan,monsoon,100.0,100.0
+44,Phuleta,Rajasthan,post_monsoon,100.0,100.0
+45,Pidawali,Rajasthan,winter,100.0,100.0
+45,Pidawali,Rajasthan,pre_monsoon,100.0,100.0
+45,Pidawali,Rajasthan,monsoon,100.0,100.0
+45,Pidawali,Rajasthan,post_monsoon,100.0,100.0
+46,Khatepura,Rajasthan,winter,99.62,100.0
+46,Khatepura,Rajasthan,pre_monsoon,100.0,100.0
+46,Khatepura,Rajasthan,monsoon,100.0,100.0
+46,Khatepura,Rajasthan,post_monsoon,100.0,100.0
+47,Hanutpura,Rajasthan,winter,100.0,100.0
+47,Hanutpura,Rajasthan,pre_monsoon,100.0,100.0
+47,Hanutpura,Rajasthan,monsoon,100.0,100.0
+47,Hanutpura,Rajasthan,post_monsoon,100.0,100.0
+48,Hirasani,Rajasthan,winter,100.0,87.61
+48,Hirasani,Rajasthan,pre_monsoon,100.0,100.0
+48,Hirasani,Rajasthan,monsoon,100.0,100.0
+48,Hirasani,Rajasthan,post_monsoon,100.0,100.0
+49,Mahudiya Barod,Madhya Pradesh,winter,100.0,100.0
+49,Mahudiya Barod,Madhya Pradesh,pre_monsoon,100.0,100.0
+49,Mahudiya Barod,Madhya Pradesh,monsoon,99.98,100.0
+49,Mahudiya Barod,Madhya Pradesh,post_monsoon,100.0,100.0
+50,Dhamariya,Madhya Pradesh,winter,99.88,100.0
+50,Dhamariya,Madhya Pradesh,pre_monsoon,100.0,100.0
+50,Dhamariya,Madhya Pradesh,monsoon,99.66,100.0
+50,Dhamariya,Madhya Pradesh,post_monsoon,99.43,100.0
+51,Kudail Kudel,Madhya Pradesh,winter,99.35,100.0
+51,Kudail Kudel,Madhya Pradesh,pre_monsoon,99.71,100.0
+51,Kudail Kudel,Madhya Pradesh,monsoon,99.3,100.0
+51,Kudail Kudel,Madhya Pradesh,post_monsoon,100.0,100.0
+52,Sardarpur,Madhya Pradesh,winter,99.86,100.0
+52,Sardarpur,Madhya Pradesh,pre_monsoon,100.0,100.0
+52,Sardarpur,Madhya Pradesh,monsoon,99.83,100.0
+52,Sardarpur,Madhya Pradesh,post_monsoon,100.0,100.0
+53,Kalisarai,Madhya Pradesh,winter,99.18,100.0
+53,Kalisarai,Madhya Pradesh,pre_monsoon,100.0,100.0
+53,Kalisarai,Madhya Pradesh,monsoon,83.44,100.0
+53,Kalisarai,Madhya Pradesh,post_monsoon,100.0,100.0
+54,Chiragpura,Madhya Pradesh,winter,99.98,100.0
+54,Chiragpura,Madhya Pradesh,pre_monsoon,100.0,100.0
+54,Chiragpura,Madhya Pradesh,monsoon,99.96,100.0
+54,Chiragpura,Madhya Pradesh,post_monsoon,99.94,100.0
+55,Khamghat,Madhya Pradesh,winter,99.97,100.0
+55,Khamghat,Madhya Pradesh,pre_monsoon,100.0,100.0
+55,Khamghat,Madhya Pradesh,monsoon,73.79,100.0
+55,Khamghat,Madhya Pradesh,post_monsoon,99.61,100.0
+56,Dob,Madhya Pradesh,winter,99.53,13.22
+56,Dob,Madhya Pradesh,pre_monsoon,100.0,100.0
+56,Dob,Madhya Pradesh,monsoon,99.36,100.0
+56,Dob,Madhya Pradesh,post_monsoon,100.0,100.0
+57,Kannod Mirzi,Madhya Pradesh,winter,100.0,100.0
+57,Kannod Mirzi,Madhya Pradesh,pre_monsoon,100.0,100.0
+57,Kannod Mirzi,Madhya Pradesh,monsoon,100.0,100.0
+57,Kannod Mirzi,Madhya Pradesh,post_monsoon,100.0,100.0
+58,Gora,Madhya Pradesh,winter,100.0,100.0
+58,Gora,Madhya Pradesh,pre_monsoon,100.0,100.0
+58,Gora,Madhya Pradesh,monsoon,64.52,100.0
+58,Gora,Madhya Pradesh,post_monsoon,100.0,100.0
+59,Khizarpura,Punjab,winter,100.0,100.0
+59,Khizarpura,Punjab,pre_monsoon,100.0,100.0
+59,Khizarpura,Punjab,monsoon,100.0,100.0
+59,Khizarpura,Punjab,post_monsoon,100.0,100.0
+60,Seman,Punjab,winter,100.0,100.0
+60,Seman,Punjab,pre_monsoon,100.0,100.0
+60,Seman,Punjab,monsoon,99.3,100.0
+60,Seman,Punjab,post_monsoon,100.0,100.0
+61,Dubhali,Punjab,winter,100.0,100.0
+61,Dubhali,Punjab,pre_monsoon,100.0,100.0
+61,Dubhali,Punjab,monsoon,100.0,100.0
+61,Dubhali,Punjab,post_monsoon,100.0,100.0
+62,Malhe Shahwala,Punjab,winter,100.0,100.0
+62,Malhe Shahwala,Punjab,pre_monsoon,100.0,100.0
+62,Malhe Shahwala,Punjab,monsoon,100.0,100.0
+62,Malhe Shahwala,Punjab,post_monsoon,100.0,100.0
+63,Nassran,Punjab,winter,100.0,100.0
+63,Nassran,Punjab,pre_monsoon,100.0,100.0
+63,Nassran,Punjab,monsoon,100.0,100.0
+63,Nassran,Punjab,post_monsoon,100.0,100.0
+64,Miani Bola,Punjab,winter,100.0,100.0
+64,Miani Bola,Punjab,pre_monsoon,100.0,100.0
+64,Miani Bola,Punjab,monsoon,100.0,100.0
+64,Miani Bola,Punjab,post_monsoon,100.0,100.0
+65,Banawala,Punjab,winter,100.0,100.0
+65,Banawala,Punjab,pre_monsoon,99.98,100.0
+65,Banawala,Punjab,monsoon,99.99,100.0
+65,Banawala,Punjab,post_monsoon,100.0,100.0
+66,Gugran,Punjab,winter,100.0,100.0
+66,Gugran,Punjab,pre_monsoon,100.0,100.0
+66,Gugran,Punjab,monsoon,100.0,100.0
+66,Gugran,Punjab,post_monsoon,100.0,100.0
+67,Ghamirpur,Punjab,winter,100.0,100.0
+67,Ghamirpur,Punjab,pre_monsoon,99.86,100.0
+67,Ghamirpur,Punjab,monsoon,99.96,100.0
+67,Ghamirpur,Punjab,post_monsoon,100.0,100.0
+68,Deh Kalan,Punjab,winter,100.0,100.0
+68,Deh Kalan,Punjab,pre_monsoon,100.0,100.0
+68,Deh Kalan,Punjab,monsoon,100.0,100.0
+68,Deh Kalan,Punjab,post_monsoon,100.0,100.0
+69,Manoharpur,Maharashtra,winter,99.94,100.0
+69,Manoharpur,Maharashtra,pre_monsoon,99.93,100.0
+69,Manoharpur,Maharashtra,monsoon,81.82,100.0
+69,Manoharpur,Maharashtra,post_monsoon,97.7,100.0
+70,Khodegaon,Maharashtra,winter,100.0,100.0
+70,Khodegaon,Maharashtra,pre_monsoon,100.0,100.0
+70,Khodegaon,Maharashtra,monsoon,99.72,100.0
+70,Khodegaon,Maharashtra,post_monsoon,100.0,100.0
+71,Sawargaon Jahagir,Maharashtra,winter,61.71,100.0
+71,Sawargaon Jahagir,Maharashtra,pre_monsoon,100.0,100.0
+71,Sawargaon Jahagir,Maharashtra,monsoon,100.0,100.0
+71,Sawargaon Jahagir,Maharashtra,post_monsoon,100.0,100.0
+72,Yedampayli Kh,Maharashtra,winter,99.95,100.0
+72,Yedampayli Kh,Maharashtra,pre_monsoon,100.0,100.0
+72,Yedampayli Kh,Maharashtra,monsoon,99.93,100.0
+72,Yedampayli Kh,Maharashtra,post_monsoon,99.96,100.0
+73,Tandali,Maharashtra,winter,100.0,100.0
+73,Tandali,Maharashtra,pre_monsoon,100.0,100.0
+73,Tandali,Maharashtra,monsoon,100.0,100.0
+73,Tandali,Maharashtra,post_monsoon,100.0,100.0
+74,Ajansonda Kh,Maharashtra,winter,100.0,100.0
+74,Ajansonda Kh,Maharashtra,pre_monsoon,100.0,100.0
+74,Ajansonda Kh,Maharashtra,monsoon,100.0,100.0
+74,Ajansonda Kh,Maharashtra,post_monsoon,100.0,100.0
+75,Wadfali,Maharashtra,winter,99.86,100.0
+75,Wadfali,Maharashtra,pre_monsoon,100.0,100.0
+75,Wadfali,Maharashtra,monsoon,100.0,100.0
+75,Wadfali,Maharashtra,post_monsoon,99.87,100.0
+76,Vasuri Kh,Maharashtra,winter,99.76,100.0
+76,Vasuri Kh,Maharashtra,pre_monsoon,95.26,100.0
+76,Vasuri Kh,Maharashtra,monsoon,97.93,100.0
+76,Vasuri Kh,Maharashtra,post_monsoon,99.76,100.0
+77,Usar,Maharashtra,winter,99.51,100.0
+77,Usar,Maharashtra,pre_monsoon,94.27,100.0
+77,Usar,Maharashtra,monsoon,57.42,100.0
+77,Usar,Maharashtra,post_monsoon,99.7,100.0
+78,Varne,Maharashtra,winter,99.76,100.0
+78,Varne,Maharashtra,pre_monsoon,100.0,100.0
+78,Varne,Maharashtra,monsoon,99.99,100.0
+78,Varne,Maharashtra,post_monsoon,99.89,100.0
+79,Valthera,Gujarat,winter,99.98,100.0
+79,Valthera,Gujarat,pre_monsoon,99.99,58.76
+79,Valthera,Gujarat,monsoon,100.0,100.0
+79,Valthera,Gujarat,post_monsoon,100.0,100.0
+80,Mau Navalpur,Gujarat,winter,99.99,100.0
+80,Mau Navalpur,Gujarat,pre_monsoon,100.0,100.0
+80,Mau Navalpur,Gujarat,monsoon,100.0,100.0
+80,Mau Navalpur,Gujarat,post_monsoon,100.0,100.0
+81,Chonda,Gujarat,winter,100.0,100.0
+81,Chonda,Gujarat,pre_monsoon,100.0,100.0
+81,Chonda,Gujarat,monsoon,88.9,100.0
+81,Chonda,Gujarat,post_monsoon,100.0,100.0
+82,Chankhal,Gujarat,winter,98.34,53.3
+82,Chankhal,Gujarat,pre_monsoon,83.89,100.0
+82,Chankhal,Gujarat,monsoon,99.97,100.0
+82,Chankhal,Gujarat,post_monsoon,99.72,100.0
+83,Sherisa,Gujarat,winter,100.0,100.0
+83,Sherisa,Gujarat,pre_monsoon,100.0,100.0
+83,Sherisa,Gujarat,monsoon,100.0,100.0
+83,Sherisa,Gujarat,post_monsoon,100.0,100.0
+84,Sodvadar,Gujarat,winter,99.85,97.81
+84,Sodvadar,Gujarat,pre_monsoon,100.0,96.47
+84,Sodvadar,Gujarat,monsoon,97.95,57.32
+84,Sodvadar,Gujarat,post_monsoon,99.66,57.86
+85,Paldi,Gujarat,winter,99.87,100.0
+85,Paldi,Gujarat,pre_monsoon,100.0,100.0
+85,Paldi,Gujarat,monsoon,99.94,100.0
+85,Paldi,Gujarat,post_monsoon,100.0,100.0
+86,Kantipani,Gujarat,winter,100.0,100.0
+86,Kantipani,Gujarat,pre_monsoon,100.0,100.0
+86,Kantipani,Gujarat,monsoon,100.0,100.0
+86,Kantipani,Gujarat,post_monsoon,100.0,100.0
+87,Sipur,Gujarat,winter,100.0,100.0
+87,Sipur,Gujarat,pre_monsoon,40.41,100.0
+87,Sipur,Gujarat,monsoon,3.71,100.0
+87,Sipur,Gujarat,post_monsoon,38.21,100.0
+88,Chorivad,Gujarat,winter,100.0,100.0
+88,Chorivad,Gujarat,pre_monsoon,100.0,100.0
+88,Chorivad,Gujarat,monsoon,100.0,100.0
+88,Chorivad,Gujarat,post_monsoon,100.0,100.0
+89,Bhalugadia,Odisha,winter,99.49,100.0
+89,Bhalugadia,Odisha,pre_monsoon,100.0,100.0
+89,Bhalugadia,Odisha,monsoon,98.19,100.0
+89,Bhalugadia,Odisha,post_monsoon,100.0,100.0
+90,Khairpali,Odisha,winter,99.89,100.0
+90,Khairpali,Odisha,pre_monsoon,100.0,100.0
+90,Khairpali,Odisha,monsoon,89.05,100.0
+90,Khairpali,Odisha,post_monsoon,100.0,100.0
+91,Sriram,Odisha,winter,100.0,100.0
+91,Sriram,Odisha,pre_monsoon,100.0,100.0
+91,Sriram,Odisha,monsoon,100.0,100.0
+91,Sriram,Odisha,post_monsoon,100.0,100.0
+92,Jaganathpur,Odisha,winter,99.8,100.0
+92,Jaganathpur,Odisha,pre_monsoon,69.22,100.0
+92,Jaganathpur,Odisha,monsoon,98.96,100.0
+92,Jaganathpur,Odisha,post_monsoon,99.8,100.0
+93,Routara,Odisha,winter,99.57,100.0
+93,Routara,Odisha,pre_monsoon,59.11,100.0
+93,Routara,Odisha,monsoon,99.99,100.0
+93,Routara,Odisha,post_monsoon,100.0,100.0
+94,Magadigam,Odisha,winter,99.65,100.0
+94,Magadigam,Odisha,pre_monsoon,100.0,100.0
+94,Magadigam,Odisha,monsoon,79.99,100.0
+94,Magadigam,Odisha,post_monsoon,100.0,100.0
+95,Nariso,Odisha,winter,100.0,100.0
+95,Nariso,Odisha,pre_monsoon,99.99,100.0
+95,Nariso,Odisha,monsoon,100.0,100.0
+95,Nariso,Odisha,post_monsoon,100.0,100.0
+96,Andhari,Odisha,winter,99.96,100.0
+96,Andhari,Odisha,pre_monsoon,100.0,100.0
+96,Andhari,Odisha,monsoon,93.81,100.0
+96,Andhari,Odisha,post_monsoon,100.0,100.0
+97,Sikuan Kala,Odisha,winter,99.96,100.0
+97,Sikuan Kala,Odisha,pre_monsoon,100.0,100.0
+97,Sikuan Kala,Odisha,monsoon,100.0,100.0
+97,Sikuan Kala,Odisha,post_monsoon,100.0,100.0
+98,Pathuria,Odisha,winter,99.37,100.0
+98,Pathuria,Odisha,pre_monsoon,100.0,100.0
+98,Pathuria,Odisha,monsoon,85.33,100.0
+98,Pathuria,Odisha,post_monsoon,100.0,100.0
+99,Gudur S C,Karnataka,winter,99.94,100.0
+99,Gudur S C,Karnataka,pre_monsoon,100.0,100.0
+99,Gudur S C,Karnataka,monsoon,99.95,100.0
+99,Gudur S C,Karnataka,post_monsoon,99.91,100.0
+100,Narasaihna Agrahara,Karnataka,winter,100.0,100.0
+100,Narasaihna Agrahara,Karnataka,pre_monsoon,100.0,100.0
+100,Narasaihna Agrahara,Karnataka,monsoon,64.11,100.0
+100,Narasaihna Agrahara,Karnataka,post_monsoon,100.0,100.0
+101,Yalakkur,Karnataka,winter,99.99,100.0
+101,Yalakkur,Karnataka,pre_monsoon,100.0,100.0
+101,Yalakkur,Karnataka,monsoon,79.2,100.0
+101,Yalakkur,Karnataka,post_monsoon,99.98,100.0
+102,Kodagavalli,Karnataka,winter,100.0,100.0
+102,Kodagavalli,Karnataka,pre_monsoon,100.0,100.0
+102,Kodagavalli,Karnataka,monsoon,97.99,100.0
+102,Kodagavalli,Karnataka,post_monsoon,100.0,100.0
+103,Belegali,Karnataka,winter,99.98,100.0
+103,Belegali,Karnataka,pre_monsoon,99.96,100.0
+103,Belegali,Karnataka,monsoon,99.47,100.0
+103,Belegali,Karnataka,post_monsoon,99.95,100.0
+104,Timmenahalli,Karnataka,winter,99.53,100.0
+104,Timmenahalli,Karnataka,pre_monsoon,100.0,100.0
+104,Timmenahalli,Karnataka,monsoon,99.35,100.0
+104,Timmenahalli,Karnataka,post_monsoon,100.0,100.0
+105,Doddnahalli,Karnataka,winter,100.0,100.0
+105,Doddnahalli,Karnataka,pre_monsoon,100.0,100.0
+105,Doddnahalli,Karnataka,monsoon,25.51,100.0
+105,Doddnahalli,Karnataka,post_monsoon,100.0,100.0
+106,Nijaganahalli,Karnataka,winter,99.94,100.0
+106,Nijaganahalli,Karnataka,pre_monsoon,100.0,100.0
+106,Nijaganahalli,Karnataka,monsoon,100.0,100.0
+106,Nijaganahalli,Karnataka,post_monsoon,99.99,100.0
+107,Honnesara,Karnataka,winter,99.91,100.0
+107,Honnesara,Karnataka,pre_monsoon,88.47,100.0
+107,Honnesara,Karnataka,monsoon,68.27,100.0
+107,Honnesara,Karnataka,post_monsoon,99.92,100.0
+108,Sampakhanda,Karnataka,winter,100.0,100.0
+108,Sampakhanda,Karnataka,pre_monsoon,67.76,100.0
+108,Sampakhanda,Karnataka,monsoon,85.37,100.0
+108,Sampakhanda,Karnataka,post_monsoon,99.99,100.0
+109,Pathraha,Bihar,winter,100.0,100.0
+109,Pathraha,Bihar,pre_monsoon,59.8,100.0
+109,Pathraha,Bihar,monsoon,97.16,100.0
+109,Pathraha,Bihar,post_monsoon,100.0,100.0
+110,Tola Nimia,Bihar,winter,100.0,100.0
+110,Tola Nimia,Bihar,pre_monsoon,100.0,100.0
+110,Tola Nimia,Bihar,monsoon,99.44,100.0
+110,Tola Nimia,Bihar,post_monsoon,100.0,100.0
+111,Behea,Bihar,winter,100.0,100.0
+111,Behea,Bihar,pre_monsoon,100.0,100.0
+111,Behea,Bihar,monsoon,86.72,100.0
+111,Behea,Bihar,post_monsoon,100.0,100.0
+112,Rauda,Bihar,winter,100.0,100.0
+112,Rauda,Bihar,pre_monsoon,100.0,100.0
+112,Rauda,Bihar,monsoon,91.45,100.0
+112,Rauda,Bihar,post_monsoon,100.0,100.0
+113,Pandui,Bihar,winter,100.0,100.0
+113,Pandui,Bihar,pre_monsoon,100.0,100.0
+113,Pandui,Bihar,monsoon,99.96,100.0
+113,Pandui,Bihar,post_monsoon,100.0,100.0
+114,Dharhara,Bihar,winter,99.96,100.0
+114,Dharhara,Bihar,pre_monsoon,100.0,100.0
+114,Dharhara,Bihar,monsoon,86.74,100.0
+114,Dharhara,Bihar,post_monsoon,100.0,100.0
+115,Madhukar Chak Parmanandpur,Bihar,winter,100.0,100.0
+115,Madhukar Chak Parmanandpur,Bihar,pre_monsoon,100.0,100.0
+115,Madhukar Chak Parmanandpur,Bihar,monsoon,61.21,100.0
+115,Madhukar Chak Parmanandpur,Bihar,post_monsoon,100.0,74.66
+116,Kanahauli Bishundat,Bihar,winter,100.0,100.0
+116,Kanahauli Bishundat,Bihar,pre_monsoon,99.18,100.0
+116,Kanahauli Bishundat,Bihar,monsoon,68.97,100.0
+116,Kanahauli Bishundat,Bihar,post_monsoon,100.0,100.0
+117,Santpur Parsauni,Bihar,winter,100.0,100.0
+117,Santpur Parsauni,Bihar,pre_monsoon,99.99,100.0
+117,Santpur Parsauni,Bihar,monsoon,99.96,100.0
+117,Santpur Parsauni,Bihar,post_monsoon,100.0,100.0
+118,Bairia,Bihar,winter,99.98,100.0
+118,Bairia,Bihar,pre_monsoon,90.49,100.0
+118,Bairia,Bihar,monsoon,93.55,100.0
+118,Bairia,Bihar,post_monsoon,100.0,100.0
+119,Majdia,Assam,winter,100.0,100.0
+119,Majdia,Assam,pre_monsoon,100.0,100.0
+119,Majdia,Assam,monsoon,99.99,100.0
+119,Majdia,Assam,post_monsoon,100.0,100.0
+120,Choto Ladanguri,Assam,winter,100.0,100.0
+120,Choto Ladanguri,Assam,pre_monsoon,85.63,100.0
+120,Choto Ladanguri,Assam,monsoon,100.0,99.36
+120,Choto Ladanguri,Assam,post_monsoon,100.0,99.25
+121,Birsing Halanga Char Pt I,Assam,winter,18.64,100.0
+121,Birsing Halanga Char Pt I,Assam,pre_monsoon,1.22,100.0
+121,Birsing Halanga Char Pt I,Assam,monsoon,25.85,100.0
+121,Birsing Halanga Char Pt I,Assam,post_monsoon,38.42,100.0
+122,Kamarpur Pahar,Assam,winter,98.23,100.0
+122,Kamarpur Pahar,Assam,pre_monsoon,100.0,100.0
+122,Kamarpur Pahar,Assam,monsoon,100.0,100.0
+122,Kamarpur Pahar,Assam,post_monsoon,100.0,100.0
+123,Bangaldhara,Assam,winter,99.37,100.0
+123,Bangaldhara,Assam,pre_monsoon,100.0,100.0
+123,Bangaldhara,Assam,monsoon,99.99,100.0
+123,Bangaldhara,Assam,post_monsoon,100.0,100.0

@@ -1,0 +1,9 @@
+village_id,village_name,state,comparison,valid_pixels,overall_agreement,cohen_kappa
+1,Piplantri,Rajasthan,ESA_WC_2021_vs_Esri_2021,27738,0.0983,0.0
+1,Piplantri,Rajasthan,ESA_WC_2021_vs_Esri_2023,27738,0.0983,0.0
+3,Mandawa,Rajasthan,ESA_WC_2021_vs_Esri_2021,190056,0.5247,0.3375
+3,Mandawa,Rajasthan,ESA_WC_2021_vs_Esri_2023,190056,0.5234,0.3362
+22,Gahmar,Uttar Pradesh,ESA_WC_2021_vs_Esri_2021,83282,0.753,0.6183
+22,Gahmar,Uttar Pradesh,ESA_WC_2021_vs_Esri_2023,83282,0.7529,0.6117
+28,Chainpur,Uttar Pradesh,ESA_WC_2021_vs_Esri_2021,16405,0.9017,0.4662
+28,Chainpur,Uttar Pradesh,ESA_WC_2021_vs_Esri_2023,16405,0.8964,0.4382

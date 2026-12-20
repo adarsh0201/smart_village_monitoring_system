@@ -1,0 +1,4 @@
+margin_threshold,dev_valid_pixels,higher_pct,moderate_pct,low_pct,unresolved_pct
+0.1,714330,31.18,50.01,18.79,0.02
+0.2,714330,20.37,60.82,18.79,0.02
+0.3,714330,10.84,70.36,18.79,0.02

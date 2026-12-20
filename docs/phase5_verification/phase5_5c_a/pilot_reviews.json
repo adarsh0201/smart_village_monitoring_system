@@ -1,0 +1,371 @@
+{
+  "V1_MODERATE_1": {
+    "sample_id": "V1_MODERATE_1",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": true,
+    "uncertain": true,
+    "insufficient_evidence": true,
+    "notes": "The target pixel appears to contain sparse vegetation mixed with exposed soil. Surrounding imagery suggests semi-arid scrubland without clearly defined agricultural field boundaries. Shrubland is a plausible interpretation, but the 10 m Sentinel-2 resolution is insufficient to reliably distinguish shrubland, grassland and sparse tree cover. Independent high-resolution imagery is required for confirmation."
+  },
+  "V1_MODERATE_2": {
+    "sample_id": "V1_MODERATE_2",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": true,
+    "notes": "The target pixel shows a brown surface with some vegetation response in the false-colour imagery. Shrubland or sparse vegetation is plausible, but agricultural land cannot be ruled out. The available single-date 10 m imagery is insufficient for reliable fine-grained classification."
+  },
+  "V1_MODERATE_3": {
+    "sample_id": "V1_MODERATE_3",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": true,
+    "notes": "The target pixel lies within a heterogeneous landscape containing scattered vegetation and exposed soil. Shrubland and bare or sparse vegetation are plausible interpretations. Single-date 10 m imagery and partial missing coverage in the wider context prevent reliable class identification."
+  },
+  "V1_MODERATE_4": {
+    "sample_id": "V1_MODERATE_4",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": true,
+    "notes": "The target pixel shows evidence of vegetation within a heterogeneous landscape. Surrounding areas contain irregular vegetation patches and some field-like structures. The available single-date Sentinel-2 imagery does not reliably distinguish shrubland, tree cover and cropland. Higher-resolution or multi-season imagery is required for confirmation."
+  },
+  "V1_MODERATE_5": {
+    "sample_id": "V1_MODERATE_5",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V1_MODERATE_6": {
+    "sample_id": "V1_MODERATE_6",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": true,
+    "notes": ""
+  },
+  "V1_LOW_1": {
+    "sample_id": "V1_LOW_1",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": "Higher-resolution satellite imagery indicates that the target location lies within a defined agricultural plot surrounded by scattered trees and natural scrub vegetation. Visible field boundaries support a cropland classification. The imagery acquisition date and exact 10 m pixel footprint remain unverified."
+  },
+  "V1_LOW_2": {
+    "sample_id": "V1_LOW_2",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V1_LOW_3": {
+    "sample_id": "V1_LOW_3",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V1_LOW_4": {
+    "sample_id": "V1_LOW_4",
+    "reviewer_class": "10",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V1_LOW_5": {
+    "sample_id": "V1_LOW_5",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V1_LOW_6": {
+    "sample_id": "V1_LOW_6",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_HIGHER_1": {
+    "sample_id": "V2_HIGHER_1",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": false,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_HIGHER_2": {
+    "sample_id": "V2_HIGHER_2",
+    "reviewer_class": "",
+    "reviewer_confidence": "",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_HIGHER_3": {
+    "sample_id": "V2_HIGHER_3",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_HIGHER_4": {
+    "sample_id": "V2_HIGHER_4",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_HIGHER_5": {
+    "sample_id": "V2_HIGHER_5",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_HIGHER_6": {
+    "sample_id": "V2_HIGHER_6",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_MODERATE_1": {
+    "sample_id": "V2_MODERATE_1",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_MODERATE_2": {
+    "sample_id": "V2_MODERATE_2",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_MODERATE_3": {
+    "sample_id": "V2_MODERATE_3",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_MODERATE_4": {
+    "sample_id": "V2_MODERATE_4",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_MODERATE_5": {
+    "sample_id": "V2_MODERATE_5",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": "Higher-resolution satellite imagery shows the target location on an exposed, unpaved track surrounded by dense woody vegetation. Bare or sparse vegetation is the most plausible classification at the marker. The 10 m pixel may also contain adjacent vegetation. Imagery acquisition date and exact pixel footprint remain unverified."
+  },
+  "V2_MODERATE_6": {
+    "sample_id": "V2_MODERATE_6",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_LOW_1": {
+    "sample_id": "V2_LOW_1",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": true,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_LOW_2": {
+    "sample_id": "V2_LOW_2",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_LOW_3": {
+    "sample_id": "V2_LOW_3",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": true,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_LOW_4": {
+    "sample_id": "V2_LOW_4",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_LOW_5": {
+    "sample_id": "V2_LOW_5",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V2_LOW_6": {
+    "sample_id": "V2_LOW_6",
+    "reviewer_class": "40",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_HIGHER_1": {
+    "sample_id": "V3_HIGHER_1",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_HIGHER_2": {
+    "sample_id": "V3_HIGHER_2",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": true,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_HIGHER_3": {
+    "sample_id": "V3_HIGHER_3",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_HIGHER_4": {
+    "sample_id": "V3_HIGHER_4",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_HIGHER_5": {
+    "sample_id": "V3_HIGHER_5",
+    "reviewer_class": "50",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_HIGHER_6": {
+    "sample_id": "V3_HIGHER_6",
+    "reviewer_class": "50",
+    "reviewer_confidence": "High",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_MODERATE_1": {
+    "sample_id": "V3_MODERATE_1",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Low",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_MODERATE_2": {
+    "sample_id": "V3_MODERATE_2",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_MODERATE_3": {
+    "sample_id": "V3_MODERATE_3",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_MODERATE_4": {
+    "sample_id": "V3_MODERATE_4",
+    "reviewer_class": "60",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": true,
+    "insufficient_evidence": false,
+    "notes": ""
+  },
+  "V3_MODERATE_5": {
+    "sample_id": "V3_MODERATE_5",
+    "reviewer_class": "20",
+    "reviewer_confidence": "Moderate",
+    "mixed_pixel": false,
+    "uncertain": false,
+    "insufficient_evidence": false,
+    "notes": ""
+  }
+}

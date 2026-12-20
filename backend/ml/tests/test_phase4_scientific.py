@@ -2355,6 +2355,10 @@ class Migration0004SchemaBehaviorTest(TransactionTestCase):
         from django.db.migrations.executor import MigrationExecutor
 
         executor = MigrationExecutor(connection)
+        restore_targets = [
+            target for target in executor.loader.graph.leaf_nodes()
+            if target[0] == "villages"
+        ]
         old_target = [("villages", "0003_registryimportlog")]
         new_target = [("villages", "0004_alter_village_registry_status")]
 
@@ -2393,7 +2397,7 @@ class Migration0004SchemaBehaviorTest(TransactionTestCase):
             self.assertEqual(post_row.registry_status, "unverified")
         finally:
             executor = MigrationExecutor(connection)
-            executor.migrate(new_target)
+            executor.migrate(restore_targets)
 
 
 class VillageAPIRegistryIntegrityTests(_AuditFixtureMixin, TestCase):

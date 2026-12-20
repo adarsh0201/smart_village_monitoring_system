@@ -1,0 +1,101 @@
+village_id,village_name,state,readiness,reason
+1,Piplantri,Rajasthan,READY,All 9 HGB features verified
+2,Kothariya,Rajasthan,READY,All 9 HGB features verified
+3,Mandawa,Rajasthan,READY,All 9 HGB features verified
+22,Gahmar,Uttar Pradesh,READY,All 9 HGB features verified
+23,Saifai,Uttar Pradesh,READY,All 9 HGB features verified
+24,Juggaur,Uttar Pradesh,READY,All 9 HGB features verified
+25,Itaunja,Uttar Pradesh,READY,All 9 HGB features verified
+26,Dumri Khas,Uttar Pradesh,READY,All 9 HGB features verified
+27,Bhatkaon,Uttar Pradesh,READY,All 9 HGB features verified
+28,Chainpur,Uttar Pradesh,READY,All 9 HGB features verified
+29,Sonbarsa,Uttar Pradesh,READY,All 9 HGB features verified
+30,Atirajpur,Uttar Pradesh,READY,All 9 HGB features verified
+31,Baidpura,Uttar Pradesh,READY,All 9 HGB features verified
+32,Parasana,Uttar Pradesh,READY,All 9 HGB features verified
+33,Phoolpur,Uttar Pradesh,READY,All 9 HGB features verified
+34,Tulsipur,Uttar Pradesh,READY,All 9 HGB features verified
+35,Ujhiyani,Uttar Pradesh,READY,All 9 HGB features verified
+36,Haswapara,Uttar Pradesh,READY,All 9 HGB features verified
+42,Neemra,Rajasthan,READY,All 9 HGB features verified
+43,Ramderiya West,Rajasthan,READY,All 9 HGB features verified
+44,Phuleta,Rajasthan,READY,All 9 HGB features verified
+45,Pidawali,Rajasthan,READY,All 9 HGB features verified
+46,Khatepura,Rajasthan,READY,All 9 HGB features verified
+47,Hanutpura,Rajasthan,READY,All 9 HGB features verified
+48,Hirasani,Rajasthan,READY,All 9 HGB features verified
+49,Mahudiya Barod,Madhya Pradesh,READY,All 9 HGB features verified
+50,Dhamariya,Madhya Pradesh,READY,All 9 HGB features verified
+51,Kudail Kudel,Madhya Pradesh,READY,All 9 HGB features verified
+52,Sardarpur,Madhya Pradesh,READY,All 9 HGB features verified
+53,Kalisarai,Madhya Pradesh,READY,All 9 HGB features verified
+54,Chiragpura,Madhya Pradesh,READY,All 9 HGB features verified
+55,Khamghat,Madhya Pradesh,READY,All 9 HGB features verified
+56,Dob,Madhya Pradesh,READY,All 9 HGB features verified
+57,Kannod Mirzi,Madhya Pradesh,READY,All 9 HGB features verified
+58,Gora,Madhya Pradesh,READY,All 9 HGB features verified
+59,Khizarpura,Punjab,READY,All 9 HGB features verified
+60,Seman,Punjab,READY,All 9 HGB features verified
+61,Dubhali,Punjab,READY,All 9 HGB features verified
+62,Malhe Shahwala,Punjab,READY,All 9 HGB features verified
+63,Nassran,Punjab,READY,All 9 HGB features verified
+64,Miani Bola,Punjab,READY,All 9 HGB features verified
+65,Banawala,Punjab,READY,All 9 HGB features verified
+66,Gugran,Punjab,READY,All 9 HGB features verified
+67,Ghamirpur,Punjab,READY,All 9 HGB features verified
+68,Deh Kalan,Punjab,READY,All 9 HGB features verified
+69,Manoharpur,Maharashtra,READY,All 9 HGB features verified
+70,Khodegaon,Maharashtra,READY,All 9 HGB features verified
+71,Sawargaon Jahagir,Maharashtra,READY,All 9 HGB features verified
+72,Yedampayli Kh,Maharashtra,READY,All 9 HGB features verified
+73,Tandali,Maharashtra,READY,All 9 HGB features verified
+74,Ajansonda Kh,Maharashtra,READY,All 9 HGB features verified
+75,Wadfali,Maharashtra,READY,All 9 HGB features verified
+76,Vasuri Kh,Maharashtra,READY,All 9 HGB features verified
+77,Usar,Maharashtra,READY,All 9 HGB features verified
+78,Varne,Maharashtra,READY,All 9 HGB features verified
+79,Valthera,Gujarat,READY,All 9 HGB features verified
+80,Mau Navalpur,Gujarat,READY,All 9 HGB features verified
+81,Chonda,Gujarat,READY,All 9 HGB features verified
+82,Chankhal,Gujarat,READY,All 9 HGB features verified
+83,Sherisa,Gujarat,READY,All 9 HGB features verified
+84,Sodvadar,Gujarat,READY,All 9 HGB features verified
+85,Paldi,Gujarat,READY,All 9 HGB features verified
+86,Kantipani,Gujarat,READY,All 9 HGB features verified
+87,Sipur,Gujarat,READY,All 9 HGB features verified
+88,Chorivad,Gujarat,READY,All 9 HGB features verified
+89,Bhalugadia,Odisha,READY,All 9 HGB features verified
+90,Khairpali,Odisha,READY,All 9 HGB features verified
+91,Sriram,Odisha,READY,All 9 HGB features verified
+92,Jaganathpur,Odisha,READY,All 9 HGB features verified
+93,Routara,Odisha,READY,All 9 HGB features verified
+94,Magadigam,Odisha,READY,All 9 HGB features verified
+95,Nariso,Odisha,READY,All 9 HGB features verified
+96,Andhari,Odisha,READY,All 9 HGB features verified
+97,Sikuan Kala,Odisha,READY,All 9 HGB features verified
+98,Pathuria,Odisha,READY,All 9 HGB features verified
+99,Gudur S C,Karnataka,READY,All 9 HGB features verified
+100,Narasaihna Agrahara,Karnataka,READY,All 9 HGB features verified
+101,Yalakkur,Karnataka,READY,All 9 HGB features verified
+102,Kodagavalli,Karnataka,READY,All 9 HGB features verified
+103,Belegali,Karnataka,READY,All 9 HGB features verified
+104,Timmenahalli,Karnataka,READY,All 9 HGB features verified
+105,Doddnahalli,Karnataka,READY,All 9 HGB features verified
+106,Nijaganahalli,Karnataka,READY,All 9 HGB features verified
+107,Honnesara,Karnataka,READY,All 9 HGB features verified
+108,Sampakhanda,Karnataka,READY,All 9 HGB features verified
+109,Pathraha,Bihar,READY,All 9 HGB features verified
+110,Tola Nimia,Bihar,READY,All 9 HGB features verified
+111,Behea,Bihar,READY,All 9 HGB features verified
+112,Rauda,Bihar,READY,All 9 HGB features verified
+113,Pandui,Bihar,READY,All 9 HGB features verified
+114,Dharhara,Bihar,READY,All 9 HGB features verified
+115,Madhukar Chak Parmanandpur,Bihar,READY,All 9 HGB features verified
+116,Kanahauli Bishundat,Bihar,READY,All 9 HGB features verified
+117,Santpur Parsauni,Bihar,READY,All 9 HGB features verified
+118,Bairia,Bihar,READY,All 9 HGB features verified
+119,Majdia,Assam,READY,All 9 HGB features verified
+120,Choto Ladanguri,Assam,READY,All 9 HGB features verified
+121,Birsing Halanga Char Pt I,Assam,READY,All 9 HGB features verified
+122,Kamarpur Pahar,Assam,READY,All 9 HGB features verified
+123,Bangaldhara,Assam,READY,All 9 HGB features verified

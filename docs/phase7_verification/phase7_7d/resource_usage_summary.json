@@ -1,0 +1,10 @@
+{
+  "fully_acquired_villages": 78,
+  "partially_acquired_villages": 4,
+  "failed_villages": 0,
+  "total_new_villages": 82,
+  "storage_consumed_gb": 2.75,
+  "free_disk_gb": 86.32,
+  "sum_worker_runtime_s": 71743.43,
+  "retry_events": 9
+}

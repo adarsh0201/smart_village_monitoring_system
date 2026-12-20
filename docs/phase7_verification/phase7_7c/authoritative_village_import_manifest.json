@@ -1,0 +1,7 @@
+{
+  "phase": "7.7C",
+  "imported_new_villages": 82,
+  "existing_verified_villages": 18,
+  "special_monitoring_areas": 2,
+  "identifier_correction": "Stored Survey of India vlcode in census_village_code (namespace=census_2011_vlcode); lgd_code kept None."
+}

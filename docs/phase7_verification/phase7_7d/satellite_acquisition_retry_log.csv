@@ -1,0 +1,10 @@
+village_id,village_name,timestamp_utc,target,attempt,error
+71,Sawargaon Jahagir,2026-12-19T20:04:38.488964+00:00,v71_s1_monsoon,1,HTTP response code: 409
+73,Tandali,2026-12-19T20:10:22.139565+00:00,v73_s1_winter,1,HTTP response code: 409
+73,Tandali,2026-12-19T20:14:34.000781+00:00,v73_s1_monsoon,1,HTTP response code: 409
+74,Ajansonda Kh,2026-12-19T20:09:13.018083+00:00,v74_s1_base,1,HTTP response code: 409
+81,Chonda,2026-12-19T20:46:31.515666+00:00,v81_s1_monsoon,1,HTTP response code: 409
+83,Sherisa,2026-12-19T20:47:49.300494+00:00,v83_s1_base,1,HTTP response code: 409
+105,Doddnahalli,2026-12-19T22:25:08.312343+00:00,v105_s1_base,1,HTTP response code: 409
+109,Pathraha,2026-12-19T22:45:21.162239+00:00,v109_s1_winter,1,HTTP response code: 409
+122,Kamarpur Pahar,2026-12-19T23:49:58.501939+00:00,v122_s1_monsoon,1,HTTP response code: 409

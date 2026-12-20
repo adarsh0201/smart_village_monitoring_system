@@ -1,0 +1,101 @@
+rank,village_uid,existing_village_id,origin,vlcode,village_name,subdistrict,district,state,centroid_lat,centroid_lon,area_epsg6933_ha,geometry_type,geometry_valid,geometry_repaired,reuse_classification
+1,GD_PILOT_1,1,existing_pilot_verified,097085,Piplantri Khurd,Rajsamand,Rajsamand,Rajasthan,25.084693,73.788657,273.3,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+2,GD_PILOT_2,2,existing_pilot_verified,097350,Kothariya Chak A,Nathdwara,Rajsamand,Rajasthan,24.926458,73.870772,296.84,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+3,GD_PILOT_3,3,existing_pilot_verified,248682,Mandawa,Jhunjhunun,Jhunjhunu,Rajasthan,28.051837,75.141631,1889.42,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+4,GD_PILOT_22,22,existing_pilot_verified,206714,Gahmar,Zamania,Ghazipur,Uttar Pradesh,25.498012,83.808381,821.87,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+5,GD_PILOT_23,23,existing_pilot_verified,147452,Saifai,Saifai,Etawah,Uttar Pradesh,26.959108,78.962554,509.85,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+6,GD_PILOT_24,24,existing_pilot_verified,143453,Jugor,Sadar,Lucknow,Uttar Pradesh,26.873074,81.083726,856.9,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+7,GD_PILOT_25,25,existing_pilot_verified,249232,Itaunja,Bakshi Ka Talab,Lucknow,Uttar Pradesh,27.083003,80.902178,242.1,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+8,GD_PILOT_26,26,existing_pilot_verified,185068,Dumri,Sahjanwa,Gorakhpur,Uttar Pradesh,26.855091,83.143516,20.15,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+9,GD_PILOT_27,27,existing_pilot_verified,186622,Bhatkauli,Bansgaon,Gorakhpur,Uttar Pradesh,26.417868,83.464949,9.6,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+10,GD_PILOT_28,28,existing_pilot_verified,189877,Chainpur,Deoria,Deoria,Uttar Pradesh,26.688847,83.752887,160.13,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+11,GD_PILOT_29,29,existing_pilot_verified,190615,Sonbarsa,Rudrapur,Deoria,Uttar Pradesh,26.409626,83.587665,77.88,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+12,GD_PILOT_30,30,existing_pilot_verified,147450,Atirajpur,Saifai,Etawah,Uttar Pradesh,26.970895,78.972641,312.02,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+13,GD_PILOT_31,31,existing_pilot_verified,147444,Baidpura,Saifai,Etawah,Uttar Pradesh,26.868069,78.993963,270.35,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+14,GD_PILOT_32,32,existing_pilot_verified,147460,Parasana,Saifai,Etawah,Uttar Pradesh,26.972401,79.098943,611.78,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+15,GD_PILOT_33,33,existing_pilot_verified,147447,Phoolpur,Saifai,Etawah,Uttar Pradesh,26.846053,79.01461,232.97,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+16,GD_PILOT_34,34,existing_pilot_verified,147473,Tulsipur,Saifai,Etawah,Uttar Pradesh,26.894971,79.0597,169.04,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+17,GD_PILOT_35,35,existing_pilot_verified,147453,Ujhiyani,Saifai,Etawah,Uttar Pradesh,26.951983,78.990725,307.28,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+18,GD_PILOT_36,36,existing_pilot_verified,163834,Haswapara,Fatehpur,Barabanki,Uttar Pradesh,27.198596,81.074009,425.15,MultiPolygon,True,False,PARTIAL_REUSE_POSSIBLE
+19,GD_EXP_RA_01,,nwdp_new_selection,092249,Neemra,Bhinay,Ajmer,Rajasthan,25.94979,74.970599,1287.87,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+20,GD_EXP_RA_02,,nwdp_new_selection,089037,Ramderiya West,Sedwa,Barmer,Rajasthan,24.848912,71.023108,561.51,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+21,GD_EXP_RA_03,,nwdp_new_selection,093926,Phuleta,Nainwa,Bundi,Rajasthan,25.705844,75.893494,1056.07,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+22,GD_EXP_RA_04,,nwdp_new_selection,075636,Pidawali,Bari,Dholpur,Rajasthan,26.743677,77.745031,454.18,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+23,GD_EXP_RA_05,,nwdp_new_selection,080799,Khatepura,Bassi,Jaipur,Rajasthan,26.752518,76.093896,461.93,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+24,GD_EXP_RA_06,,nwdp_new_selection,071144,Hanutpura,Surajgarh,Jhunjhunu,Rajasthan,28.347468,75.58399,716.73,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+25,GD_EXP_RA_07,,nwdp_new_selection,082743,Hirasani,Jayal,Nagaur,Rajasthan,27.15966,74.299127,501.79,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+26,GD_EXP_MA_01,,nwdp_new_selection,472364,Mahudiya Barod,Badod,Agar Malwa,Madhya Pradesh,23.875036,75.744169,1088.6,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+27,GD_EXP_MA_02,,nwdp_new_selection,478132,Dhamariya,Pati,Barwani,Madhya Pradesh,21.910584,74.834177,634.57,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+28,GD_EXP_MA_03,,nwdp_new_selection,457721,Kudail Kudel,Nowgong,Chhatarpur,Madhya Pradesh,25.065634,79.346052,516.27,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+29,GD_EXP_MA_04,,nwdp_new_selection,250886,Sardarpur,Sardarpur,Dhar,Madhya Pradesh,22.653259,74.971821,1492.35,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+30,GD_EXP_MA_05,,nwdp_new_selection,486820,Kalisarai,Handiya,Harda,Madhya Pradesh,22.38871,76.853545,157.83,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+31,GD_EXP_MA_06,,nwdp_new_selection,477490,Chiragpura,Bhikangaon,Khargone,Madhya Pradesh,21.886798,76.107688,1315.94,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+32,GD_EXP_MA_07,,nwdp_new_selection,490977,Khamghat,Gadarwara,Narsinghpur,Madhya Pradesh,22.99972,79.040351,794.47,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+33,GD_EXP_MA_08,,nwdp_new_selection,478714,Dob,Jirapur,Rajgarh,Madhya Pradesh,24.125057,76.279891,340.18,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+34,GD_EXP_MA_09,,nwdp_new_selection,482904,Kannod Mirzi,Ashta,Sehore,Madhya Pradesh,22.90374,76.694435,963.28,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+35,GD_EXP_MA_10,,nwdp_new_selection,455775,Gora,Kolaras,Shivpuri,Madhya Pradesh,25.253132,77.695467,581.32,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+36,GD_EXP_PU_01,,nwdp_new_selection,037300,Khizarpura,Ajnala,Amritsar,Punjab,31.678666,74.621439,199.15,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+37,GD_EXP_PU_02,,nwdp_new_selection,035726,Seman,Bathinda,Bathinda,Punjab,30.27733,75.07642,827.72,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+38,GD_EXP_PU_03,,nwdp_new_selection,032696,Dubhali,Fatehgarh Sahib,Fatehgarh Sahib,Punjab,30.605024,76.496057,283.71,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+39,GD_EXP_PU_04,,nwdp_new_selection,034404,Malhe Shahwala,Zira,Ferozepur,Punjab,30.927346,74.909412,222.41,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+40,GD_EXP_PU_05,,nwdp_new_selection,031833,Nassran,Garhshankar,Hoshiarpur,Punjab,31.447041,76.044409,154.3,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+41,GD_EXP_PU_06,,nwdp_new_selection,029200,Miani Bola,Kapurthala,Kapurthala,Punjab,31.399626,75.230951,259.4,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+42,GD_EXP_PU_07,,nwdp_new_selection,036109,Banawala,Mansa,Mansa,Punjab,29.930816,75.232046,964.37,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+43,GD_EXP_PU_08,,nwdp_new_selection,027616,Gugran,Pathankot,Pathankot,Punjab,32.307202,75.477267,183.87,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+44,GD_EXP_PU_09,,nwdp_new_selection,038356,Ghamirpur,Anandpur Sahib,Rupnagar,Punjab,31.293246,76.467956,256.92,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+45,GD_EXP_PU_10,,nwdp_new_selection,039757,Deh Kalan,Sangrur,Sangrur,Punjab,30.294242,75.881831,786.36,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+46,GD_EXP_MA_01,,nwdp_new_selection,557245,Manoharpur,Akola,Ahmednagar,Maharashtra,19.520528,74.053435,466.11,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+47,GD_EXP_MA_02,,nwdp_new_selection,548924,Khodegaon,Aurangabad,Aurangabad,Maharashtra,19.735344,75.458701,1596.47,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+48,GD_EXP_MA_03,,nwdp_new_selection,528677,Sawargaon Jahagir,Motala,Buldhana,Maharashtra,20.794632,76.112884,604.69,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+49,GD_EXP_MA_04,,nwdp_new_selection,539084,Yedampayli Kh,Dhanora,Gadchiroli,Maharashtra,20.028492,80.290399,643.16,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+50,GD_EXP_MA_05,,nwdp_new_selection,527404,Tandali,Amalner,Jalgaon,Maharashtra,21.171525,74.952528,584.36,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+51,GD_EXP_MA_06,,nwdp_new_selection,560526,Ajansonda Kh,Chakur,Latur,Maharashtra,18.462143,76.866218,382.55,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+52,GD_EXP_MA_07,,nwdp_new_selection,525024,Wadfali,Akkalkuwa,Nandurbar,Maharashtra,21.740897,73.855298,237.3,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+53,GD_EXP_MA_08,,nwdp_new_selection,552057,Vasuri Kh,Vada,Palghar,Maharashtra,19.574289,73.078115,291.25,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+54,GD_EXP_MA_09,,nwdp_new_selection,554305,Usar,Roha,Raigad,Maharashtra,18.434663,73.080741,700.88,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+55,GD_EXP_MA_10,,nwdp_new_selection,563921,Varne,Satara,Satara,Maharashtra,17.580803,74.091937,1587.71,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+56,GD_EXP_GU_01,,nwdp_new_selection,511709,Valthera,Dholka,Ahmadabad,Gujarat,22.686919,72.333312,1527.51,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+57,GD_EXP_GU_02,,nwdp_new_selection,510203,Mau Navalpur,Bhiloda,Arvalli,Gujarat,23.76188,73.206151,1511.09,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+58,GD_EXP_GU_03,,nwdp_new_selection,516495,Chonda,Palitana,Bhavnagar,Gujarat,21.541572,71.701421,641.43,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+59,GD_EXP_GU_04,,nwdp_new_selection,522672,Chankhal,Ahwa,Dang,Gujarat,20.799689,73.71243,877.54,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+60,GD_EXP_GU_05,,nwdp_new_selection,511154,Sherisa,Kalol Gandhinagar,Gandhinagar,Gujarat,23.201833,72.464471,1182.94,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+61,GD_EXP_GU_06,,nwdp_new_selection,514498,Sodvadar,Junagadh,Junagadh,Gujarat,21.435734,70.461324,529.8,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+62,GD_EXP_GU_07,,nwdp_new_selection,509284,Paldi,Visnagar,Mahesana,Gujarat,23.74128,72.554217,345.21,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+63,GD_EXP_GU_08,,nwdp_new_selection,521759,Kantipani,Dediapada,Narmada,Gujarat,21.54839,73.687882,208.93,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+64,GD_EXP_GU_09,,nwdp_new_selection,509037,Sipur,Shankheshvar,Patan,Gujarat,23.523875,71.649469,1770.63,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+65,GD_EXP_GU_10,,nwdp_new_selection,509986,Chorivad,Vadali,Sabar Kantha,Gujarat,23.900839,73.130613,1304.07,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+66,GD_EXP_OD_01,,nwdp_new_selection,404051,Bhalugadia,Colliery,Anugul,Odisha,20.961357,85.010275,273.4,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+67,GD_EXP_OD_02,,nwdp_new_selection,380480,Khairpali,Barapali,Bargarh,Odisha,21.099014,83.565981,321.8,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+68,GD_EXP_OD_03,,nwdp_new_selection,400047,Sriram,Cuttack Sadar,Cuttack,Odisha,20.423613,85.928072,296.51,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+69,GD_EXP_OD_04,,nwdp_new_selection,414472,Jaganathpur,Serango,Gajapati,Odisha,18.889465,84.132891,510.27,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+70,GD_EXP_OD_05,,nwdp_new_selection,401969,Routara,Binjharpur,Jajapur,Odisha,20.729695,86.386948,174.38,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+71,GD_EXP_OD_06,,nwdp_new_selection,416165,Magadigam,Sarangagarh,Kandhamal,Odisha,20.187307,84.110421,307.51,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+72,GD_EXP_OD_07,,nwdp_new_selection,407702,Nariso,Balipatna,Khordha,Odisha,20.11306,86.057352,586.12,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+73,GD_EXP_OD_08,,nwdp_new_selection,389975,Andhari,Muruda,Mayurbhanj,Odisha,21.920085,86.980541,195.3,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+74,GD_EXP_OD_09,,nwdp_new_selection,422066,Sikuan Kala,Khariar,Nuapada,Odisha,20.15883,82.688933,406.62,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+75,GD_EXP_OD_10,,nwdp_new_selection,381972,Pathuria,Jamankira,Sambalpur,Odisha,21.498847,84.380996,187.15,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+76,GD_EXP_KA_01,,nwdp_new_selection,599012,Gudur S C,Ilkal,Bagalkote,Karnataka,15.932111,76.145144,431.38,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+77,GD_EXP_KA_02,,nwdp_new_selection,625208,Narasaihna Agrahara,Dodda Ballapur,Bengaluru Rural,Karnataka,13.257145,77.455447,215.59,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+78,GD_EXP_KA_03,,nwdp_new_selection,619643,Yalakkur,Chamarajanagar,Chamarajanagara,Karnataka,12.020718,76.957602,668.81,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+79,GD_EXP_KA_04,,nwdp_new_selection,605546,Kodagavalli,Chitradurga,Chitradurga,Karnataka,14.24652,76.285584,470.38,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+80,GD_EXP_KA_05,,nwdp_new_selection,602418,Belegali,Hubballi,Dharwad,Karnataka,15.253893,75.133748,412.9,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+81,GD_EXP_KA_06,,nwdp_new_selection,604346,Timmenahalli,Byadgi,Haveri,Karnataka,14.596972,75.497576,169.78,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+82,GD_EXP_KA_07,,nwdp_new_selection,622070,Doddnahalli,Kolar,Kolar,Karnataka,13.111739,78.227007,247.56,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+83,GD_EXP_KA_08,,nwdp_new_selection,618630,Nijaganahalli,Krishnarajanagara,Mysuru,Karnataka,12.427843,76.267564,251.46,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+84,GD_EXP_KA_09,,nwdp_new_selection,607242,Honnesara,Sagar,Shivamogga,Karnataka,14.101017,75.081042,368.44,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+85,GD_EXP_KA_10,,nwdp_new_selection,603178,Sampakhanda,Sirsi,Uttara Kannada,Karnataka,14.5461,74.709852,486.86,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+86,GD_EXP_BI_01,,nwdp_new_selection,221482,Pathraha,Narpatganj,Araria,Bihar,26.434701,87.092996,757.91,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+87,GD_EXP_BI_02,,nwdp_new_selection,241585,Tola Nimia,Belhar,Banka,Bihar,24.937922,86.693188,283.78,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+88,GD_EXP_BI_03,,nwdp_new_selection,249661,Behea,Behea,Bhojpur,Bihar,25.564694,84.46143,459.56,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+89,GD_EXP_BI_04,,nwdp_new_selection,255505,Rauda,Guraru,Gaya,Bihar,24.77711,84.74233,261.06,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+90,GD_EXP_BI_05,,nwdp_new_selection,260169,Pandui,Jehanabad,Jehanabad,Bihar,25.173196,84.956617,331.39,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+91,GD_EXP_BI_06,,nwdp_new_selection,238637,Dharhara,Mansi,Khagaria,Bihar,25.577047,86.566091,796.93,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+92,GD_EXP_BI_07,,nwdp_new_selection,226070,Madhukar Chak Parmanandpur,Bihariganj,Madhepura,Bihar,25.699319,87.016688,1162.96,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+93,GD_EXP_BI_08,,nwdp_new_selection,229375,Kanahauli Bishundat,Musahri,Muzaffarpur,Bihar,26.117701,85.418657,376.64,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+94,GD_EXP_BI_09,,nwdp_new_selection,216575,Santpur Parsauni,Mainatanr,Pashchim Champaran,Bihar,27.085646,84.620888,267.27,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+95,GD_EXP_BI_10,,nwdp_new_selection,224062,Bairia,Baisi,Purnia,Bihar,25.804587,87.736027,578.56,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+96,GD_EXP_AS_01,,nwdp_new_selection,304680,Majdia,Tamulpur,Baksa,Assam,26.610022,91.520282,224.56,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+97,GD_EXP_AS_02,,nwdp_new_selection,302111,Choto Ladanguri,Bijni (Pt),Chirang,Assam,26.624776,90.651233,205.1,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+98,GD_EXP_AS_03,,nwdp_new_selection,282046,Birsing Halanga Char Pt I,Balijana,Goalpara,Assam,26.149837,90.402201,316.06,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+99,GD_EXP_AS_04,,nwdp_new_selection,303596,Kamarpur Pahar,Chandrapur,Kamrup Metro,Assam,26.207932,91.979886,249.79,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED
+100,GD_EXP_AS_05,,nwdp_new_selection,283954,Bangaldhara,Marigaon,Marigaon,Assam,26.178552,92.376653,255.09,MultiPolygon,True,False,NEW_ACQUISITION_REQUIRED

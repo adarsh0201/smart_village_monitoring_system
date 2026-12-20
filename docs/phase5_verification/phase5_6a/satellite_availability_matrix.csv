@@ -1,0 +1,7 @@
+dataset,provider,resolution,auth_required,availability
+Sentinel-1 GRD (VV/VH),Planetary Computer / ASF,10m,No (MPC SAS),All-India
+Sentinel-2 L2A (10 bands + SCL),Earth Search / MPC,10m/20m,No,All-India
+Copernicus DEM GLO-30,Planetary Computer,30m,No,All-India
+ESA WorldCover 2021 (v200),MPC / ESA,10m,No,All-India (2021)
+Esri io-lulc-annual-v02,Planetary Computer,10m,No,All-India (2017-2023)
+Google Dynamic World V1,GEE (gram-darpan),10m,Yes (Community Tier),All-India (2015-present)

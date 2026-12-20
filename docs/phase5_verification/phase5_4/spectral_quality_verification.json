@@ -1,0 +1,130 @@
+{
+  "village_ndvi_parity": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "ndvi_corr": 0.99996,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "ndvi_corr": 0.22461,
+      "ndvi_mae": 0.06468
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "ndvi_corr": 0.86078,
+      "ndvi_mae": 0.21227
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "ndvi_corr": 0.99998,
+      "ndvi_mae": 1e-05
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "ndvi_corr": 0.99915,
+      "ndvi_mae": 0.00227
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "ndvi_corr": 0.99949,
+      "ndvi_mae": 0.00276
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "ndvi_corr": 0.99867,
+      "ndvi_mae": 0.01089
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "ndvi_corr": 0.99804,
+      "ndvi_mae": 0.00999
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "ndvi_corr": 1.0,
+      "ndvi_mae": 0.0
+    }
+  ],
+  "unet_patch_stats": {
+    "dev_32": 695,
+    "dev_64": 162,
+    "holdout_32": 177,
+    "holdout_64": 40
+  }
+}

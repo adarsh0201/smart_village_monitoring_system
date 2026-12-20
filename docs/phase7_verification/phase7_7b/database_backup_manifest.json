@@ -1,0 +1,197 @@
+{
+  "backup_file": "backend\\backups\\pre_phase7_7b_backup.json",
+  "backup_sha256": "010e5153fc75e91069091c836d7afce64de8687740daba01481437a016a489b0",
+  "backup_size_bytes": 710623,
+  "table_counts": {
+    "villages": 20,
+    "registry_import_logs": 2,
+    "satellite_scenes": 87,
+    "satellite_bands": 414,
+    "spectral_indices": 270,
+    "monitoring_runs": 40
+  },
+  "existing_village_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "villages_snapshot": [
+    {
+      "id": 1,
+      "name": "Piplantri",
+      "district": "Rajsamand",
+      "state": "Rajasthan",
+      "registry_status": "unverified",
+      "boundary_sha256": "365232caa7018553c34a3b07d034af1732e2f55f9d63626f88e067f46ff42a2d"
+    },
+    {
+      "id": 2,
+      "name": "Kothariya",
+      "district": "Rajsamand",
+      "state": "Rajasthan",
+      "registry_status": "unverified",
+      "boundary_sha256": "1c4f477eb9d1869622364ca910087865b50e2d14cd908e51aaba0aefb50e7e57"
+    },
+    {
+      "id": 3,
+      "name": "Mandawa",
+      "district": "Jhunjhunu",
+      "state": "Rajasthan",
+      "registry_status": "unverified",
+      "boundary_sha256": "f4530053a1fc879772084cf0662b6e84eb148198411a016945aaa5433be0872f"
+    },
+    {
+      "id": 4,
+      "name": "Bhadla",
+      "district": "Phalodi",
+      "state": "Rajasthan",
+      "registry_status": "unverified",
+      "boundary_sha256": "8acfe502bc3bb4ea5ac9cd77b70315116c7a0a10d3bed11628958dbd1b475ba0"
+    },
+    {
+      "id": 5,
+      "name": "Kuldhara",
+      "district": "Jaisalmer",
+      "state": "Rajasthan",
+      "registry_status": "unverified",
+      "boundary_sha256": "36768473f58d4501b5d8b955727052118b0238b01a91e8574af4804976bbcd7f"
+    },
+    {
+      "id": 22,
+      "name": "Gahmar",
+      "district": "Ghazipur",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "9fb8e475d1c7e5ef17fee74d8ae390792e2703b3cf20f2234bfca20ed6ede250"
+    },
+    {
+      "id": 23,
+      "name": "Saifai",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "8438e2db623dc8ebc33b5780c82dcf76e01fd4182dd8436eef94ceafa19ea69e"
+    },
+    {
+      "id": 24,
+      "name": "Juggaur",
+      "district": "Lucknow",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "b81aaed3e893deda141ee3fcf25bd032ec0262a4f36d76c8c32f2017dffefdfe"
+    },
+    {
+      "id": 25,
+      "name": "Itaunja",
+      "district": "Lucknow",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "1358f6cb887136b37618b17475e41e34ba5ebc422ebe1285810ee741cfa43e20"
+    },
+    {
+      "id": 26,
+      "name": "Dumri Khas",
+      "district": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "434c5165af1fa008d597c102ecf49d0b2303436aaf1dbc0c503baa84c11573aa"
+    },
+    {
+      "id": 27,
+      "name": "Bhatkaon",
+      "district": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "316476188e3393e4659adb15028f8d011a647a6212b171d421850a13cab2089d"
+    },
+    {
+      "id": 28,
+      "name": "Chainpur",
+      "district": "Deoria",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "92c37df31c3aacc16065cc8bfa8c34771c0691fbd68720141f16edd3dd868736"
+    },
+    {
+      "id": 29,
+      "name": "Sonbarsa",
+      "district": "Deoria",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "11e21321aaa862e573d3d8277399acff8318fdd236e3575383a9324ac87a42cc"
+    },
+    {
+      "id": 30,
+      "name": "Atirajpur",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "3012229742d575c61c350ba1c5bb3158444a9a097a82bf9a21e85332f2846d51"
+    },
+    {
+      "id": 31,
+      "name": "Baidpura",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "7c919cef9e2f60c1d0adcb02ee64f186b88586ccad41a18be5036c4165a97963"
+    },
+    {
+      "id": 32,
+      "name": "Parasana",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "e945c147b4c9f2cac6a9f1cb5b443425fc5ac894ef88573dd66fcf712f073bda"
+    },
+    {
+      "id": 33,
+      "name": "Phoolpur",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "ed0638d458fa64435b893f0de39c1eae307d4a677524fadfac0f8575c8b54722"
+    },
+    {
+      "id": 34,
+      "name": "Tulsipur",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "ec3a4f49fccc2b5716c63c79def47fb2028c71e7edc3f7aa9bb5d4866775d2e7"
+    },
+    {
+      "id": 35,
+      "name": "Ujhiyani",
+      "district": "Etawah",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "d8235fee0fa289bc0471139c56bc09eac9564b05ba6661bc333c57683a6f5609"
+    },
+    {
+      "id": 36,
+      "name": "Haswapara",
+      "district": "Barabanki",
+      "state": "Uttar Pradesh",
+      "registry_status": "unverified",
+      "boundary_sha256": "6452cdfb458b85b588fce6d09f4c2ac8f3d0214d16574ec64032bcace28a6d50"
+    }
+  ]
+}

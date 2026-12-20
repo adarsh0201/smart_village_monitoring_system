@@ -1,0 +1,103 @@
+id,name,district,subdistrict,state,monitoring_area_category,registry_status,census_village_code,source_identifier_namespace,lgd_code,area_hectares,monitoring_status
+1,Piplantri,Rajsamand,Rajsamand,Rajasthan,verified_administrative_village,verified,097085,census_2011_vlcode,,273.3032,completed
+2,Kothariya,Rajsamand,Nathdwara,Rajasthan,verified_administrative_village,verified,097350,census_2011_vlcode,,296.841,completed
+3,Mandawa,Jhunjhunu,Jhunjhunun,Rajasthan,verified_administrative_village,verified,248682,census_2011_vlcode,,1889.4153,completed
+4,Bhadla,Phalodi,,Rajasthan,special_monitoring_area,unverified,,,,687.9708,completed
+5,Kuldhara,Jaisalmer,,Rajasthan,special_monitoring_area,unverified,,,,688.8475,completed
+22,Gahmar,Ghazipur,Zamania,Uttar Pradesh,verified_administrative_village,verified,206714,census_2011_vlcode,,821.8674,completed
+23,Saifai,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147452,census_2011_vlcode,,509.8468,completed
+24,Juggaur,Lucknow,Sadar,Uttar Pradesh,verified_administrative_village,verified,143453,census_2011_vlcode,,856.9035,completed
+25,Itaunja,Lucknow,Bakshi Ka Talab,Uttar Pradesh,verified_administrative_village,verified,249232,census_2011_vlcode,,242.1025,completed
+26,Dumri Khas,Gorakhpur,Sahjanwa,Uttar Pradesh,verified_administrative_village,verified,185068,census_2011_vlcode,,20.1517,completed
+27,Bhatkaon,Gorakhpur,Bansgaon,Uttar Pradesh,verified_administrative_village,verified,186622,census_2011_vlcode,,9.5966,completed
+28,Chainpur,Deoria,Deoria,Uttar Pradesh,verified_administrative_village,verified,189877,census_2011_vlcode,,160.135,completed
+29,Sonbarsa,Deoria,Rudrapur,Uttar Pradesh,verified_administrative_village,verified,190615,census_2011_vlcode,,77.8782,completed
+30,Atirajpur,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147450,census_2011_vlcode,,312.024,completed
+31,Baidpura,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147444,census_2011_vlcode,,270.3452,completed
+32,Parasana,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147460,census_2011_vlcode,,611.7751,completed
+33,Phoolpur,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147447,census_2011_vlcode,,232.9651,completed
+34,Tulsipur,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147473,census_2011_vlcode,,169.0423,completed
+35,Ujhiyani,Etawah,Saifai,Uttar Pradesh,verified_administrative_village,verified,147453,census_2011_vlcode,,307.2794,completed
+36,Haswapara,Barabanki,Fatehpur,Uttar Pradesh,verified_administrative_village,verified,163834,census_2011_vlcode,,425.1496,completed
+42,Neemra,Ajmer,Bhinay,Rajasthan,verified_administrative_village,verified,092249,census_2011_vlcode,,1287.8716,idle
+43,Ramderiya West,Barmer,Sedwa,Rajasthan,verified_administrative_village,verified,089037,census_2011_vlcode,,561.5103,idle
+44,Phuleta,Bundi,Nainwa,Rajasthan,verified_administrative_village,verified,093926,census_2011_vlcode,,1056.0707,idle
+45,Pidawali,Dholpur,Bari,Rajasthan,verified_administrative_village,verified,075636,census_2011_vlcode,,454.1822,idle
+46,Khatepura,Jaipur,Bassi,Rajasthan,verified_administrative_village,verified,080799,census_2011_vlcode,,461.9346,idle
+47,Hanutpura,Jhunjhunu,Surajgarh,Rajasthan,verified_administrative_village,verified,071144,census_2011_vlcode,,716.7282,idle
+48,Hirasani,Nagaur,Jayal,Rajasthan,verified_administrative_village,verified,082743,census_2011_vlcode,,501.7854,idle
+49,Mahudiya Barod,Agar Malwa,Badod,Madhya Pradesh,verified_administrative_village,verified,472364,census_2011_vlcode,,1088.6004,idle
+50,Dhamariya,Barwani,Pati,Madhya Pradesh,verified_administrative_village,verified,478132,census_2011_vlcode,,634.574,idle
+51,Kudail Kudel,Chhatarpur,Nowgong,Madhya Pradesh,verified_administrative_village,verified,457721,census_2011_vlcode,,516.2676,idle
+52,Sardarpur,Dhar,Sardarpur,Madhya Pradesh,verified_administrative_village,verified,250886,census_2011_vlcode,,1492.3456,idle
+53,Kalisarai,Harda,Handiya,Madhya Pradesh,verified_administrative_village,verified,486820,census_2011_vlcode,,157.8323,idle
+54,Chiragpura,Khargone,Bhikangaon,Madhya Pradesh,verified_administrative_village,verified,477490,census_2011_vlcode,,1315.9385,idle
+55,Khamghat,Narsinghpur,Gadarwara,Madhya Pradesh,verified_administrative_village,verified,490977,census_2011_vlcode,,794.4691,idle
+56,Dob,Rajgarh,Jirapur,Madhya Pradesh,verified_administrative_village,verified,478714,census_2011_vlcode,,340.1803,idle
+57,Kannod Mirzi,Sehore,Ashta,Madhya Pradesh,verified_administrative_village,verified,482904,census_2011_vlcode,,963.2757,idle
+58,Gora,Shivpuri,Kolaras,Madhya Pradesh,verified_administrative_village,verified,455775,census_2011_vlcode,,581.3217,idle
+59,Khizarpura,Amritsar,Ajnala,Punjab,verified_administrative_village,verified,037300,census_2011_vlcode,,199.1546,idle
+60,Seman,Bathinda,Bathinda,Punjab,verified_administrative_village,verified,035726,census_2011_vlcode,,827.7242,idle
+61,Dubhali,Fatehgarh Sahib,Fatehgarh Sahib,Punjab,verified_administrative_village,verified,032696,census_2011_vlcode,,283.7092,idle
+62,Malhe Shahwala,Ferozepur,Zira,Punjab,verified_administrative_village,verified,034404,census_2011_vlcode,,222.405,idle
+63,Nassran,Hoshiarpur,Garhshankar,Punjab,verified_administrative_village,verified,031833,census_2011_vlcode,,154.296,idle
+64,Miani Bola,Kapurthala,Kapurthala,Punjab,verified_administrative_village,verified,029200,census_2011_vlcode,,259.3964,idle
+65,Banawala,Mansa,Mansa,Punjab,verified_administrative_village,verified,036109,census_2011_vlcode,,964.3704,idle
+66,Gugran,Pathankot,Pathankot,Punjab,verified_administrative_village,verified,027616,census_2011_vlcode,,183.8692,idle
+67,Ghamirpur,Rupnagar,Anandpur Sahib,Punjab,verified_administrative_village,verified,038356,census_2011_vlcode,,256.9198,idle
+68,Deh Kalan,Sangrur,Sangrur,Punjab,verified_administrative_village,verified,039757,census_2011_vlcode,,786.3649,idle
+69,Manoharpur,Ahmednagar,Akola,Maharashtra,verified_administrative_village,verified,557245,census_2011_vlcode,,466.1068,idle
+70,Khodegaon,Aurangabad,Aurangabad,Maharashtra,verified_administrative_village,verified,548924,census_2011_vlcode,,1596.4695,idle
+71,Sawargaon Jahagir,Buldhana,Motala,Maharashtra,verified_administrative_village,verified,528677,census_2011_vlcode,,604.6891,idle
+72,Yedampayli Kh,Gadchiroli,Dhanora,Maharashtra,verified_administrative_village,verified,539084,census_2011_vlcode,,643.1628,idle
+73,Tandali,Jalgaon,Amalner,Maharashtra,verified_administrative_village,verified,527404,census_2011_vlcode,,584.3558,idle
+74,Ajansonda Kh,Latur,Chakur,Maharashtra,verified_administrative_village,verified,560526,census_2011_vlcode,,382.5542,idle
+75,Wadfali,Nandurbar,Akkalkuwa,Maharashtra,verified_administrative_village,verified,525024,census_2011_vlcode,,237.3012,idle
+76,Vasuri Kh,Palghar,Vada,Maharashtra,verified_administrative_village,verified,552057,census_2011_vlcode,,291.2548,idle
+77,Usar,Raigad,Roha,Maharashtra,verified_administrative_village,verified,554305,census_2011_vlcode,,700.8812,idle
+78,Varne,Satara,Satara,Maharashtra,verified_administrative_village,verified,563921,census_2011_vlcode,,1587.7146,idle
+79,Valthera,Ahmadabad,Dholka,Gujarat,verified_administrative_village,verified,511709,census_2011_vlcode,,1527.5138,idle
+80,Mau Navalpur,Arvalli,Bhiloda,Gujarat,verified_administrative_village,verified,510203,census_2011_vlcode,,1511.0888,idle
+81,Chonda,Bhavnagar,Palitana,Gujarat,verified_administrative_village,verified,516495,census_2011_vlcode,,641.43,idle
+82,Chankhal,Dang,Ahwa,Gujarat,verified_administrative_village,verified,522672,census_2011_vlcode,,877.542,idle
+83,Sherisa,Gandhinagar,Kalol Gandhinagar,Gujarat,verified_administrative_village,verified,511154,census_2011_vlcode,,1182.9435,idle
+84,Sodvadar,Junagadh,Junagadh,Gujarat,verified_administrative_village,verified,514498,census_2011_vlcode,,529.8047,idle
+85,Paldi,Mahesana,Visnagar,Gujarat,verified_administrative_village,verified,509284,census_2011_vlcode,,345.2115,idle
+86,Kantipani,Narmada,Dediapada,Gujarat,verified_administrative_village,verified,521759,census_2011_vlcode,,208.9338,idle
+87,Sipur,Patan,Shankheshvar,Gujarat,verified_administrative_village,verified,509037,census_2011_vlcode,,1770.6316,idle
+88,Chorivad,Sabar Kantha,Vadali,Gujarat,verified_administrative_village,verified,509986,census_2011_vlcode,,1304.0656,idle
+89,Bhalugadia,Anugul,Colliery,Odisha,verified_administrative_village,verified,404051,census_2011_vlcode,,273.4043,idle
+90,Khairpali,Bargarh,Barapali,Odisha,verified_administrative_village,verified,380480,census_2011_vlcode,,321.7996,idle
+91,Sriram,Cuttack,Cuttack Sadar,Odisha,verified_administrative_village,verified,400047,census_2011_vlcode,,296.5086,idle
+92,Jaganathpur,Gajapati,Serango,Odisha,verified_administrative_village,verified,414472,census_2011_vlcode,,510.2724,idle
+93,Routara,Jajapur,Binjharpur,Odisha,verified_administrative_village,verified,401969,census_2011_vlcode,,174.3804,idle
+94,Magadigam,Kandhamal,Sarangagarh,Odisha,verified_administrative_village,verified,416165,census_2011_vlcode,,307.5141,idle
+95,Nariso,Khordha,Balipatna,Odisha,verified_administrative_village,verified,407702,census_2011_vlcode,,586.1236,idle
+96,Andhari,Mayurbhanj,Muruda,Odisha,verified_administrative_village,verified,389975,census_2011_vlcode,,195.3018,idle
+97,Sikuan Kala,Nuapada,Khariar,Odisha,verified_administrative_village,verified,422066,census_2011_vlcode,,406.6213,idle
+98,Pathuria,Sambalpur,Jamankira,Odisha,verified_administrative_village,verified,381972,census_2011_vlcode,,187.1533,idle
+99,Gudur S C,Bagalkote,Ilkal,Karnataka,verified_administrative_village,verified,599012,census_2011_vlcode,,431.3782,idle
+100,Narasaihna Agrahara,Bengaluru Rural,Dodda Ballapur,Karnataka,verified_administrative_village,verified,625208,census_2011_vlcode,,215.5855,idle
+101,Yalakkur,Chamarajanagara,Chamarajanagar,Karnataka,verified_administrative_village,verified,619643,census_2011_vlcode,,668.81,idle
+102,Kodagavalli,Chitradurga,Chitradurga,Karnataka,verified_administrative_village,verified,605546,census_2011_vlcode,,470.385,idle
+103,Belegali,Dharwad,Hubballi,Karnataka,verified_administrative_village,verified,602418,census_2011_vlcode,,412.902,idle
+104,Timmenahalli,Haveri,Byadgi,Karnataka,verified_administrative_village,verified,604346,census_2011_vlcode,,169.7769,idle
+105,Doddnahalli,Kolar,Kolar,Karnataka,verified_administrative_village,verified,622070,census_2011_vlcode,,247.5604,idle
+106,Nijaganahalli,Mysuru,Krishnarajanagara,Karnataka,verified_administrative_village,verified,618630,census_2011_vlcode,,251.4612,idle
+107,Honnesara,Shivamogga,Sagar,Karnataka,verified_administrative_village,verified,607242,census_2011_vlcode,,368.4358,idle
+108,Sampakhanda,Uttara Kannada,Sirsi,Karnataka,verified_administrative_village,verified,603178,census_2011_vlcode,,486.8646,idle
+109,Pathraha,Araria,Narpatganj,Bihar,verified_administrative_village,verified,221482,census_2011_vlcode,,757.912,idle
+110,Tola Nimia,Banka,Belhar,Bihar,verified_administrative_village,verified,241585,census_2011_vlcode,,283.7773,idle
+111,Behea,Bhojpur,Behea,Bihar,verified_administrative_village,verified,249661,census_2011_vlcode,,459.5624,idle
+112,Rauda,Gaya,Guraru,Bihar,verified_administrative_village,verified,255505,census_2011_vlcode,,261.0569,idle
+113,Pandui,Jehanabad,Jehanabad,Bihar,verified_administrative_village,verified,260169,census_2011_vlcode,,331.3938,idle
+114,Dharhara,Khagaria,Mansi,Bihar,verified_administrative_village,verified,238637,census_2011_vlcode,,796.9263,idle
+115,Madhukar Chak Parmanandpur,Madhepura,Bihariganj,Bihar,verified_administrative_village,verified,226070,census_2011_vlcode,,1162.9598,idle
+116,Kanahauli Bishundat,Muzaffarpur,Musahri,Bihar,verified_administrative_village,verified,229375,census_2011_vlcode,,376.6399,idle
+117,Santpur Parsauni,Pashchim Champaran,Mainatanr,Bihar,verified_administrative_village,verified,216575,census_2011_vlcode,,267.2659,idle
+118,Bairia,Purnia,Baisi,Bihar,verified_administrative_village,verified,224062,census_2011_vlcode,,578.5623,idle
+119,Majdia,Baksa,Tamulpur,Assam,verified_administrative_village,verified,304680,census_2011_vlcode,,224.5552,idle
+120,Choto Ladanguri,Chirang,Bijni (Pt),Assam,verified_administrative_village,verified,302111,census_2011_vlcode,,205.1009,idle
+121,Birsing Halanga Char Pt I,Goalpara,Balijana,Assam,verified_administrative_village,verified,282046,census_2011_vlcode,,316.0609,idle
+122,Kamarpur Pahar,Kamrup Metro,Chandrapur,Assam,verified_administrative_village,verified,303596,census_2011_vlcode,,249.7931,idle
+123,Bangaldhara,Marigaon,Marigaon,Assam,verified_administrative_village,verified,283954,census_2011_vlcode,,255.0914,idle

@@ -1,0 +1,2301 @@
+{
+  "phase": "7.7D",
+  "villages": [
+    {
+      "village_id": 42,
+      "village_name": "Neemra",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        447,
+        671
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 43,
+      "village_name": "Ramderiya West",
+      "status": "VERIFIED",
+      "crs": "EPSG:32642",
+      "shape": [
+        371,
+        508
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 44,
+      "village_name": "Phuleta",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        565,
+        436
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 45,
+      "village_name": "Pidawali",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        255,
+        416
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 46,
+      "village_name": "Khatepura",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        397,
+        376
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.62,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 47,
+      "village_name": "Hanutpura",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        514,
+        304
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 48,
+      "village_name": "Hirasani",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        383,
+        370
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 87.61
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 49,
+      "village_name": "Mahudiya Barod",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        482,
+        452
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 50,
+      "village_name": "Dhamariya",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        399,
+        375
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.88,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.66,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.43,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 51,
+      "village_name": "Kudail Kudel",
+      "status": "VERIFIED",
+      "crs": "EPSG:32644",
+      "shape": [
+        393,
+        355
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.35,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.71,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.3,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 52,
+      "village_name": "Sardarpur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        375,
+        742
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.86,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.83,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 53,
+      "village_name": "Kalisarai",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        194,
+        272
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.18,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 83.44,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 54,
+      "village_name": "Chiragpura",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        490,
+        629
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.94,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 55,
+      "village_name": "Khamghat",
+      "status": "VERIFIED",
+      "crs": "EPSG:32644",
+      "shape": [
+        422,
+        411
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.97,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 73.79,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.61,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 56,
+      "village_name": "Dob",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        325,
+        296
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.53,
+          "s1_cov_pct": 13.22
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.36,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 57,
+      "village_name": "Kannod Mirzi",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        515,
+        445
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 58,
+      "village_name": "Gora",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        471,
+        265
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 64.52,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 59,
+      "village_name": "Khizarpura",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        245,
+        325
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 60,
+      "village_name": "Seman",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        572,
+        694
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.3,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 61,
+      "village_name": "Dubhali",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        370,
+        320
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 62,
+      "village_name": "Malhe Shahwala",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        235,
+        294
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 63,
+      "village_name": "Nassran",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        252,
+        187
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 64,
+      "village_name": "Miani Bola",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        266,
+        324
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 65,
+      "village_name": "Banawala",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        681,
+        388
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 66,
+      "village_name": "Gugran",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        301,
+        318
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 67,
+      "village_name": "Ghamirpur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        443,
+        457
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.86,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 68,
+      "village_name": "Deh Kalan",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        460,
+        577
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 69,
+      "village_name": "Manoharpur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        411,
+        341
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.94,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.93,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 81.82,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 97.7,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 70,
+      "village_name": "Khodegaon",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        640,
+        472
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.72,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 71,
+      "village_name": "Sawargaon Jahagir",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        269,
+        605
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 61.71,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 72,
+      "village_name": "Yedampayli Kh",
+      "status": "VERIFIED",
+      "crs": "EPSG:32644",
+      "shape": [
+        362,
+        387
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.95,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.93,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 73,
+      "village_name": "Tandali",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        295,
+        473
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 74,
+      "village_name": "Ajansonda Kh",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        251,
+        343
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 75,
+      "village_name": "Wadfali",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        218,
+        321
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.86,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.87,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 76,
+      "village_name": "Vasuri Kh",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        334,
+        221
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.76,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 95.26,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 97.93,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.76,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 77,
+      "village_name": "Usar",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        501,
+        335
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.51,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 94.27,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 57.42,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.7,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 78,
+      "village_name": "Varne",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        576,
+        555
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.76,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.89,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 79,
+      "village_name": "Valthera",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        595,
+        478
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 58.76
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 80,
+      "village_name": "Mau Navalpur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        528,
+        647
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 81,
+      "village_name": "Chonda",
+      "status": "VERIFIED",
+      "crs": "EPSG:32642",
+      "shape": [
+        344,
+        497
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 88.9,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 82,
+      "village_name": "Chankhal",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        452,
+        435
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 98.34,
+          "s1_cov_pct": 53.3
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 83.89,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.97,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.72,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 83,
+      "village_name": "Sherisa",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        490,
+        476
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 84,
+      "village_name": "Sodvadar",
+      "status": "VERIFIED",
+      "crs": "EPSG:32642",
+      "shape": [
+        432,
+        366
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.85,
+          "s1_cov_pct": 97.81
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 96.47
+        },
+        "monsoon": {
+          "s2_cov_pct": 97.95,
+          "s1_cov_pct": 57.32
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.66,
+          "s1_cov_pct": 57.86
+        }
+      }
+    },
+    {
+      "village_id": 85,
+      "village_name": "Paldi",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        247,
+        379
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.87,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.94,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 86,
+      "village_name": "Kantipani",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        307,
+        211
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 87,
+      "village_name": "Sipur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32642",
+      "shape": [
+        847,
+        483
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 40.41,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 3.71,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 38.21,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 88,
+      "village_name": "Chorivad",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        425,
+        636
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 89,
+      "village_name": "Bhalugadia",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        366,
+        233
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.49,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 98.19,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 90,
+      "village_name": "Khairpali",
+      "status": "VERIFIED",
+      "crs": "EPSG:32644",
+      "shape": [
+        373,
+        245
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.89,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 89.05,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 91,
+      "village_name": "Sriram",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        383,
+        247
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 92,
+      "village_name": "Jaganathpur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        340,
+        441
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.8,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 69.22,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 98.96,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.8,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 93,
+      "village_name": "Routara",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        206,
+        243
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.57,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 59.11,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 94,
+      "village_name": "Magadigam",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        321,
+        299
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.65,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 79.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 95,
+      "village_name": "Nariso",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        360,
+        494
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 96,
+      "village_name": "Andhari",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        212,
+        323
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 93.81,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 97,
+      "village_name": "Sikuan Kala",
+      "status": "VERIFIED",
+      "crs": "EPSG:32644",
+      "shape": [
+        368,
+        372
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 98,
+      "village_name": "Pathuria",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        320,
+        268
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.37,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 85.33,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 99,
+      "village_name": "Gudur S C",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        696,
+        340
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.94,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.95,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.91,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 100,
+      "village_name": "Narasaihna Agrahara",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        240,
+        247
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 64.11,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 101,
+      "village_name": "Yalakkur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        332,
+        507
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 79.2,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 102,
+      "village_name": "Kodagavalli",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        429,
+        243
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 97.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 103,
+      "village_name": "Belegali",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        279,
+        382
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.47,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.95,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 104,
+      "village_name": "Timmenahalli",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        353,
+        172
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.53,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.35,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 105,
+      "village_name": "Doddnahalli",
+      "status": "VERIFIED",
+      "crs": "EPSG:32644",
+      "shape": [
+        243,
+        286
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 25.51,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 106,
+      "village_name": "Nijaganahalli",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        263,
+        244
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.94,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 107,
+      "village_name": "Honnesara",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        321,
+        376
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.91,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 88.47,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 68.27,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.92,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 108,
+      "village_name": "Sampakhanda",
+      "status": "VERIFIED",
+      "crs": "EPSG:32643",
+      "shape": [
+        469,
+        342
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 67.76,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 85.37,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 109,
+      "village_name": "Pathraha",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        436,
+        468
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 59.8,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 97.16,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 110,
+      "village_name": "Tola Nimia",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        267,
+        291
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.44,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 111,
+      "village_name": "Behea",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        322,
+        332
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 86.72,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 112,
+      "village_name": "Rauda",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        243,
+        298
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 91.45,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 113,
+      "village_name": "Pandui",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        273,
+        283
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 114,
+      "village_name": "Dharhara",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        436,
+        417
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 86.74,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 115,
+      "village_name": "Madhukar Chak Parmanandpur",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        405,
+        583
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 61.21,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 74.66
+        }
+      }
+    },
+    {
+      "village_id": 116,
+      "village_name": "Kanahauli Bishundat",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        470,
+        322
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.18,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 68.97,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 117,
+      "village_name": "Santpur Parsauni",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        271,
+        258
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.96,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 118,
+      "village_name": "Bairia",
+      "status": "VERIFIED",
+      "crs": "EPSG:32645",
+      "shape": [
+        442,
+        333
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.98,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 90.49,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 93.55,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 119,
+      "village_name": "Majdia",
+      "status": "VERIFIED",
+      "crs": "EPSG:32646",
+      "shape": [
+        198,
+        305
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 120,
+      "village_name": "Choto Ladanguri",
+      "status": "VERIFIED",
+      "crs": "EPSG:32646",
+      "shape": [
+        330,
+        202
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 85.63,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 99.36
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 99.25
+        }
+      }
+    },
+    {
+      "village_id": 121,
+      "village_name": "Birsing Halanga Char Pt I",
+      "status": "VERIFIED",
+      "crs": "EPSG:32646",
+      "shape": [
+        219,
+        359
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 18.64,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 1.22,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 25.85,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 38.42,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 122,
+      "village_name": "Kamarpur Pahar",
+      "status": "VERIFIED",
+      "crs": "EPSG:32646",
+      "shape": [
+        318,
+        214
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 98.23,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    },
+    {
+      "village_id": 123,
+      "village_name": "Bangaldhara",
+      "status": "VERIFIED",
+      "crs": "EPSG:32646",
+      "shape": [
+        308,
+        209
+      ],
+      "seasons": {
+        "winter": {
+          "s2_cov_pct": 99.37,
+          "s1_cov_pct": 100.0
+        },
+        "pre_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        },
+        "monsoon": {
+          "s2_cov_pct": 99.99,
+          "s1_cov_pct": 100.0
+        },
+        "post_monsoon": {
+          "s2_cov_pct": 100.0,
+          "s1_cov_pct": 100.0
+        }
+      }
+    }
+  ]
+}

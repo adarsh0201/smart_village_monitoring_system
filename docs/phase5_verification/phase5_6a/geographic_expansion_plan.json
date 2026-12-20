@@ -1,0 +1,13 @@
+{
+  "current_villages": 20,
+  "target_total_villages": 70,
+  "new_candidates": 50,
+  "state_targets": {
+    "Rajasthan": 15,
+    "Uttar Pradesh": 25,
+    "Madhya Pradesh": 10,
+    "Punjab": 10,
+    "Maharashtra": 10
+  },
+  "recommended_practical_next_batch": 50
+}

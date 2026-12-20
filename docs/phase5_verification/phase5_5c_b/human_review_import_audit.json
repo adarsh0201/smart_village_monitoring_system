@@ -1,0 +1,10 @@
+{
+  "pilot_manifest_count": 60,
+  "imported_json_keys": 41,
+  "reliability_counts": {
+    "INSUFFICIENT_EVIDENCE": 5,
+    "UNCERTAIN_CLASSIFICATION": 34,
+    "TENTATIVE_INTERPRETATION": 2,
+    "UNREVIEWED": 19
+  }
+}

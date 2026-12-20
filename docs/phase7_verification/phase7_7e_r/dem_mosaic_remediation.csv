@@ -1,0 +1,5 @@
+village_id,village_name,tiles_intersecting,tiles_mosaicked,before_interior_cov_pct,after_interior_cov_pct,remediated
+42,Neemra,2,2,1.33,100.0,True
+52,Sardarpur,2,2,3.41,100.0,True
+55,Khamghat,2,2,48.25,100.0,True
+115,Madhukar Chak Parmanandpur,2,2,86.69,100.0,True

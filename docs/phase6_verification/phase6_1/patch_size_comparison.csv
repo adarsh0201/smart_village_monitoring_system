@@ -1,0 +1,4 @@
+patch_size,dev_sites,eligible_patches
+32,36,1118
+64,36,295
+128,36,72

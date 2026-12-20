@@ -1,0 +1,29 @@
+site_id,name,state,season,s2_valid_pct,s1_ok,dw_obs_count,failure_reasons
+22,Gahmar,Uttar Pradesh,monsoon,0.0,True,5,S2_ZERO_COVERAGE
+23,Saifai,Uttar Pradesh,winter,0.0,True,9,S2_ZERO_COVERAGE
+25,Itaunja,Uttar Pradesh,pre_monsoon,100.0,False,24,S1_FAILED
+110,Sandi,Uttar Pradesh,monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+110,Sandi,Uttar Pradesh,post_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+111,Katarniaghat,Uttar Pradesh,winter,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+111,Katarniaghat,Uttar Pradesh,pre_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+111,Katarniaghat,Uttar Pradesh,monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+111,Katarniaghat,Uttar Pradesh,post_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+112,Naugarh,Uttar Pradesh,winter,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+112,Naugarh,Uttar Pradesh,pre_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+112,Naugarh,Uttar Pradesh,monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+112,Naugarh,Uttar Pradesh,post_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+114,Sehore_Agri,Madhya Pradesh,winter,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+114,Sehore_Agri,Madhya Pradesh,pre_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+114,Sehore_Agri,Madhya Pradesh,monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+114,Sehore_Agri,Madhya Pradesh,post_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+115,Shivpuri,Madhya Pradesh,winter,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+115,Shivpuri,Madhya Pradesh,pre_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+115,Shivpuri,Madhya Pradesh,monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+115,Shivpuri,Madhya Pradesh,post_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+116,Indira_Sagar,Madhya Pradesh,winter,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+116,Indira_Sagar,Madhya Pradesh,pre_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+116,Indira_Sagar,Madhya Pradesh,monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+116,Indira_Sagar,Madhya Pradesh,post_monsoon,0.0,False,-1,S2_ZERO_COVERAGE;S1_FAILED;DW_ERROR
+117,Kanha_Buffer,Madhya Pradesh,winter,0.0,False,11,S2_ZERO_COVERAGE;S1_FAILED
+117,Kanha_Buffer,Madhya Pradesh,pre_monsoon,0.0,False,12,S2_ZERO_COVERAGE;S1_FAILED
+121,Hoshiarpur,Punjab,winter,100.0,False,7,S1_FAILED

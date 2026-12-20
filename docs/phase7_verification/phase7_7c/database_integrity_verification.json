@@ -1,0 +1,24 @@
+{
+  "gate_status": "PASS",
+  "total_monitoring_locations": 102,
+  "verified_administrative_villages": 100,
+  "special_monitoring_areas": 2,
+  "state_distribution": {
+    "Rajasthan": 10,
+    "Uttar Pradesh": 15,
+    "Madhya Pradesh": 10,
+    "Punjab": 10,
+    "Maharashtra": 10,
+    "Gujarat": 10,
+    "Odisha": 10,
+    "Karnataka": 10,
+    "Bihar": 10,
+    "Assam": 5
+  },
+  "unique_census_codes": 100,
+  "existing_20_geometries_preserved": true,
+  "satellite_scenes_count": 87,
+  "satellite_bands_count": 414,
+  "spectral_indices_count": 270,
+  "api_102_villages_compatible": true
+}

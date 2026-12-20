@@ -1,0 +1,14 @@
+{
+  "model": "xgboost",
+  "n_features": 61,
+  "holdout": {
+    "model": "xgboost",
+    "n_features": 61,
+    "holdout_accuracy": 0.6844,
+    "holdout_balanced_accuracy": 0.5113,
+    "holdout_macro_f1_supported": 0.5148,
+    "holdout_macro_f1_fixed": 0.4505,
+    "holdout_mean_iou_supported": 0.381
+  },
+  "elapsed_s": 1864.8
+}

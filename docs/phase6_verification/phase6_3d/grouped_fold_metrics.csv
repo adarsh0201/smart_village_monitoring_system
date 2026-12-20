@@ -1,0 +1,5 @@
+fold,loss_mode,accuracy,balanced_accuracy,macro_f1_fixed,macro_f1_supported,mean_iou_supported
+0,D_ce_tversky,0.6769,0.5409,0.4869,0.4869,0.386
+1,D_ce_tversky,0.6827,0.639,0.5795,0.5795,0.4384
+2,D_ce_tversky,0.7762,0.5209,0.5273,0.5273,0.4212
+3,D_ce_tversky,0.737,0.6298,0.6277,0.6277,0.4974

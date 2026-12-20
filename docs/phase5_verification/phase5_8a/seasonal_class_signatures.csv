@@ -1,0 +1,9 @@
+class_code,class_name,mean_ndvi_amp,mean_ndvi_std,mean_bsi,mean_vv_std
+10,Tree Cover,0.2547,0.1002,-0.0516,1.7759
+20,Shrubland,0.2691,0.107,0.0165,1.7899
+30,Grassland,0.2305,0.0917,0.0533,1.8823
+40,Cropland,0.434,0.1769,-0.0237,2.0472
+50,Built-up,0.1356,0.0534,0.0677,1.9935
+60,Bare / Sparse,0.167,0.0652,0.0859,2.1258
+80,Water Bodies,0.3315,0.1347,0.0459,2.1699
+90,Herbaceous Wetland,0.4183,0.1668,-0.076,3.0781

@@ -1,0 +1,9 @@
+true\pred,10_Tree Cover,20_Shrubland,30_Grassland,40_Cropland,50_Built-up,60_Bare / Sparse,80_Water Bodies,90_Herbaceous Wetland
+10_Tree Cover,5988,2118,1122,378,1147,244,54,0
+20_Shrubland,1299,12900,540,2315,554,7132,33,0
+30_Grassland,1377,8779,3596,2156,1138,1013,53,0
+40_Cropland,3167,1752,8796,40749,5394,2953,26,0
+50_Built-up,3503,1525,1951,2806,8184,4898,39,0
+60_Bare / Sparse,35,4463,217,3234,1339,34139,35,0
+80_Water Bodies,0,0,0,3,0,0,0,0
+90_Herbaceous Wetland,0,0,0,0,0,0,0,0

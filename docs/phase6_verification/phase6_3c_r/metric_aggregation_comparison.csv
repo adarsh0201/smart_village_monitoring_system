@@ -1,0 +1,4 @@
+definition,value_unet_86_wc2021,notes
+pooled_oof_supported_mean_iou,0.469,Reported in Phase 6.3C (ob['mean_iou_supported'])
+fixed_8class_mean_iou,same when all 8 classes have support > 0,np.mean(iou) over all 8 classes
+f1_iou_identity_max_error,6.8e-05,Verified |IoU - F1/(2-F1)| < 1e-4

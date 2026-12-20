@@ -1,0 +1,21 @@
+village_id,name,state,monitoring_area_category,registry_status,lgd_code,subdistrict,iou_full_precision,sym_diff_ha,area_diff_ha,geometry_preserved,note
+1,Piplantri,Rajasthan,verified_administrative_village,verified,097085,Rajsamand,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=112, sdcode=0643)"
+2,Kothariya,Rajasthan,verified_administrative_village,verified,097350,Nathdwara,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=112, sdcode=0645)"
+3,Mandawa,Rajasthan,verified_administrative_village,verified,248682,Jhunjhunun,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=106, sdcode=0487)"
+4,Bhadla,Rajasthan,special_monitoring_area,unverified,,,,,,True,Preserved synthetic buffer; distinct from Bhadlachuhron Ki Basti (083964)
+5,Kuldhara,Rajasthan,special_monitoring_area,unverified,,,,,,True,Preserved landscape analysis area; distinct from Ganeshdas Ki Dhani (086127)
+22,Gahmar,Uttar Pradesh,verified_administrative_village,verified,206714,Zamania,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=146, sdcode=0991)"
+23,Saifai,Uttar Pradesh,verified_administrative_village,verified,147452,Saifai,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+24,Juggaur,Uttar Pradesh,verified_administrative_village,verified,143453,Sadar,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=162, sdcode=0821)"
+25,Itaunja,Uttar Pradesh,verified_administrative_village,verified,249232,Bakshi Ka Talab,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=162, sdcode=0820)"
+26,Dumri Khas,Uttar Pradesh,verified_administrative_village,verified,185068,Sahjanwa,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=148, sdcode=0949)"
+27,Bhatkaon,Uttar Pradesh,verified_administrative_village,verified,186622,Bansgaon,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=148, sdcode=0952)"
+28,Chainpur,Uttar Pradesh,verified_administrative_village,verified,189877,Deoria,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=137, sdcode=0959)"
+29,Sonbarsa,Uttar Pradesh,verified_administrative_village,verified,190615,Rudrapur,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=137, sdcode=0960)"
+30,Atirajpur,Uttar Pradesh,verified_administrative_village,verified,147450,Saifai,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+31,Baidpura,Uttar Pradesh,verified_administrative_village,verified,147444,Saifai,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+32,Parasana,Uttar Pradesh,verified_administrative_village,verified,147460,Saifai,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+33,Phoolpur,Uttar Pradesh,verified_administrative_village,verified,147447,Saifai,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+34,Tulsipur,Uttar Pradesh,verified_administrative_village,verified,147473,Saifai,1.00000000,0.000000,-0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+35,Ujhiyani,Uttar Pradesh,verified_administrative_village,verified,147453,Saifai,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=139, sdcode=0837)"
+36,Haswapara,Uttar Pradesh,verified_administrative_village,verified,163834,Fatehpur,1.00000000,0.000000,0.000000,True,"Equivalent geometry preserved (dtcode=129, sdcode=0896)"
