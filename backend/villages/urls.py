@@ -10,4 +10,5 @@ urlpatterns = [
     path('villages/<int:village_id>/satellite-scenes/', VillageSatelliteScenesView.as_view(), name='village-satellite-scenes'),
     path('villages/<int:pk>/predicted-map/', views.VillagePredictedMapView.as_view(), name='village-predicted-map'),
     path('villages/<int:pk>/analytics/', views.VillageLulcAnalyticsView.as_view(), name='village-lulc-analytics'),
+    path('models/', views.ModelRegistryListView.as_view(), name='model-registry-list'),
 ]

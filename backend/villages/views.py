@@ -21,6 +21,7 @@ from .services.area import (
     get_raster_pixel_area_hectares,
     get_village_boundary_authority_meta,
 )
+from ml.model_registry import list_public_models, resolve_village_model_raster
 
 # Ensure rasterio internal PROJ data directory takes precedence
 RASTERIO_PROJ_DATA = os.path.join(os.path.dirname(rasterio.__file__), "proj_data")
@@ -62,17 +63,22 @@ LULC_CLASSES_META = {
 }
 
 
-def get_village_lulc_raster_path(village_id):
-    """Locate the predicted LULC GeoTIFF or ground truth fallback for a village."""
-    candidates = [
-        os.path.join(settings.MEDIA_ROOT, "satellite", "worldcover", f"village_{village_id}", "rf_predicted_lulc.tif"),
-        os.path.join(settings.MEDIA_ROOT, "satellite", "worldcover", f"village_{village_id}", "worldcover_aligned.tif"),
-        os.path.join(settings.MEDIA_ROOT, "satellite", "dem", f"village_{village_id}", "worldcover_aligned.tif"),
-    ]
-    for p in candidates:
-        if os.path.isfile(p):
-            return p
-    return None
+def get_village_lulc_raster_path(village_id, model_id=None):
+    """Locate the predicted LULC GeoTIFF via the centralized model registry."""
+    resolved = resolve_village_model_raster(village_id, model_id=model_id)
+    if not resolved["available"] or not resolved["raster_path"]:
+        return None
+    return str(resolved["raster_path"])
+
+
+class ModelRegistryListView(APIView):
+    """
+    Read-only model metadata endpoint:
+    GET /api/models/
+    """
+
+    def get(self, request):
+        return Response(list_public_models())
 
 
 @api_view(["GET"])
@@ -131,10 +137,15 @@ class VillagePredictedMapView(APIView):
 
     def get(self, request, pk=None, village_id=None):
         target_id = pk or village_id
-        raster_path = get_village_lulc_raster_path(target_id)
+        model_param = request.query_params.get("model")
+        try:
+            resolved = resolve_village_model_raster(target_id, model_id=model_param)
+        except ValueError as exc:
+            return Response({"error": str(exc), "model_id": model_param}, status=400)
 
-        if not raster_path:
-            raise Http404(f"No LULC raster found for village ID {target_id}.")
+        if not resolved["available"] or not resolved["raster_path"]:
+            raise Http404(f"No LULC raster found for village ID {target_id} and model '{resolved['model_id']}'.")
+        raster_path = str(resolved["raster_path"])
 
         try:
             with rasterio.open(raster_path) as src:
@@ -167,6 +178,8 @@ class VillagePredictedMapView(APIView):
             response = HttpResponse(png_bytes, content_type='image/png')
             response['Cache-Control'] = 'public, max-age=3600'
             response['Content-Length'] = str(len(png_bytes))
+            response['X-Model-Id'] = str(resolved['model_id'])
+            response['X-Scientific-Validation'] = str(resolved['scientific_validation'])
             return response
 
         except Exception as exc:
@@ -471,6 +484,14 @@ class VillageLulcAnalyticsView(APIView):
 
     def get(self, request, pk=None, village_id=None):
         target_id = pk or village_id
+        model_param = request.query_params.get("model")
+        try:
+            resolved = resolve_village_model_raster(target_id, model_id=model_param)
+        except ValueError as exc:
+            return Response({"error": str(exc), "model_id": model_param}, status=400)
+
+        spec = resolved["spec"]
+        resolved_model_id = resolved["model_id"]
 
         # Resolve village name
         village_name = f"Village {target_id}"
@@ -486,8 +507,7 @@ class VillageLulcAnalyticsView(APIView):
         except Exception:
             pass
 
-        raster_path = get_village_lulc_raster_path(target_id)
-        if not raster_path:
+        if not resolved["available"] or not resolved["raster_path"]:
             dq_unavail = build_village_data_quality_summary(
                 target_id, lulc_available=False, village_state=village_state, village_obj=v
             )
@@ -497,20 +517,43 @@ class VillageLulcAnalyticsView(APIView):
                 "village_name": village_name,
                 "district": village_district,
                 "state": village_state,
+                "model_id": resolved_model_id,
+                "model_display_name": spec["display_name"],
+                "is_default": resolved["is_default"],
+                "is_experimental": resolved["is_experimental"],
+                "scientific_validation": resolved["scientific_validation"],
                 "available": False,
-                "message": f"AI LULC prediction has not yet been computed for {village_name}.",
+                "message": f"LULC prediction for model '{resolved_model_id}' is not available for {village_name}.",
                 "breakdown": [],
                 "spatial_coverage": dq_unavail.get("spatial_coverage"),
                 "data_quality": dq_unavail,
                 **auth_meta,
             }, status=200)
 
+        raster_path = str(resolved["raster_path"])
+
         try:
             lulc_summary = compute_in_boundary_lulc_breakdown(raster_path, v, LULC_CLASSES_META)
             tags = lulc_summary["tags"]
-            is_rf_model = "rf_predicted_lulc.tif" in os.path.basename(raster_path)
+            is_ml_pred = bool(resolved["is_ml_prediction"])
             dq = build_village_data_quality_summary(
-                target_id, tags=tags, is_rf_model=is_rf_model, lulc_available=True, village_state=village_state, village_obj=v
+                target_id, tags=tags, is_rf_model=is_ml_pred, lulc_available=True, village_state=village_state, village_obj=v
+            )
+
+            predicted_map_url = (
+                f"/api/villages/{target_id}/predicted-map/"
+                if resolved["is_default"] and not model_param
+                else f"/api/villages/{target_id}/predicted-map/?model={resolved_model_id}"
+            )
+            default_model_type = tags.get(
+                "MODEL",
+                "RandomForestClassifier (Phase 8 Optical Fusion)" if is_ml_pred else "ESA WorldCover 10m Ground Truth",
+            )
+            model_type_label = spec["display_name"] if resolved_model_id == "unet_dice_v1" else default_model_type
+            features_label = (
+                "41 multi-season Sentinel-1/2 + DEM channels"
+                if resolved_model_id == "unet_dice_v1"
+                else tags.get("FEATURES", "VV_db, VH_db, Elevation, Slope, NDVI, NDWI, OpticalValid")
             )
 
             return Response({
@@ -518,6 +561,13 @@ class VillageLulcAnalyticsView(APIView):
                 "village_name": village_name,
                 "district": village_district,
                 "state": village_state,
+                "model_id": resolved_model_id,
+                "model_display_name": spec["display_name"],
+                "is_default": resolved["is_default"],
+                "is_experimental": resolved["is_experimental"],
+                "scientific_validation": resolved["scientific_validation"],
+                "area_methodology": "EPSG:6933 equal-area polygon clipping",
+                "percentage_denominator": "classified_in_boundary_pixels",
                 "available": True,
                 "monitoring_status": v.monitoring_status if v else None,
                 "area_crs": lulc_summary["area_crs"],
@@ -539,9 +589,9 @@ class VillageLulcAnalyticsView(APIView):
                 "pixel_resolution_m": lulc_summary["pixel_resolution_m"],
                 "pixel_area_hectares": lulc_summary["pixel_area_hectares"],
                 "bounds": lulc_summary["bounds"],
-                "predicted_map_url": f"/api/villages/{target_id}/predicted-map/",
-                "model_type": tags.get("MODEL", "RandomForestClassifier (Phase 8 Optical Fusion)" if is_rf_model else "ESA WorldCover 10m Ground Truth"),
-                "features": tags.get("FEATURES", "VV_db, VH_db, Elevation, Slope, NDVI, NDWI, OpticalValid"),
+                "predicted_map_url": predicted_map_url,
+                "model_type": model_type_label,
+                "features": features_label,
                 "raster_file": os.path.basename(raster_path),
                 "breakdown": lulc_summary["breakdown"],
                 "spatial_coverage": dq.get("spatial_coverage"),

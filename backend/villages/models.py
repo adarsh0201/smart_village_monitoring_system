@@ -1,5 +1,6 @@
 from django.contrib.gis.db import models
 from django.core.validators import MinValueValidator
+from django.db.models import Q
 
 
 class Village(models.Model):
@@ -35,7 +36,20 @@ class Village(models.Model):
         blank=True,
         null=True,
         db_index=True,
-        help_text="Official LGD / Census village code (null when unverified)"
+        help_text="Official LGD village code (null when unverified; not inferred from Census vlcode)"
+    )
+    census_village_code = models.CharField(
+        max_length=32,
+        blank=True,
+        null=True,
+        db_index=True,
+        help_text="Official Census 2011 village code (vlcode) with leading zeros preserved"
+    )
+    source_identifier_namespace = models.CharField(
+        max_length=64,
+        blank=True,
+        default='',
+        help_text="Namespace of external administrative identifier (e.g., census_2011_vlcode)"
     )
     boundary_source = models.CharField(
         max_length=120,
@@ -60,6 +74,17 @@ class Village(models.Model):
             ('unverified', 'Unverified'),
         ],
         help_text="Administrative registry verification status"
+    )
+    monitoring_area_category = models.CharField(
+        max_length=40,
+        default='unverified_village_analysis_area',
+        db_index=True,
+        choices=[
+            ('verified_administrative_village', 'Verified Administrative Village'),
+            ('unverified_village_analysis_area', 'Unverified Village Analysis Area'),
+            ('special_monitoring_area', 'Special Monitoring Area'),
+        ],
+        help_text="Distinguishes verified administrative villages from unverified or special monitoring areas"
     )
     monitoring_status = models.CharField(
         max_length=32,
@@ -121,7 +146,17 @@ class Village(models.Model):
             models.UniqueConstraint(
                 fields=['name', 'district', 'state'],
                 name='unique_village_district_state'
-            )
+            ),
+            models.UniqueConstraint(
+                fields=['lgd_code'],
+                condition=Q(lgd_code__isnull=False) & ~Q(lgd_code=''),
+                name='unique_non_empty_lgd_code'
+            ),
+            models.UniqueConstraint(
+                fields=['census_village_code'],
+                condition=Q(census_village_code__isnull=False) & ~Q(census_village_code=''),
+                name='unique_non_empty_census_village_code'
+            ),
         ]
 
     def __str__(self):
