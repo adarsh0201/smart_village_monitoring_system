@@ -9,7 +9,8 @@ import ChangeDetection from './components/change-detection/ChangeDetection';
 import Reports from './components/reports/Reports';
 import Loading from './components/common/Loading';
 import ErrorState from './components/common/ErrorState';
-import { getApiStatus, getVillages, getSatelliteScenes } from './services/api';
+import { getApiStatus, getAvailableModels, getVillages, getSatelliteScenes } from './services/api';
+import { DEFAULT_MODEL_ID } from './utils/lulcClassPalette';
 
 function App() {
   const [activePage, setActivePage] = useState('landing');
@@ -21,6 +22,27 @@ function App() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
+  const [selectedModelId, setSelectedModelId] = useState(DEFAULT_MODEL_ID);
+  const [availableModels, setAvailableModels] = useState([]);
+  const [modelsLoadError, setModelsLoadError] = useState(null);
+
+  // Fetch registered land cover models (GET /api/models/)
+  useEffect(() => {
+    const controller = new AbortController();
+    getAvailableModels({ signal: controller.signal })
+      .then((res) => {
+        if (!controller.signal.aborted && Array.isArray(res?.models)) {
+          setAvailableModels(res.models);
+          setModelsLoadError(null);
+        }
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted && err?.name !== 'CanceledError') {
+          setModelsLoadError('Unable to load model registry metadata; using default configuration.');
+        }
+      });
+    return () => controller.abort();
+  }, []);
 
   // Initial data loading on mount
   useEffect(() => {
@@ -225,6 +247,10 @@ function App() {
               selectedVillage={selectedVillage}
               onSelectVillage={setSelectedVillage}
               scenes={scenes}
+              selectedModelId={selectedModelId}
+              onSelectModel={setSelectedModelId}
+              availableModels={availableModels}
+              modelsLoadError={modelsLoadError}
               onNavigateToSatellite={() => navigateTo('satellite')}
               onNavigateToGis={() => navigateTo('gis')}
               onNavigateToChange={() => navigateTo('change')}

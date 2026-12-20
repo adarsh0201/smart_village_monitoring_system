@@ -1047,8 +1047,13 @@ a:focus-visible {
    11. Spinning Animation
    -------------------------------------------------------------------------- */
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-spin {
@@ -1148,6 +1153,7 @@ a:focus-visible {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1228,13 +1234,11 @@ a:focus-visible {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    95deg,
-    rgba(14, 41, 32, 0.94) 0%,
-    rgba(20, 54, 43, 0.8) 40%,
-    rgba(20, 54, 43, 0.28) 74%,
-    rgba(14, 41, 32, 0.12) 100%
-  );
+  background: linear-gradient(95deg,
+      rgba(14, 41, 32, 0.94) 0%,
+      rgba(20, 54, 43, 0.8) 40%,
+      rgba(20, 54, 43, 0.28) 74%,
+      rgba(14, 41, 32, 0.12) 100%);
 }
 
 .gis-zoom__map-controls {
@@ -1343,6 +1347,7 @@ a:focus-visible {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2223,6 +2228,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .landing-reveal-text,
   .landing-reveal-panel {
     opacity: 1;
@@ -2280,6 +2286,7 @@ a:focus-visible {
   .landing-section__inner--reverse .landing-section__panel {
     order: initial;
   }
+
   .landing-features {
     padding: 56px 24px 72px;
   }
@@ -2379,16 +2386,15 @@ a:focus-visible {
   }
 
   .gis-zoom__shade {
-    background: linear-gradient(
-      180deg,
-      rgba(14, 41, 32, 0.9) 0%,
-      rgba(20, 54, 43, 0.68) 48%,
-      rgba(14, 41, 32, 0.88) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(14, 41, 32, 0.9) 0%,
+        rgba(20, 54, 43, 0.68) 48%,
+        rgba(14, 41, 32, 0.88) 100%);
   }
 }
 
 @media (max-width: 540px) {
+
   .landing-index-grid,
   .landing-delta-grid {
     grid-template-columns: 1fr;
@@ -3301,6 +3307,7 @@ a:focus-visible {
 }
 
 @media (max-width: 640px) {
+
   .env-overview-grid,
   .env-stats-grid {
     grid-template-columns: 1fr;
@@ -3506,6 +3513,34 @@ a:focus-visible {
 
 @media (max-width: 540px) {
   .lulc-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phase 7.2B.2 — 65:35 Change Detection Map Workspace Grid */
+.gd-cd-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .gd-cd-map-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phase 7.2B.2 — 65:35 Change Detection Map Workspace Grid */
+.gd-cd-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .gd-cd-map-grid {
     grid-template-columns: 1fr;
   }
 }

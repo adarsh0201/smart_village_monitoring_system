@@ -240,7 +240,7 @@ function Overview({
           />
 
           <StatCard
-            label="Phase 4 Sensor Eligibility"
+            label="Temporal Sensor Eligibility"
             value={
               meta
                 ? `S2: ${meta.s2_eligible_count} / S1: ${meta.s1_eligible_count}`
@@ -260,7 +260,7 @@ function Overview({
           />
 
           <StatCard
-            label="Phase 4.6.2 Human Review"
+            label="Visual Human Review"
             value={
               meta?.human_review_counts
                 ? `${meta.human_review_counts.AGREE_VISUALLY_INSPECTED ?? 0} Visually Inspected`
@@ -269,7 +269,7 @@ function Overview({
             subtext={
               meta?.human_review_counts
                 ? `${meta.human_review_counts.AGREE_NOT_VISUALLY_INSPECTED ?? 0} non-visual agree • ${meta.human_review_counts.UNREVIEWED ?? 0} unreviewed`
-                : 'Awaiting Phase 4 metadata'
+                : 'Awaiting comparison metadata'
             }
             icon={GitCompare}
             colorClass="amber"
@@ -411,13 +411,13 @@ function Overview({
         </div>
       </div>
 
-      {/* 4. Phase 4 Change Detection Preview */}
-      <section className="card" style={{ marginBottom: 0 }} aria-label="Phase 4 Change Detection Preview">
+      {/* 4. Temporal Change Detection Preview */}
+      <section className="card" style={{ marginBottom: 0 }} aria-label="Temporal Change Detection Preview">
         <div className="card-header">
           <div className="card-title-group">
             <h2 className="card-title">
               <GitCompare size={17} style={{ color: 'var(--color-primary)' }} />
-              Phase 4 Change Detection Preview (Oct–Nov 2024 vs Oct–Nov 2026)
+              Temporal Change Detection Preview (Oct–Nov 2024 vs Oct–Nov 2026)
             </h2>
             <p className="card-subtitle">
               Two-period spectral-index comparison (Delta = 2026 &minus; 2024) — equal-village and pooled-pixel estimands kept separate
@@ -441,7 +441,7 @@ function Overview({
 
         {phase4Loading && (
           <div className="loading-state" role="status">
-            Loading live Phase 4.8D pilot comparison summary...
+            Loading live regional comparison summary...
           </div>
         )}
 
@@ -449,7 +449,7 @@ function Overview({
           <div className="error-state" role="alert">
             <AlertTriangle size={16} />
             <span>
-              {metaState.error?.message || regState.error?.message || 'Phase 4.8D summary is currently unavailable.'}
+              {metaState.error?.message || regState.error?.message || 'Regional comparison summary is currently unavailable.'}
             </span>
           </div>
         )}

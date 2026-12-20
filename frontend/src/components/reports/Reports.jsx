@@ -146,7 +146,7 @@ export function Reports({
           onClick={() => setActiveReportTab('phase4')}
         >
           <Download size={15} />
-          Phase 4 Change &amp; Regional Reports
+          Change &amp; Regional Reports
         </button>
         <button
           type="button"
@@ -191,13 +191,13 @@ export function Reports({
           <div className="card" style={{ marginBottom: 0 }}>
             <div className="card-header" style={{ marginBottom: 0, paddingBottom: 0, borderBottom: 'none' }}>
               <div className="card-title-group">
-                <h2 className="card-title">Selected Village Report — {activeVillageObj?.name || 'Pilot Village'}</h2>
+                <h2 className="card-title">Selected Location Report — {activeVillageObj?.name || 'Monitoring Location'}</h2>
                 <p className="card-subtitle">
                   Comparison Period: Oct–Nov 2024 vs Oct–Nov 2026 (2026 − 2024) &bull; Preserves global village selection &amp; scientific provenance
                 </p>
               </div>
               <select
-                aria-label="Select Village for Phase 4 Report"
+                aria-label="Select Village for Environmental Change Report"
                 className="form-select"
                 value={targetVillageId}
                 onChange={(e) => {
@@ -282,7 +282,7 @@ export function Reports({
               >
                 <div>
                   <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--color-primary)' }}>
-                    {activeVillageObj.state ? `${activeVillageObj.state} Pilot Jurisdiction` : 'Pilot Jurisdiction'} &bull; Smart Village Monitoring System
+                    {activeVillageObj.state ? `${activeVillageObj.state} Jurisdiction` : 'Monitoring Jurisdiction'} &bull; Smart Village Monitoring System
                   </span>
                   <h2 style={{ margin: '4px 0 0 0', fontSize: '22px', color: 'var(--color-text-primary)' }}>
                     Spatial Dossier: Village {activeVillageObj.name}

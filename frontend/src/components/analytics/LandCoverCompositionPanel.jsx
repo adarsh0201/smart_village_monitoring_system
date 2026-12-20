@@ -1,6 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ChevronDown, RefreshCw, RotateCcw } from 'lucide-react';
 import { UNAVAILABLE_LABEL } from '../../utils/environmentAnalyticsHelpers';
+import {
+  DEFAULT_MODEL_ID,
+  UNET_MODEL_ID,
+  UNET_SCIENTIFIC_LIMITATION,
+  getLulcClassColor,
+  getLulcClassName,
+  resolveModelOptionMeta,
+} from '../../utils/lulcClassPalette';
 
 const VEGETATION_CLASS_IDS = new Set([10, 20, 30, 40, 90]); // Tree Cover, Shrubland, Grassland, Cropland, Herbaceous Wetland
 const WATER_CLASS_IDS = new Set([80]); // Permanent Water Bodies
@@ -8,21 +16,41 @@ const BUILTUP_CLASS_IDS = new Set([50]); // Built-up
 
 export function LandCoverCompositionPanel({
   lulcData = null,
+  lulcLoading = false,
+  lulcError = null,
+  onRetryLulc = null,
   selectedClassId = null,
   onSelectClassId = () => {},
+  selectedModelId = DEFAULT_MODEL_ID,
+  onSelectModel = () => {},
+  availableModels = [],
+  modelsLoadError = null,
   boundaryNotice = null,
 }) {
   const [hoveredClassId, setHoveredClassId] = useState(null);
+
+  const activeModelMeta = useMemo(
+    () => resolveModelOptionMeta(selectedModelId, availableModels),
+    [selectedModelId, availableModels]
+  );
+  const hgbMeta = useMemo(
+    () => resolveModelOptionMeta(DEFAULT_MODEL_ID, availableModels),
+    [availableModels]
+  );
+  const unetMeta = useMemo(
+    () => resolveModelOptionMeta(UNET_MODEL_ID, availableModels),
+    [availableModels]
+  );
 
   const classes = useMemo(() => {
     if (!Array.isArray(lulcData?.breakdown)) return [];
     return [...lulcData.breakdown]
       .map((item) => ({
         classId: Number(item.class_id),
-        name: item.name || `Class ${item.class_id}`,
+        name: getLulcClassName(item.class_id, item.name),
         hectares: Number(item.area_hectares_exact ?? item.hectares ?? 0),
         percentage: Number(item.percentage ?? 0),
-        color: item.color || '#2f6b4f',
+        color: getLulcClassColor(item.class_id, item.color),
         description: item.description || '',
       }))
       .sort((a, b) => b.hectares - a.hectares);
@@ -109,14 +137,109 @@ export function LandCoverCompositionPanel({
         )}
       </div>
 
+      {/* Classification Model Selector */}
+      <div
+        role="group"
+        aria-label="Land cover classification model"
+        style={{
+          border: '1px solid var(--color-border)',
+          borderRadius: 'var(--radius-md)',
+          padding: '10px 12px',
+          background: 'var(--color-surface-muted)',
+          marginBottom: '12px',
+          display: 'grid',
+          gap: '8px',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <strong style={{ fontSize: '12px', color: 'var(--color-text-primary)' }}>
+            Classification Model
+          </strong>
+          <span className={`badge ${selectedModelId === UNET_MODEL_ID ? 'badge-amber' : 'badge-green'}`}>
+            {selectedModelId === UNET_MODEL_ID ? 'Experimental' : 'Default'}
+          </span>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))', gap: '8px' }}>
+          {[hgbMeta, unetMeta].map((m) => {
+            const isSelected = selectedModelId === m.model_id;
+            return (
+              <button
+                key={m.model_id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => onSelectModel(m.model_id)}
+                style={{
+                  textAlign: 'left',
+                  padding: '8px 10px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: isSelected ? '2px solid #1B4D3E' : '1px solid var(--color-border)',
+                  background: isSelected ? '#ffffff' : 'var(--color-surface)',
+                  cursor: 'pointer',
+                  display: 'grid',
+                  gap: '2px',
+                }}
+              >
+                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+                  {m.shortLabel}
+                </span>
+                <span style={{ fontSize: '11px', color: 'var(--color-text-secondary)', lineHeight: 1.35 }}>
+                  {m.subtitle}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {modelsLoadError && (
+          <div style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>{modelsLoadError}</div>
+        )}
+
+        {selectedModelId === UNET_MODEL_ID && (
+          <div
+            role="note"
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '6px',
+              padding: '8px 10px',
+              borderRadius: 'var(--radius-sm)',
+              background: '#fef3c7',
+              border: '1px solid #f59e0b',
+              fontSize: '11px',
+              color: '#78350f',
+              lineHeight: 1.4,
+            }}
+          >
+            <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: 1 }} aria-hidden="true" />
+            <span>{UNET_SCIENTIFIC_LIMITATION}</span>
+          </div>
+        )}
+      </div>
+
       <div className="lulc-comp-disclaimer">
         Land cover estimates are generated from satellite data using machine learning. They are
         exploratory predictions, not official land-use records.
       </div>
 
-      {classes.length === 0 ? (
+      {lulcLoading ? (
+        <div role="status" className="env-technical-details__body" style={{ padding: '14px 0' }}>
+          Loading {activeModelMeta.shortLabel} land cover statistics...
+        </div>
+      ) : lulcError ? (
+        <div role="alert" className="alert-banner alert-warning" style={{ marginBottom: '12px' }}>
+          <AlertTriangle size={15} style={{ flexShrink: 0 }} aria-hidden="true" />
+          <div style={{ fontSize: '12px', flex: 1 }}>{lulcError}</div>
+          {onRetryLulc && (
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onRetryLulc}>
+              <RefreshCw size={12} /> Retry
+            </button>
+          )}
+        </div>
+      ) : classes.length === 0 ? (
         <div className="env-technical-details__body">
-          Land cover composition statistics are {UNAVAILABLE_LABEL} for this village.
+          Land cover composition statistics for <strong>{activeModelMeta.shortLabel}</strong> are{' '}
+          {UNAVAILABLE_LABEL} for this village.
         </div>
       ) : (
         <>
@@ -226,10 +349,13 @@ export function LandCoverCompositionPanel({
                 {dominantClass ? `${dominantClass.name} (${dominantClass.percentage.toFixed(1)}%)` : UNAVAILABLE_LABEL}
               </strong>
               <span className="lulc-summary-item__note">
-                Classification coverage:{' '}
+                Classified: {classifiedHa.toFixed(2)} ha &bull; Analysis area:{' '}
+                {boundaryHa !== null ? `${boundaryHa.toFixed(2)} ha` : UNAVAILABLE_LABEL}
+              </span>
+              <span className="lulc-summary-item__note">
+                Valid coverage:{' '}
                 {coveragePct !== null ? `${coveragePct.toFixed(2)}%` : UNAVAILABLE_LABEL}
-                {boundaryHa !== null ? ` of ${boundaryHa.toFixed(1)} ha mapped` : ''}
-                {nodataHa !== null && nodataHa > 0 ? ` (${nodataHa.toFixed(2)} ha masked)` : ''}
+                {nodataHa !== null ? ` • NoData/unclassified: ${nodataHa.toFixed(2)} ha` : ''}
               </span>
             </div>
           </div>
@@ -299,21 +425,44 @@ export function LandCoverCompositionPanel({
 
       <details className="env-technical-details">
         <summary>
-          <span>About the prediction model &amp; limitations</span>
+          <span>Model information &amp; limitations</span>
           <ChevronDown size={15} aria-hidden="true" />
         </summary>
         <div className="env-technical-details__body">
           <div>
-            <strong>Model:</strong> <code>{lulcData?.model_type || 'hist_gb_9feat_v2'}</code>{' '}
-            (HistGradientBoosting, 9-feature Sentinel-2 + Sentinel-1 + DEM/Slope stack, 10 m)
+            <strong>Selected Model:</strong> {activeModelMeta.shortLabel} (<code>{activeModelMeta.model_id}</code>)
           </div>
           <div>
-            <strong>Reference dataset:</strong> ESA WorldCover 2021 (2021 training reference, not
-            confirmed 2026 ground truth)
+            <strong>Architecture:</strong> {activeModelMeta.architecture} &bull;{' '}
+            <strong>Inputs:</strong> {activeModelMeta.features}{' '}
+            {activeModelMeta.model_id === UNET_MODEL_ID ? 'input channels' : 'input features'}
           </div>
           <div>
-            <strong>Classification coverage:</strong>{' '}
-            {coveragePct !== null ? `${coveragePct.toFixed(2)}%` : UNAVAILABLE_LABEL}
+            <strong>Training Reference:</strong> {activeModelMeta.training_reference}
+          </div>
+          {activeModelMeta.model_id === UNET_MODEL_ID ? (
+            <>
+              <div>
+                <strong>Independent Evaluation (10 sites, Phase 6.4):</strong>{' '}
+                Reference agreement accuracy <code>75.96%</code> &bull; Supported Macro F1{' '}
+                <code>0.5133</code> &bull; Supported Mean IoU <code>0.3936</code>
+              </div>
+              <div>
+                <strong>Monitoring Coverage:</strong> Inference completed across all 100 administrative villages (plus 18 legacy pilot sites with available inputs).
+              </div>
+              <div>
+                <strong>Scientific Caveat:</strong> Metrics represent agreement with ESA WorldCover 2021 reference labels, not independently verified human ground truth.
+              </div>
+            </>
+          ) : (
+            <div>
+              <strong>Validation Note:</strong> {activeModelMeta.limitations}
+            </div>
+          )}
+          <div>
+            <strong>Valid Prediction Coverage:</strong>{' '}
+            {coveragePct !== null ? `${coveragePct.toFixed(2)}%` : UNAVAILABLE_LABEL} &bull;{' '}
+            <strong>Area CRS:</strong> <code>{lulcData?.area_crs || 'EPSG:6933'}</code>
           </div>
           {boundaryNotice && <p>{boundaryNotice}</p>}
         </div>

@@ -209,14 +209,14 @@ function VillageMap({
         <div className="page-header-title-block">
           <h1 className="page-title">GIS Spatial Explorer</h1>
           <p className="page-subtitle">
-            Satellite-first PostGIS vector boundaries &amp; exploratory 10m LULC overlays across 20 pilot villages (EPSG:4326 WGS 84)
+            Satellite-first PostGIS vector boundaries &amp; exploratory 10m LULC overlays across {validVillages.length} monitoring locations (EPSG:4326 WGS 84)
           </p>
         </div>
 
         <div className="page-header-actions" style={{ flexWrap: 'wrap' }}>
           <span className="badge badge-green" style={{ padding: '6px 12px', fontSize: '12px' }}>
             <MapPin size={13} />
-            {validVillages.length} Pilot Villages
+            {validVillages.length} Locations
           </span>
 
           {loadingLulc && (
@@ -241,7 +241,7 @@ function VillageMap({
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={handleResetView}
-            title="Reset map camera to 20-village pilot overview"
+            title="Reset map camera to monitoring overview"
           >
             <RotateCcw size={13} />
             Reset Camera
@@ -312,7 +312,7 @@ function VillageMap({
               onSelectVillage(found || null);
             }}
           >
-            <option value="">-- All {validVillages.length} Pilot Villages --</option>
+            <option value="">-- All {validVillages.length} Locations --</option>
             {filteredVillages.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.name} (#{v.id} &bull; {v.district})
@@ -433,7 +433,7 @@ function VillageMap({
 
               {/* AI LULC Classification Prediction Layer (Phase 8 Multi-Modal Fusion) */}
               {lulcData && lulcData.bounds && activeVillage && (
-                <LayersControl.Overlay checked name="AI Land Cover Prediction (Phase 8 Multi-Modal)">
+                <LayersControl.Overlay checked name="AI Land Cover Prediction (10m)">
                   <ImageOverlay
                     url={getVillagePredictedMapUrl(activeVillage.id)}
                     bounds={lulcData.bounds}

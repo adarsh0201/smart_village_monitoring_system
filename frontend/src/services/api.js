@@ -57,15 +57,27 @@ export const computeSceneIndices = async (sceneId, options = {}) => {
   return response.data;
 };
 
+// Fetch registered land cover classification models (GET /api/models/)
+export const getAvailableModels = async ({ signal } = {}) => {
+  const response = await api.get('models/', { signal });
+  return response.data;
+};
+
 // Get Predicted LULC Transparent PNG map URL (GET /api/villages/<id>/predicted-map/)
-export const getVillagePredictedMapUrl = (villageId, opacity = null) => {
+export const getVillagePredictedMapUrl = (villageId, opacity = null, modelId = null) => {
   const base = `http://127.0.0.1:8001/api/villages/${villageId}/predicted-map/`;
-  return opacity !== null ? `${base}?opacity=${opacity}` : base;
+  const params = new URLSearchParams();
+  if (opacity !== null && opacity !== undefined) params.set('opacity', String(opacity));
+  if (modelId) params.set('model', modelId);
+  const qs = params.toString();
+  return qs ? `${base}?${qs}` : base;
 };
 
 // Fetch LULC hectare analytics breakdown and Leaflet bounds (GET /api/villages/<id>/analytics/)
-export const getVillageLulcAnalytics = async (villageId) => {
-  const response = await api.get(`villages/${villageId}/analytics/`);
+export const getVillageLulcAnalytics = async (villageId, { modelId = null, signal } = {}) => {
+  const params = {};
+  if (modelId) params.model = modelId;
+  const response = await api.get(`villages/${villageId}/analytics/`, { params, signal });
   return response.data;
 };
 
@@ -92,9 +104,13 @@ export const getVillageReportCsvUrl = (villageId) =>
   `http://127.0.0.1:8001/api/reports/villages/${villageId}/?export=csv`;
 
 // Fetch single-period environmental layer availability & polygon-masked stats
-export const getVillageEnvironmentLayers = async (villageId, { sceneId = null, signal } = {}) => {
+export const getVillageEnvironmentLayers = async (
+  villageId,
+  { sceneId = null, modelId = null, signal } = {}
+) => {
   const params = {};
   if (sceneId) params.scene_id = sceneId;
+  if (modelId) params.model = modelId;
   const response = await api.get(`satellite/villages/${villageId}/environment-layers/`, {
     params,
     signal,
@@ -107,7 +123,7 @@ export const getVillageEnvironmentLayers = async (villageId, { sceneId = null, s
 export const fetchVillageEnvironmentRaster = async (
   villageId,
   layerId,
-  { sceneId = null, opacity = 1.0, classId = null, signal } = {}
+  { sceneId = null, opacity = 1.0, classId = null, modelId = null, signal } = {}
 ) => {
   const params = { layer: layerId, opacity };
   if (sceneId && (layerId === 'ndvi' || layerId === 'ndwi')) {
@@ -115,6 +131,9 @@ export const fetchVillageEnvironmentRaster = async (
   }
   if (layerId === 'lulc' && classId !== null && classId !== undefined) {
     params.class_id = classId;
+  }
+  if (layerId === 'lulc' && modelId) {
+    params.model = modelId;
   }
   const response = await api.get(`satellite/villages/${villageId}/environment-raster/`, {
     params,
@@ -146,6 +165,7 @@ export const fetchVillageEnvironmentRaster = async (
     objectUrl,
     bounds,
     layerId: response.headers?.['x-layer-id'] || layerId,
+    modelId: response.headers?.['x-model-id'] || null,
     observationDate: response.headers?.['x-observation-date'] || null,
     sourceCrs: response.headers?.['x-source-crs'] || null,
     renderingCrs: response.headers?.['x-rendering-crs'] || 'EPSG:3857',

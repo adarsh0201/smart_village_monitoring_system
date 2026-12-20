@@ -172,7 +172,7 @@ function VillageRegistry({
         <div className="page-header-title-block">
           <h1 className="page-title">Village Registry</h1>
           <p className="page-subtitle">
-            Pilot village directory across Rajasthan and Uttar Pradesh &bull; Registered village identity, mapped analysis area, and official boundary provenance are tracked separately
+            Monitoring directory across {counts.stateCount || 10} states &bull; Registered village identity, mapped analysis area, and official boundary provenance are tracked separately
           </p>
         </div>
         <div className="page-header-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -197,9 +197,9 @@ function VillageRegistry({
       <section aria-label="Registry Summary">
         <div className="kpi-grid" style={{ marginBottom: '14px' }}>
           <StatCard
-            label="Registered Pilot Villages"
+            label="Monitoring Locations"
             value={counts.total}
-            subtext={`Rajasthan: ${counts.rajasthan} • Uttar Pradesh: ${counts.uttarPradesh}`}
+            subtext={`${counts.adminVillages} Admin Villages • ${counts.specialAreas} Special Areas • ${counts.stateCount || 10} States`}
             icon={Building2}
             colorClass="green"
           />
@@ -213,14 +213,14 @@ function VillageRegistry({
           <StatCard
             label="Official Registry Verification"
             value={`${counts.registry.verified} / ${counts.total}`}
-            subtext={`${counts.registry.unverified} unverified • Not official administrative cadastral records`}
+            subtext={`${counts.registry.verified} verified • ${counts.registry.unverified} unverified / special areas`}
             icon={ShieldAlert}
             colorClass="amber"
           />
           <StatCard
             label="Satellite Sensor Eligibility"
             value={`S2: ${villages.filter((v) => getVillageSensorAvailability(v, scenes).s2Available).length} / S1: ${villages.filter((v) => getVillageSensorAvailability(v, scenes).s1Available).length}`}
-            subtext="Mandawa (ID 3) excluded from Phase 4 S1 SAR"
+            subtext="Mandawa (ID 3) & Sodvadar (ID 84) excluded from temporal S1; Sipur (ID 87) excluded from temporal S2"
             icon={Satellite}
             colorClass="blue"
           />
@@ -238,7 +238,7 @@ function VillageRegistry({
               <div key={st.state} className="card" style={{ padding: '14px 16px', marginBottom: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                   <strong style={{ fontSize: '14px' }}>{st.state}</strong>
-                  <span className="badge badge-green">{st.total_villages} Pilot Villages</span>
+                  <span className="badge badge-green">{st.total_villages} Locations</span>
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                   <span>Mapped Geometries: <strong>{st.with_boundary}/{st.total_villages}</strong></span>
@@ -256,8 +256,8 @@ function VillageRegistry({
       <div className="alert-banner alert-warning" style={{ marginBottom: 0, alignItems: 'flex-start' }}>
         <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
         <div style={{ fontSize: '12.5px', lineHeight: 1.55 }}>
-          <strong>Boundary &amp; Area Provenance Distinction (20-Village Pilot Only):</strong>{' '}
-          All 20 pilot records currently have <code>registry_status = unverified</code>. <strong>Mapped analysis area</strong> (EPSG:6933) is distinct from a verified official administrative village boundary: <strong>Kuldhara (ID 5)</strong> is abandoned with no established official boundary (~688.85 ha project-defined mapped analysis area), <strong>Bhadla (ID 4)</strong> uses a synthetic 1.5 km analysis boundary, and <strong>Mandawa (ID 3)</strong> is excluded from Phase 4 Sentinel-1 SAR comparisons due to a 1.27% orbit-136 boundary gap.
+          <strong>Boundary &amp; Area Provenance Distinction:</strong>{' '}
+          Authoritative administrative villages carry Survey of India / NWDP boundary provenance where verified; legacy pilot records and the {counts.specialAreas || 2} retained special monitoring areas (<strong>Kuldhara (ID 5)</strong> and <strong>Bhadla (ID 4)</strong>) remain explicitly distinguished via <code>registry_status</code> and <code>monitoring_area_category</code>. <strong>Mandawa (ID 3)</strong> and <strong>Sodvadar (ID 84)</strong> are excluded from temporal Sentinel-1 SAR comparisons due to orbit boundary gaps, and <strong>Sipur (ID 87)</strong> is excluded from temporal Sentinel-2 comparisons due to 2026 cloud cover.
         </div>
       </div>
 
@@ -268,10 +268,10 @@ function VillageRegistry({
             <div className="card-title-group">
               <h2 className="card-title">
                 <Layers size={17} style={{ color: 'var(--color-primary)' }} />
-                Pilot Village Directory
+                Monitoring Location Directory
               </h2>
               <p className="card-subtitle">
-                Showing <strong>{filteredAndSortedVillages.length}</strong> of <strong>{villages.length}</strong> pilot villages &bull; Click any row to inspect details on the right
+                Showing <strong>{filteredAndSortedVillages.length}</strong> of <strong>{villages.length}</strong> monitoring locations &bull; Click any row to inspect details on the right
               </p>
             </div>
             {hasActiveFilters && (
@@ -315,7 +315,7 @@ function VillageRegistry({
               >
                 {states.map((s) => (
                   <option key={s} value={s}>
-                    {s === 'ALL' ? 'All States (Pilot)' : s}
+                    {s === 'ALL' ? `All States (${states.length - 1})` : s}
                   </option>
                 ))}
               </select>
@@ -346,7 +346,7 @@ function VillageRegistry({
                 onChange={(e) => setSensorFilter(e.target.value)}
               >
                 <option value="ALL">All Sensor Coverage</option>
-                <option value="BOTH">Sentinel-2 + Sentinel-1 (19)</option>
+                <option value="BOTH">Sentinel-2 + Sentinel-1</option>
                 <option value="S2_ONLY">Sentinel-2 Only</option>
                 <option value="S1_EXCLUDED">Sentinel-1 Excluded (Mandawa)</option>
               </select>
@@ -416,7 +416,7 @@ function VillageRegistry({
             <div className="registry-detail-header">
               <div>
                 <div className="registry-detail-eyebrow">
-                  Village #{activeDetailVillage.id} &bull; {activeDetailVillage.state}
+                  {activeDetailVillage.monitoring_area_category === 'special_monitoring_area' ? 'Special Area' : 'Village'} #{activeDetailVillage.id} &bull; {activeDetailVillage.state}
                 </div>
                 <h2 className="registry-detail-title">{activeDetailVillage.name}</h2>
                 <p className="registry-detail-sub">

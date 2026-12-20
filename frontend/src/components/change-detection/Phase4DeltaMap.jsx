@@ -234,7 +234,7 @@ export function Phase4DeltaMap({
       <div
         style={{
           position: 'relative',
-          height: '420px',
+          height: 'clamp(440px, 56vh, 540px)',
           width: '100%',
           borderRadius: 'var(--radius-md)',
           overflow: 'hidden',
@@ -425,7 +425,7 @@ export function Phase4DeltaMap({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, flexWrap: 'wrap', gap: 8 }}>
           <strong>
             <Crosshair size={14} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
-            Native Pixel Probe ({layerConfig?.display_name || activeLayer})
+            Inspect a Location ({layerConfig?.display_name || activeLayer})
           </strong>
           <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>
             Unit: {currentProbeState.result?.interpretation?.unit || layerConfig?.unit || 'native'}
@@ -440,7 +440,7 @@ export function Phase4DeltaMap({
 
         {isAvailable && !currentProbeState.loading && !currentProbeState.result && !currentProbeState.error && (
           <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>
-            Click anywhere on the map to sample the underlying Phase 4.5 float32 GeoTIFF pixel at that coordinate.
+            Click anywhere on the map to sample the underlying float32 GeoTIFF pixel at that coordinate.
           </div>
         )}
 

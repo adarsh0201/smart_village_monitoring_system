@@ -44,6 +44,11 @@ import {
   getVillageBoundaryNotice,
 } from '../../utils/environmentAnalyticsHelpers';
 import { getVillageSensorAvailability } from '../../utils/villageRegistryHelpers';
+import {
+  DEFAULT_MODEL_ID,
+  isLulcAnalyticsMatchingModel,
+  resolveModelOptionMeta,
+} from '../../utils/lulcClassPalette';
 import LandCoverCompositionPanel from './LandCoverCompositionPanel';
 
 const DEFAULT_CENTER = [26.8, 77.5];
@@ -102,6 +107,10 @@ export function EnvironmentalAnalytics({
   selectedVillage = null,
   onSelectVillage = () => {},
   scenes = [],
+  selectedModelId = DEFAULT_MODEL_ID,
+  onSelectModel = () => {},
+  availableModels = [],
+  modelsLoadError = null,
   onNavigateToSatellite = () => {},
   onNavigateToChange = null,
   initialIndex = 'ndvi',
@@ -120,17 +129,26 @@ export function EnvironmentalAnalytics({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [pickedPoint, setPickedPoint] = useState(null);
   const [selectedLulcClassId, setSelectedLulcClassId] = useState(null);
+  const [lulcRetryTick, setLulcRetryTick] = useState(0);
   const [isComputing, setIsComputing] = useState(false);
   const [computeNotice, setComputeNotice] = useState(null);
 
   const [indicesState, setIndicesState] = useState({ sceneId: '', data: [], settled: false });
-  const [lulcState, setLulcState] = useState({ villageId: '', data: null, settled: false });
+  const [lulcState, setLulcState] = useState({
+    key: '',
+    villageId: '',
+    modelId: '',
+    data: null,
+    error: null,
+    settled: false,
+  });
   const [envLayersState, setEnvLayersState] = useState({ key: '', data: null, settled: false });
   const [rasterOverlayState, setRasterOverlayState] = useState({
     key: '',
     status: 'idle',
     objectUrl: null,
     bounds: null,
+    modelId: null,
     error: null,
   });
 
@@ -206,31 +224,57 @@ export function EnvironmentalAnalytics({
     };
   }, [activeSceneId]);
 
-  // Fetch LULC analytics & raster bounds
+  const lulcKey = targetVillageId ? `${targetVillageId}:${selectedModelId}` : '';
+
+  // Fetch model-specific LULC analytics & raster bounds with cancellation
   useEffect(() => {
-    if (!targetVillageId) return undefined;
-    let isCurrent = true;
-    getVillageLulcAnalytics(targetVillageId)
+    if (!targetVillageId || !lulcKey) return undefined;
+    const controller = new AbortController();
+    getVillageLulcAnalytics(targetVillageId, {
+      modelId: selectedModelId,
+      signal: controller.signal,
+    })
       .then((res) => {
-        if (isCurrent) {
+        if (controller.signal.aborted) return;
+        if (res && res.available && isLulcAnalyticsMatchingModel(res, targetVillageId, selectedModelId)) {
           setLulcState({
+            key: lulcKey,
             villageId: String(targetVillageId),
-            data: res && res.available ? res : null,
+            modelId: selectedModelId,
+            data: res,
+            error: null,
+            settled: true,
+          });
+        } else {
+          setLulcState({
+            key: lulcKey,
+            villageId: String(targetVillageId),
+            modelId: selectedModelId,
+            data: null,
+            error: res?.message || `Land cover statistics for ${selectedModelId} are unavailable for this village.`,
             settled: true,
           });
         }
       })
-      .catch(() => {
-        if (isCurrent) {
-          setLulcState({ villageId: String(targetVillageId), data: null, settled: true });
-        }
+      .catch((err) => {
+        if (controller.signal.aborted || err?.name === 'CanceledError') return;
+        setLulcState({
+          key: lulcKey,
+          villageId: String(targetVillageId),
+          modelId: selectedModelId,
+          data: null,
+          error:
+            err?.response?.data?.error ||
+            `Unable to load land cover statistics for ${selectedModelId}.`,
+          settled: true,
+        });
       });
-    return () => {
-      isCurrent = false;
-    };
-  }, [targetVillageId]);
+    return () => controller.abort();
+  }, [targetVillageId, selectedModelId, lulcKey, lulcRetryTick]);
 
-  const envLayersKey = targetVillageId ? `${targetVillageId}:${activeSceneId || 'latest'}` : '';
+  const envLayersKey = targetVillageId
+    ? `${targetVillageId}:${activeSceneId || 'latest'}:${selectedModelId}`
+    : '';
 
   // Fetch single-period boundary-clipped layer availability & polygon-masked stats
   useEffect(() => {
@@ -238,6 +282,7 @@ export function EnvironmentalAnalytics({
     const controller = new AbortController();
     getVillageEnvironmentLayers(targetVillageId, {
       sceneId: activeSceneId || null,
+      modelId: selectedModelId,
       signal: controller.signal,
     })
       .then((res) => {
@@ -251,39 +296,48 @@ export function EnvironmentalAnalytics({
         }
       });
     return () => controller.abort();
-  }, [targetVillageId, activeSceneId, envLayersKey]);
+  }, [targetVillageId, activeSceneId, selectedModelId, envLayersKey, lulcRetryTick]);
 
   const envLayers =
     envLayersState.key === envLayersKey && envLayersState.data?.layers
       ? envLayersState.data.layers
       : null;
 
+  const lulcLoading = Boolean(lulcKey) && lulcState.key !== lulcKey;
   const lulcData =
-    targetVillageId && lulcState.villageId === String(targetVillageId) ? lulcState.data : null;
+    lulcState.key === lulcKey && isLulcAnalyticsMatchingModel(lulcState.data, targetVillageId, selectedModelId)
+      ? lulcState.data
+      : null;
+  const lulcError = lulcState.key === lulcKey ? lulcState.error : null;
+
+  const activeModelMeta = useMemo(
+    () => resolveModelOptionMeta(selectedModelId, availableModels),
+    [selectedModelId, availableModels]
+  );
 
   const supportedLayers = useMemo(() => {
-    const base = [
+    return [
       ENV_LAYERS.satellite,
       ENV_LAYERS.ndvi,
       ENV_LAYERS.ndwi,
       ENV_LAYERS.sar_vv,
       ENV_LAYERS.sar_vh,
+      ENV_LAYERS.lulc,
     ];
-    if (lulcData || envLayers?.lulc?.available) {
-      base.push(ENV_LAYERS.lulc);
-    }
-    return base;
-  }, [lulcData, envLayers]);
+  }, []);
 
-  const effectiveLayerId =
-    activeLayer === 'lulc' && !lulcData && !envLayers?.lulc?.available ? 'ndvi' : activeLayer;
+  const effectiveLayerId = activeLayer;
   const currentLayerInfo = ENV_LAYERS[effectiveLayerId] || ENV_LAYERS.ndvi;
 
   const rasterContextKey =
     targetVillageId && effectiveLayerId !== 'satellite'
       ? `${targetVillageId}:${effectiveLayerId}:${
-          effectiveLayerId === 'ndvi' || effectiveLayerId === 'ndwi' ? activeSceneId || 'latest' : 'latest'
-        }:${effectiveLayerId === 'lulc' && selectedLulcClassId !== null ? selectedLulcClassId : 'all'}`
+          effectiveLayerId === 'ndvi' || effectiveLayerId === 'ndwi'
+            ? activeSceneId || 'latest'
+            : effectiveLayerId === 'lulc'
+              ? selectedModelId
+              : 'latest'
+        }:${effectiveLayerId === 'lulc' && selectedLulcClassId !== null ? selectedLulcClassId : 'all'}:${lulcRetryTick}`
       : '';
 
   // Fetch boundary-clipped EPSG:3857 RGBA PNG overlay with stale-response protection
@@ -298,11 +352,24 @@ export function EnvironmentalAnalytics({
       sceneId: effectiveLayerId === 'ndvi' || effectiveLayerId === 'ndwi' ? activeSceneId || null : null,
       opacity: 1.0,
       classId: effectiveLayerId === 'lulc' ? selectedLulcClassId : null,
+      modelId: effectiveLayerId === 'lulc' ? selectedModelId : null,
       signal: controller.signal,
     })
       .then((res) => {
         if (controller.signal.aborted || seq !== rasterReqSeqRef.current) {
           if (res?.objectUrl) URL.revokeObjectURL(res.objectUrl);
+          return;
+        }
+        if (effectiveLayerId === 'lulc' && res.modelId && res.modelId !== selectedModelId) {
+          if (res?.objectUrl) URL.revokeObjectURL(res.objectUrl);
+          setRasterOverlayState({
+            key: rasterContextKey,
+            status: 'error',
+            objectUrl: null,
+            bounds: null,
+            modelId: null,
+            error: `Model identity mismatch (expected ${selectedModelId}, received ${res.modelId}).`,
+          });
           return;
         }
         if (activeObjectUrlRef.current && activeObjectUrlRef.current !== res.objectUrl) {
@@ -314,6 +381,7 @@ export function EnvironmentalAnalytics({
           status: 'ready',
           objectUrl: res.objectUrl,
           bounds: res.bounds,
+          modelId: res.modelId || (effectiveLayerId === 'lulc' ? selectedModelId : null),
           error: null,
         });
       })
@@ -321,19 +389,31 @@ export function EnvironmentalAnalytics({
         if (controller.signal.aborted || seq !== rasterReqSeqRef.current) return;
         const msg =
           err?.response?.status === 404
-            ? `No ${currentLayerInfo.shortLabel} raster is available for this village.`
+            ? effectiveLayerId === 'lulc'
+              ? `No ${activeModelMeta.shortLabel} land cover prediction is available for this village.`
+              : `No ${currentLayerInfo.shortLabel} raster is available for this village.`
             : 'Unable to render this environmental raster overlay.';
         setRasterOverlayState({
           key: rasterContextKey,
           status: 'error',
           objectUrl: null,
           bounds: null,
+          modelId: null,
           error: msg,
         });
       });
 
     return () => controller.abort();
-  }, [rasterContextKey, targetVillageId, effectiveLayerId, activeSceneId, selectedLulcClassId, currentLayerInfo.shortLabel]);
+  }, [
+    rasterContextKey,
+    targetVillageId,
+    effectiveLayerId,
+    activeSceneId,
+    selectedModelId,
+    selectedLulcClassId,
+    currentLayerInfo.shortLabel,
+    activeModelMeta.shortLabel,
+  ]);
 
   // Revoke final object URL on unmount
   useEffect(() => {
@@ -997,7 +1077,7 @@ export function EnvironmentalAnalytics({
                   <div className="env-map-info-banner" role="status">
                     <Info size={15} style={{ flexShrink: 0 }} aria-hidden="true" />
                     <span>
-                      Showing single-period Sentinel-1 RTC observation ({sarVvEnv?.observation_date || '2026'}). Note: Mandawa (ID 3) remains excluded from Phase 4 2024 vs 2026 temporal radar comparisons due to a 1.27% orbit-136 gap in 2024.
+                      Showing single-period Sentinel-1 RTC observation ({sarVvEnv?.observation_date || '2026'}). Note: Mandawa (ID 3) remains excluded from 2024 vs 2026 temporal radar comparisons due to a 1.27% orbit-136 gap in 2024.
                     </span>
                   </div>
                 )}
@@ -1082,8 +1162,18 @@ export function EnvironmentalAnalytics({
           {effectiveLayerId === 'lulc' ? (
             <LandCoverCompositionPanel
               lulcData={lulcData}
+              lulcLoading={lulcLoading}
+              lulcError={lulcError}
+              onRetryLulc={() => setLulcRetryTick((t) => t + 1)}
               selectedClassId={selectedLulcClassId}
               onSelectClassId={setSelectedLulcClassId}
+              selectedModelId={selectedModelId}
+              onSelectModel={(nextModelId) => {
+                setSelectedLulcClassId(null);
+                onSelectModel(nextModelId);
+              }}
+              availableModels={availableModels}
+              modelsLoadError={modelsLoadError}
               boundaryNotice={boundaryNotice}
             />
           ) : (
@@ -1306,10 +1396,12 @@ export function EnvironmentalAnalytics({
               NoData (&ldquo;{NODATA_EXPLANATION}&rdquo;) and are never converted into zeros.
             </div>
             <div>
-              <strong>Pilot scope &amp; boundary safeguards:</strong> Gram Darpan covers 20 pilot
-              villages across Rajasthan and Uttar Pradesh. Registry boundaries are unverified;
-              Kuldhara uses a project-defined analysis area, Bhadla uses a synthetic 1.5 km buffer,
-              and Mandawa is excluded from Phase 4 Sentinel-1 comparisons.
+              <strong>Monitoring scope &amp; boundary safeguards:</strong> Gram Darpan monitors 100
+              administrative villages across 10 Indian states plus 2 special monitoring areas
+              (102 locations total). Authoritative administrative boundaries carry NWDP / Survey of
+              India provenance where verified; Kuldhara uses a project-defined analysis area,
+              Bhadla uses a synthetic 1.5 km buffer, and Mandawa is excluded from temporal
+              Sentinel-1 comparisons.
             </div>
           </div>
         </details>

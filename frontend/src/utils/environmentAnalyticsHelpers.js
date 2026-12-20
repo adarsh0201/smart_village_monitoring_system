@@ -1,3 +1,5 @@
+import { LULC_CLASS_PALETTE } from './lulcClassPalette';
+
 export const UNAVAILABLE_LABEL = 'Unavailable';
 
 export const NODATA_EXPLANATION =
@@ -201,15 +203,11 @@ export const ENV_LAYERS = Object.freeze({
       'Exploratory ML land cover is not field-validated ground truth and must not be used as an official land-use classification.',
     legend: {
       type: 'categorical',
-      unit: '10 m exploratory classes',
-      items: [
-        { color: '#228b22', label: 'Trees / Forest' },
-        { color: '#f096ff', label: 'Cropland' },
-        { color: '#fa0000', label: 'Built-up / Settlements' },
-        { color: '#0064c8', label: 'Water Bodies' },
-        { color: '#b4b4b4', label: 'Bare / Sparse Vegetation' },
-        { color: '#ffff4c', label: 'Grassland / Shrubland' },
-      ],
+      unit: '8 ESA WorldCover classes (10 m)',
+      items: LULC_CLASS_PALETTE.map((c) => ({
+        color: c.color,
+        label: c.name,
+      })),
     },
     technicalDetails: {
       fullName: 'Exploratory 10 m Multi-Sensor Random Forest Land Cover',

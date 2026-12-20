@@ -53,6 +53,7 @@ export function normalizeComparisonRow(rawRow) {
   return {
     villageId,
     villageName: rawRow.village_name || COMPARISON_UNAVAILABLE,
+    district: rawRow.district || '',
     state: rawRow.state || COMPARISON_UNAVAILABLE,
     ndviCoveragePct: parseCsvFiniteNumber(rawRow.ndvi_coverage_pct),
     deltaNdviMean: parseCsvFiniteNumber(rawRow.delta_ndvi_mean),
@@ -64,6 +65,11 @@ export function normalizeComparisonRow(rawRow) {
     s1Available,
     s1Status: rawRow.s1_status || (s1Available === false ? 'excluded_with_reason' : COMPARISON_UNAVAILABLE),
     s1ExclusionReason: rawRow.s1_exclusion_reason || '',
+    deltaVvMean: parseCsvFiniteNumber(rawRow.delta_vv_db_mean ?? rawRow.s1_delta_vv_mean),
+    deltaVhMean: parseCsvFiniteNumber(rawRow.delta_vh_db_mean ?? rawRow.s1_delta_vh_mean),
+    deltaRviMean: parseCsvFiniteNumber(rawRow.delta_rvi_mean ?? rawRow.s1_delta_rvi_mean),
+    s2Date2024: rawRow.s2_2024_acquisition_date || '',
+    s2Dates2026: rawRow.s2_2026_observation_dates || '',
     automatedStatus: rawRow.automated_status || COMPARISON_UNAVAILABLE,
     humanReviewStatus: rawRow.human_review_status || 'UNREVIEWED',
     visuallyInspected,
@@ -77,6 +83,7 @@ export function filterComparisonRows(
     stateFilter = 'ALL',
     automatedFilter = 'ALL',
     reviewFilter = 'ALL',
+    radarFilter = 'ALL',
     searchQuery = '',
   } = {}
 ) {
@@ -91,6 +98,12 @@ export function filterComparisonRows(
       return false;
     }
     if (reviewFilter !== 'ALL' && row.humanReviewStatus !== reviewFilter) {
+      return false;
+    }
+    if (radarFilter === 'AVAILABLE' && row.s1Available !== true) {
+      return false;
+    }
+    if (radarFilter === 'EXCLUDED' && row.s1Available !== false) {
       return false;
     }
     if (query) {

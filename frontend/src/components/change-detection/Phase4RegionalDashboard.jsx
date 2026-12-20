@@ -195,6 +195,134 @@ function PooledOpticalRow({ label, block }) {
   );
 }
 
+function RegionalMetricComparisonBar({ label, unit, rows, maxAbs }) {
+  const safeMax = maxAbs > 0 ? maxAbs : 0.1;
+  return (
+    <div
+      style={{
+        border: '1px solid var(--color-border)',
+        borderRadius: 'var(--radius-sm)',
+        padding: '10px 12px',
+        background: 'var(--color-surface-muted)',
+      }}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, gap: 8, flexWrap: 'wrap' }}>
+        <strong style={{ fontSize: '12px', color: 'var(--color-text-primary)' }}>{label}</strong>
+        <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Unit: {unit}</span>
+      </div>
+      <div style={{ display: 'grid', gap: '8px' }}>
+        {rows.map((row) => {
+          const eqVal = typeof row.equalVillage === 'number' && Number.isFinite(row.equalVillage) ? row.equalVillage : null;
+          const ppVal = typeof row.pooledPixel === 'number' && Number.isFinite(row.pooledPixel) ? row.pooledPixel : null;
+          const eqPct = eqVal !== null ? Math.min(100, (Math.abs(eqVal) / safeMax) * 100) : 0;
+          const ppPct = ppVal !== null ? Math.min(100, (Math.abs(ppVal) / safeMax) * 100) : 0;
+          return (
+            <div key={row.regionLabel} style={{ fontSize: '11px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3, gap: 8 }}>
+                <span style={{ fontWeight: 600, color: 'var(--color-text-primary)' }}>{row.regionLabel}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}>
+                  Equal-village: <strong>{eqVal !== null ? formatSigned(eqVal) : 'N/A'}</strong> &bull; Pooled-pixel:{' '}
+                  <strong>{ppVal !== null ? formatSigned(ppVal) : 'N/A'}</strong>
+                </span>
+              </div>
+              <div style={{ display: 'grid', gap: '3px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ width: 78, fontSize: '10px', color: 'var(--color-text-muted)' }}>Equal-village</span>
+                  <div style={{ flex: 1, height: 7, background: 'var(--color-surface)', borderRadius: 4, border: '1px solid var(--color-border)', overflow: 'hidden' }}>
+                    <div style={{ width: `${eqPct}%`, height: '100%', background: '#1B4D3E' }} />
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ width: 78, fontSize: '10px', color: 'var(--color-text-muted)' }}>Pooled-pixel</span>
+                  <div style={{ flex: 1, height: 7, background: 'var(--color-surface)', borderRadius: 4, border: '1px solid var(--color-border)', overflow: 'hidden' }}>
+                    <div style={{ width: `${ppPct}%`, height: '100%', background: '#0369a1' }} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function RegionalComparisonCharts({ regions }) {
+  if (!regions) return null;
+  const ordered = REGION_ORDER.map((k) => regions[k]).filter(Boolean);
+  if (ordered.length === 0) return null;
+
+  const ndviRows = ordered.map((r) => ({
+    regionLabel: r.region_label,
+    equalVillage: r.equal_village?.s2?.ndvi?.delta?.mean_of_village_means,
+    pooledPixel: r.pooled_pixel?.s2?.ndvi?.delta?.mean,
+  }));
+  const ndwiRows = ordered.map((r) => ({
+    regionLabel: r.region_label,
+    equalVillage: r.equal_village?.s2?.ndwi?.delta?.mean_of_village_means,
+    pooledPixel: r.pooled_pixel?.s2?.ndwi?.delta?.mean,
+  }));
+  const vvRows = ordered.map((r) => ({
+    regionLabel: r.region_label,
+    equalVillage: r.equal_village?.s1?.delta_vv_db?.mean_of_village_means,
+    pooledPixel: r.pooled_pixel?.s1?.delta_vv_db?.mean,
+  }));
+  const rviRows = ordered.map((r) => ({
+    regionLabel: r.region_label,
+    equalVillage: r.equal_village?.s1?.delta_rvi?.mean_of_village_means,
+    pooledPixel: r.pooled_pixel?.s1?.delta_rvi?.mean,
+  }));
+
+  const maxOptical = Math.max(
+    0.05,
+    ...ndviRows.flatMap((r) => [Math.abs(r.equalVillage || 0), Math.abs(r.pooledPixel || 0)]),
+    ...ndwiRows.flatMap((r) => [Math.abs(r.equalVillage || 0), Math.abs(r.pooledPixel || 0)])
+  );
+  const maxVv = Math.max(
+    0.5,
+    ...vvRows.flatMap((r) => [Math.abs(r.equalVillage || 0), Math.abs(r.pooledPixel || 0)])
+  );
+  const maxRvi = Math.max(
+    0.05,
+    ...rviRows.flatMap((r) => [Math.abs(r.equalVillage || 0), Math.abs(r.pooledPixel || 0)])
+  );
+
+  return (
+    <div style={{ marginBottom: '16px' }}>
+      <div style={{ marginBottom: '10px', fontSize: '12px', color: 'var(--color-text-secondary)', lineHeight: 1.5 }}>
+        <strong>Regional Comparison (Equal-Village vs. Pooled-Pixel):</strong>{' '}
+        Equal-village averages weight each pilot village equally (1/N), while pooled-pixel averages weight each village by its valid pixel area. Both estimands are shown separately and never combined.
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '12px' }}>
+        <RegionalMetricComparisonBar
+          label="Mean Vegetation Greenness Difference (ΔNDVI)"
+          unit="dimensionless"
+          rows={ndviRows}
+          maxAbs={maxOptical}
+        />
+        <RegionalMetricComparisonBar
+          label="Mean Surface Water Signal Difference (ΔNDWI)"
+          unit="dimensionless"
+          rows={ndwiRows}
+          maxAbs={maxOptical}
+        />
+        <RegionalMetricComparisonBar
+          label="Mean Radar Co-Polarized Difference (ΔVV)"
+          unit="dB"
+          rows={vvRows}
+          maxAbs={maxVv}
+        />
+        <RegionalMetricComparisonBar
+          label="Mean Radar Vegetation Index Difference (ΔRVI)"
+          unit="dimensionless"
+          rows={rviRows}
+          maxAbs={maxRvi}
+        />
+      </div>
+    </div>
+  );
+}
+
 function RegionCard({ region }) {
   if (!region) return null;
   const eqS2 = region.equal_village?.s2;
@@ -453,6 +581,8 @@ export function Phase4RegionalDashboard({
   const autoCounts = meta?.automated_status_counts || {};
   const reviewCounts = meta?.human_review_counts || {};
   const totalVillages = meta?.village_count;
+  const rajasthanCount = reg?.regions?.rajasthan?.village_count;
+  const upCount = reg?.regions?.uttar_pradesh?.village_count;
   const visuallyInspected = reviewCounts.AGREE_VISUALLY_INSPECTED ?? 0;
   const agreedNotInspected = reviewCounts.AGREE_NOT_VISUALLY_INSPECTED ?? 0;
   const unreviewed = reviewCounts.UNREVIEWED ?? 0;
@@ -463,17 +593,17 @@ export function Phase4RegionalDashboard({
       <div className="alert-banner alert-warning" style={{ marginBottom: '16px', alignItems: 'flex-start' }}>
         <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
         <div style={{ fontSize: '12px', lineHeight: 1.5 }}>
-          <strong>Two-Period Pilot Summary (October–November 2024 vs October–November 2026):</strong>{' '}
-          This 20-village pilot summarizes spectral-index and radar-backscatter differences across Rajasthan and Uttar Pradesh. It is not a continuous time series, not a nationwide or state-representative sample, and does not establish environmental improvement, degradation, water volume, groundwater storage, or LULC transition accuracy.
+          <strong>Two-Period Regional Summary (October–November 2024 vs October–November 2026):</strong>{' '}
+          Summarizes spectral-index and radar-backscatter differences across the 20 original pilot locations and the 82 expanded administrative villages across 10 states. Results are reported separately by cohort and do not establish environmental improvement, degradation, water volume, groundwater storage, or LULC transition accuracy.
         </div>
       </div>
 
       <div className="card" style={{ marginBottom: '16px' }}>
         <div className="card-header">
           <div className="card-title-group">
-            <h2 className="card-title">Pilot Summary &amp; Governance Status</h2>
+            <h2 className="card-title">Monitoring Cohort Summary &amp; Governance Status</h2>
             <p className="card-subtitle">
-              Verified counts from Phase 4.8D report metadata
+              Verified counts from validated comparison metadata
               {meta?.schema_version ? ` (Schema v${meta.schema_version})` : ''}
             </p>
           </div>
@@ -486,7 +616,7 @@ export function Phase4RegionalDashboard({
 
         {metaLoading && (
           <div role="status" style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>
-            Loading Phase 4.8D pilot metadata...
+            Loading regional comparison metadata...
           </div>
         )}
 
@@ -494,7 +624,7 @@ export function Phase4RegionalDashboard({
           <div role="alert" className="alert-banner alert-warning" style={{ marginBottom: 0 }}>
             <AlertTriangle size={16} />
             <span style={{ fontSize: '12px' }}>
-              {metadataState.error?.message || 'Unable to load Phase 4.8D metadata.'}
+              {metadataState.error?.message || 'Unable to load regional comparison metadata.'}
             </span>
           </div>
         )}
@@ -513,40 +643,10 @@ export function Phase4RegionalDashboard({
                   <Layers size={22} />
                 </div>
                 <div className="kpi-content">
-                  <div className="kpi-label">Pilot Scope</div>
-                  <div className="kpi-value">{totalVillages} Villages</div>
+                  <div className="kpi-label">Total Monitored Villages</div>
+                  <div className="kpi-value">{totalVillages ?? 'N/A'} Villages</div>
                   <div className="kpi-subtext">
-                    S2 Optical: {meta.s2_eligible_count ?? totalVillages} &bull; S1 SAR: {meta.s1_eligible_count} (Mandawa excluded)
-                  </div>
-                </div>
-              </div>
-
-              <div className="kpi-card">
-                <div className="kpi-icon-box blue">
-                  <CheckCircle2 size={22} />
-                </div>
-                <div className="kpi-content">
-                  <div className="kpi-label">Automated Audit (Phase 4.6)</div>
-                  <div className="kpi-value">
-                    {autoCounts.CREDIBLE_PATTERN ?? 0} / {autoCounts.CONDITIONAL_PATTERN ?? 0}
-                  </div>
-                  <div className="kpi-subtext">
-                    {autoCounts.CREDIBLE_PATTERN ?? 0} CREDIBLE_PATTERN &bull; {autoCounts.CONDITIONAL_PATTERN ?? 0} CONDITIONAL_PATTERN
-                  </div>
-                </div>
-              </div>
-
-              <div className="kpi-card">
-                <div className="kpi-icon-box amber">
-                  <Eye size={22} />
-                </div>
-                <div className="kpi-content">
-                  <div className="kpi-label">Human Review (Phase 4.6.2)</div>
-                  <div className="kpi-value">
-                    {visuallyInspected} Visually Inspected
-                  </div>
-                  <div className="kpi-subtext">
-                    {visuallyInspected} visually inspected &bull; {agreedNotInspected} agreed without visual inspection &bull; {unreviewed} unreviewed
+                    Rajasthan: {rajasthanCount ?? 'N/A'} &bull; Uttar Pradesh: {upCount ?? 'N/A'}
                   </div>
                 </div>
               </div>
@@ -556,10 +656,42 @@ export function Phase4RegionalDashboard({
                   <Satellite size={22} />
                 </div>
                 <div className="kpi-content">
-                  <div className="kpi-label">Validation Status</div>
-                  <div className="kpi-value">{meta.validation_status}</div>
+                  <div className="kpi-label">Sensor Availability</div>
+                  <div className="kpi-value">
+                    Optical: {meta.s2_eligible_count ?? 'N/A'} / {totalVillages ?? 'N/A'}
+                  </div>
                   <div className="kpi-subtext">
-                    Generated {meta.generated_at ? new Date(meta.generated_at).toLocaleDateString() : 'N/A'}
+                    Radar (S1): {meta.s1_eligible_count ?? 'N/A'} / {totalVillages ?? 'N/A'} (Mandawa excluded)
+                  </div>
+                </div>
+              </div>
+
+              <div className="kpi-card">
+                <div className="kpi-icon-box blue">
+                  <CheckCircle2 size={22} />
+                </div>
+                <div className="kpi-content">
+                  <div className="kpi-label">Scientific Assessment</div>
+                  <div className="kpi-value">
+                    {autoCounts.CREDIBLE_PATTERN ?? 0} Credible
+                  </div>
+                  <div className="kpi-subtext">
+                    {autoCounts.CREDIBLE_PATTERN ?? 0} Credible observed pattern &bull; {autoCounts.CONDITIONAL_PATTERN ?? 0} Interpret with caution
+                  </div>
+                </div>
+              </div>
+
+              <div className="kpi-card">
+                <div className="kpi-icon-box amber">
+                  <Eye size={22} />
+                </div>
+                <div className="kpi-content">
+                  <div className="kpi-label">Human Review Progress</div>
+                  <div className="kpi-value">
+                    {visuallyInspected} Visually Inspected
+                  </div>
+                  <div className="kpi-subtext">
+                    {visuallyInspected} visually inspected &bull; {agreedNotInspected} without visual inspection &bull; {unreviewed} not yet reviewed
                   </div>
                 </div>
               </div>
@@ -574,7 +706,7 @@ export function Phase4RegionalDashboard({
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: '12px', marginBottom: 6 }}>
-                <strong>Phase 4.6.2 Human Review Breakdown (Explicit Visual-Inspection Separation)</strong>
+                <strong>Human Review Breakdown (Explicit Visual-Inspection Separation)</strong>
                 <span style={{ fontFamily: 'var(--font-mono)' }}>
                   {visuallyInspected} visually inspected &bull; {agreedNotInspected} agreed without visual inspection &bull; {unreviewed} unreviewed
                 </span>
@@ -616,7 +748,7 @@ export function Phase4RegionalDashboard({
 
         {regLoading && (
           <div role="status" style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>
-            Loading regional Phase 4.8D comparison statistics...
+            Loading regional comparison statistics...
           </div>
         )}
 
@@ -637,9 +769,48 @@ export function Phase4RegionalDashboard({
 
         {!regLoading && reg?.regions && (
           <div>
+            <RegionalComparisonCharts regions={reg.regions} />
             {REGION_ORDER.map((key) => (
               <RegionCard key={key} region={reg.regions[key]} />
             ))}
+          </div>
+        )}
+
+        {!regLoading && reg?.expanded_regions && (
+          <div style={{ marginTop: '18px' }}>
+            <h3 style={{ fontSize: '14px', margin: '0 0 8px 0' }}>
+              Expanded Administrative Villages (Equal-Village Averages by State)
+            </h3>
+            <div className="table-responsive">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>State / Cohort</th>
+                    <th>Villages</th>
+                    <th>Optical (S2)</th>
+                    <th>Radar (S1)</th>
+                    <th>Mean ΔNDVI</th>
+                    <th>Mean ΔNDWI</th>
+                    <th>Mean ΔVV (dB)</th>
+                    <th>Mean ΔVH (dB)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(reg.expanded_regions).map(([key, st]) => (
+                    <tr key={key}>
+                      <td><strong>{st.region_label}</strong></td>
+                      <td>{st.village_count}</td>
+                      <td>{st.s2_available_count}/{st.village_count}</td>
+                      <td>{st.s1_available_count}/{st.village_count}</td>
+                      <td>{st.equal_village_mean_delta_ndvi ?? '—'}</td>
+                      <td>{st.equal_village_mean_delta_ndwi ?? '—'}</td>
+                      <td>{st.equal_village_mean_delta_vv_db ?? '—'}</td>
+                      <td>{st.equal_village_mean_delta_vh_db ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>

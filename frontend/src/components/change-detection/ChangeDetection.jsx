@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import ChangeDetectionErrorBoundary from './ChangeDetectionErrorBoundary';
+import VillageSearchCombobox from './VillageSearchCombobox';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -168,11 +170,18 @@ export function ChangeDetection({
     });
   };
 
+  const [stateFilter, setStateFilter] = useState('ALL');
+
+  const availableStates = useMemo(
+    () => Array.from(new Set((villages || []).map((v) => v.state).filter(Boolean))).sort(),
+    [villages]
+  );
+
   const reportingTabs = [
-    { id: 'overview', label: 'Overview', icon: LayoutGrid },
-    { id: 'village', label: 'Village Report & Map', icon: MapIcon },
+    { id: 'overview', label: 'Regional Overview', icon: LayoutGrid },
+    { id: 'village', label: 'Explore Changes', icon: MapIcon },
     { id: 'comparison', label: 'Village Comparison', icon: GitCompare },
-    { id: 'downloads', label: 'Downloads & Provenance', icon: Download },
+    { id: 'downloads', label: 'Reports & Data', icon: Download },
   ];
 
   const [comparisonCsvState, setComparisonCsvState] = useState({
@@ -313,37 +322,37 @@ export function ChangeDetection({
   const t2SceneObj = villageScenes.find((s) => String(s.id) === String(t2SceneId)) || villageScenes[1] || villageScenes[0];
 
   return (
+    <ChangeDetectionErrorBoundary>
     <div className="change-detection-workspace">
       {/* Page Header */}
       <div className="page-header">
         <div className="page-header-title-block">
-          <h1 className="page-title">Multi-Temporal Change Detection</h1>
+          <h1 className="page-title">Environmental Change Detection</h1>
           <p className="page-subtitle">
-            Two-period spatial differencing (Δ = T₂ - T₁) for vegetation/water-sensitive spectral indices and radar backscatter
+            Explore how vegetation, surface water signals and land surface characteristics have changed between satellite observation periods.
           </p>
         </div>
 
-        {/* Village Selector & Report Action */}
+        {/* Village Selection Controls & Report Action */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <label htmlFor="change-village-select" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', textTransform: 'uppercase' }}>
-            Village AOI:
-          </label>
           <select
-            id="change-village-select"
+            aria-label="Filter by state"
             className="form-select"
-            value={targetVillageId}
-            onChange={(e) => {
-              const found = villages.find((v) => String(v.id) === String(e.target.value));
-              if (found) onSelectVillage(found);
-            }}
-            style={{ minWidth: '220px' }}
+            value={stateFilter}
+            onChange={(e) => setStateFilter(e.target.value)}
+            style={{ minWidth: '130px' }}
           >
-            {villages.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name} ({v.district})
-              </option>
+            <option value="ALL">All States</option>
+            {availableStates.map((st) => (
+              <option key={st} value={st}>{st}</option>
             ))}
           </select>
+          <VillageSearchCombobox
+            villages={villages}
+            stateFilter={stateFilter}
+            selectedVillageId={targetVillageId}
+            onSelectVillage={onSelectVillage}
+          />
           {onNavigateToReports && (
             <button
               type="button"
@@ -353,6 +362,21 @@ export function ChangeDetection({
               Open Reports <ArrowRight size={14} aria-hidden="true" />
             </button>
           )}
+        </div>
+      </div>
+
+      {/* Comparison Period & Active Village Context Bar */}
+      <div className="card" style={{ padding: '12px 16px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+        <div style={{ fontSize: '13px', color: 'var(--color-text-primary)' }}>
+          <strong>{activeVillageObj?.name || `Village ${targetVillageId}`}</strong>
+          {activeVillageObj?.district ? ` · ${activeVillageObj.district}, ${activeVillageObj.state}` : ''}
+          {' · '}
+          <span style={{ color: 'var(--color-text-secondary)' }}>
+            Optical: {phase4Summary?.optical_layers?.layers?.delta_ndvi?.available ? 'Available' : 'Unavailable'} · Radar: {Object.values(phase4Summary?.sar_layers?.layers || {}).some((l) => l?.available) ? 'Available' : 'Unavailable'}
+          </span>
+        </div>
+        <div style={{ fontSize: '12.5px', color: 'var(--color-text-secondary)' }}>
+          <strong>Baseline:</strong> October–November 2024 &nbsp;|&nbsp; <strong>Comparison:</strong> October–November 2026 &nbsp;|&nbsp; <strong>Difference:</strong> 2026 minus 2024
         </div>
       </div>
 
@@ -450,9 +474,9 @@ export function ChangeDetection({
           <div className="card" style={{ marginBottom: '16px' }}>
             <div className="card-header">
               <div className="card-title-group">
-                <h2 className="card-title">Phase 4 Temporal Difference Explorer</h2>
+                <h2 className="card-title">Environmental Change Explorer</h2>
                 <p className="card-subtitle">
-                  Validated Phase 4.5 difference rasters, Phase 4.6 scientific interpretation &amp; Phase 4.6.2 human review
+                  Validated satellite difference maps, scientific assessment, and visual review status
                 </p>
               </div>
               {phase4Summary?.metadata_provenance?.schema_version && (
@@ -464,19 +488,50 @@ export function ChangeDetection({
 
             {phase4Loading && (
               <div style={{ padding: '18px', fontSize: '13px', color: 'var(--color-text-secondary)' }}>
-                Loading Phase 4 comparison summary for {activeVillageObj?.name || `Village ${targetVillageId}`}...
+                Loading temporal comparison summary for {activeVillageObj?.name || `Village ${targetVillageId}`}...
               </div>
             )}
 
             {!phase4Loading && phase4Error && (
-              <div className="alert-banner alert-warning" style={{ marginBottom: 0 }}>
+              <div className="alert-banner alert-info" style={{ marginBottom: 0 }}>
                 <AlertTriangle size={18} />
-                <span style={{ fontSize: '12px' }}>{phase4Error.message}</span>
+                <div style={{ fontSize: '12.5px', lineHeight: 1.5 }}>
+                  <strong>Historical comparison pending for {activeVillageObj?.name || `Village ${targetVillageId}`}:</strong>{' '}
+                  Current satellite imagery and land-cover analytics may be available on the Environment Analytics page, while validated two-period (2024 vs 2026) difference rasters are not yet available for this location.
+                </div>
               </div>
             )}
 
             {!phase4Loading && !phase4Error && phase4Summary && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '16px', alignItems: 'start' }}>
+              <>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
+                  {[
+                    { id: 'delta_ndvi', label: 'Vegetation Change (NDVI)', group: 'optical_layers' },
+                    { id: 'delta_ndwi', label: 'Surface Water Signal Change (NDWI)', group: 'optical_layers' },
+                    { id: 'delta_vv_db', label: 'Radar — VV', group: 'sar_layers' },
+                    { id: 'delta_vh_db', label: 'Radar — VH', group: 'sar_layers' },
+                    { id: 'delta_cr_db', label: 'Radar — CR', group: 'sar_layers' },
+                    { id: 'delta_rvi', label: 'Radar Vegetation Change (RVI)', group: 'sar_layers' },
+                  ].map((item) => {
+                    const meta = phase4Summary?.[item.group]?.layers?.[item.id];
+                    const avail = Boolean(meta?.available);
+                    const isActive = activeLayer === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        disabled={!avail}
+                        title={avail ? item.label : (meta?.exclusion_reason || 'Unavailable for this village')}
+                        onClick={() => setActiveLayer(item.id)}
+                        className={`btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline'}`}
+                        style={{ opacity: avail ? 1 : 0.45 }}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="gd-cd-map-grid">
                 <Phase4DeltaMap
                   villageId={Number(targetVillageId)}
                   villageName={activeVillageObj?.name || phase4Summary.village_identity?.village_name}
@@ -496,17 +551,21 @@ export function ChangeDetection({
                   onSelectLayer={setActiveLayer}
                   opacity={opacity}
                   onChangeOpacity={setOpacity}
+                  hideLayerSelector
                 />
               </div>
+              </>
             )}
           </div>
 
-          {/* Phase 4.8D Per-Village Statistical Report */}
-          <Phase4EpochStatsPanel
-            villageName={activeVillageObj?.name || phase4Summary?.village_identity?.village_name}
-            reportState={currentVillageReportState}
-            onRetry={handleRetryVillageReport}
-          />
+          {/* Per-Village Statistical Report (hidden when historical comparison is unavailable) */}
+          {!phase4Error && (
+            <Phase4EpochStatsPanel
+              villageName={activeVillageObj?.name || phase4Summary?.village_identity?.village_name}
+              reportState={currentVillageReportState}
+              onRetry={handleRetryVillageReport}
+            />
+          )}
 
           {/* Separated Analytical Outputs from /api/change-detection/villages/<id>/ */}
             {changeWarnings.length > 0 && (
@@ -584,7 +643,7 @@ export function ChangeDetection({
                     <p className="card-subtitle">Two independent model-predicted LULC periods</p>
                   </div>
                   <span className={`badge ${lulcTransitions?.available ? 'badge-blue' : 'badge-gray'}`}>
-                    {lulcTransitions?.available ? 'Bi-Temporal Model Maps' : (lulcTransitions?.status || 'single_period_only')}
+                    {lulcTransitions?.available ? 'Bi-Temporal Model Maps' : 'Single-Period Imagery Only'}
                   </span>
                 </div>
                 {lulcTransitions?.available ? (
@@ -889,7 +948,7 @@ export function ChangeDetection({
             <div className="card">
               <div className="card-header">
                 <div className="card-title-group">
-                  <h3 className="card-title">Pilot Village Environmental Change Typology</h3>
+                  <h3 className="card-title">Village Environmental Change Typology</h3>
                   <p className="card-subtitle">
                     Illustrative two-period spectral-index difference thresholds (requires field verification; does not establish causation)
                   </p>
@@ -974,6 +1033,7 @@ export function ChangeDetection({
           </div>
       )}
         </div>
+    </ChangeDetectionErrorBoundary>
       );
 }
 

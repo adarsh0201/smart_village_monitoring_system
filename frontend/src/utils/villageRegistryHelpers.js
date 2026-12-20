@@ -56,10 +56,17 @@ export function summarizeRegistryCounts(villages = []) {
   const registry = { verified: 0, unverified: 0, pending_review: 0, duplicate_flagged: 0 };
   let rajasthan = 0;
   let uttarPradesh = 0;
+  let adminVillages = 0;
+  let specialAreas = 0;
+  const stateSet = new Set();
 
   for (const v of list) {
+    if (v?.state) stateSet.add(v.state);
     if (v?.state === 'Rajasthan') rajasthan += 1;
     else if (v?.state === 'Uttar Pradesh') uttarPradesh += 1;
+
+    if (v?.monitoring_area_category === 'special_monitoring_area') specialAreas += 1;
+    else adminVillages += 1;
 
     const mon = getMonitoringStatusDisplay(v).key;
     monitoring[mon] = (monitoring[mon] || 0) + 1;
@@ -70,6 +77,9 @@ export function summarizeRegistryCounts(villages = []) {
 
   return {
     total: list.length,
+    stateCount: stateSet.size,
+    adminVillages,
+    specialAreas,
     rajasthan,
     uttarPradesh,
     monitoring,
