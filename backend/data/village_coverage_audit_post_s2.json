@@ -1,0 +1,2482 @@
+[
+  {
+    "id": 1,
+    "name": "Piplantri",
+    "state": "Rajasthan",
+    "district": "Rajsamand",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 1050.0,
+    "s1_count": 1,
+    "s2_count": 2,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-04",
+    "vv": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 27738,
+      "total_px": 43248,
+      "min": -19.6996,
+      "max": -0.7113
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 27738,
+      "total_px": 43248,
+      "min": -24.8551,
+      "max": -6.2473
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 27713,
+      "total_px": 43248,
+      "min": 608.3574,
+      "max": 724.5612
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 27713,
+      "total_px": 43248,
+      "min": 0.0114,
+      "max": 39.2708
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 27738,
+      "total_px": 43248,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 42824,
+      "total_px": 43248,
+      "min": 0.0142,
+      "max": 0.7706
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 42824,
+      "total_px": 43248,
+      "min": -0.7638,
+      "max": -0.0567
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 42824,
+      "total_px": 43248,
+      "min": 2.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": true,
+      "shape": [
+        204,
+        212
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 27713,
+      "total_px": 43248,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "quality_status": "available_validated",
+    "valid_optical_coverage_pct": 99.94
+  },
+  {
+    "id": 2,
+    "name": "Kothariya",
+    "state": "Rajasthan",
+    "district": "Rajsamand",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 1420.0,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-04",
+    "vv": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 30172,
+      "total_px": 59052,
+      "min": -19.3666,
+      "max": 7.9549
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 30172,
+      "total_px": 59052,
+      "min": -26.0666,
+      "max": -3.4351
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 30152,
+      "total_px": 59052,
+      "min": 572.7772,
+      "max": 652.2208
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 30152,
+      "total_px": 59052,
+      "min": 0.0532,
+      "max": 30.1962
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 30172,
+      "total_px": 59052,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 58300,
+      "total_px": 59052,
+      "min": -0.2388,
+      "max": 0.8359
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 58300,
+      "total_px": 59052,
+      "min": -0.8418,
+      "max": 0.1402
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        222,
+        266
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 58520,
+      "total_px": 59052,
+      "min": 2.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.83
+  },
+  {
+    "id": 3,
+    "name": "Mandawa",
+    "state": "Rajasthan",
+    "district": "Jhunjhunu",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 2100.0,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-28",
+    "vv": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 187401,
+      "total_px": 346896,
+      "min": -25.0077,
+      "max": 13.7207
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 187401,
+      "total_px": 346896,
+      "min": -29.1047,
+      "max": 0.5803
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 190018,
+      "total_px": 346896,
+      "min": 324.3259,
+      "max": 349.997
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 190018,
+      "total_px": 346896,
+      "min": 0.0047,
+      "max": 17.5387
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 190056,
+      "total_px": 346896,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 345185,
+      "total_px": 346896,
+      "min": -0.0846,
+      "max": 0.7348
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 345185,
+      "total_px": 346896,
+      "min": -0.6838,
+      "max": 0.1233
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        528,
+        657
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 346368,
+      "total_px": 346896,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.99
+  },
+  {
+    "id": 4,
+    "name": "Bhadla",
+    "state": "Rajasthan",
+    "district": "Phalodi",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 3500.0,
+    "s1_count": 1,
+    "s2_count": 2,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-28",
+    "vv": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 69496,
+      "total_px": 90601,
+      "min": -27.6491,
+      "max": 5.6154
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 69496,
+      "total_px": 90601,
+      "min": -33.4621,
+      "max": 2.79
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 69480,
+      "total_px": 90601,
+      "min": 164.0215,
+      "max": 194.042
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": -9999.0,
+      "valid_px": 69480,
+      "total_px": 90601,
+      "min": 0.0033,
+      "max": 23.0287
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 69496,
+      "total_px": 90601,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 90601,
+      "total_px": 90601,
+      "min": 0.0284,
+      "max": 0.5112
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": null,
+      "valid_px": 90601,
+      "total_px": 90601,
+      "min": -0.5462,
+      "max": 0.1065
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 90601,
+      "total_px": 90601,
+      "min": 5.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32643",
+      "nodata": 0.0,
+      "valid_px": 69480,
+      "total_px": 90601,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "quality_status": "available_validated",
+    "valid_optical_coverage_pct": 100.0
+  },
+  {
+    "id": 5,
+    "name": "Kuldhara",
+    "state": "Rajasthan",
+    "district": "Jaisalmer",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 1800.0,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-28",
+    "vv": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": -9999.0,
+      "valid_px": 69498,
+      "total_px": 90601,
+      "min": -23.3801,
+      "max": 6.3486
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": -9999.0,
+      "valid_px": 69498,
+      "total_px": 90601,
+      "min": -32.6551,
+      "max": -6.0469
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": -9999.0,
+      "valid_px": 69486,
+      "total_px": 90601,
+      "min": 201.1206,
+      "max": 239.8902
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": -9999.0,
+      "valid_px": 69486,
+      "total_px": 90601,
+      "min": 0.0016,
+      "max": 22.7051
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": 0.0,
+      "valid_px": 69498,
+      "total_px": 90601,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": null,
+      "valid_px": 88795,
+      "total_px": 90601,
+      "min": -0.3263,
+      "max": 0.6276
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": null,
+      "valid_px": 88795,
+      "total_px": 90601,
+      "min": -0.5917,
+      "max": 0.4741
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        301,
+        301
+      ],
+      "crs": "EPSG:32642",
+      "nodata": 0.0,
+      "valid_px": 89096,
+      "total_px": 90601,
+      "min": 5.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.9
+  },
+  {
+    "id": 22,
+    "name": "Gahmar",
+    "state": "Uttar Pradesh",
+    "district": "Ghazipur",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 822.83,
+    "s1_count": 1,
+    "s2_count": 4,
+    "latest_s1": "2026-11-23",
+    "latest_s2": "2026-10-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 83282,
+      "total_px": 159556,
+      "min": -29.0012,
+      "max": 12.308
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 83282,
+      "total_px": 159556,
+      "min": -32.293,
+      "max": 2.3918
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 83252,
+      "total_px": 159556,
+      "min": 52.0,
+      "max": 74.9397
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 83252,
+      "total_px": 159556,
+      "min": 0.0,
+      "max": 30.5933
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 83282,
+      "total_px": 159556,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": null,
+      "valid_px": 153336,
+      "total_px": 159556,
+      "min": -0.2092,
+      "max": 0.8425
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": null,
+      "valid_px": 153336,
+      "total_px": 159556,
+      "min": -0.7787,
+      "max": 0.3758
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 154040,
+      "total_px": 159556,
+      "min": 2.0,
+      "max": 7.0
+    },
+    "pred": {
+      "exists": true,
+      "shape": [
+        353,
+        452
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 83252,
+      "total_px": 159556,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "quality_status": "available_validated",
+    "valid_optical_coverage_pct": 99.72
+  },
+  {
+    "id": 23,
+    "name": "Saifai",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 509.95,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-11",
+    "vv": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 51795,
+      "total_px": 116616,
+      "min": -23.0873,
+      "max": 18.6935
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 51795,
+      "total_px": 116616,
+      "min": -28.6993,
+      "max": 11.6839
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 51766,
+      "total_px": 116616,
+      "min": 145.5549,
+      "max": 165.8966
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 51766,
+      "total_px": 116616,
+      "min": 0.0,
+      "max": 17.9169
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 51795,
+      "total_px": 116616,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 112488,
+      "total_px": 116616,
+      "min": -0.1907,
+      "max": 0.8131
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 112488,
+      "total_px": 116616,
+      "min": -0.7271,
+      "max": 0.1976
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        339,
+        344
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 112832,
+      "total_px": 116616,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.79
+  },
+  {
+    "id": 24,
+    "name": "Juggaur",
+    "state": "Uttar Pradesh",
+    "district": "Lucknow",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 856.22,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-23",
+    "vv": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 86523,
+      "total_px": 130560,
+      "min": -25.0836,
+      "max": 12.9403
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 86523,
+      "total_px": 130560,
+      "min": -26.7199,
+      "max": 3.4187
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 86501,
+      "total_px": 130560,
+      "min": 108.8883,
+      "max": 130.4261
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 86501,
+      "total_px": 130560,
+      "min": 0.0,
+      "max": 17.2263
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 86523,
+      "total_px": 130560,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 129108,
+      "total_px": 130560,
+      "min": -0.2562,
+      "max": 0.8469
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 129108,
+      "total_px": 130560,
+      "min": -0.7693,
+      "max": 0.3791
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        408,
+        320
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 129108,
+      "total_px": 130560,
+      "min": 4.0,
+      "max": 6.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.99
+  },
+  {
+    "id": 25,
+    "name": "Itaunja",
+    "state": "Uttar Pradesh",
+    "district": "Lucknow",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 241.91,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-23",
+    "vv": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 24630,
+      "total_px": 43255,
+      "min": -25.6938,
+      "max": 5.2679
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 24630,
+      "total_px": 43255,
+      "min": -27.1763,
+      "max": -1.2048
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 24616,
+      "total_px": 43255,
+      "min": 122.3765,
+      "max": 138.8289
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 24616,
+      "total_px": 43255,
+      "min": 0.0,
+      "max": 18.9815
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 24630,
+      "total_px": 43255,
+      "min": 10.0,
+      "max": 90.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 42636,
+      "total_px": 43255,
+      "min": -0.0476,
+      "max": 0.8294
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 42636,
+      "total_px": 43255,
+      "min": -0.7593,
+      "max": 0.0984
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        211,
+        205
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 42840,
+      "total_px": 43255,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.96
+  },
+  {
+    "id": 26,
+    "name": "Dumri Khas",
+    "state": "Uttar Pradesh",
+    "district": "Gorakhpur",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 20.16,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 2140,
+      "total_px": 3584,
+      "min": -25.2528,
+      "max": 0.7405
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 2140,
+      "total_px": 3584,
+      "min": -25.1623,
+      "max": -8.1221
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 2134,
+      "total_px": 3584,
+      "min": 77.3024,
+      "max": 91.1571
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 2134,
+      "total_px": 3584,
+      "min": 0.01,
+      "max": 15.1396
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 2140,
+      "total_px": 3584,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 3340,
+      "total_px": 3584,
+      "min": -0.0727,
+      "max": 0.9356
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 3340,
+      "total_px": 3584,
+      "min": -0.8471,
+      "max": 0.264
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        56,
+        64
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 3360,
+      "total_px": 3584,
+      "min": 4.0,
+      "max": 7.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 97.89
+  },
+  {
+    "id": 27,
+    "name": "Bhatkaon",
+    "state": "Uttar Pradesh",
+    "district": "Gorakhpur",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 9.6,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 290,
+      "total_px": 2013,
+      "min": -13.2574,
+      "max": 3.1379
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 290,
+      "total_px": 2013,
+      "min": -20.6113,
+      "max": -9.0646
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 1048,
+      "total_px": 2013,
+      "min": 68.6699,
+      "max": 76.6688
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 1048,
+      "total_px": 2013,
+      "min": 0.0,
+      "max": 10.3363
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 1055,
+      "total_px": 2013,
+      "min": 10.0,
+      "max": 50.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 1947,
+      "total_px": 2013,
+      "min": 0.0621,
+      "max": 0.8826
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 1947,
+      "total_px": 2013,
+      "min": -0.8082,
+      "max": -0.1051
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        33,
+        61
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 1980,
+      "total_px": 2013,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.81
+  },
+  {
+    "id": 28,
+    "name": "Chainpur",
+    "state": "Uttar Pradesh",
+    "district": "Deoria",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 160.3,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 16405,
+      "total_px": 25823,
+      "min": -21.0881,
+      "max": 13.8314
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 16405,
+      "total_px": 25823,
+      "min": -26.4176,
+      "max": -5.9887
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 16388,
+      "total_px": 25823,
+      "min": 76.686,
+      "max": 89.1471
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 16388,
+      "total_px": 25823,
+      "min": 0.003,
+      "max": 15.5219
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 16405,
+      "total_px": 25823,
+      "min": 10.0,
+      "max": 50.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": null,
+      "valid_px": 24948,
+      "total_px": 25823,
+      "min": -0.3,
+      "max": 0.9327
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": null,
+      "valid_px": 24948,
+      "total_px": 25823,
+      "min": -0.8717,
+      "max": 0.4395
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        119,
+        217
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 25302,
+      "total_px": 25823,
+      "min": 4.0,
+      "max": 7.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 98.65
+  },
+  {
+    "id": 29,
+    "name": "Sonbarsa",
+    "state": "Uttar Pradesh",
+    "district": "Deoria",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 77.94,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-10-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 8055,
+      "total_px": 15620,
+      "min": -18.7854,
+      "max": 2.1877
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 8055,
+      "total_px": 15620,
+      "min": -24.97,
+      "max": -4.6782
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 8047,
+      "total_px": 15620,
+      "min": 65.1118,
+      "max": 75.9705
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": -9999.0,
+      "valid_px": 8047,
+      "total_px": 15620,
+      "min": 0.0036,
+      "max": 12.731
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 8055,
+      "total_px": 15620,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": null,
+      "valid_px": 13856,
+      "total_px": 15620,
+      "min": -0.3577,
+      "max": 0.888
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": null,
+      "valid_px": 13856,
+      "total_px": 15620,
+      "min": -0.8083,
+      "max": 0.3098
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        142,
+        110
+      ],
+      "crs": "EPSG:32645",
+      "nodata": 0.0,
+      "valid_px": 14717,
+      "total_px": 15620,
+      "min": 4.0,
+      "max": 7.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 92.44
+  },
+  {
+    "id": 30,
+    "name": "Atirajpur",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 312.09,
+    "s1_count": 1,
+    "s2_count": 2,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-11",
+    "vv": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 31765,
+      "total_px": 65120,
+      "min": -22.0156,
+      "max": 11.6325
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 31765,
+      "total_px": 65120,
+      "min": -27.2732,
+      "max": -4.1895
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 31746,
+      "total_px": 65120,
+      "min": 150.8736,
+      "max": 162.9773
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 31746,
+      "total_px": 65120,
+      "min": 0.0012,
+      "max": 14.876
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 31765,
+      "total_px": 65120,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 64020,
+      "total_px": 65120,
+      "min": -0.1907,
+      "max": 0.7674
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 64020,
+      "total_px": 65120,
+      "min": -0.6976,
+      "max": 0.1976
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 64240,
+      "total_px": 65120,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": true,
+      "shape": [
+        296,
+        220
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 31746,
+      "total_px": 65120,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "quality_status": "available_validated",
+    "valid_optical_coverage_pct": 99.91
+  },
+  {
+    "id": 31,
+    "name": "Baidpura",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 270.39,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 27572,
+      "total_px": 56718,
+      "min": -21.8829,
+      "max": 8.2012
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 27572,
+      "total_px": 56718,
+      "min": -29.6894,
+      "max": -4.337
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 5637,
+      "total_px": 56718,
+      "min": 150.0779,
+      "max": 155.3811
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 5637,
+      "total_px": 56718,
+      "min": 0.0,
+      "max": 6.8226
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 27572,
+      "total_px": 56718,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 41600,
+      "total_px": 56718,
+      "min": -0.3076,
+      "max": 0.8678
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 41600,
+      "total_px": 56718,
+      "min": -0.7812,
+      "max": 0.3971
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        207,
+        274
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 41600,
+      "total_px": 56718,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 100.0
+  },
+  {
+    "id": 32,
+    "name": "Parasana",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 611.82,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 62007,
+      "total_px": 120900,
+      "min": -20.0905,
+      "max": 5.6822
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 62007,
+      "total_px": 120900,
+      "min": -28.847,
+      "max": -4.0257
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 61975,
+      "total_px": 120900,
+      "min": 150.1198,
+      "max": 165.1315
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 61975,
+      "total_px": 120900,
+      "min": 0.0015,
+      "max": 14.772
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 62007,
+      "total_px": 120900,
+      "min": 10.0,
+      "max": 90.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 119730,
+      "total_px": 120900,
+      "min": -0.102,
+      "max": 0.8474
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 119730,
+      "total_px": 120900,
+      "min": -0.7777,
+      "max": 0.191
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        310,
+        390
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 120120,
+      "total_px": 120900,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.99
+  },
+  {
+    "id": 33,
+    "name": "Phoolpur",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 233.0,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 23740,
+      "total_px": 43739,
+      "min": -20.1235,
+      "max": 10.0076
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 23740,
+      "total_px": 43739,
+      "min": -28.0233,
+      "max": -4.0341
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 23734,
+      "total_px": 43739,
+      "min": 145.907,
+      "max": 155.4945
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 23734,
+      "total_px": 43739,
+      "min": 0.003,
+      "max": 10.8659
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 23740,
+      "total_px": 43739,
+      "min": 10.0,
+      "max": 80.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 42408,
+      "total_px": 43739,
+      "min": -0.4144,
+      "max": 0.8658
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 42408,
+      "total_px": 43739,
+      "min": -0.7842,
+      "max": 0.4574
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        191,
+        229
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 42408,
+      "total_px": 43739,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.93
+  },
+  {
+    "id": 34,
+    "name": "Tulsipur",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 169.06,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 17272,
+      "total_px": 32175,
+      "min": -20.9196,
+      "max": -1.7117
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 17272,
+      "total_px": 32175,
+      "min": -28.4152,
+      "max": -7.2598
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 17265,
+      "total_px": 32175,
+      "min": 149.9356,
+      "max": 157.7064
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 17265,
+      "total_px": 32175,
+      "min": 0.0022,
+      "max": 10.3722
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 17272,
+      "total_px": 32175,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 31460,
+      "total_px": 32175,
+      "min": 0.024,
+      "max": 0.8472
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 31460,
+      "total_px": 32175,
+      "min": -0.7603,
+      "max": -0.1101
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        225,
+        143
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 31460,
+      "total_px": 32175,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 99.91
+  },
+  {
+    "id": 35,
+    "name": "Ujhiyani",
+    "state": "Uttar Pradesh",
+    "district": "Etawah",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 307.34,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-26",
+    "vv": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 31287,
+      "total_px": 63798,
+      "min": -21.9315,
+      "max": 10.9357
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 31287,
+      "total_px": 63798,
+      "min": -28.3282,
+      "max": -1.8605
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 1195,
+      "total_px": 63798,
+      "min": 152.3823,
+      "max": 156.0442
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 1195,
+      "total_px": 63798,
+      "min": 0.0078,
+      "max": 6.2788
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 31287,
+      "total_px": 63798,
+      "min": 10.0,
+      "max": 50.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 52416,
+      "total_px": 63798,
+      "min": 0.0094,
+      "max": 0.7958
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 52416,
+      "total_px": 63798,
+      "min": -0.7206,
+      "max": 0.1136
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        294,
+        217
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 52416,
+      "total_px": 63798,
+      "min": 4.0,
+      "max": 5.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 100.0
+  },
+  {
+    "id": 36,
+    "name": "Haswapara",
+    "state": "Uttar Pradesh",
+    "district": "Barabanki",
+    "has_boundary": true,
+    "boundary_srid": 4326,
+    "area_hectares": 424.81,
+    "s1_count": 1,
+    "s2_count": 1,
+    "latest_s1": "2026-11-24",
+    "latest_s2": "2026-11-18",
+    "vv": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 43070,
+      "total_px": 82176,
+      "min": -23.1817,
+      "max": 7.5891
+    },
+    "vh": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 43070,
+      "total_px": 82176,
+      "min": -28.0536,
+      "max": -4.5002
+    },
+    "elev": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 43046,
+      "total_px": 82176,
+      "min": 122.1315,
+      "max": 134.9507
+    },
+    "slope": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": -9999.0,
+      "valid_px": 43046,
+      "total_px": 82176,
+      "min": 0.0017,
+      "max": 15.882
+    },
+    "wc": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 43070,
+      "total_px": 82176,
+      "min": 10.0,
+      "max": 60.0
+    },
+    "ndvi": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 81280,
+      "total_px": 82176,
+      "min": -0.3641,
+      "max": 0.9302
+    },
+    "ndwi": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": null,
+      "valid_px": 81280,
+      "total_px": 82176,
+      "min": -0.8284,
+      "max": 0.4457
+    },
+    "scl": {
+      "exists": true,
+      "shape": [
+        321,
+        256
+      ],
+      "crs": "EPSG:32644",
+      "nodata": 0.0,
+      "valid_px": 81534,
+      "total_px": 82176,
+      "min": 4.0,
+      "max": 6.0
+    },
+    "pred": {
+      "exists": false
+    },
+    "quality_status": "prediction_unavailable",
+    "valid_optical_coverage_pct": 100.0
+  }
+]

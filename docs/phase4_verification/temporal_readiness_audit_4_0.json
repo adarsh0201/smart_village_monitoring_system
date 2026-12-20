@@ -1,0 +1,3355 @@
+{
+  "summary": {
+    "audit_timestamp_utc": "2026-12-13T19:18:31.820617+00:00",
+    "database_name": "smart_village_db",
+    "village_count": 20,
+    "inventory_records": 636,
+    "acquisition_plan_items": 40,
+    "readiness_counts": {
+      "ndvi": {
+        "READY": 0,
+        "CONDITIONALLY_READY": 1,
+        "NOT_READY": 19
+      },
+      "ndwi": {
+        "READY": 0,
+        "CONDITIONALLY_READY": 1,
+        "NOT_READY": 19
+      },
+      "lulc_transition": {
+        "READY": 0,
+        "CONDITIONALLY_READY": 0,
+        "NOT_READY": 20
+      },
+      "builtup_expansion": {
+        "READY": 0,
+        "CONDITIONALLY_READY": 0,
+        "NOT_READY": 20
+      },
+      "agricultural": {
+        "READY": 0,
+        "CONDITIONALLY_READY": 1,
+        "NOT_READY": 19
+      },
+      "sar_change": {
+        "READY": 0,
+        "CONDITIONALLY_READY": 0,
+        "NOT_READY": 20
+      }
+    },
+    "gap_categories": {
+      "misaligned_or_seasonal_mismatch": [
+        "Piplantri",
+        "Bhadla"
+      ],
+      "seasonal_mismatch": [
+        "Gahmar",
+        "Atirajpur"
+      ],
+      "single_epoch_only": [
+        "Kothariya",
+        "Mandawa",
+        "Kuldhara",
+        "Saifai",
+        "Juggaur",
+        "Itaunja",
+        "Dumri Khas",
+        "Bhatkaon",
+        "Chainpur",
+        "Sonbarsa",
+        "Baidpura",
+        "Parasana",
+        "Phoolpur",
+        "Tulsipur",
+        "Ujhiyani",
+        "Haswapara"
+      ]
+    }
+  },
+  "matrix": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "s2_completed_scenes": 2,
+      "s2_distinct_dates": 2,
+      "s2_dates": "2024-03-22; 2026-11-04",
+      "s2_years": "2024; 2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb); Zaid / Pre-Monsoon (Mar-May)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": false,
+      "s2_days_between": 957,
+      "s2_doy_diff": 139,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": false,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "misaligned_or_seasonal_mismatch",
+      "key_limitations": "2 distinct S2 epochs (2024-03-22, 2026-11-04) exist, but blocked by misaligned_rasters: Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing. (season_comparable=False, DOY diff=139d)."
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-04",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-04; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "district": "Jhunjhunu",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-10-28",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-10-28; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "district": "Phalodi",
+      "s2_completed_scenes": 2,
+      "s2_distinct_dates": 2,
+      "s2_dates": "2024-03-30; 2026-10-28",
+      "s2_years": "2024; 2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb); Zaid / Pre-Monsoon (Mar-May)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": false,
+      "s2_days_between": 942,
+      "s2_doy_diff": 154,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": false,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "misaligned_or_seasonal_mismatch",
+      "key_limitations": "2 distinct S2 epochs (2024-03-30, 2026-10-28) exist, but blocked by misaligned_rasters: Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing. (season_comparable=False, DOY diff=154d)."
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "district": "Jaisalmer",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-10-28",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-10-28; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "district": "Ghazipur",
+      "s2_completed_scenes": 4,
+      "s2_distinct_dates": 4,
+      "s2_dates": "2024-03-15; 2024-03-25; 2024-03-30; 2026-10-26",
+      "s2_years": "2024; 2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb); Zaid / Pre-Monsoon (Mar-May)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-23",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "seasonal_mismatch",
+      "key_limitations": "4 distinct S2 epochs (2024-03-15, 2024-03-25, 2024-03-30, 2026-10-26) exist, but blocked by missing_index_or_misalignment: Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison. (season_comparable=None, DOY diff=Noned)."
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-11",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-11; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-23",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-23; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-23",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-23; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-10-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-10-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-10-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 0,
+      "s1_dates": "",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-10-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-10-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-10-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-10-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-10-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 2,
+      "s2_distinct_dates": 2,
+      "s2_dates": "2024-03-31; 2026-11-11",
+      "s2_years": "2024; 2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb); Zaid / Pre-Monsoon (Mar-May)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": true,
+      "s2_days_between": 955,
+      "s2_doy_diff": 141,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": false,
+      "ndvi_readiness": "CONDITIONALLY_READY",
+      "ndwi_readiness": "CONDITIONALLY_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "CONDITIONALLY_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "seasonal_mismatch",
+      "key_limitations": "2 distinct S2 epochs (2024-03-31 to 2026-11-11), aligned grid, caveats: seasonal mismatch (Zaid / Pre-Monsoon (Mar-May) vs Rabi / Post-Monsoon (Oct-Feb), DOY diff 141d)"
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 2,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": false,
+      "s2_days_between": 0,
+      "s2_doy_diff": 0,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": true,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-26; 2 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-26; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_completed_scenes": 2,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-26",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": false,
+      "s2_days_between": 0,
+      "s2_doy_diff": 0,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": true,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-26; 2 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "district": "Barabanki",
+      "s2_completed_scenes": 1,
+      "s2_distinct_dates": 1,
+      "s2_dates": "2026-11-18",
+      "s2_years": "2026",
+      "s2_seasons": "Rabi / Post-Monsoon (Oct-Feb)",
+      "s1_completed_scenes": 1,
+      "s1_dates": "2026-11-24",
+      "monitoring_runs_count": 2,
+      "has_rf_prediction": true,
+      "has_worldcover_2021": true,
+      "s2_alignment_verified": null,
+      "s2_days_between": null,
+      "s2_doy_diff": null,
+      "s2_valid_overlap_pct": null,
+      "s2_season_comparable": null,
+      "ndvi_readiness": "NOT_READY",
+      "ndwi_readiness": "NOT_READY",
+      "lulc_transition_readiness": "NOT_READY",
+      "builtup_expansion_readiness": "NOT_READY",
+      "agricultural_readiness": "NOT_READY",
+      "sar_change_readiness": "NOT_READY",
+      "gap_category": "single_epoch_only",
+      "key_limitations": "Only 1 distinct S2 temporal epoch (2026-11-18; 1 scene record(s) total); minimum 2 seasonally comparable epochs required."
+    }
+  ],
+  "acquisition_plan": [
+    {
+      "priority": "P1_HIGH",
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2024-03-22; 2026-11-04",
+      "target_years": "2024 (Rabi Oct-Nov) or 2026 (Zaid Mar)",
+      "target_seasonal_window": "Match existing epoch DOY within +/-30d + align T1/T2 grid to EPSG:32643/32644",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, identical grid & compositing",
+      "rationale": "Multi-epoch S2 exists (2024-03-22, 2026-11-04) but has seasonal mismatch (DOY diff 139d) and/or grid misalignment (misaligned_rasters)."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-04",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-04); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-10-28",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-10-28); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2024-03-30; 2026-10-28",
+      "target_years": "2024 (Rabi Oct-Nov) or 2026 (Zaid Mar)",
+      "target_seasonal_window": "Match existing epoch DOY within +/-30d + align T1/T2 grid to EPSG:32643/32644",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, identical grid & compositing",
+      "rationale": "Multi-epoch S2 exists (2024-03-30, 2026-10-28) but has seasonal mismatch (DOY diff 154d) and/or grid misalignment (misaligned_rasters)."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-10-28",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-10-28); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2024-03-15; 2024-03-25; 2024-03-30; 2026-10-26",
+      "target_years": "2024 (Rabi Oct-Nov) or 2026 (Zaid Mar)",
+      "target_seasonal_window": "Match existing epoch DOY within +/-30d + align T1/T2 grid to EPSG:32643/32644",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, identical grid & compositing",
+      "rationale": "Multi-epoch S2 exists (2024-03-15, 2024-03-25, 2024-03-30, 2026-10-26) but has seasonal mismatch (DOY diff Noned) and/or grid misalignment (None)."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-23",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-11",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-11); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-23",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-23); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-23",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-23); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-10-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-10-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-10-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-10-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "None",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 0 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-10-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-10-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-10-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-10-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2024-03-31; 2026-11-11",
+      "target_years": "2024 (Rabi Oct-Nov) or 2026 (Zaid Mar)",
+      "target_seasonal_window": "Match existing epoch DOY within +/-30d + align T1/T2 grid to EPSG:32643/32644",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, identical grid & compositing",
+      "rationale": "Multi-epoch S2 exists (2024-03-31, 2026-11-11) but has seasonal mismatch (DOY diff 141d) and/or grid misalignment (season_mismatch)."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-26",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-26); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    },
+    {
+      "priority": "P1_HIGH",
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "existing_epochs": "2026-11-18",
+      "target_years": "2022; 2024",
+      "target_seasonal_window": "Rabi / Post-Monsoon (Oct-Feb) (matched DOY <= 30d) + Kharif/Zaid contrast",
+      "cloud_and_geometry_constraints": "AOI cloud cover <= 10%, SCL valid >= 90%, full MGRS tile mosaic",
+      "rationale": "Only 1 distinct S2 epoch (2026-11-18); cannot perform multi-year NDVI/NDWI or multi-epoch LULC change."
+    },
+    {
+      "priority": "P2_MEDIUM",
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "existing_epochs": "2026-11-24",
+      "target_years": "2024; 2026 (matched to S2 windows)",
+      "target_seasonal_window": "Matched to optical target window (+/-15d)",
+      "cloud_and_geometry_constraints": "Match existing relative orbit & pass direction (ASC/DESC); full AOI coverage",
+      "rationale": "Only 1 S1 epoch stored; minimum 2 same-orbit epochs required for SAR change & 9-feature LULC Epoch 2."
+    }
+  ],
+  "villages": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_43RCH_20240322_0_L2A",
+          "acquisition_date": "2024-03-22T05:52:09.280000+00:00",
+          "season": "Zaid / Pre-Monsoon (Mar-May)",
+          "cloud_cover": 0.000176,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2A_43RCH_20261104_0_L2A",
+          "acquisition_date": "2026-11-04T05:52:16.568000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc",
+          "acquisition_date": "2026-11-24T19:40:32.831504+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-22 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-22 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": false,
+        "seasonal_day_offset": 139,
+        "days_between": 957,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2B_43RCH_20240322_0_L2A",
+          "date": "2024-03-22",
+          "seasonal_window": "Zaid / Pre-Monsoon (Mar-May)",
+          "shape": [
+            496,
+            505
+          ],
+          "crs": "EPSG:32643",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2A_43RCH_20261104_0_L2A",
+          "date": "2026-11-04",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            204,
+            214
+          ],
+          "crs": "EPSG:32643",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2A_43RCH_20261104_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-04"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.94,
+        "aoi_quality": {
+          "total_aoi_pixels": 27713,
+          "valid_pixels": 27697,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 16,
+          "nodata_pixels": 16,
+          "dark_area_pixels": 55,
+          "valid_optical_coverage_pct": 99.94,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.06,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_43RCH_20240322_0_L2A",
+            "observation_date": "2024-03-22",
+            "total_aoi_pixels": 27713,
+            "valid_pixels": 0,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 27713,
+            "nodata_pixels": 27713,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 0.0,
+            "aoi_cloud_cover_pct": 100.0,
+            "nodata_pct": 100.0,
+            "quality_status": "optical_insufficient"
+          },
+          {
+            "scene_id": "S2A_43RCH_20261104_0_L2A",
+            "observation_date": "2026-11-04",
+            "total_aoi_pixels": 27713,
+            "valid_pixels": 27697,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 16,
+            "nodata_pixels": 16,
+            "dark_area_pixels": 55,
+            "valid_optical_coverage_pct": 99.94,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.06,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2026-11-04) from median composite: S2B_43RCH_20240322_0_L2A",
+        "generated_at": "2026-12-12T13:17:08.707738+00:00"
+      }
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "district": "Rajsamand",
+      "s2_scenes": [
+        {
+          "scene_id": "S2A_43RCH_20261104_0_L2A",
+          "acquisition_date": "2026-11-04T05:52:16.568000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc",
+          "acquisition_date": "2026-11-24T19:41:17.773128+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-04 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-04 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2A_43RCH_20261104_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-04"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.83,
+        "aoi_quality": {
+          "total_aoi_pixels": 30152,
+          "valid_pixels": 30101,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 51,
+          "nodata_pixels": 51,
+          "dark_area_pixels": 384,
+          "valid_optical_coverage_pct": 99.83,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.17,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2A_43RCH_20261104_0_L2A",
+            "observation_date": "2026-11-04",
+            "total_aoi_pixels": 30152,
+            "valid_pixels": 30101,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 51,
+            "nodata_pixels": 51,
+            "dark_area_pixels": 384,
+            "valid_optical_coverage_pct": 99.83,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.17,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:18:50.116894+00:00"
+      }
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "district": "Jhunjhunu",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_43REM_20261028_1_L2A",
+          "acquisition_date": "2026-10-28T05:51:11.654000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261124T005200_20261124T005225_005602_00ABCA_rtc",
+          "acquisition_date": "2026-11-24T19:41:35.923421+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-28 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-28 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_43REM_20261028_1_L2A"
+        ],
+        "observation_dates": [
+          "2026-10-28"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.99,
+        "aoi_quality": {
+          "total_aoi_pixels": 190018,
+          "valid_pixels": 189991,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 27,
+          "nodata_pixels": 27,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.99,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.01,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_43REM_20261028_1_L2A",
+            "observation_date": "2026-10-28",
+            "total_aoi_pixels": 190018,
+            "valid_pixels": 189991,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 27,
+            "nodata_pixels": 27,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.99,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.01,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:20:32.572852+00:00"
+      }
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "district": "Phalodi",
+      "s2_scenes": [
+        {
+          "scene_id": "S2A_42RYR_20240330_0_L2A",
+          "acquisition_date": "2024-03-30T06:01:29.319000+00:00",
+          "season": "Zaid / Pre-Monsoon (Mar-May)",
+          "cloud_cover": 1.153351,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2A_42RYR_20261028_0_L2A",
+          "acquisition_date": "2026-10-28T06:01:35.844000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc",
+          "acquisition_date": "2026-11-24T19:42:14.528658+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-30 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-30 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": false,
+        "seasonal_day_offset": 154,
+        "days_between": 942,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2A_42RYR_20240330_0_L2A",
+          "date": "2024-03-30",
+          "seasonal_window": "Zaid / Pre-Monsoon (Mar-May)",
+          "shape": [
+            512,
+            488
+          ],
+          "crs": "EPSG:32642",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2A_42RYR_20261028_0_L2A",
+          "date": "2026-10-28",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            308,
+            294
+          ],
+          "crs": "EPSG:32642",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2A_42RYR_20240330_0_L2A"
+        ],
+        "observation_dates": [
+          "2024-03-30"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 100.0,
+        "aoi_quality": {
+          "total_aoi_pixels": 69480,
+          "valid_pixels": 69480,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 0,
+          "nodata_pixels": 0,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 100.0,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.0,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2A_42RYR_20261028_0_L2A",
+            "observation_date": "2026-10-28",
+            "total_aoi_pixels": 69480,
+            "valid_pixels": 69270,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 210,
+            "nodata_pixels": 210,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.7,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.3,
+            "quality_status": "available_validated"
+          },
+          {
+            "scene_id": "S2A_42RYR_20240330_0_L2A",
+            "observation_date": "2024-03-30",
+            "total_aoi_pixels": 69480,
+            "valid_pixels": 69480,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 0,
+            "nodata_pixels": 0,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 100.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.0,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2024-03-30) from median composite: S2A_42RYR_20261028_0_L2A",
+        "generated_at": "2026-12-12T13:23:26.339109+00:00"
+      }
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "district": "Jaisalmer",
+      "s2_scenes": [
+        {
+          "scene_id": "S2A_42RXQ_20261028_0_L2A",
+          "acquisition_date": "2026-10-28T06:01:53.436000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc",
+          "acquisition_date": "2026-11-24T19:42:33.491854+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-28 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-28 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2A_42RXQ_20261028_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-10-28"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.9,
+        "aoi_quality": {
+          "total_aoi_pixels": 69486,
+          "valid_pixels": 69417,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 69,
+          "nodata_pixels": 69,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.9,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.1,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2A_42RXQ_20261028_0_L2A",
+            "observation_date": "2026-10-28",
+            "total_aoi_pixels": 69486,
+            "valid_pixels": 69417,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 69,
+            "nodata_pixels": 69,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.9,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.1,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:25:30.449593+00:00"
+      }
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "district": "Ghazipur",
+      "s2_scenes": [
+        {
+          "scene_id": "S2A_44RQP_20240315_0_L2A",
+          "acquisition_date": "2024-03-15T05:11:39.572000+00:00",
+          "season": "Zaid / Pre-Monsoon (Mar-May)",
+          "cloud_cover": 0.00209,
+          "aoi_cloud_cover": 0.01,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2A_44RQP_20240325_0_L2A",
+          "acquisition_date": "2024-03-25T05:11:40.791000+00:00",
+          "season": "Zaid / Pre-Monsoon (Mar-May)",
+          "cloud_cover": 17.917131,
+          "aoi_cloud_cover": 54.13,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2B_44RQP_20240330_0_L2A",
+          "acquisition_date": "2024-03-30T05:11:39.417000+00:00",
+          "season": "Zaid / Pre-Monsoon (Mar-May)",
+          "cloud_cover": 0.001695,
+          "aoi_cloud_cover": 0.01,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2B_44RQP_20261026_0_L2A",
+          "acquisition_date": "2026-10-26T05:11:40.126000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.01,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc",
+          "acquisition_date": "2026-11-23T00:35:38.842318+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-15 to 2026-11-23"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-15 to 2026-11-23"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "temporal_median_composite",
+        "source_scenes": [
+          "S2B_44RQP_20240330_0_L2A",
+          "S2A_44RQP_20240325_0_L2A",
+          "S2A_44RQP_20240315_0_L2A"
+        ],
+        "observation_dates": [
+          "2024-03-15",
+          "2024-03-25",
+          "2024-03-30"
+        ],
+        "season_span_days": 15,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.72,
+        "aoi_quality": {
+          "total_aoi_pixels": 83252,
+          "valid_pixels": 83021,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 190,
+          "invalid_pixels": 231,
+          "nodata_pixels": 41,
+          "dark_area_pixels": 225,
+          "valid_optical_coverage_pct": 99.72,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.05,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RQP_20261026_0_L2A",
+            "observation_date": "2026-10-26",
+            "total_aoi_pixels": 83252,
+            "valid_pixels": 82854,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 357,
+            "invalid_pixels": 398,
+            "nodata_pixels": 41,
+            "dark_area_pixels": 188,
+            "valid_optical_coverage_pct": 99.52,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.05,
+            "quality_status": "available_validated"
+          },
+          {
+            "scene_id": "S2B_44RQP_20240330_0_L2A",
+            "observation_date": "2024-03-30",
+            "total_aoi_pixels": 83252,
+            "valid_pixels": 82841,
+            "cloud_pixels": 12,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 358,
+            "invalid_pixels": 411,
+            "nodata_pixels": 41,
+            "dark_area_pixels": 165,
+            "valid_optical_coverage_pct": 99.51,
+            "aoi_cloud_cover_pct": 0.01,
+            "nodata_pct": 0.05,
+            "quality_status": "available_validated"
+          },
+          {
+            "scene_id": "S2A_44RQP_20240325_0_L2A",
+            "observation_date": "2024-03-25",
+            "total_aoi_pixels": 83252,
+            "valid_pixels": 31668,
+            "cloud_pixels": 20038,
+            "cloud_shadow_pixels": 14545,
+            "defective_or_unclassified_pixels": 16960,
+            "invalid_pixels": 51584,
+            "nodata_pixels": 41,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 38.04,
+            "aoi_cloud_cover_pct": 41.56,
+            "nodata_pct": 0.05,
+            "quality_status": "partially_cloudy"
+          },
+          {
+            "scene_id": "S2A_44RQP_20240315_0_L2A",
+            "observation_date": "2024-03-15",
+            "total_aoi_pixels": 83252,
+            "valid_pixels": 82967,
+            "cloud_pixels": 12,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 232,
+            "invalid_pixels": 285,
+            "nodata_pixels": 41,
+            "dark_area_pixels": 225,
+            "valid_optical_coverage_pct": 99.66,
+            "aoi_cloud_cover_pct": 0.01,
+            "nodata_pct": 0.05,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2024-03-15) from median composite: S2B_44RQP_20261026_0_L2A",
+        "generated_at": "2026-12-12T12:47:00.697198+00:00"
+      }
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_44RKQ_20261111_0_L2A",
+          "acquisition_date": "2026-11-11T05:31:33.790000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T19:43:07.535526+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-11 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-11 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RKQ_20261111_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-11"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.79,
+        "aoi_quality": {
+          "total_aoi_pixels": 51766,
+          "valid_pixels": 51657,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 109,
+          "nodata_pixels": 109,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.79,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.21,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RKQ_20261111_0_L2A",
+            "observation_date": "2026-11-11",
+            "total_aoi_pixels": 51766,
+            "valid_pixels": 51657,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 109,
+            "nodata_pixels": 109,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.79,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.21,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:26:25.051361+00:00"
+      }
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RNQ_20261123_0_L2A",
+          "acquisition_date": "2026-11-23T05:21:26.702000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc",
+          "acquisition_date": "2026-11-24T19:43:34.347285+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-23 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-23 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2C_44RNQ_20261123_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-23"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.99,
+        "aoi_quality": {
+          "total_aoi_pixels": 86501,
+          "valid_pixels": 86491,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 10,
+          "nodata_pixels": 10,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.99,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.01,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RNQ_20261123_0_L2A",
+            "observation_date": "2026-11-23",
+            "total_aoi_pixels": 86501,
+            "valid_pixels": 86491,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 10,
+            "nodata_pixels": 10,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.99,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.01,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:27:49.877733+00:00"
+      }
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RMR_20261123_0_L2A",
+          "acquisition_date": "2026-11-23T05:21:15.361000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc",
+          "acquisition_date": "2026-11-24T19:43:57.018532+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-23 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-23 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2C_44RMR_20261123_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-23"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.96,
+        "aoi_quality": {
+          "total_aoi_pixels": 24616,
+          "valid_pixels": 24605,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 11,
+          "nodata_pixels": 11,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.96,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.04,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RMR_20261123_0_L2A",
+            "observation_date": "2026-11-23",
+            "total_aoi_pixels": 24616,
+            "valid_pixels": 24605,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 11,
+            "nodata_pixels": 11,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.96,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.04,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:29:44.163974+00:00"
+      }
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_44RQQ_20261026_0_L2A",
+          "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc",
+          "acquisition_date": "2026-11-24T19:44:16.850767+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-10-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 97.89,
+        "aoi_quality": {
+          "total_aoi_pixels": 2134,
+          "valid_pixels": 2089,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 20,
+          "invalid_pixels": 45,
+          "nodata_pixels": 25,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 97.89,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 1.17,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "observation_date": "2026-10-26",
+            "total_aoi_pixels": 2134,
+            "valid_pixels": 2089,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 20,
+            "invalid_pixels": 45,
+            "nodata_pixels": 25,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 97.89,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 1.17,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:30:59.798699+00:00"
+      }
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "district": "Gorakhpur",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_44RQQ_20261026_0_L2A",
+          "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-10-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.81,
+        "aoi_quality": {
+          "total_aoi_pixels": 1048,
+          "valid_pixels": 1046,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 2,
+          "nodata_pixels": 2,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.81,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.19,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "observation_date": "2026-10-26",
+            "total_aoi_pixels": 1048,
+            "valid_pixels": 1046,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 2,
+            "nodata_pixels": 2,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.81,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.19,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:32:13.615087+00:00"
+      }
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_44RQQ_20261026_0_L2A",
+          "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc",
+          "acquisition_date": "2026-11-24T19:45:00.022104+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-10-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 98.65,
+        "aoi_quality": {
+          "total_aoi_pixels": 16388,
+          "valid_pixels": 16166,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 200,
+          "invalid_pixels": 222,
+          "nodata_pixels": 22,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 98.65,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.13,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "observation_date": "2026-10-26",
+            "total_aoi_pixels": 16388,
+            "valid_pixels": 16166,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 200,
+            "invalid_pixels": 222,
+            "nodata_pixels": 22,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 98.65,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.13,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:32:48.324104+00:00"
+      }
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "district": "Deoria",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_44RQQ_20261026_0_L2A",
+          "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc",
+          "acquisition_date": "2026-11-24T19:45:25.495529+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-10-26 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-10-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 92.44,
+        "aoi_quality": {
+          "total_aoi_pixels": 8047,
+          "valid_pixels": 7439,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 577,
+          "invalid_pixels": 608,
+          "nodata_pixels": 31,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 92.44,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.39,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "observation_date": "2026-10-26",
+            "total_aoi_pixels": 8047,
+            "valid_pixels": 7439,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 577,
+            "invalid_pixels": 608,
+            "nodata_pixels": 31,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 92.44,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.39,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:32:56.669682+00:00"
+      }
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2A_44RKQ_20240331_0_L2A",
+          "acquisition_date": "2024-03-31T05:31:32.793000+00:00",
+          "season": "Zaid / Pre-Monsoon (Mar-May)",
+          "cloud_cover": 0.000113,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2B_44RKQ_20261111_0_L2A",
+          "acquisition_date": "2026-11-11T05:31:33.790000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T18:37:28.061289+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-31 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2024-03-31 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": true,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "season_mismatch",
+        "reliable_long_term_change": false,
+        "season_comparable": false,
+        "seasonal_day_offset": 141,
+        "alignment_verified": true,
+        "ndwi_alignment_verified": true,
+        "masking_and_compositing_equivalent": true,
+        "insufficient_observations": false,
+        "days_between": 955,
+        "t1": {
+          "scene_id": "S2A_44RKQ_20240331_0_L2A",
+          "date": "2024-03-31",
+          "seasonal_window": "Zaid / Pre-Monsoon (Mar-May)",
+          "ndvi_mean": 0.3378,
+          "ndwi_mean": -0.4028,
+          "valid_pixels": 64893,
+          "crs": "EPSG:32644",
+          "shape": [
+            292,
+            225
+          ],
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2B_44RKQ_20261111_0_L2A",
+          "date": "2026-11-11",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "ndvi_mean": 0.2783,
+          "ndwi_mean": -0.2958,
+          "valid_pixels": 64893,
+          "crs": "EPSG:32644",
+          "shape": [
+            292,
+            225
+          ],
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "pixel_area_hectares": 0.01,
+        "valid_overlap_pixels": 64893,
+        "valid_overlap_pct": 98.77,
+        "excluded_pixels": 807,
+        "excluded_area_hectares": 8.07,
+        "ndvi_abs_delta": -0.0595,
+        "ndvi_max_abs_delta": 0.5835,
+        "ndwi_abs_delta": 0.107,
+        "ndwi_max_abs_delta": 0.6459,
+        "ndwi_valid_overlap_pixels": 64893,
+        "ndwi_excluded_pixels": 807,
+        "vegetation_gain_hectares": 34.34,
+        "vegetation_loss_hectares": 161.97,
+        "water_gain_hectares": 235.27,
+        "water_loss_hectares": 7.46,
+        "water_loss_ha": 7.46,
+        "minimum_mapping_unit_ha": 0.05
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RKQ_20261111_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-11"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.91,
+        "aoi_quality": {
+          "total_aoi_pixels": 31746,
+          "valid_pixels": 31719,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 27,
+          "nodata_pixels": 27,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.91,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.09,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RKQ_20261111_0_L2A",
+            "observation_date": "2026-11-11",
+            "total_aoi_pixels": 31746,
+            "valid_pixels": 31719,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 27,
+            "nodata_pixels": 27,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.91,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.09,
+            "quality_status": "available_validated"
+          },
+          {
+            "scene_id": "S2A_44RKQ_20240331_0_L2A",
+            "observation_date": "2024-03-31",
+            "total_aoi_pixels": 31746,
+            "valid_pixels": 31687,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 32,
+            "invalid_pixels": 59,
+            "nodata_pixels": 27,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.81,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.09,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2026-11-11) from median composite: S2A_44RKQ_20240331_0_L2A",
+        "generated_at": "2026-12-12T13:33:08.070460+00:00"
+      }
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:33.077000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T19:45:55.327460+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": true,
+        "seasonal_day_offset": 0,
+        "days_between": 0,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            201,
+            210
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            201,
+            279
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      },
+      "optical_provenance": {
+        "selection_method": "multi_tile_mosaic",
+        "source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A",
+          "S2C_44RKQ_20261126_0_L2A"
+        ],
+        "mgrs_tiles": [
+          "44RKQ",
+          "44RLQ"
+        ],
+        "observation_dates": [
+          "2026-11-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.73,
+        "aoi_quality": {
+          "total_aoi_pixels": 27572,
+          "valid_pixels": 27497,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 75,
+          "nodata_pixels": 75,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.73,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.27,
+          "quality_status": "available_validated"
+        },
+        "per_date_mosaics": [
+          {
+            "observation_date": "2026-11-26",
+            "source_scenes": [
+              "S2C_44RLQ_20261126_0_L2A",
+              "S2C_44RKQ_20261126_0_L2A"
+            ],
+            "mgrs_tiles": [
+              "44RKQ",
+              "44RLQ"
+            ],
+            "is_multi_tile_mosaic": true,
+            "total_aoi_pixels": 27572,
+            "valid_pixels": 27497,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 75,
+            "nodata_pixels": 75,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.73,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.27,
+            "quality_status": "available_validated"
+          }
+        ],
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "mgrs_tile": "44RLQ",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 27572,
+            "valid_pixels": 23079,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 4493,
+            "nodata_pixels": 4493,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 83.7,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 16.3,
+            "quality_status": "available_validated"
+          },
+          {
+            "scene_id": "S2C_44RKQ_20261126_0_L2A",
+            "mgrs_tile": "44RKQ",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 27572,
+            "valid_pixels": 27497,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 75,
+            "nodata_pixels": 75,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.73,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.27,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-13T13:17:47.964607+00:00"
+      }
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T19:46:26.283982+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.99,
+        "aoi_quality": {
+          "total_aoi_pixels": 61975,
+          "valid_pixels": 61968,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 7,
+          "nodata_pixels": 7,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.99,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.01,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 61975,
+            "valid_pixels": 61968,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 7,
+            "nodata_pixels": 7,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.99,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.01,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:33:50.811609+00:00"
+      }
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T19:46:53.374344+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.93,
+        "aoi_quality": {
+          "total_aoi_pixels": 23734,
+          "valid_pixels": 23718,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 16,
+          "nodata_pixels": 16,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.93,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.07,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 23734,
+            "valid_pixels": 23718,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 16,
+            "nodata_pixels": 16,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.93,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.07,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:33:58.809382+00:00"
+      }
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T19:47:17.284418+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.91,
+        "aoi_quality": {
+          "total_aoi_pixels": 17265,
+          "valid_pixels": 17249,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 16,
+          "nodata_pixels": 16,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.91,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.09,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 17265,
+            "valid_pixels": 17249,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 16,
+            "nodata_pixels": 16,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.91,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.09,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:34:02.410446+00:00"
+      }
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "district": "Etawah",
+      "s2_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        },
+        {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26T05:31:33.077000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc",
+          "acquisition_date": "2026-11-24T19:47:45.126574+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-24 to 2026-11-26"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": true,
+        "seasonal_day_offset": 0,
+        "days_between": 0,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            289,
+            184
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            289,
+            220
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      },
+      "optical_provenance": {
+        "selection_method": "multi_tile_mosaic",
+        "source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A",
+          "S2C_44RKQ_20261126_0_L2A"
+        ],
+        "mgrs_tiles": [
+          "44RKQ",
+          "44RLQ"
+        ],
+        "observation_dates": [
+          "2026-11-26"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 99.79,
+        "aoi_quality": {
+          "total_aoi_pixels": 31287,
+          "valid_pixels": 31220,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 67,
+          "nodata_pixels": 67,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 99.79,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.21,
+          "quality_status": "available_validated"
+        },
+        "per_date_mosaics": [
+          {
+            "observation_date": "2026-11-26",
+            "source_scenes": [
+              "S2C_44RLQ_20261126_0_L2A",
+              "S2C_44RKQ_20261126_0_L2A"
+            ],
+            "mgrs_tiles": [
+              "44RKQ",
+              "44RLQ"
+            ],
+            "is_multi_tile_mosaic": true,
+            "total_aoi_pixels": 31287,
+            "valid_pixels": 31220,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 67,
+            "nodata_pixels": 67,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.79,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.21,
+            "quality_status": "available_validated"
+          }
+        ],
+        "per_scene_audit": [
+          {
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "mgrs_tile": "44RLQ",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 31287,
+            "valid_pixels": 27920,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 3367,
+            "nodata_pixels": 3367,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 89.24,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 10.76,
+            "quality_status": "available_validated"
+          },
+          {
+            "scene_id": "S2C_44RKQ_20261126_0_L2A",
+            "mgrs_tile": "44RKQ",
+            "observation_date": "2026-11-26",
+            "total_aoi_pixels": 31287,
+            "valid_pixels": 31220,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 67,
+            "nodata_pixels": 67,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 99.79,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.21,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-13T13:16:08.055136+00:00"
+      }
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "district": "Barabanki",
+      "s2_scenes": [
+        {
+          "scene_id": "S2B_44RMR_20261118_0_L2A",
+          "acquisition_date": "2026-11-18T05:21:17.475000+00:00",
+          "season": "Rabi / Post-Monsoon (Oct-Feb)",
+          "cloud_cover": 0.0,
+          "aoi_cloud_cover": 0.0,
+          "status": "completed"
+        }
+      ],
+      "s1_scenes": [
+        {
+          "scene_id": "S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc",
+          "acquisition_date": "2026-11-24T19:48:02.317981+00:00",
+          "status": "completed"
+        }
+      ],
+      "monitoring_runs": [
+        {
+          "run_id": "8e81cfbd01a1",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-18 to 2026-11-24"
+        },
+        {
+          "run_id": "e24c06be8002",
+          "status": "completed",
+          "pipeline_version": "phase4_v1",
+          "model_version": "hist_gb_9feat_v2",
+          "actual_period": "2026-11-18 to 2026-11-24"
+        }
+      ],
+      "change_detection_comparability": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      },
+      "optical_provenance": {
+        "selection_method": "single_scene",
+        "source_scenes": [
+          "S2B_44RMR_20261118_0_L2A"
+        ],
+        "observation_dates": [
+          "2026-11-18"
+        ],
+        "season_span_days": 0,
+        "cloud_buffer_pixels": 0,
+        "overall_optical_coverage_pct": 100.0,
+        "aoi_quality": {
+          "total_aoi_pixels": 43046,
+          "valid_pixels": 43045,
+          "cloud_pixels": 0,
+          "cloud_shadow_pixels": 0,
+          "defective_or_unclassified_pixels": 0,
+          "invalid_pixels": 1,
+          "nodata_pixels": 1,
+          "dark_area_pixels": 0,
+          "valid_optical_coverage_pct": 100.0,
+          "aoi_cloud_cover_pct": 0.0,
+          "nodata_pct": 0.0,
+          "quality_status": "available_validated"
+        },
+        "per_scene_audit": [
+          {
+            "scene_id": "S2B_44RMR_20261118_0_L2A",
+            "observation_date": "2026-11-18",
+            "total_aoi_pixels": 43046,
+            "valid_pixels": 43045,
+            "cloud_pixels": 0,
+            "cloud_shadow_pixels": 0,
+            "defective_or_unclassified_pixels": 0,
+            "invalid_pixels": 1,
+            "nodata_pixels": 1,
+            "dark_area_pixels": 0,
+            "valid_optical_coverage_pct": 100.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "nodata_pct": 0.0,
+            "quality_status": "available_validated"
+          }
+        ],
+        "season_warning": null,
+        "generated_at": "2026-12-12T13:34:59.106888+00:00"
+      }
+    }
+  ]
+}

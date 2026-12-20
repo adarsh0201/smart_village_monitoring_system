@@ -1,0 +1,13 @@
+experiment,n_features,model,cv_mean_accuracy,cv_std_accuracy,cv_mean_macro_f1,elapsed_s
+Exp_A_9f,9,xgboost,0.536,0.1227,0.2585,233.08
+Exp_A_9f,9,lightgbm,0.5301,0.1229,0.2544,108.14
+Exp_B_29f,29,xgboost,0.5648,0.1408,0.2958,271.69
+Exp_B_29f,29,lightgbm,0.5632,0.1422,0.2941,128.75
+Exp_C_36f_Indices,36,xgboost,0.5987,0.1232,0.3162,252.45
+Exp_C_36f_Indices,36,lightgbm,0.5813,0.1356,0.3105,172.3
+Exp_D_39f_Bands,39,xgboost,0.5998,0.1306,0.3143,319.96
+Exp_D_39f_Bands,39,lightgbm,0.6024,0.1264,0.3122,192.57
+Exp_E_46f_All,46,xgboost,0.6019,0.132,0.318,341.61
+Exp_E_46f_All,46,lightgbm,0.5946,0.1287,0.3112,210.39
+Exp_F_Top25_Selected,25,xgboost,0.5992,0.1247,0.3153,245.64
+Exp_F_Top25_Selected,25,lightgbm,0.5924,0.1242,0.3083,142.98

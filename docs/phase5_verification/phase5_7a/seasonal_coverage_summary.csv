@@ -1,0 +1,201 @@
+site_id,name,state,split,season,s2_valid_pct,s1_ok,dw_obs_count
+1,Piplantri,Rajasthan,development,winter,100.0,True,12
+1,Piplantri,Rajasthan,development,pre_monsoon,100.0,True,14
+1,Piplantri,Rajasthan,development,monsoon,100.0,True,5
+1,Piplantri,Rajasthan,development,post_monsoon,100.0,True,15
+2,Kothariya,Rajasthan,historical_holdout,winter,100.0,True,12
+2,Kothariya,Rajasthan,historical_holdout,pre_monsoon,100.0,True,14
+2,Kothariya,Rajasthan,historical_holdout,monsoon,100.0,True,5
+2,Kothariya,Rajasthan,historical_holdout,post_monsoon,100.0,True,15
+3,Mandawa,Rajasthan,development,winter,100.0,True,9
+3,Mandawa,Rajasthan,development,pre_monsoon,100.0,True,14
+3,Mandawa,Rajasthan,development,post_monsoon,100.0,True,15
+3,Mandawa,Rajasthan,development,monsoon,100.0,True,12
+4,Bhadla,Rajasthan,historical_holdout,winter,100.0,True,10
+4,Bhadla,Rajasthan,historical_holdout,monsoon,100.0,True,16
+4,Bhadla,Rajasthan,historical_holdout,pre_monsoon,100.0,True,14
+4,Bhadla,Rajasthan,historical_holdout,post_monsoon,100.0,True,15
+5,Kuldhara,Rajasthan,development,winter,100.0,True,10
+5,Kuldhara,Rajasthan,development,pre_monsoon,100.0,True,14
+5,Kuldhara,Rajasthan,development,monsoon,100.0,True,12
+22,Gahmar,Uttar Pradesh,development,winter,100.0,True,5
+5,Kuldhara,Rajasthan,development,post_monsoon,100.0,True,14
+22,Gahmar,Uttar Pradesh,development,monsoon,0.0,True,5
+22,Gahmar,Uttar Pradesh,development,pre_monsoon,100.0,True,11
+22,Gahmar,Uttar Pradesh,development,post_monsoon,100.0,True,13
+23,Saifai,Uttar Pradesh,historical_holdout,winter,0.0,True,9
+23,Saifai,Uttar Pradesh,historical_holdout,pre_monsoon,100.0,True,14
+23,Saifai,Uttar Pradesh,historical_holdout,monsoon,100.0,True,4
+23,Saifai,Uttar Pradesh,historical_holdout,post_monsoon,100.0,True,14
+24,Juggaur,Uttar Pradesh,development,winter,100.0,True,17
+24,Juggaur,Uttar Pradesh,development,pre_monsoon,100.0,True,25
+25,Itaunja,Uttar Pradesh,development,winter,100.0,True,17
+24,Juggaur,Uttar Pradesh,development,monsoon,95.99,True,9
+24,Juggaur,Uttar Pradesh,development,post_monsoon,100.0,True,28
+25,Itaunja,Uttar Pradesh,development,monsoon,99.78,True,8
+25,Itaunja,Uttar Pradesh,development,post_monsoon,100.0,True,28
+25,Itaunja,Uttar Pradesh,development,pre_monsoon,100.0,False,24
+26,Dumri Khas,Uttar Pradesh,development,winter,100.0,True,5
+26,Dumri Khas,Uttar Pradesh,development,pre_monsoon,100.0,True,12
+26,Dumri Khas,Uttar Pradesh,development,monsoon,100.0,True,4
+26,Dumri Khas,Uttar Pradesh,development,post_monsoon,100.0,True,14
+27,Bhatkaon,Uttar Pradesh,development,monsoon,97.42,True,4
+27,Bhatkaon,Uttar Pradesh,development,pre_monsoon,100.0,True,13
+27,Bhatkaon,Uttar Pradesh,development,winter,100.0,True,5
+28,Chainpur,Uttar Pradesh,development,pre_monsoon,100.0,True,13
+28,Chainpur,Uttar Pradesh,development,winter,100.0,True,5
+27,Bhatkaon,Uttar Pradesh,development,post_monsoon,100.0,True,14
+28,Chainpur,Uttar Pradesh,development,monsoon,99.86,True,4
+29,Sonbarsa,Uttar Pradesh,development,winter,100.0,True,5
+29,Sonbarsa,Uttar Pradesh,development,pre_monsoon,100.0,True,13
+29,Sonbarsa,Uttar Pradesh,development,monsoon,79.64,True,4
+28,Chainpur,Uttar Pradesh,development,post_monsoon,100.0,True,14
+29,Sonbarsa,Uttar Pradesh,development,post_monsoon,100.0,True,14
+30,Atirajpur,Uttar Pradesh,historical_holdout,winter,100.0,True,9
+30,Atirajpur,Uttar Pradesh,historical_holdout,monsoon,100.0,True,4
+30,Atirajpur,Uttar Pradesh,historical_holdout,post_monsoon,100.0,True,14
+31,Baidpura,Uttar Pradesh,development,winter,100.0,True,18
+30,Atirajpur,Uttar Pradesh,historical_holdout,pre_monsoon,100.0,True,14
+31,Baidpura,Uttar Pradesh,development,pre_monsoon,100.0,True,27
+31,Baidpura,Uttar Pradesh,development,post_monsoon,100.0,True,26
+32,Parasana,Uttar Pradesh,development,winter,100.0,True,18
+31,Baidpura,Uttar Pradesh,development,monsoon,100.0,True,10
+32,Parasana,Uttar Pradesh,development,pre_monsoon,100.0,True,27
+32,Parasana,Uttar Pradesh,development,post_monsoon,100.0,True,26
+32,Parasana,Uttar Pradesh,development,monsoon,100.0,True,10
+33,Phoolpur,Uttar Pradesh,development,winter,100.0,True,18
+33,Phoolpur,Uttar Pradesh,development,monsoon,100.0,True,10
+33,Phoolpur,Uttar Pradesh,development,pre_monsoon,100.0,True,27
+34,Tulsipur,Uttar Pradesh,development,pre_monsoon,100.0,True,27
+33,Phoolpur,Uttar Pradesh,development,post_monsoon,100.0,True,26
+34,Tulsipur,Uttar Pradesh,development,winter,100.0,True,18
+34,Tulsipur,Uttar Pradesh,development,monsoon,100.0,True,10
+34,Tulsipur,Uttar Pradesh,development,post_monsoon,100.0,True,26
+35,Ujhiyani,Uttar Pradesh,development,winter,100.0,True,18
+35,Ujhiyani,Uttar Pradesh,development,post_monsoon,100.0,True,26
+35,Ujhiyani,Uttar Pradesh,development,pre_monsoon,100.0,True,27
+35,Ujhiyani,Uttar Pradesh,development,monsoon,100.0,True,10
+36,Haswapara,Uttar Pradesh,development,winter,100.0,True,17
+36,Haswapara,Uttar Pradesh,development,pre_monsoon,100.0,True,23
+101,Kumbhalgarh,Rajasthan,development,winter,92.19,True,12
+101,Kumbhalgarh,Rajasthan,development,pre_monsoon,100.0,True,14
+101,Kumbhalgarh,Rajasthan,development,monsoon,99.95,True,5
+101,Kumbhalgarh,Rajasthan,development,post_monsoon,99.52,True,15
+36,Haswapara,Uttar Pradesh,development,monsoon,91.54,True,6
+36,Haswapara,Uttar Pradesh,development,post_monsoon,100.0,True,27
+102,Nadbai,Rajasthan,development,winter,100.0,True,6
+102,Nadbai,Rajasthan,development,monsoon,100.0,True,6
+102,Nadbai,Rajasthan,development,pre_monsoon,100.0,True,15
+102,Nadbai,Rajasthan,development,post_monsoon,100.0,True,13
+103,Suratgarh,Rajasthan,development,pre_monsoon,100.0,True,10
+103,Suratgarh,Rajasthan,development,winter,100.0,True,9
+103,Suratgarh,Rajasthan,development,monsoon,100.0,True,12
+104,Pokhran,Rajasthan,development,winter,100.0,True,9
+103,Suratgarh,Rajasthan,development,post_monsoon,100.0,True,14
+104,Pokhran,Rajasthan,development,pre_monsoon,100.0,True,14
+104,Pokhran,Rajasthan,development,monsoon,100.0,True,13
+104,Pokhran,Rajasthan,development,post_monsoon,100.0,True,14
+105,Sitamata,Rajasthan,independent_eval,winter,100.0,True,20
+105,Sitamata,Rajasthan,independent_eval,pre_monsoon,100.0,True,26
+105,Sitamata,Rajasthan,independent_eval,monsoon,100.0,True,8
+106,Osian,Rajasthan,independent_eval,winter,100.0,True,18
+106,Osian,Rajasthan,independent_eval,pre_monsoon,100.0,True,28
+105,Sitamata,Rajasthan,independent_eval,post_monsoon,100.0,True,28
+107,Dudhwa,Uttar Pradesh,development,winter,99.15,True,12
+107,Dudhwa,Uttar Pradesh,development,pre_monsoon,100.0,True,21
+107,Dudhwa,Uttar Pradesh,development,monsoon,99.89,True,9
+107,Dudhwa,Uttar Pradesh,development,post_monsoon,100.0,True,22
+106,Osian,Rajasthan,independent_eval,monsoon,100.0,True,22
+106,Osian,Rajasthan,independent_eval,post_monsoon,100.0,True,29
+108,Chitrakoot,Uttar Pradesh,development,winter,100.0,True,8
+108,Chitrakoot,Uttar Pradesh,development,pre_monsoon,100.0,True,14
+108,Chitrakoot,Uttar Pradesh,development,monsoon,100.0,True,4
+108,Chitrakoot,Uttar Pradesh,development,post_monsoon,100.0,True,14
+109,Nawabganj,Uttar Pradesh,development,winter,100.0,True,8
+109,Nawabganj,Uttar Pradesh,development,pre_monsoon,100.0,True,13
+109,Nawabganj,Uttar Pradesh,development,monsoon,100.0,True,5
+109,Nawabganj,Uttar Pradesh,development,post_monsoon,100.0,True,14
+110,Sandi,Uttar Pradesh,development,winter,100.0,True,8
+110,Sandi,Uttar Pradesh,development,pre_monsoon,100.0,True,14
+111,Katarniaghat,Uttar Pradesh,independent_eval,winter,0.0,False,-1
+110,Sandi,Uttar Pradesh,development,monsoon,0.0,False,-1
+110,Sandi,Uttar Pradesh,development,post_monsoon,0.0,False,-1
+111,Katarniaghat,Uttar Pradesh,independent_eval,pre_monsoon,0.0,False,-1
+111,Katarniaghat,Uttar Pradesh,independent_eval,monsoon,0.0,False,-1
+111,Katarniaghat,Uttar Pradesh,independent_eval,post_monsoon,0.0,False,-1
+112,Naugarh,Uttar Pradesh,independent_eval,winter,0.0,False,-1
+112,Naugarh,Uttar Pradesh,independent_eval,pre_monsoon,0.0,False,-1
+113,Pachmarhi,Madhya Pradesh,development,winter,99.74,True,20
+113,Pachmarhi,Madhya Pradesh,development,pre_monsoon,100.0,True,27
+113,Pachmarhi,Madhya Pradesh,development,monsoon,99.88,True,8
+113,Pachmarhi,Madhya Pradesh,development,post_monsoon,100.0,True,26
+112,Naugarh,Uttar Pradesh,independent_eval,monsoon,0.0,False,-1
+112,Naugarh,Uttar Pradesh,independent_eval,post_monsoon,0.0,False,-1
+114,Sehore_Agri,Madhya Pradesh,development,winter,0.0,False,-1
+114,Sehore_Agri,Madhya Pradesh,development,pre_monsoon,0.0,False,-1
+114,Sehore_Agri,Madhya Pradesh,development,monsoon,0.0,False,-1
+114,Sehore_Agri,Madhya Pradesh,development,post_monsoon,0.0,False,-1
+115,Shivpuri,Madhya Pradesh,development,winter,0.0,False,-1
+115,Shivpuri,Madhya Pradesh,development,pre_monsoon,0.0,False,-1
+115,Shivpuri,Madhya Pradesh,development,monsoon,0.0,False,-1
+115,Shivpuri,Madhya Pradesh,development,post_monsoon,0.0,False,-1
+116,Indira_Sagar,Madhya Pradesh,development,winter,0.0,False,-1
+116,Indira_Sagar,Madhya Pradesh,development,pre_monsoon,0.0,False,-1
+116,Indira_Sagar,Madhya Pradesh,development,monsoon,0.0,False,-1
+116,Indira_Sagar,Madhya Pradesh,development,post_monsoon,0.0,False,-1
+117,Kanha_Buffer,Madhya Pradesh,independent_eval,winter,0.0,False,11
+117,Kanha_Buffer,Madhya Pradesh,independent_eval,pre_monsoon,0.0,False,12
+117,Kanha_Buffer,Madhya Pradesh,independent_eval,monsoon,99.31,True,2
+118,Ujjain_Rural,Madhya Pradesh,independent_eval,winter,100.0,True,10
+117,Kanha_Buffer,Madhya Pradesh,independent_eval,post_monsoon,100.0,True,11
+118,Ujjain_Rural,Madhya Pradesh,independent_eval,pre_monsoon,100.0,True,13
+119,Harike,Punjab,development,winter,100.0,True,7
+119,Harike,Punjab,development,pre_monsoon,99.96,True,13
+119,Harike,Punjab,development,monsoon,100.0,True,15
+119,Harike,Punjab,development,post_monsoon,100.0,True,13
+118,Ujjain_Rural,Madhya Pradesh,independent_eval,monsoon,100.0,True,1
+118,Ujjain_Rural,Madhya Pradesh,independent_eval,post_monsoon,100.0,True,13
+120,Abohar,Punjab,development,winter,100.0,True,6
+120,Abohar,Punjab,development,pre_monsoon,100.0,True,12
+120,Abohar,Punjab,development,monsoon,100.0,True,18
+120,Abohar,Punjab,development,post_monsoon,100.0,True,14
+121,Hoshiarpur,Punjab,development,winter,100.0,False,7
+121,Hoshiarpur,Punjab,development,pre_monsoon,100.0,True,16
+121,Hoshiarpur,Punjab,development,monsoon,100.0,True,12
+122,Jagraon,Punjab,development,winter,100.0,True,7
+121,Hoshiarpur,Punjab,development,post_monsoon,100.0,True,15
+122,Jagraon,Punjab,development,monsoon,100.0,True,11
+122,Jagraon,Punjab,development,post_monsoon,100.0,True,13
+122,Jagraon,Punjab,development,pre_monsoon,100.0,True,12
+123,Ropar_Wetland,Punjab,independent_eval,winter,100.0,True,14
+123,Ropar_Wetland,Punjab,independent_eval,pre_monsoon,100.0,True,21
+123,Ropar_Wetland,Punjab,independent_eval,monsoon,100.0,True,20
+124,Talwandi_Sabo,Punjab,independent_eval,winter,100.0,True,14
+124,Talwandi_Sabo,Punjab,independent_eval,pre_monsoon,100.0,True,24
+123,Ropar_Wetland,Punjab,independent_eval,post_monsoon,100.0,True,29
+124,Talwandi_Sabo,Punjab,independent_eval,monsoon,100.0,True,30
+125,Tadoba_Buffer,Maharashtra,development,pre_monsoon,100.0,True,12
+125,Tadoba_Buffer,Maharashtra,development,monsoon,100.0,True,5
+125,Tadoba_Buffer,Maharashtra,development,post_monsoon,100.0,True,11
+124,Talwandi_Sabo,Punjab,independent_eval,post_monsoon,100.0,True,28
+125,Tadoba_Buffer,Maharashtra,development,winter,100.0,True,12
+126,Nandur_Madhmeshwar,Maharashtra,development,winter,100.0,True,26
+126,Nandur_Madhmeshwar,Maharashtra,development,pre_monsoon,100.0,True,26
+126,Nandur_Madhmeshwar,Maharashtra,development,monsoon,82.31,True,4
+126,Nandur_Madhmeshwar,Maharashtra,development,post_monsoon,100.0,True,27
+127,Ujani,Maharashtra,development,winter,100.0,True,26
+127,Ujani,Maharashtra,development,pre_monsoon,100.0,True,24
+127,Ujani,Maharashtra,development,monsoon,99.61,True,6
+127,Ujani,Maharashtra,development,post_monsoon,99.02,True,22
+128,Latur_Rainfed,Maharashtra,development,winter,100.0,True,12
+128,Latur_Rainfed,Maharashtra,development,pre_monsoon,100.0,True,12
+128,Latur_Rainfed,Maharashtra,development,monsoon,100.0,True,2
+128,Latur_Rainfed,Maharashtra,development,post_monsoon,100.0,True,12
+129,Melghat,Maharashtra,independent_eval,winter,100.0,True,10
+129,Melghat,Maharashtra,independent_eval,pre_monsoon,100.0,True,15
+129,Melghat,Maharashtra,independent_eval,monsoon,82.36,True,3
+130,Dapoli,Maharashtra,independent_eval,winter,100.0,True,52
+129,Melghat,Maharashtra,independent_eval,post_monsoon,100.0,True,14
+130,Dapoli,Maharashtra,independent_eval,pre_monsoon,100.0,True,44
+130,Dapoli,Maharashtra,independent_eval,monsoon,91.46,True,18
+130,Dapoli,Maharashtra,independent_eval,post_monsoon,100.0,True,50

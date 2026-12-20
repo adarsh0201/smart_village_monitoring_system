@@ -1,0 +1,77 @@
+{
+  "pairwise": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "comparison": "ESA_WC_2021_vs_Esri_2021",
+      "valid_pixels": 27738,
+      "overall_agreement": 0.0983,
+      "cohen_kappa": 0.0
+    },
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "comparison": "ESA_WC_2021_vs_Esri_2023",
+      "valid_pixels": 27738,
+      "overall_agreement": 0.0983,
+      "cohen_kappa": 0.0
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "comparison": "ESA_WC_2021_vs_Esri_2021",
+      "valid_pixels": 190056,
+      "overall_agreement": 0.5247,
+      "cohen_kappa": 0.3375
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "comparison": "ESA_WC_2021_vs_Esri_2023",
+      "valid_pixels": 190056,
+      "overall_agreement": 0.5234,
+      "cohen_kappa": 0.3362
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "comparison": "ESA_WC_2021_vs_Esri_2021",
+      "valid_pixels": 83282,
+      "overall_agreement": 0.753,
+      "cohen_kappa": 0.6183
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "comparison": "ESA_WC_2021_vs_Esri_2023",
+      "valid_pixels": 83282,
+      "overall_agreement": 0.7529,
+      "cohen_kappa": 0.6117
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "comparison": "ESA_WC_2021_vs_Esri_2021",
+      "valid_pixels": 16405,
+      "overall_agreement": 0.9017,
+      "cohen_kappa": 0.4662
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "comparison": "ESA_WC_2021_vs_Esri_2023",
+      "valid_pixels": 16405,
+      "overall_agreement": 0.8964,
+      "cohen_kappa": 0.4382
+    }
+  ],
+  "elapsed_s": 33.44
+}

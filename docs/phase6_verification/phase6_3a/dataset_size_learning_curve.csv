@@ -1,0 +1,4 @@
+train_sites,tr_patches,va_accuracy,va_macro_f1_supported,va_mean_iou
+16,570,0.6594,0.3116,0.2328
+24,642,0.7563,0.4353,0.3519
+27,669,0.7964,0.4586,0.3737

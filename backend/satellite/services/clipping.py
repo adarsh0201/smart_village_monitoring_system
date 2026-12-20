@@ -18,6 +18,8 @@ from pyproj import Transformer
 
 from django.conf import settings
 
+from satellite.services.concurrency import atomic_geotiff_write
+
 logger = logging.getLogger("satellite.clipping")
 
 # Path to rasterio PROJ database to prevent Windows GDAL DLL conflicts
@@ -149,24 +151,31 @@ def clip_geotiff_to_village(
             out_meta = src_meta.copy()
             out_meta.update({
                 "driver": "GTiff",
+                "count": out_image.shape[0],
                 "height": out_image.shape[1],
                 "width": out_image.shape[2],
                 "transform": out_transform,
+                "crs": src_crs,
                 "nodata": out_nodata,
                 "compress": compression,
             })
 
-            # 6. Write masked GeoTIFF
-            with rasterio.open(output_raster_path, "w", **out_meta) as dst:
-                dst.write(out_image)
-                if src_tags:
-                    dst.update_tags(**src_tags)
-                dst.update_tags(
-                    CLIPPED_BY="SmartVillageMonitor",
-                    VILLAGE_NAME=village.name,
-                    VILLAGE_DISTRICT=village.district,
-                    BOUNDARY_SOURCE="Official Administrative Boundary"
-                )
+            out_tags = dict(src_tags or {})
+            out_tags.update({
+                "CLIPPED_BY": "SmartVillageMonitor",
+                "VILLAGE_NAME": village.name,
+                "VILLAGE_DISTRICT": village.district,
+                "BOUNDARY_SOURCE": "Village Boundary Geometry",
+            })
+
+            # 6. Write masked GeoTIFF atomically (write -> close -> validate -> os.replace)
+            atomic_geotiff_write(
+                output_raster_path,
+                out_image,
+                out_meta,
+                tags=out_tags,
+                require_crs=src_crs is not None,
+            )
 
     file_size_bytes = os.path.getsize(output_raster_path)
     logger.info(

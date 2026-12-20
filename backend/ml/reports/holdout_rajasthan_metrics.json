@@ -1,0 +1,259 @@
+{
+  "region": "Rajasthan",
+  "model_version": "hist_gb_9feat_v2",
+  "holdout_villages": [
+    {
+      "id": 2,
+      "name": "Kothariya",
+      "state": "Rajasthan",
+      "pixels": 30152
+    },
+    {
+      "id": 4,
+      "name": "Bhadla",
+      "state": "Rajasthan",
+      "pixels": 69480
+    }
+  ],
+  "n_samples": 99632,
+  "accuracy": 0.5119,
+  "balanced_accuracy": 0.3255,
+  "macro_f1_all_8_labels": 0.2455,
+  "macro_f1_present_classes": 0.3274,
+  "weighted_f1": 0.4791,
+  "labels": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    80,
+    90
+  ],
+  "label_names": [
+    "Tree cover (10)",
+    "Shrubland (20)",
+    "Grassland (30)",
+    "Cropland (40)",
+    "Built-up (50)",
+    "Bare / sparse veg (60)",
+    "Permanent water (80)",
+    "Herbaceous wetland (90)"
+  ],
+  "confusion_matrix": [
+    [
+      1585,
+      2436,
+      244,
+      8,
+      43,
+      173,
+      198,
+      0
+    ],
+    [
+      760,
+      12425,
+      501,
+      2972,
+      712,
+      7233,
+      150,
+      0
+    ],
+    [
+      279,
+      9146,
+      1064,
+      151,
+      183,
+      1016,
+      181,
+      0
+    ],
+    [
+      519,
+      1360,
+      326,
+      876,
+      54,
+      3022,
+      70,
+      0
+    ],
+    [
+      146,
+      388,
+      358,
+      1128,
+      739,
+      6376,
+      121,
+      39
+    ],
+    [
+      39,
+      3407,
+      101,
+      3272,
+      1458,
+      34308,
+      64,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "per_class": {
+    "10": {
+      "class_name": "Tree cover",
+      "support": 4687,
+      "precision": 0.4763,
+      "recall": 0.3382,
+      "f1": 0.3955,
+      "commission_error": 0.5237,
+      "omission_error": 0.6618,
+      "predicted_count": 3328,
+      "true_positive": 1585
+    },
+    "20": {
+      "class_name": "Shrubland",
+      "support": 24753,
+      "precision": 0.4261,
+      "recall": 0.502,
+      "f1": 0.4609,
+      "commission_error": 0.5739,
+      "omission_error": 0.498,
+      "predicted_count": 29162,
+      "true_positive": 12425
+    },
+    "30": {
+      "class_name": "Grassland",
+      "support": 12020,
+      "precision": 0.4102,
+      "recall": 0.0885,
+      "f1": 0.1456,
+      "commission_error": 0.5898,
+      "omission_error": 0.9115,
+      "predicted_count": 2594,
+      "true_positive": 1064
+    },
+    "40": {
+      "class_name": "Cropland",
+      "support": 6227,
+      "precision": 0.1042,
+      "recall": 0.1407,
+      "f1": 0.1197,
+      "commission_error": 0.8958,
+      "omission_error": 0.8593,
+      "predicted_count": 8407,
+      "true_positive": 876
+    },
+    "50": {
+      "class_name": "Built-up",
+      "support": 9295,
+      "precision": 0.2317,
+      "recall": 0.0795,
+      "f1": 0.1184,
+      "commission_error": 0.7683,
+      "omission_error": 0.9205,
+      "predicted_count": 3189,
+      "true_positive": 739
+    },
+    "60": {
+      "class_name": "Bare / sparse veg",
+      "support": 42650,
+      "precision": 0.6581,
+      "recall": 0.8044,
+      "f1": 0.724,
+      "commission_error": 0.3419,
+      "omission_error": 0.1956,
+      "predicted_count": 52128,
+      "true_positive": 34308
+    },
+    "80": {
+      "class_name": "Permanent water",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0,
+      "predicted_count": 784,
+      "true_positive": 0
+    },
+    "90": {
+      "class_name": "Herbaceous wetland",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "commission_error": 1.0,
+      "omission_error": 1.0,
+      "predicted_count": 40,
+      "true_positive": 0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Grassland (30)",
+      "predicted": "Shrubland (20)",
+      "pixel_count": 9146
+    },
+    {
+      "true": "Shrubland (20)",
+      "predicted": "Bare / sparse veg (60)",
+      "pixel_count": 7233
+    },
+    {
+      "true": "Built-up (50)",
+      "predicted": "Bare / sparse veg (60)",
+      "pixel_count": 6376
+    },
+    {
+      "true": "Bare / sparse veg (60)",
+      "predicted": "Shrubland (20)",
+      "pixel_count": 3407
+    },
+    {
+      "true": "Bare / sparse veg (60)",
+      "predicted": "Cropland (40)",
+      "pixel_count": 3272
+    },
+    {
+      "true": "Cropland (40)",
+      "predicted": "Bare / sparse veg (60)",
+      "pixel_count": 3022
+    },
+    {
+      "true": "Shrubland (20)",
+      "predicted": "Cropland (40)",
+      "pixel_count": 2972
+    },
+    {
+      "true": "Tree cover (10)",
+      "predicted": "Shrubland (20)",
+      "pixel_count": 2436
+    }
+  ],
+  "note": "macro_f1_all_8_labels averages over all 8 model labels including zero-support classes (scores 0); macro_f1_present_classes averages only classes with reference support > 0."
+}

@@ -1,0 +1,2547 @@
+{
+  "summary": {
+    "audit_timestamp_utc": "2026-12-13T19:43:29.084580+00:00",
+    "villages_checked": 20,
+    "archive_candidates_logged": 1126,
+    "s2_oct_nov_2024_feasibility": {
+      "READY_TO_ACQUIRE": 20,
+      "NEEDS_INVESTIGATION": 0,
+      "ARCHIVE_UNAVAILABLE": 0,
+      "ALREADY_PRESENT": 0
+    },
+    "s1_oct_nov_2024_feasibility": {
+      "READY_TO_ACQUIRE": 19,
+      "NEEDS_INVESTIGATION": 1,
+      "ARCHIVE_UNAVAILABLE": 0
+    },
+    "s2_single_granule_ready": [
+      "Piplantri",
+      "Kothariya",
+      "Mandawa",
+      "Bhadla",
+      "Kuldhara",
+      "Gahmar",
+      "Saifai",
+      "Dumri Khas",
+      "Bhatkaon",
+      "Chainpur",
+      "Sonbarsa",
+      "Atirajpur"
+    ],
+    "s2_mosaic_ready": [
+      "Juggaur",
+      "Itaunja",
+      "Baidpura",
+      "Parasana",
+      "Phoolpur",
+      "Tulsipur",
+      "Ujhiyani",
+      "Haswapara"
+    ]
+  },
+  "inconsistency_investigation": {
+    "Piplantri": {
+      "village_id": 1,
+      "s2_db_scenes": [
+        {
+          "scene_id": "S2B_43RCH_20240322_0_L2A",
+          "acquisition_date": "2024-03-22",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2B_43RCH_20240322_0_L2A/mndwi.tif",
+              "valid_pixel_count": 249488,
+              "total_pixel_count": 250480
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2B_43RCH_20240322_0_L2A/ndvi.tif",
+              "valid_pixel_count": 249984,
+              "total_pixel_count": 250480
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2B_43RCH_20240322_0_L2A/ndwi.tif",
+              "valid_pixel_count": 249984,
+              "total_pixel_count": 250480
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2B_43RCH_20240322_0_L2A/savi.tif",
+              "valid_pixel_count": 249984,
+              "total_pixel_count": 250480
+            }
+          ]
+        },
+        {
+          "scene_id": "S2A_43RCH_20261104_0_L2A",
+          "acquisition_date": "2026-11-04",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2A_43RCH_20261104_0_L2A/mndwi.tif",
+              "valid_pixel_count": 42824,
+              "total_pixel_count": 43656
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2A_43RCH_20261104_0_L2A/ndvi.tif",
+              "valid_pixel_count": 42824,
+              "total_pixel_count": 43656
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2A_43RCH_20261104_0_L2A/ndwi.tif",
+              "valid_pixel_count": 42824,
+              "total_pixel_count": 43656
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/1/S2A_43RCH_20261104_0_L2A/savi.tif",
+              "valid_pixel_count": 42824,
+              "total_pixel_count": 43656
+            }
+          ]
+        }
+      ],
+      "observed_temporal_change": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": false,
+        "seasonal_day_offset": 139,
+        "days_between": 957,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2B_43RCH_20240322_0_L2A",
+          "date": "2024-03-22",
+          "seasonal_window": "Zaid / Pre-Monsoon (Mar-May)",
+          "shape": [
+            496,
+            505
+          ],
+          "crs": "EPSG:32643",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2A_43RCH_20261104_0_L2A",
+          "date": "2026-11-04",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            204,
+            214
+          ],
+          "crs": "EPSG:32643",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      }
+    },
+    "Bhadla": {
+      "village_id": 4,
+      "s2_db_scenes": [
+        {
+          "scene_id": "S2A_42RYR_20240330_0_L2A",
+          "acquisition_date": "2024-03-30",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20240330_0_L2A/mndwi.tif",
+              "valid_pixel_count": 249856,
+              "total_pixel_count": 249856
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20240330_0_L2A/ndvi.tif",
+              "valid_pixel_count": 249856,
+              "total_pixel_count": 249856
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20240330_0_L2A/ndwi.tif",
+              "valid_pixel_count": 249856,
+              "total_pixel_count": 249856
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20240330_0_L2A/savi.tif",
+              "valid_pixel_count": 249856,
+              "total_pixel_count": 249856
+            }
+          ]
+        },
+        {
+          "scene_id": "S2A_42RYR_20261028_0_L2A",
+          "acquisition_date": "2026-10-28",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20261028_0_L2A/mndwi.tif",
+              "valid_pixel_count": 89644,
+              "total_pixel_count": 90552
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20261028_0_L2A/ndvi.tif",
+              "valid_pixel_count": 89644,
+              "total_pixel_count": 90552
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20261028_0_L2A/ndwi.tif",
+              "valid_pixel_count": 89644,
+              "total_pixel_count": 90552
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/4/S2A_42RYR_20261028_0_L2A/savi.tif",
+              "valid_pixel_count": 89644,
+              "total_pixel_count": 90552
+            }
+          ]
+        }
+      ],
+      "observed_temporal_change": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": false,
+        "seasonal_day_offset": 154,
+        "days_between": 942,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2A_42RYR_20240330_0_L2A",
+          "date": "2024-03-30",
+          "seasonal_window": "Zaid / Pre-Monsoon (Mar-May)",
+          "shape": [
+            512,
+            488
+          ],
+          "crs": "EPSG:32642",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2A_42RYR_20261028_0_L2A",
+          "date": "2026-10-28",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            308,
+            294
+          ],
+          "crs": "EPSG:32642",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      }
+    },
+    "Gahmar": {
+      "village_id": 22,
+      "s2_db_scenes": [
+        {
+          "scene_id": "S2A_44RQP_20240315_0_L2A",
+          "acquisition_date": "2024-03-15",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": []
+        },
+        {
+          "scene_id": "S2A_44RQP_20240325_0_L2A",
+          "acquisition_date": "2024-03-25",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": []
+        },
+        {
+          "scene_id": "S2B_44RQP_20240330_0_L2A",
+          "acquisition_date": "2024-03-30",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": []
+        },
+        {
+          "scene_id": "S2B_44RQP_20261026_0_L2A",
+          "acquisition_date": "2026-10-26",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/22/S2B_44RQP_20261026_0_L2A/mndwi.tif",
+              "valid_pixel_count": 157646,
+              "total_pixel_count": 159796
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/22/S2B_44RQP_20261026_0_L2A/ndvi.tif",
+              "valid_pixel_count": 157646,
+              "total_pixel_count": 159796
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/22/S2B_44RQP_20261026_0_L2A/ndwi.tif",
+              "valid_pixel_count": 157646,
+              "total_pixel_count": 159796
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/22/S2B_44RQP_20261026_0_L2A/savi.tif",
+              "valid_pixel_count": 157646,
+              "total_pixel_count": 159796
+            }
+          ]
+        }
+      ],
+      "observed_temporal_change": {
+        "available": false,
+        "reason": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison."
+      }
+    },
+    "Atirajpur": {
+      "village_id": 30,
+      "s2_db_scenes": [
+        {
+          "scene_id": "S2A_44RKQ_20240331_0_L2A",
+          "acquisition_date": "2024-03-31",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2A_44RKQ_20240331_0_L2A/mndwi.tif",
+              "valid_pixel_count": 64602,
+              "total_pixel_count": 65700
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2A_44RKQ_20240331_0_L2A/ndvi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2A_44RKQ_20240331_0_L2A/ndwi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2A_44RKQ_20240331_0_L2A/savi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            }
+          ]
+        },
+        {
+          "scene_id": "S2B_44RKQ_20261111_0_L2A",
+          "acquisition_date": "2026-11-11",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2B_44RKQ_20261111_0_L2A/mndwi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2B_44RKQ_20261111_0_L2A/ndvi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2B_44RKQ_20261111_0_L2A/ndwi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/30/S2B_44RKQ_20261111_0_L2A/savi.tif",
+              "valid_pixel_count": 64893,
+              "total_pixel_count": 65700
+            }
+          ]
+        }
+      ],
+      "observed_temporal_change": {
+        "available": true,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "season_mismatch",
+        "reliable_long_term_change": false,
+        "season_comparable": false,
+        "seasonal_day_offset": 141,
+        "alignment_verified": true,
+        "ndwi_alignment_verified": true,
+        "masking_and_compositing_equivalent": true,
+        "insufficient_observations": false,
+        "days_between": 955,
+        "t1": {
+          "scene_id": "S2A_44RKQ_20240331_0_L2A",
+          "date": "2024-03-31",
+          "seasonal_window": "Zaid / Pre-Monsoon (Mar-May)",
+          "ndvi_mean": 0.3378,
+          "ndwi_mean": -0.4028,
+          "valid_pixels": 64893,
+          "crs": "EPSG:32644",
+          "shape": [
+            292,
+            225
+          ],
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2B_44RKQ_20261111_0_L2A",
+          "date": "2026-11-11",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "ndvi_mean": 0.2783,
+          "ndwi_mean": -0.2958,
+          "valid_pixels": 64893,
+          "crs": "EPSG:32644",
+          "shape": [
+            292,
+            225
+          ],
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "pixel_area_hectares": 0.01,
+        "valid_overlap_pixels": 64893,
+        "valid_overlap_pct": 98.77,
+        "excluded_pixels": 807,
+        "excluded_area_hectares": 8.07,
+        "ndvi_abs_delta": -0.0595,
+        "ndvi_max_abs_delta": 0.5835,
+        "ndwi_abs_delta": 0.107,
+        "ndwi_max_abs_delta": 0.6459,
+        "ndwi_valid_overlap_pixels": 64893,
+        "ndwi_excluded_pixels": 807,
+        "vegetation_gain_hectares": 34.34,
+        "vegetation_loss_hectares": 161.97,
+        "water_gain_hectares": 235.27,
+        "water_loss_hectares": 7.46,
+        "water_loss_ha": 7.46,
+        "minimum_mapping_unit_ha": 0.05
+      }
+    },
+    "Baidpura": {
+      "village_id": 31,
+      "s2_db_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RLQ_20261126_0_L2A/mndwi.tif",
+              "valid_pixel_count": 42000,
+              "total_pixel_count": 42210
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RLQ_20261126_0_L2A/ndvi.tif",
+              "valid_pixel_count": 42000,
+              "total_pixel_count": 42210
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RLQ_20261126_0_L2A/ndwi.tif",
+              "valid_pixel_count": 42000,
+              "total_pixel_count": 42210
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RLQ_20261126_0_L2A/savi.tif",
+              "valid_pixel_count": 42000,
+              "total_pixel_count": 42210
+            }
+          ]
+        },
+        {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RKQ_20261126_0_L2A/mndwi.tif",
+              "valid_pixel_count": 55600,
+              "total_pixel_count": 56079
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RKQ_20261126_0_L2A/ndvi.tif",
+              "valid_pixel_count": 55600,
+              "total_pixel_count": 56079
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RKQ_20261126_0_L2A/ndwi.tif",
+              "valid_pixel_count": 55600,
+              "total_pixel_count": 56079
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/31/S2C_44RKQ_20261126_0_L2A/savi.tif",
+              "valid_pixel_count": 55600,
+              "total_pixel_count": 56079
+            }
+          ]
+        }
+      ],
+      "observed_temporal_change": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": true,
+        "seasonal_day_offset": 0,
+        "days_between": 0,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            201,
+            210
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            201,
+            279
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      }
+    },
+    "Ujhiyani": {
+      "village_id": 35,
+      "s2_db_scenes": [
+        {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RLQ_20261126_0_L2A/mndwi.tif",
+              "valid_pixel_count": 52704,
+              "total_pixel_count": 53176
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RLQ_20261126_0_L2A/ndvi.tif",
+              "valid_pixel_count": 52704,
+              "total_pixel_count": 53176
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RLQ_20261126_0_L2A/ndwi.tif",
+              "valid_pixel_count": 52704,
+              "total_pixel_count": 53176
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RLQ_20261126_0_L2A/savi.tif",
+              "valid_pixel_count": 52704,
+              "total_pixel_count": 53176
+            }
+          ]
+        },
+        {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "acquisition_date": "2026-11-26",
+          "bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12",
+            "SCL"
+          ],
+          "indices": [
+            {
+              "index_type": "MNDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RKQ_20261126_0_L2A/mndwi.tif",
+              "valid_pixel_count": 63072,
+              "total_pixel_count": 63580
+            },
+            {
+              "index_type": "NDVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RKQ_20261126_0_L2A/ndvi.tif",
+              "valid_pixel_count": 63072,
+              "total_pixel_count": 63580
+            },
+            {
+              "index_type": "NDWI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RKQ_20261126_0_L2A/ndwi.tif",
+              "valid_pixel_count": 63072,
+              "total_pixel_count": 63580
+            },
+            {
+              "index_type": "SAVI",
+              "status": "completed",
+              "file_path": "satellite/indices/villages/35/S2C_44RKQ_20261126_0_L2A/savi.tif",
+              "valid_pixel_count": 63072,
+              "total_pixel_count": 63580
+            }
+          ]
+        }
+      ],
+      "observed_temporal_change": {
+        "available": false,
+        "output_type": "observed_temporal_change",
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "alignment_verified": false,
+        "season_comparable": true,
+        "seasonal_day_offset": 0,
+        "days_between": 0,
+        "masking_and_compositing_equivalent": true,
+        "t1": {
+          "scene_id": "S2C_44RLQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            289,
+            184
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "t2": {
+          "scene_id": "S2C_44RKQ_20261126_0_L2A",
+          "date": "2026-11-26",
+          "seasonal_window": "Rabi / Post-Monsoon (Oct-Feb)",
+          "shape": [
+            289,
+            220
+          ],
+          "crs": "EPSG:32644",
+          "cloud_mask_method": "SCL [0,1,3,7,8,9,10]",
+          "compositing_method": "single_scene_direct"
+        },
+        "reason": "Period A and Period B rasters are not spatially aligned (grid/CRS/transform mismatch); reprojection onto a shared analysis grid is required before pixel differencing."
+      }
+    }
+  },
+  "s1_db_vs_disk": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_1/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_1/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/SAR_RVI.tif",
+        "satellite/sar/village_1/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/VH_db.tif",
+        "satellite/sar/village_1/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Piplantri",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Piplantri",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Piplantri",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Piplantri",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_2/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_2/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/SAR_RVI.tif",
+        "satellite/sar/village_2/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/VH_db.tif",
+        "satellite/sar/village_2/S1D_IW_GRDH_1SDV_20261117T010057_20261117T010122_005500_00A83B_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Kothariya",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Kothariya",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Kothariya",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Kothariya",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261124T005200_20261124T005225_005602_00ABCA_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_3/S1D_IW_GRDH_1SDV_20261124T005200_20261124T005225_005602_00ABCA_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_3/S1D_IW_GRDH_1SDV_20261124T005200_20261124T005225_005602_00ABCA_rtc/SAR_RVI.tif",
+        "satellite/sar/village_3/S1D_IW_GRDH_1SDV_20261124T005200_20261124T005225_005602_00ABCA_rtc/VH_db.tif",
+        "satellite/sar/village_3/S1D_IW_GRDH_1SDV_20261124T005200_20261124T005225_005602_00ABCA_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Mandawa",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Mandawa",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Mandawa",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Mandawa",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_4/S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_4/S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc/SAR_RVI.tif",
+        "satellite/sar/village_4/S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc/VH_db.tif",
+        "satellite/sar/village_4/S1D_IW_GRDH_1SDV_20261110T010811_20261110T010836_005398_00A4C0_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Bhadla",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Bhadla",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Bhadla",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Bhadla",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_5/S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_5/S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc/SAR_RVI.tif",
+        "satellite/sar/village_5/S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc/VH_db.tif",
+        "satellite/sar/village_5/S1D_IW_GRDH_1SDV_20261115T011638_20261115T011703_005471_00A73D_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Kuldhara",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Kuldhara",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Kuldhara",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Kuldhara",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_22/S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_22/S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc/SAR_RVI.tif",
+        "satellite/sar/village_22/S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc/VH_db.tif",
+        "satellite/sar/village_22/S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Gahmar",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Gahmar",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Gahmar",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Gahmar",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_23/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_23/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_23/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_23/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Saifai",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Saifai",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Saifai",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Saifai",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_24/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_24/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/SAR_RVI.tif",
+        "satellite/sar/village_24/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/VH_db.tif",
+        "satellite/sar/village_24/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Juggaur",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Juggaur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Juggaur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Juggaur",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_25/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_25/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/SAR_RVI.tif",
+        "satellite/sar/village_25/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/VH_db.tif",
+        "satellite/sar/village_25/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Itaunja",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Itaunja",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Itaunja",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Itaunja",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_26/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_26/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/SAR_RVI.tif",
+        "satellite/sar/village_26/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/VH_db.tif",
+        "satellite/sar/village_26/S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Dumri Khas",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Dumri Khas",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Dumri Khas",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Dumri Khas",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "s1_db_scene_count": 0,
+      "s1_db_scene_ids": [],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_27/S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_27/S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc/SAR_RVI.tif",
+        "satellite/sar/village_27/S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc/VH_db.tif",
+        "satellite/sar/village_27/S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": "92",
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "ACQUISITION_DATES": "2026-11-21",
+          "ACTUAL_COVERAGE_PCT": "100.00",
+          "COLLECTION": "sentinel-1-rtc",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "ORBIT_STATE": "descending",
+          "RELATIVE_ORBIT": "92",
+          "SELECTION_METHOD": "compatible_sar_mosaic",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "SOURCE_SCENES": "S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc,S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc",
+          "VILLAGE": "Bhatkaon",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "ACQUISITION_DATES": "2026-11-21",
+          "ACTUAL_COVERAGE_PCT": "100.00",
+          "COLLECTION": "sentinel-1-rtc",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "ORBIT_STATE": "descending",
+          "RELATIVE_ORBIT": "92",
+          "SELECTION_METHOD": "compatible_sar_mosaic",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "SOURCE_SCENES": "S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc,S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc",
+          "VILLAGE": "Bhatkaon",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "ACQUISITION_DATES": "2026-11-21",
+          "ACTUAL_COVERAGE_PCT": "100.00",
+          "COLLECTION": "sentinel-1-rtc",
+          "ORBIT_STATE": "descending",
+          "POLARIZATION": "VH",
+          "RELATIVE_ORBIT": "92",
+          "SELECTION_METHOD": "compatible_sar_mosaic",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "SOURCE_SCENES": "S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc,S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Bhatkaon",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "ACQUISITION_DATES": "2026-11-21",
+          "ACTUAL_COVERAGE_PCT": "100.00",
+          "COLLECTION": "sentinel-1-rtc",
+          "ORBIT_STATE": "descending",
+          "POLARIZATION": "VV",
+          "RELATIVE_ORBIT": "92",
+          "SELECTION_METHOD": "compatible_sar_mosaic",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "SOURCE_SCENES": "S1D_IW_GRDH_1SDV_20261121T002740_20261121T002805_005558_00AA46_rtc,S1D_IW_GRDH_1SDV_20261121T002715_20261121T002740_005558_00AA46_rtc",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Bhatkaon",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_28/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_28/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/SAR_RVI.tif",
+        "satellite/sar/village_28/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/VH_db.tif",
+        "satellite/sar/village_28/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Chainpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Chainpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Chainpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Chainpur",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_29/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_29/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/SAR_RVI.tif",
+        "satellite/sar/village_29/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/VH_db.tif",
+        "satellite/sar/village_29/S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Sonbarsa",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Sonbarsa",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Sonbarsa",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Sonbarsa",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_30/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_30/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_30/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_30/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Atirajpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Atirajpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Atirajpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Atirajpur",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_31/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_31/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_31/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_31/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Baidpura",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Baidpura",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Baidpura",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Baidpura",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_32/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_32/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_32/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_32/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Parasana",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Parasana",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Parasana",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Parasana",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_33/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_33/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_33/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_33/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Phoolpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Phoolpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Phoolpur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Phoolpur",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_34/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_34/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_34/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_34/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Tulsipur",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Tulsipur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Tulsipur",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Tulsipur",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_35/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_35/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/SAR_RVI.tif",
+        "satellite/sar/village_35/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VH_db.tif",
+        "satellite/sar/village_35/S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Ujhiyani",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Ujhiyani",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Ujhiyani",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Ujhiyani",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "s1_db_scene_count": 1,
+      "s1_db_scene_ids": [
+        "S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc"
+      ],
+      "sar_disk_tif_count": 4,
+      "sar_disk_files": [
+        "satellite/sar/village_36/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/SAR_CrossRatio_VH_VV.tif",
+        "satellite/sar/village_36/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/SAR_RVI.tif",
+        "satellite/sar/village_36/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/VH_db.tif",
+        "satellite/sar/village_36/S1D_IW_GRDH_1SDV_20261118T123744_20261118T123813_005522_00A906_rtc/VV_db.tif"
+      ],
+      "detected_relative_orbit": null,
+      "detected_orbit_direction": null,
+      "sar_tags_sample": {
+        "SAR_CrossRatio_VH_VV.tif": {
+          "APPLICATION": "Vegetation Structure & Biomass Density",
+          "FORMULA": "VH_dB - VV_dB",
+          "INDEX": "SAR_CrossRatio",
+          "VILLAGE": "Haswapara",
+          "AREA_OR_POINT": "Area"
+        },
+        "SAR_RVI.tif": {
+          "APPLICATION": "Dual-Pol Radar Canopy Cover & Water Content",
+          "FORMULA": "(4 * VH) / (VV + VH)",
+          "INDEX": "RVI",
+          "VILLAGE": "Haswapara",
+          "AREA_OR_POINT": "Area"
+        },
+        "VH_db.tif": {
+          "POLARIZATION": "VH",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Haswapara",
+          "AREA_OR_POINT": "Area"
+        },
+        "VV_db.tif": {
+          "POLARIZATION": "VV",
+          "SENSOR": "Sentinel-1 C-SAR IW",
+          "UNITS": "dB (Decibels)",
+          "VILLAGE": "Haswapara",
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    }
+  ],
+  "corrected_plan": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": true,
+      "candidate_scene_ids": "S2B_43RCH_20241028_0_L2A",
+      "candidate_date": "2024-10-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 1.7e-05,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 12,
+      "mar_apr_2026_best_date": "2026-04-11",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T131053_20241129T131122_056770_06F7D9",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 173 (ascending)."
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_43RCH_20241028_0_L2A",
+      "candidate_date": "2024-10-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 1.7e-05,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 12,
+      "mar_apr_2026_best_date": "2026-04-11",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T131053_20241129T131122_056770_06F7D9",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 173 (ascending)."
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_43REM_20241028_0_L2A",
+      "candidate_date": "2024-10-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 2e-05,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 9,
+      "mar_apr_2026_best_date": "2026-04-21",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241127T005256_20241127T005321_056733_06F668",
+      "candidate_date": "2024-11-27",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 136 (descending)."
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": true,
+      "candidate_scene_ids": "S2A_42RYR_20241026_0_L2A",
+      "candidate_date": "2024-10-26",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 1.7e-05,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 11,
+      "mar_apr_2026_best_date": "2026-04-29",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T131147_20241129T131212_056770_06F7D9",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 173 (ascending)."
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_42RXQ_20241011_0_L2A",
+      "candidate_date": "2024-10-11",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.000103,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 12,
+      "mar_apr_2026_best_date": "2026-04-14",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241118T011735_20241118T011800_056602_06F130",
+      "candidate_date": "2024-11-18",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 5 (descending)."
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": true,
+      "candidate_scene_ids": "S2A_44RQP_20241031_0_L2A",
+      "candidate_date": "2024-10-31",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.012186,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 11,
+      "mar_apr_2026_best_date": "2026-03-30",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241128T122952_20241128T123025_056755_06F744",
+      "candidate_date": "2024-11-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 158 (ascending)."
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RKQ_20241101_0_L2A",
+      "candidate_date": "2024-11-01",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.000587,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 15,
+      "mar_apr_2026_best_date": "2026-04-22",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241126T124644_20241126T124713_056726_06F628",
+      "candidate_date": "2024-11-26",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 129 (ascending)."
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2A_44RMQ_20241123_0_L2A; S2A_44RNQ_20241123_0_L2A",
+      "candidate_date": "2024-11-23",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.005365,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 23,
+      "mar_apr_2026_best_date": "2026-03-03",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003643_20241129T003708_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RMR_20241128_0_L2A; S2B_44RMQ_20241128_0_L2A",
+      "candidate_date": "2024-11-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.002309,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 22,
+      "mar_apr_2026_best_date": "2026-03-08",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003618_20241129T003643_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2A_44RQQ_20241130_0_L2A",
+      "candidate_date": "2024-11-30",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.009171,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 9,
+      "mar_apr_2026_best_date": "2026-03-05",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241128T123017_20241128T123049_056755_06F744",
+      "candidate_date": "2024-11-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 158 (ascending)."
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2A_44RQQ_20241130_0_L2A",
+      "candidate_date": "2024-11-30",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.009171,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 11,
+      "mar_apr_2026_best_date": "2026-03-05",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": false,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241031T002838_20241031T002903_056339_06E6AD",
+      "candidate_date": "2024-10-31",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_INVESTIGATE",
+      "feasibility_status": "NEEDS_INVESTIGATION",
+      "note": "Bhatkaon has SAR GeoTIFFs on disk but 0 SatelliteScene DB rows; reconcile metadata before/during Phase 4.1."
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2A_44RQQ_20241130_0_L2A",
+      "candidate_date": "2024-11-30",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.009171,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 10,
+      "mar_apr_2026_best_date": "2026-03-05",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241128T123017_20241128T123049_056755_06F744",
+      "candidate_date": "2024-11-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 158 (ascending)."
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2A_44RQQ_20241130_0_L2A",
+      "candidate_date": "2024-11-30",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.009171,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 11,
+      "mar_apr_2026_best_date": "2026-03-05",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241128T123017_20241128T123049_056755_06F744",
+      "candidate_date": "2024-11-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 158 (ascending)."
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": true,
+      "candidate_scene_ids": "S2B_44RKQ_20241101_0_L2A",
+      "candidate_date": "2024-11-01",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.000587,
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": 15,
+      "mar_apr_2026_best_date": "2026-04-22",
+      "priority": "P1_HIGH",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241126T124644_20241126T124713_056726_06F628",
+      "candidate_date": "2024-11-26",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 129 (ascending)."
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RKQ_20241022_0_L2A; S2B_44RLQ_20241022_0_L2A",
+      "candidate_date": "2024-10-22",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.001403,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 28,
+      "mar_apr_2026_best_date": "2026-03-06",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003643_20241129T003708_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RKQ_20241022_0_L2A; S2B_44RLQ_20241022_0_L2A",
+      "candidate_date": "2024-10-22",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.001403,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 28,
+      "mar_apr_2026_best_date": "2026-03-06",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003643_20241129T003708_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RKQ_20241022_0_L2A; S2B_44RLQ_20241022_0_L2A",
+      "candidate_date": "2024-10-22",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.001403,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 28,
+      "mar_apr_2026_best_date": "2026-03-06",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003643_20241129T003708_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RKQ_20241022_0_L2A; S2B_44RLQ_20241022_0_L2A",
+      "candidate_date": "2024-10-22",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.001403,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 28,
+      "mar_apr_2026_best_date": "2026-03-06",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003643_20241129T003708_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RKQ_20241022_0_L2A; S2B_44RLQ_20241022_0_L2A",
+      "candidate_date": "2024-10-22",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.001403,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 28,
+      "mar_apr_2026_best_date": "2026-03-06",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003643_20241129T003708_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-2 L2A",
+      "common_target_window": "Oct-Nov 2024 (vs Oct-Nov 2026)",
+      "date_tolerance": "+/-30 DOY (same Rabi/Post-Monsoon window)",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S2B_44RMR_20241128_0_L2A; S2B_44RNR_20241128_0_L2A",
+      "candidate_date": "2024-11-28",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": 0.003351,
+      "needs_mgrs_mosaic": true,
+      "mar_apr_2026_candidates": 21,
+      "mar_apr_2026_best_date": "2026-03-03",
+      "priority": "P1_HIGH_MOSAIC",
+      "feasibility_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "sensor": "Sentinel-1 GRD (IW VV+VH)",
+      "common_target_window": "Oct-Nov 2024 (matched to Nov 2026 S1)",
+      "date_tolerance": "+/-20 days around optical target; same relative orbit & pass direction",
+      "existing_oct_nov_2026": true,
+      "existing_mar_apr_2024": false,
+      "candidate_scene_ids": "S1A_IW_GRDH_1SDV_20241129T003618_20241129T003643_056762_06F792",
+      "candidate_date": "2024-11-29",
+      "estimated_aoi_coverage_pct": 100.0,
+      "tile_cloud_pct": "N/A (SAR)",
+      "needs_mgrs_mosaic": false,
+      "mar_apr_2026_candidates": "",
+      "mar_apr_2026_best_date": "",
+      "priority": "P2_MEDIUM",
+      "feasibility_status": "READY_TO_ACQUIRE",
+      "note": "Matched orbit 165 (descending)."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+village_id,village_name,comparison,class_code,class_name,wc_support,agreement_pct
+1,Piplantri,ESA_WC_2021_vs_Esri_2021,10,Tree Cover,1837,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2021,20,Shrubland,22855,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2021,30,Grassland,2726,100.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2021,40,Cropland,313,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2021,60,Bare / Sparse,7,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2023,10,Tree Cover,1837,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2023,20,Shrubland,22855,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2023,30,Grassland,2726,100.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2023,40,Cropland,313,0.0
+1,Piplantri,ESA_WC_2021_vs_Esri_2023,60,Bare / Sparse,7,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,10,Tree Cover,1125,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,20,Shrubland,63212,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,30,Grassland,859,60.19
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,40,Cropland,88627,77.48
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,50,Built-up,32643,93.56
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,60,Bare / Sparse,3589,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2021,80,Water Bodies,1,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,10,Tree Cover,1125,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,20,Shrubland,63212,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,30,Grassland,859,57.51
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,40,Cropland,88627,76.19
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,50,Built-up,32643,96.38
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,60,Bare / Sparse,3589,0.0
+3,Mandawa,ESA_WC_2021_vs_Esri_2023,80,Water Bodies,1,0.0
+22,Gahmar,ESA_WC_2021_vs_Esri_2021,10,Tree Cover,9373,5.24
+22,Gahmar,ESA_WC_2021_vs_Esri_2021,30,Grassland,1812,26.71
+22,Gahmar,ESA_WC_2021_vs_Esri_2021,40,Cropland,46082,83.03
+22,Gahmar,ESA_WC_2021_vs_Esri_2021,50,Built-up,13107,97.67
+22,Gahmar,ESA_WC_2021_vs_Esri_2021,60,Bare / Sparse,639,29.58
+22,Gahmar,ESA_WC_2021_vs_Esri_2021,80,Water Bodies,12269,85.48
+22,Gahmar,ESA_WC_2021_vs_Esri_2023,10,Tree Cover,9373,1.84
+22,Gahmar,ESA_WC_2021_vs_Esri_2023,30,Grassland,1812,26.93
+22,Gahmar,ESA_WC_2021_vs_Esri_2023,40,Cropland,46082,85.5
+22,Gahmar,ESA_WC_2021_vs_Esri_2023,50,Built-up,13107,96.7
+22,Gahmar,ESA_WC_2021_vs_Esri_2023,60,Bare / Sparse,639,23.32
+22,Gahmar,ESA_WC_2021_vs_Esri_2023,80,Water Bodies,12269,80.06
+28,Chainpur,ESA_WC_2021_vs_Esri_2021,10,Tree Cover,733,0.0
+28,Chainpur,ESA_WC_2021_vs_Esri_2021,30,Grassland,294,0.0
+28,Chainpur,ESA_WC_2021_vs_Esri_2021,40,Cropland,14669,96.39
+28,Chainpur,ESA_WC_2021_vs_Esri_2021,50,Built-up,709,92.1
+28,Chainpur,ESA_WC_2021_vs_Esri_2023,10,Tree Cover,733,0.0
+28,Chainpur,ESA_WC_2021_vs_Esri_2023,30,Grassland,294,0.0
+28,Chainpur,ESA_WC_2021_vs_Esri_2023,40,Cropland,14669,95.93
+28,Chainpur,ESA_WC_2021_vs_Esri_2023,50,Built-up,709,89.28

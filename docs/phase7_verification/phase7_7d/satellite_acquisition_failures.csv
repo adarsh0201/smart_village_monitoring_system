@@ -1,0 +1,5 @@
+village_id,village_name,reason
+42,Neemra,"status=VERIFIED, aligned=True, dem=1.33"
+52,Sardarpur,"status=VERIFIED, aligned=True, dem=3.41"
+55,Khamghat,"status=VERIFIED, aligned=True, dem=48.25"
+115,Madhukar Chak Parmanandpur,"status=VERIFIED, aligned=True, dem=86.69"

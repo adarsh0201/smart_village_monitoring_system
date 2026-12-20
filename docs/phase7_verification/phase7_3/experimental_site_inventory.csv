@@ -1,0 +1,81 @@
+site_id,cohort,site_name,district,state,lat,lon,split,site_type,has_s1,has_s2,has_dem,has_multiseason,has_worldcover_ref,has_shadow_prediction,notes
+101,phase5_expansion_30,Kumbhalgarh,Rajsamand,Rajasthan,73.587,25.148,development,experimental_analysis_area,True,True,True,True,True,False,Forested / Aravalli hills
+102,phase5_expansion_30,Nadbai,Bharatpur,Rajasthan,77.201,27.215,development,experimental_analysis_area,True,True,True,True,True,False,Irrigated cropland & wetland
+103,phase5_expansion_30,Suratgarh,Sri Ganganagar,Rajasthan,73.899,29.322,development,experimental_analysis_area,True,True,True,True,True,False,Canal-irrigated agriculture
+104,phase5_expansion_30,Pokhran,Jaisalmer,Rajasthan,71.919,26.921,development,experimental_analysis_area,True,True,True,True,True,False,Arid bare / shrubland
+105,phase5_expansion_30,Sitamata,Pratapgarh,Rajasthan,74.482,24.225,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Dry deciduous forest & wetland
+106,phase5_expansion_30,Osian,Jodhpur,Rajasthan,72.912,26.727,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Semi-arid rainfed agriculture
+107,phase5_expansion_30,Dudhwa,Lakhimpur Kheri,Uttar Pradesh,80.66,28.49,development,experimental_analysis_area,True,True,True,True,True,False,Terai forest & herbaceous wetland
+108,phase5_expansion_30,Chitrakoot,Chitrakoot,Uttar Pradesh,80.916,25.201,development,experimental_analysis_area,True,True,True,True,True,False,Bundelkhand dry forest & shrub
+109,phase5_expansion_30,Nawabganj,Unnao,Uttar Pradesh,80.652,26.615,development,experimental_analysis_area,True,True,True,True,True,False,Wetland & peri-urban cropland
+110,phase5_expansion_30,Sandi,Hardoi,Uttar Pradesh,79.955,27.291,development,experimental_analysis_area,True,True,True,True,True,False,Seasonal/permanent wetland
+111,phase5_expansion_30,Katarniaghat,Bahraich,Uttar Pradesh,81.132,28.334,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Riverine wetland & forest
+112,phase5_expansion_30,Naugarh,Chandauli,Uttar Pradesh,83.421,24.842,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Vindhyan forest & rainfed
+113,phase5_expansion_30,Pachmarhi,Narmadapuram,Madhya Pradesh,78.434,22.467,development,experimental_analysis_area,True,True,True,True,True,False,Dense forest
+114,phase5_expansion_30,Sehore_Agri,Sehore,Madhya Pradesh,77.085,23.203,development,experimental_analysis_area,True,True,True,True,True,False,Rainfed/irrigated black-soil cropland
+115,phase5_expansion_30,Shivpuri,Shivpuri,Madhya Pradesh,77.661,25.424,development,experimental_analysis_area,True,True,True,True,True,False,Dry deciduous & shrubland
+116,phase5_expansion_30,Indira_Sagar,Khandwa,Madhya Pradesh,76.469,22.284,development,experimental_analysis_area,True,True,True,True,True,False,Reservoir water & shoreline
+117,phase5_expansion_30,Kanha_Buffer,Mandla,Madhya Pradesh,80.611,22.334,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Sal forest & grassland
+118,phase5_expansion_30,Ujjain_Rural,Ujjain,Madhya Pradesh,75.784,23.176,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Malwa plateau cropland
+119,phase5_expansion_30,Harike,Tarn Taran,Punjab,74.949,31.158,development,experimental_analysis_area,True,True,True,True,True,False,Ramsar herbaceous wetland & water
+120,phase5_expansion_30,Abohar,Fazilka,Punjab,74.199,30.145,development,experimental_analysis_area,True,True,True,True,True,False,Semi-arid canal-irrigated
+121,phase5_expansion_30,Hoshiarpur,Hoshiarpur,Punjab,75.911,31.514,development,experimental_analysis_area,True,True,True,True,True,False,Kandi foothills & forest
+122,phase5_expansion_30,Jagraon,Ludhiana,Punjab,75.472,30.788,development,experimental_analysis_area,True,True,True,True,True,False,Intensive wheat-rice cropland
+123,phase5_expansion_30,Ropar_Wetland,Rupnagar,Punjab,76.501,30.985,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Shivalik foothills & wetland
+124,phase5_expansion_30,Talwandi_Sabo,Bathinda,Punjab,75.085,29.985,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Cotton-wheat & sandy transition
+125,phase5_expansion_30,Tadoba_Buffer,Chandrapur,Maharashtra,79.332,20.242,development,experimental_analysis_area,True,True,True,True,True,False,Teak/bamboo forest
+126,phase5_expansion_30,Nandur_Madhmeshwar,Nashik,Maharashtra,74.106,20.015,development,experimental_analysis_area,True,True,True,True,True,False,Wetland & irrigated vineyard/crop
+127,phase5_expansion_30,Ujani,Solapur,Maharashtra,75.119,18.074,development,experimental_analysis_area,True,True,True,True,True,False,Reservoir water & semi-arid
+128,phase5_expansion_30,Latur_Rainfed,Latur,Maharashtra,76.56,18.408,development,experimental_analysis_area,True,True,True,True,True,False,Marathwada rainfed agriculture
+129,phase5_expansion_30,Melghat,Amravati,Maharashtra,77.145,21.406,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Satpura forest & grassland
+130,phase5_expansion_30,Dapoli,Ratnagiri,Maharashtra,73.186,17.756,independent_eval,experimental_analysis_area,True,True,True,True,True,False,Konkan coastal forest & horticulture
+201,phase6_expansion_50,RJ_16,Tal_Chhapar,Churu,Rajasthan,74.435,development,experimental_analysis_area,True,True,True,True,True,False,27.798: Semi-arid grassland & saline flat
+202,phase6_expansion_50,RJ_17,Sambhar_Margin,Jaipur,Rajasthan,75.088,development,experimental_analysis_area,True,True,True,True,True,False,26.915: Saline wetland & bare/sparse
+203,phase6_expansion_50,RJ_18,Ranthambore_Edge,Sawai Madhopur,Rajasthan,76.452,development,experimental_analysis_area,True,True,True,True,True,False,26.017: Dry deciduous forest & scrub
+204,phase6_expansion_50,RJ_19,Jawai_Bandh,Pali,Rajasthan,73.148,development,experimental_analysis_area,True,True,True,True,True,False,25.102: Reservoir water & rocky scrub
+205,phase6_expansion_50,RJ_20,Hanumangarh_Agri,Hanumangarh,Rajasthan,74.312,development,experimental_analysis_area,True,True,True,True,True,False,29.581: Canal-irrigated cropland
+206,phase6_expansion_50,UP_26,Sur_Sarovar,Agra,Uttar Pradesh,77.842,development,experimental_analysis_area,True,True,True,True,True,False,27.252: Wetland & peri-urban cropland
+207,phase6_expansion_50,UP_27,Samaspur,Raebareli,Uttar Pradesh,81.385,development,experimental_analysis_area,True,True,True,True,True,False,25.992: Floodplain wetland & agriculture
+208,phase6_expansion_50,UP_28,Pilibhit_Terai,Pilibhit,Uttar Pradesh,79.965,development,experimental_analysis_area,True,True,True,True,True,False,28.725: Terai forest & grassland
+209,phase6_expansion_50,UP_29,Mirzapur_Vindhya,Mirzapur,Uttar Pradesh,82.565,development,experimental_analysis_area,True,True,True,True,True,False,25.042: Vindhyan scrub & rainfed
+210,phase6_expansion_50,UP_30,Muzaffarnagar_Agri,Muzaffarnagar,Uttar Pradesh,77.705,development,experimental_analysis_area,True,True,True,True,True,False,29.472: Intensive sugarcane-wheat
+211,phase6_expansion_50,MP_11,Bhoj_Wetland,Bhopal,Madhya Pradesh,77.345,development,experimental_analysis_area,True,True,True,True,True,False,23.248: Urban/rural lake & wetland
+212,phase6_expansion_50,MP_12,Pench_Buffer,Seoni,Madhya Pradesh,79.295,development,experimental_analysis_area,True,True,True,True,True,False,21.725: Teak forest & grassland
+213,phase6_expansion_50,MP_13,Gandhi_Sagar,Mandsaur,Madhya Pradesh,75.552,development,experimental_analysis_area,True,True,True,True,True,False,24.702: Reservoir water & dry scrub
+214,phase6_expansion_50,MP_14,Satna_Agri,Satna,Madhya Pradesh,80.832,development,experimental_analysis_area,True,True,True,True,True,False,24.578: Rainfed/irrigated cropland
+215,phase6_expansion_50,MP_15,Kuno_Scrub,Sheopur,Madhya Pradesh,77.125,development,experimental_analysis_area,True,True,True,True,True,False,25.685: Dry savanna & shrubland
+216,phase6_expansion_50,PB_11,Keshopur_Miani,Gurdaspur,Punjab,75.398,development,experimental_analysis_area,True,True,True,True,True,False,32.085: Marshland & herbaceous wetland
+217,phase6_expansion_50,PB_12,Nangal_Wetland,Rupnagar,Punjab,76.372,development,experimental_analysis_area,True,True,True,True,True,False,31.385: Riverine water & foothills
+218,phase6_expansion_50,PB_13,Ferozepur_Sutlej,Ferozepur,Punjab,74.612,development,experimental_analysis_area,True,True,True,True,True,False,30.925: Riverine cropland & settlement
+219,phase6_expansion_50,PB_14,Mansa_Cotton,Mansa,Punjab,75.395,development,experimental_analysis_area,True,True,True,True,True,False,29.992: Semi-arid cotton-wheat
+220,phase6_expansion_50,PB_15,Nawanshahr_Agri,SBS Nagar,Punjab,76.115,development,experimental_analysis_area,True,True,True,True,True,False,31.125: Intensive irrigated cropland
+221,phase6_expansion_50,MH_11,Lonar_Crater,Buldhana,Maharashtra,76.508,development,experimental_analysis_area,False,True,True,True,True,False,19.976: Saline lake & dry scrub
+222,phase6_expansion_50,MH_12,Jayakwadi,Chh. Sambhajinagar,Maharashtra,75.372,development,experimental_analysis_area,True,True,True,True,True,False,19.485: Reservoir water & wetland
+223,phase6_expansion_50,MH_13,Bhimashankar_Edge,Pune,Maharashtra,73.555,development,experimental_analysis_area,True,True,True,True,True,False,19.072: Western Ghats forest
+224,phase6_expansion_50,MH_14,Yavatmal_Rainfed,Yavatmal,Maharashtra,78.125,development,experimental_analysis_area,True,True,True,True,True,False,20.388: Rainfed cotton-soybean
+225,phase6_expansion_50,MH_15,Nagpur_Rural,Nagpur,Maharashtra,79.185,development,experimental_analysis_area,True,True,True,True,True,False,21.025: Mixed cropland & settlement
+226,phase6_expansion_50,GJ_01,Banni_Grassland,Kachchh,Gujarat,69.525,development,experimental_analysis_area,True,True,True,True,True,False,23.625: Arid grassland & Prosopis scrub
+227,phase6_expansion_50,GJ_02,Nalsarovar,Ahmedabad,Gujarat,72.038,development,experimental_analysis_area,True,True,True,True,True,False,22.785: Ramsar herbaceous wetland
+228,phase6_expansion_50,GJ_03,Velavadar,Bhavnagar,Gujarat,72.025,development,experimental_analysis_area,True,True,True,True,True,False,22.045: Semi-arid grassland
+229,phase6_expansion_50,GJ_04,Gir_Buffer,Junagadh,Gujarat,70.795,development,experimental_analysis_area,True,True,True,True,True,False,21.135: Dry deciduous forest & scrub
+230,phase6_expansion_50,GJ_05,Anand_Irrigated,Anand,Gujarat,72.955,development,experimental_analysis_area,True,True,True,True,True,False,22.555: Canal-irrigated cropland
+231,phase6_expansion_50,OD_01,Chilika_Margin,Khordha,Odisha,85.325,development,experimental_analysis_area,True,True,True,True,True,False,19.725: Brackish lagoon & wetland
+232,phase6_expansion_50,OD_02,Bhitarkanika_Edge,Kendrapara,Odisha,86.865,development,experimental_analysis_area,True,True,True,True,True,False,20.715: Mangrove forest & deltaic water
+233,phase6_expansion_50,OD_03,Simlipal_Buffer,Mayurbhanj,Odisha,86.345,development,experimental_analysis_area,True,True,True,True,True,False,21.925: Moist deciduous forest
+234,phase6_expansion_50,OD_04,Hirakud_Shore,Sambalpur,Odisha,83.865,development,experimental_analysis_area,True,True,True,True,True,False,21.535: Reservoir water & paddy
+235,phase6_expansion_50,OD_05,Cuttack_Delta,Cuttack,Odisha,85.885,development,experimental_analysis_area,True,True,True,True,True,False,20.465: Deltaic paddy & settlement
+236,phase6_expansion_50,KA_01,Bandipur_Edge,Chamarajanagar,Karnataka,76.625,development,experimental_analysis_area,True,True,True,True,True,False,11.665: Dry/moist deciduous forest
+237,phase6_expansion_50,KA_02,Ranganathittu,Mandya,Karnataka,76.655,development,experimental_analysis_area,True,True,True,True,True,False,12.425: Riverine wetland & irrigated
+238,phase6_expansion_50,KA_03,Haveri_Rainfed,Haveri,Karnataka,75.405,development,experimental_analysis_area,True,True,True,True,True,False,14.795: Deccan rainfed cropland
+239,phase6_expansion_50,KA_04,Raichur_Irrigated,Raichur,Karnataka,77.355,development,experimental_analysis_area,True,True,True,True,True,False,16.205: Tungabhadra irrigated paddy
+240,phase6_expansion_50,KA_05,Chitradurga_Scrub,Chitradurga,Karnataka,76.405,development,experimental_analysis_area,True,True,True,True,True,False,14.225: Semi-arid shrubland & bare
+241,phase6_expansion_50,BR_01,Kabartal,Begusarai,Bihar,86.145,development,experimental_analysis_area,True,True,True,True,True,False,25.615: Ramsar floodplain wetland
+242,phase6_expansion_50,BR_02,Valmiki_Buffer,West Champaran,Bihar,83.925,development,experimental_analysis_area,True,True,True,True,True,False,27.325: Terai forest & riverine
+243,phase6_expansion_50,BR_03,Gaya_Rainfed,Gaya,Bihar,84.995,development,experimental_analysis_area,True,True,True,True,True,False,24.795: South Bihar plains & scrub
+244,phase6_expansion_50,BR_04,Darbhanga_Floodplain,Darbhanga,Bihar,85.895,development,experimental_analysis_area,True,True,True,True,True,False,26.155: Mithila floodplain cropland
+245,phase6_expansion_50,BR_05,Rohtas_Plateau,Rohtas,Bihar,83.955,development,experimental_analysis_area,True,True,True,True,True,False,24.945: Kaimur forest & agriculture
+246,phase6_expansion_50,AS_01,Deepor_Beel,Kamrup,Assam,91.655,development,experimental_analysis_area,True,True,True,True,True,False,26.115: Ramsar herbaceous wetland
+247,phase6_expansion_50,AS_02,Kaziranga_Floodplain,Golaghat,Assam,93.365,development,experimental_analysis_area,True,True,True,True,True,False,26.655: Brahmaputra tall grassland & wetland
+248,phase6_expansion_50,AS_03,Manas_Buffer,Baksa,Assam,90.965,development,experimental_analysis_area,True,True,True,True,True,False,26.655: Bhabar-terai forest & grassland
+249,phase6_expansion_50,AS_04,Majuli_Riverine,Majuli,Assam,94.165,development,experimental_analysis_area,True,True,True,True,True,False,26.955: River island wetland & paddy
+250,phase6_expansion_50,AS_05,Dibrugarh_Tea,Dibrugarh,Assam,94.915,development,experimental_analysis_area,True,True,True,True,True,False,27.475: Upper Assam tea & tree cover

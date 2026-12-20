@@ -1,0 +1,82 @@
+[
+  {
+    "village_id": 1,
+    "village_name": "Piplantri",
+    "state": "Rajasthan",
+    "esri_years": {
+      "2021": {
+        "status": "OK",
+        "stac_id": "43R-2021",
+        "sha256": "7e0f51a0ce7808ff5c128151b634116f29888b2ae27696fdbc568a60370e0de9",
+        "valid_pct": 100.0
+      },
+      "2023": {
+        "status": "OK",
+        "stac_id": "43R-2023",
+        "sha256": "2a5fd20c2073ef81f8e0d149d0d32c9345702efb55dc95e99b9e504a1a1c7111",
+        "valid_pct": 100.0
+      }
+    },
+    "dynamic_world": "BLOCKED_NO_GEE_AUTH"
+  },
+  {
+    "village_id": 3,
+    "village_name": "Mandawa",
+    "state": "Rajasthan",
+    "esri_years": {
+      "2021": {
+        "status": "OK",
+        "stac_id": "43R-2021",
+        "sha256": "aec94a9a21e4a44a05483f839e966109b172010113069acf77fa66579e965103",
+        "valid_pct": 100.0
+      },
+      "2023": {
+        "status": "OK",
+        "stac_id": "43R-2023",
+        "sha256": "8f99d716f9d1d0f7f03b1944d3727be6e2b947fcccb016966f9a972f8ae9899c",
+        "valid_pct": 100.0
+      }
+    },
+    "dynamic_world": "BLOCKED_NO_GEE_AUTH"
+  },
+  {
+    "village_id": 22,
+    "village_name": "Gahmar",
+    "state": "Uttar Pradesh",
+    "esri_years": {
+      "2021": {
+        "status": "OK",
+        "stac_id": "44R-2021",
+        "sha256": "349579bb8095e45e6821aa288d722c3b2fedd2ee84782af6002477f2181ca765",
+        "valid_pct": 100.0
+      },
+      "2023": {
+        "status": "OK",
+        "stac_id": "44R-2023",
+        "sha256": "092b1617bb0f492b29f35957f0e726d2fc71205479c08d3256eddf000d966e71",
+        "valid_pct": 100.0
+      }
+    },
+    "dynamic_world": "BLOCKED_NO_GEE_AUTH"
+  },
+  {
+    "village_id": 28,
+    "village_name": "Chainpur",
+    "state": "Uttar Pradesh",
+    "esri_years": {
+      "2021": {
+        "status": "OK",
+        "stac_id": "44R-2021",
+        "sha256": "61e6373aa586db461899efcfbca11800c01a22e454153ad78a8d9434f475599f",
+        "valid_pct": 100.0
+      },
+      "2023": {
+        "status": "OK",
+        "stac_id": "44R-2023",
+        "sha256": "45bf4fdd650335cbf35e8d23aef28ac7409035d8a367d89eeba7f451a1fde27c",
+        "valid_pct": 100.0
+      }
+    },
+    "dynamic_world": "BLOCKED_NO_GEE_AUTH"
+  }
+]

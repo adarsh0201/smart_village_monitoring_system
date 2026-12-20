@@ -1,0 +1,101 @@
+village_id,village_name,state,boundary_ha,hgb_classified_ha,unet_classified_ha
+1,Piplantri,Rajasthan,273.3032,273.2699,273.3032
+2,Kothariya,Rajasthan,296.841,296.8047,296.841
+3,Mandawa,Rajasthan,1889.4153,1863.8192,1889.4153
+22,Gahmar,Uttar Pradesh,821.8674,821.846,821.8674
+23,Saifai,Uttar Pradesh,509.8468,509.8238,509.8468
+24,Juggaur,Uttar Pradesh,856.9035,856.8955,856.9035
+25,Itaunja,Uttar Pradesh,242.1025,242.0893,242.1025
+26,Dumri Khas,Uttar Pradesh,20.1517,20.1463,20.1517
+27,Bhatkaon,Uttar Pradesh,9.5966,9.5865,9.5966
+28,Chainpur,Uttar Pradesh,160.135,160.1117,160.135
+29,Sonbarsa,Uttar Pradesh,77.8782,77.8721,77.8782
+30,Atirajpur,Uttar Pradesh,312.024,312.0053,312.024
+31,Baidpura,Uttar Pradesh,270.3452,270.3188,270.3452
+32,Parasana,Uttar Pradesh,611.7751,611.7386,611.7751
+33,Phoolpur,Uttar Pradesh,232.9651,232.9606,232.9651
+34,Tulsipur,Uttar Pradesh,169.0423,169.04,169.0423
+35,Ujhiyani,Uttar Pradesh,307.2794,307.253,307.2794
+36,Haswapara,Uttar Pradesh,425.1496,425.1249,425.1496
+42,Neemra,Rajasthan,1287.8716,1287.8716,1287.8716
+43,Ramderiya West,Rajasthan,561.5103,561.5103,561.5103
+44,Phuleta,Rajasthan,1056.0707,1056.0707,1056.0707
+45,Pidawali,Rajasthan,454.1822,454.1822,454.1822
+46,Khatepura,Rajasthan,461.9346,461.9346,461.9346
+47,Hanutpura,Rajasthan,716.7282,716.7282,716.7282
+48,Hirasani,Rajasthan,501.7854,479.6305,501.7854
+49,Mahudiya Barod,Madhya Pradesh,1088.6004,1088.6004,1088.6004
+50,Dhamariya,Madhya Pradesh,634.574,634.574,634.574
+51,Kudail Kudel,Madhya Pradesh,516.2676,516.2676,516.2676
+52,Sardarpur,Madhya Pradesh,1492.3456,1492.3456,1492.3456
+53,Kalisarai,Madhya Pradesh,157.8323,157.8323,157.8323
+54,Chiragpura,Madhya Pradesh,1315.9385,1315.9385,1315.9385
+55,Khamghat,Madhya Pradesh,794.4691,794.4691,794.4691
+56,Dob,Madhya Pradesh,340.1803,340.1803,340.1803
+57,Kannod Mirzi,Madhya Pradesh,963.2757,963.2757,963.2757
+58,Gora,Madhya Pradesh,581.3217,581.3217,581.3217
+59,Khizarpura,Punjab,199.1546,199.1546,199.1546
+60,Seman,Punjab,827.7242,827.7242,827.7242
+61,Dubhali,Punjab,283.7092,283.7092,283.7092
+62,Malhe Shahwala,Punjab,222.405,222.405,222.405
+63,Nassran,Punjab,154.296,154.296,154.296
+64,Miani Bola,Punjab,259.3964,259.3964,259.3964
+65,Banawala,Punjab,964.3704,964.3704,964.3704
+66,Gugran,Punjab,183.8692,183.8692,183.8692
+67,Ghamirpur,Punjab,256.9198,256.9198,256.9198
+68,Deh Kalan,Punjab,786.3649,786.3649,786.3649
+69,Manoharpur,Maharashtra,466.1068,466.1068,466.1068
+70,Khodegaon,Maharashtra,1596.4695,1596.4695,1596.4695
+71,Sawargaon Jahagir,Maharashtra,604.6891,604.6891,604.6891
+72,Yedampayli Kh,Maharashtra,643.1628,643.1628,643.1628
+73,Tandali,Maharashtra,584.3558,584.3558,584.3558
+74,Ajansonda Kh,Maharashtra,382.5542,382.5542,382.5542
+75,Wadfali,Maharashtra,237.3012,237.3012,237.3012
+76,Vasuri Kh,Maharashtra,291.2548,291.2548,291.2548
+77,Usar,Maharashtra,700.8812,700.8812,700.8812
+78,Varne,Maharashtra,1587.7146,1587.7146,1587.7146
+79,Valthera,Gujarat,1527.5138,941.136,1527.5138
+80,Mau Navalpur,Gujarat,1511.0888,1511.0888,1511.0888
+81,Chonda,Gujarat,641.43,641.43,641.43
+82,Chankhal,Gujarat,877.542,503.3773,877.542
+83,Sherisa,Gujarat,1182.9435,1182.9435,1182.9435
+84,Sodvadar,Gujarat,529.8047,529.8047,529.8047
+85,Paldi,Gujarat,345.2115,345.2115,345.2115
+86,Kantipani,Gujarat,208.9338,208.9338,208.9338
+87,Sipur,Gujarat,1770.6316,1770.6316,1770.6316
+88,Chorivad,Gujarat,1304.0656,1304.0656,1304.0656
+89,Bhalugadia,Odisha,273.4043,273.4043,273.4043
+90,Khairpali,Odisha,321.7996,321.7996,321.7996
+91,Sriram,Odisha,296.5086,296.5086,296.5086
+92,Jaganathpur,Odisha,510.2724,510.2724,510.2724
+93,Routara,Odisha,174.3804,174.3804,174.3804
+94,Magadigam,Odisha,307.5141,307.5141,307.5141
+95,Nariso,Odisha,586.1236,586.1236,586.1236
+96,Andhari,Odisha,195.3018,195.3018,195.3018
+97,Sikuan Kala,Odisha,406.6213,406.6213,406.6213
+98,Pathuria,Odisha,187.1533,187.1533,187.1533
+99,Gudur S C,Karnataka,431.3782,431.3782,431.3782
+100,Narasaihna Agrahara,Karnataka,215.5855,215.5855,215.5855
+101,Yalakkur,Karnataka,668.81,668.81,668.81
+102,Kodagavalli,Karnataka,470.385,470.385,470.385
+103,Belegali,Karnataka,412.902,412.902,412.902
+104,Timmenahalli,Karnataka,169.7769,169.7769,169.7769
+105,Doddnahalli,Karnataka,247.5604,247.5604,247.5604
+106,Nijaganahalli,Karnataka,251.4612,251.4612,251.4612
+107,Honnesara,Karnataka,368.4358,368.4358,368.4358
+108,Sampakhanda,Karnataka,486.8646,486.8646,486.8646
+109,Pathraha,Bihar,757.912,757.912,757.912
+110,Tola Nimia,Bihar,283.7773,283.7773,283.7773
+111,Behea,Bihar,459.5624,459.5624,459.5624
+112,Rauda,Bihar,261.0569,261.0569,261.0569
+113,Pandui,Bihar,331.3938,331.3938,331.3938
+114,Dharhara,Bihar,796.9263,796.9263,796.9263
+115,Madhukar Chak Parmanandpur,Bihar,1162.9598,1162.9598,1162.9598
+116,Kanahauli Bishundat,Bihar,376.6399,376.6399,376.6399
+117,Santpur Parsauni,Bihar,267.2659,267.2659,267.2659
+118,Bairia,Bihar,578.5623,578.5623,578.5623
+119,Majdia,Assam,224.5552,224.5552,224.5552
+120,Choto Ladanguri,Assam,205.1009,205.1009,205.1009
+121,Birsing Halanga Char Pt I,Assam,316.0609,316.0609,316.0609
+122,Kamarpur Pahar,Assam,249.7931,249.7931,249.7931
+123,Bangaldhara,Assam,255.0914,255.0914,255.0914

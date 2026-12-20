@@ -139,6 +139,8 @@ def search_sentinel2_scenes(
             "collection": collection,
             "processing_level": "Level-2A",
             "tile_id": props.get("grid:code") or props.get("s2:mgrs_tile", "43RCH"),
+            "bbox": feat.get("bbox"),
+            "geometry": feat.get("geometry"),
             "thumbnail_url": thumbnail_url,
             "band_assets": band_links,
             "required_bands_available": all(

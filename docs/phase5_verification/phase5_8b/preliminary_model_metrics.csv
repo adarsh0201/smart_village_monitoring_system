@@ -1,0 +1,4 @@
+model,cv_accuracy,cv_macro_f1_supported
+random_forest,0.7212,0.4587
+xgboost,0.74,0.4908
+lightgbm,0.7366,0.4879

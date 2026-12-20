@@ -1,0 +1,188 @@
+{
+  "total_new_villages": 30,
+  "development_new": 20,
+  "independent_eval_new": 10,
+  "sha256": "8eb9d7534bf398f059f2a69533dfc4eccd05b39bf74df71f3d00b894af6c84a4",
+  "records": [
+    {
+      "exp_id": 101,
+      "village_name": "Kumbhalgarh",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 102,
+      "village_name": "Nadbai",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 103,
+      "village_name": "Suratgarh",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 104,
+      "village_name": "Pokhran",
+      "state": "Rajasthan",
+      "split": "development"
+    },
+    {
+      "exp_id": 105,
+      "village_name": "Sitamata",
+      "state": "Rajasthan",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 106,
+      "village_name": "Osian",
+      "state": "Rajasthan",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 107,
+      "village_name": "Dudhwa",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 108,
+      "village_name": "Chitrakoot",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 109,
+      "village_name": "Nawabganj",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 110,
+      "village_name": "Sandi",
+      "state": "Uttar Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 111,
+      "village_name": "Katarniaghat",
+      "state": "Uttar Pradesh",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 112,
+      "village_name": "Naugarh",
+      "state": "Uttar Pradesh",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 113,
+      "village_name": "Pachmarhi",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 114,
+      "village_name": "Sehore_Agri",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 115,
+      "village_name": "Shivpuri",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 116,
+      "village_name": "Indira_Sagar",
+      "state": "Madhya Pradesh",
+      "split": "development"
+    },
+    {
+      "exp_id": 117,
+      "village_name": "Kanha_Buffer",
+      "state": "Madhya Pradesh",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 118,
+      "village_name": "Ujjain_Rural",
+      "state": "Madhya Pradesh",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 119,
+      "village_name": "Harike",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 120,
+      "village_name": "Abohar",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 121,
+      "village_name": "Hoshiarpur",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 122,
+      "village_name": "Jagraon",
+      "state": "Punjab",
+      "split": "development"
+    },
+    {
+      "exp_id": 123,
+      "village_name": "Ropar_Wetland",
+      "state": "Punjab",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 124,
+      "village_name": "Talwandi_Sabo",
+      "state": "Punjab",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 125,
+      "village_name": "Tadoba_Buffer",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 126,
+      "village_name": "Nandur_Madhmeshwar",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 127,
+      "village_name": "Ujani",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 128,
+      "village_name": "Latur_Rainfed",
+      "state": "Maharashtra",
+      "split": "development"
+    },
+    {
+      "exp_id": 129,
+      "village_name": "Melghat",
+      "state": "Maharashtra",
+      "split": "independent_eval"
+    },
+    {
+      "exp_id": 130,
+      "village_name": "Dapoli",
+      "state": "Maharashtra",
+      "split": "independent_eval"
+    }
+  ]
+}

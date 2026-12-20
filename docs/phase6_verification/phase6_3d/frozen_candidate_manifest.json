@@ -1,0 +1,169 @@
+{
+  "loss_mode": "D_ce_tversky",
+  "oof": {
+    "accuracy": 0.7164,
+    "balanced_accuracy": 0.6413,
+    "macro_f1_fixed": 0.619,
+    "macro_f1_supported": 0.619,
+    "weighted_f1": 0.7203,
+    "mean_iou_fixed": 0.4776,
+    "mean_iou_supported": 0.4776,
+    "per_class": [
+      {
+        "class_id": 10,
+        "class_name": "Tree Cover",
+        "support": 353794,
+        "precision": 0.7469,
+        "recall": 0.7591,
+        "f1": 0.753,
+        "iou": 0.6038
+      },
+      {
+        "class_id": 20,
+        "class_name": "Shrubland",
+        "support": 144650,
+        "precision": 0.4401,
+        "recall": 0.4552,
+        "f1": 0.4475,
+        "iou": 0.2883
+      },
+      {
+        "class_id": 30,
+        "class_name": "Grassland",
+        "support": 115099,
+        "precision": 0.3658,
+        "recall": 0.4135,
+        "f1": 0.3882,
+        "iou": 0.2409
+      },
+      {
+        "class_id": 40,
+        "class_name": "Cropland",
+        "support": 568859,
+        "precision": 0.7965,
+        "recall": 0.7068,
+        "f1": 0.749,
+        "iou": 0.5987
+      },
+      {
+        "class_id": 50,
+        "class_name": "Built-up",
+        "support": 395878,
+        "precision": 0.8498,
+        "recall": 0.8361,
+        "f1": 0.8429,
+        "iou": 0.7285
+      },
+      {
+        "class_id": 60,
+        "class_name": "Bare / Sparse",
+        "support": 63183,
+        "precision": 0.3661,
+        "recall": 0.5071,
+        "f1": 0.4252,
+        "iou": 0.27
+      },
+      {
+        "class_id": 80,
+        "class_name": "Water Bodies",
+        "support": 147691,
+        "precision": 0.8354,
+        "recall": 0.931,
+        "f1": 0.8806,
+        "iou": 0.7867
+      },
+      {
+        "class_id": 90,
+        "class_name": "Herbaceous Wetland",
+        "support": 14597,
+        "precision": 0.4211,
+        "recall": 0.5214,
+        "f1": 0.4659,
+        "iou": 0.3037
+      }
+    ],
+    "confusion_matrix": [
+      [
+        268567,
+        14980,
+        15011,
+        29618,
+        19570,
+        1468,
+        2186,
+        2394
+      ],
+      [
+        5431,
+        65845,
+        16603,
+        34148,
+        3998,
+        14988,
+        3193,
+        444
+      ],
+      [
+        13974,
+        11418,
+        47597,
+        24064,
+        10794,
+        2197,
+        4693,
+        362
+      ],
+      [
+        50261,
+        29366,
+        36622,
+        402068,
+        14407,
+        19658,
+        11112,
+        5365
+      ],
+      [
+        18050,
+        15146,
+        11322,
+        5706,
+        330991,
+        14185,
+        253,
+        225
+      ],
+      [
+        207,
+        11020,
+        1800,
+        7353,
+        8861,
+        32037,
+        1783,
+        122
+      ],
+      [
+        628,
+        1797,
+        887,
+        1561,
+        823,
+        2943,
+        137499,
+        1553
+      ],
+      [
+        2449,
+        29,
+        265,
+        287,
+        39,
+        39,
+        3878,
+        7611
+      ]
+    ]
+  },
+  "elapsed_s": 4358.8
+}

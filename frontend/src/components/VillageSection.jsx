@@ -1,4 +1,9 @@
 import React, { useState } from 'react';
+import {
+  getGeometryValidityDisplay,
+  getMonitoringStatusDisplay,
+  getRegistryStatusDisplay,
+} from '../utils/registryStatus';
 
 function VillageSection({ villages, rawJson, selectedVillage = null, onSelectVillage = () => {} }) {
   const [showRawJson, setShowRawJson] = useState(false);
@@ -52,8 +57,8 @@ function VillageSection({ villages, rawJson, selectedVillage = null, onSelectVil
                 <th>State</th>
                 <th>Coordinates (Lat, Lng)</th>
                 <th>Area (Hectares)</th>
-                <th>Boundary Status</th>
-                <th>Monitoring</th>
+                <th>Boundary &amp; Registry</th>
+                <th>Monitoring Status</th>
               </tr>
             </thead>
             <tbody>
@@ -61,6 +66,9 @@ function VillageSection({ villages, rawJson, selectedVillage = null, onSelectVil
                 const isSelected = selectedVillage?.id === village.id;
                 const lat = village.latitude ?? village.location?.coordinates?.[1];
                 const lng = village.longitude ?? village.location?.coordinates?.[0];
+                const geomInfo = getGeometryValidityDisplay(village);
+                const regInfo = getRegistryStatusDisplay(village);
+                const monInfo = getMonitoringStatusDisplay(village);
 
                 return (
                   <tr
@@ -76,7 +84,7 @@ function VillageSection({ villages, rawJson, selectedVillage = null, onSelectVil
                     </td>
                     <td>{village.district || 'Unassigned'}</td>
                     <td>
-                      <span className="badge-state">{village.state || 'Rajasthan'}</span>
+                      <span className="badge-state">{village.state || 'Unrecorded'}</span>
                     </td>
                     <td className="cell-coords">
                       {lat != null && lng != null
@@ -87,12 +95,12 @@ function VillageSection({ villages, rawJson, selectedVillage = null, onSelectVil
                       {village.area_hectares != null ? `${village.area_hectares} ha` : 'Pending GIS Calc'}
                     </td>
                     <td>
-                      <span className={`badge-boundary ${village.boundary ? 'available' : 'point-only'}`}>
-                        {village.boundary ? 'Polygon' : 'Point Only'}
+                      <span className={`badge-boundary ${geomInfo.hasBoundary ? 'available' : 'point-only'}`}>
+                        {geomInfo.shortLabel} ({regInfo.label})
                       </span>
                     </td>
                     <td>
-                      <span className="badge-active">Active</span>
+                      <span className={`badge badge-${monInfo.tone}`}>{monInfo.label}</span>
                     </td>
                   </tr>
                 );

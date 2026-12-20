@@ -66,9 +66,10 @@ def generate_polygonal_buffer(lon, lat, radius_km, num_sides, utm_epsg):
     geos_poly = GeosPolygon(wgs_coords, srid=4326)
     geos_multipoly = MultiPolygon(geos_poly, srid=4326)
 
-    # Metric area in hectares
-    projected_geom = geos_multipoly.transform(utm_epsg, clone=True)
-    area_ha = round(projected_geom.area / 10000.0, 2)
+    # Equal-area metric area in hectares (EPSG:6933)
+    from villages.services.area import calculate_geometry_area_hectares
+
+    area_ha = round(calculate_geometry_area_hectares(geos_multipoly, source_crs="EPSG:4326")["area_hectares"], 2)
 
     return geos_multipoly, area_ha
 
@@ -142,17 +143,21 @@ class Command(BaseCommand):
                     utm_epsg=utm_epsg
                 )
 
+                from villages.services.area import is_boundary_authority_unestablished
+
                 village.boundary = multipoly
-                village.area_hectares = area_ha
+                if not is_boundary_authority_unestablished(village):
+                    village.area_hectares = area_ha
 
                 if not dry_run:
-                    village.save(update_fields=["boundary", "area_hectares", "updated_at"])
+                    update_flds = ["boundary", "updated_at"] if is_boundary_authority_unestablished(village) else ["boundary", "area_hectares", "updated_at"]
+                    village.save(update_fields=update_flds)
 
                 self.stdout.write(self.style.SUCCESS(
                     f"✓ {village.name} ({village.district}):\n"
                     f"    Centroid: [{lon:.4f}, {lat:.4f}]\n"
                     f"    Radius: {radius_km:.1f} km ({num_sides}-sided polygon)\n"
-                    f"    Area: {area_ha:.2f} hectares (UTM Zone {utm_epsg})\n"
+                    f"    Area: {area_ha:.2f} hectares (EPSG:6933)\n"
                     f"    Vertices: {len(multipoly[0][0])}"
                 ))
 

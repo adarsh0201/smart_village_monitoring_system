@@ -1,0 +1,10 @@
+village_id,village_name,before_ndvi_cov_pct,after_ndvi_cov_pct,recovered,selected_scene_date
+82,Chankhal,99.43,99.76,True,2024-11-22
+87,Sipur,0.0,100.0,True,2024-11-30
+90,Khairpali,0.0,100.0,True,2024-11-20
+99,Gudur S C,0.0,99.64,True,2024-11-06
+105,Doddnahalli,0.0,100.0,True,2025-11-10
+106,Nijaganahalli,39.49,98.25,True,2024-10-27
+108,Sampakhanda,0.56,99.93,True,2024-11-21
+116,Kanahauli Bishundat,33.44,100.0,True,2024-11-17
+121,Birsing Halanga Char Pt I,6.0,99.95,True,2025-11-28

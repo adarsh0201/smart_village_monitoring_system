@@ -1,0 +1,335 @@
+{
+  "model_version": "hist_gb_9feat_v2",
+  "probability_source": "HistGradientBoostingClassifier.predict_proba (softmax over boosted logits); no post-hoc calibrator applied.",
+  "calibrated": false,
+  "protocol": {
+    "threshold_selection_data": "Out-of-fold predictions, 4-fold GroupKFold over 16 training villages",
+    "evaluation_data": "4 untouched holdout villages (Kothariya, Bhadla, Saifai, Atirajpur)",
+    "selection_rule": "smallest threshold with OOF accepted-pixel accuracy >= 0.65",
+    "binning": "10 equal-width bins on max class probability",
+    "reference_labels": "ESA WorldCover 2021 (model-derived, not field ground truth)"
+  },
+  "out_of_fold_training_villages": {
+    "n": 230953,
+    "unknown_label_pixels": 0,
+    "accuracy": 0.5025,
+    "brier_score_multiclass": 0.6388,
+    "log_loss": 1.3698,
+    "ece_10_equal_width_bins": 0.091,
+    "mean_max_probability": 0.5934,
+    "reliability_bins": [
+      {
+        "bin": "[0.1,0.2)",
+        "count": 22,
+        "mean_max_probability": 0.1759,
+        "empirical_accuracy": 0.2727,
+        "gap_acc_minus_conf": 0.0968
+      },
+      {
+        "bin": "[0.2,0.3)",
+        "count": 5992,
+        "mean_max_probability": 0.276,
+        "empirical_accuracy": 0.2498,
+        "gap_acc_minus_conf": -0.0261
+      },
+      {
+        "bin": "[0.3,0.4)",
+        "count": 34763,
+        "mean_max_probability": 0.3562,
+        "empirical_accuracy": 0.2861,
+        "gap_acc_minus_conf": -0.0701
+      },
+      {
+        "bin": "[0.4,0.5)",
+        "count": 46148,
+        "mean_max_probability": 0.4496,
+        "empirical_accuracy": 0.3552,
+        "gap_acc_minus_conf": -0.0945
+      },
+      {
+        "bin": "[0.5,0.6)",
+        "count": 39053,
+        "mean_max_probability": 0.5481,
+        "empirical_accuracy": 0.4228,
+        "gap_acc_minus_conf": -0.1253
+      },
+      {
+        "bin": "[0.6,0.7)",
+        "count": 33680,
+        "mean_max_probability": 0.6489,
+        "empirical_accuracy": 0.504,
+        "gap_acc_minus_conf": -0.1448
+      },
+      {
+        "bin": "[0.7,0.8)",
+        "count": 28169,
+        "mean_max_probability": 0.7497,
+        "empirical_accuracy": 0.6908,
+        "gap_acc_minus_conf": -0.059
+      },
+      {
+        "bin": "[0.8,0.9)",
+        "count": 28969,
+        "mean_max_probability": 0.8495,
+        "empirical_accuracy": 0.8213,
+        "gap_acc_minus_conf": -0.0282
+      },
+      {
+        "bin": "[0.9,1.0]",
+        "count": 14157,
+        "mean_max_probability": 0.938,
+        "empirical_accuracy": 0.8101,
+        "gap_acc_minus_conf": -0.1279
+      }
+    ],
+    "threshold_tradeoff": {
+      "0.30": {
+        "accepted_fraction": 0.974,
+        "review_fraction": 0.026,
+        "accepted_accuracy": 0.5092,
+        "review_accuracy": 0.2499
+      },
+      "0.35": {
+        "accepted_fraction": 0.9125,
+        "review_fraction": 0.0875,
+        "accepted_accuracy": 0.5254,
+        "review_accuracy": 0.2636
+      },
+      "0.40": {
+        "accepted_fraction": 0.8234,
+        "review_fraction": 0.1766,
+        "accepted_accuracy": 0.55,
+        "review_accuracy": 0.2807
+      },
+      "0.45": {
+        "accepted_fraction": 0.7223,
+        "review_fraction": 0.2777,
+        "accepted_accuracy": 0.5793,
+        "review_accuracy": 0.3026
+      },
+      "0.50": {
+        "accepted_fraction": 0.6236,
+        "review_fraction": 0.3764,
+        "accepted_accuracy": 0.6124,
+        "review_accuracy": 0.3203
+      },
+      "0.55": {
+        "accepted_fraction": 0.5342,
+        "review_fraction": 0.4658,
+        "accepted_accuracy": 0.6472,
+        "review_accuracy": 0.3365
+      },
+      "0.60": {
+        "accepted_fraction": 0.4545,
+        "review_fraction": 0.5455,
+        "accepted_accuracy": 0.683,
+        "review_accuracy": 0.3521
+      },
+      "0.65": {
+        "accepted_fraction": 0.3801,
+        "review_fraction": 0.6199,
+        "accepted_accuracy": 0.7225,
+        "review_accuracy": 0.3675
+      },
+      "0.70": {
+        "accepted_fraction": 0.3087,
+        "review_fraction": 0.6913,
+        "accepted_accuracy": 0.7675,
+        "review_accuracy": 0.3841
+      },
+      "0.75": {
+        "accepted_fraction": 0.247,
+        "review_fraction": 0.753,
+        "accepted_accuracy": 0.7946,
+        "review_accuracy": 0.4066
+      },
+      "0.80": {
+        "accepted_fraction": 0.1867,
+        "review_fraction": 0.8133,
+        "accepted_accuracy": 0.8176,
+        "review_accuracy": 0.4301
+      },
+      "0.85": {
+        "accepted_fraction": 0.1226,
+        "review_fraction": 0.8774,
+        "accepted_accuracy": 0.8272,
+        "review_accuracy": 0.4571
+      },
+      "0.90": {
+        "accepted_fraction": 0.0613,
+        "review_fraction": 0.9387,
+        "accepted_accuracy": 0.8101,
+        "review_accuracy": 0.4824
+      }
+    }
+  },
+  "selected_review_threshold": 0.6,
+  "holdout": {
+    "n": 183144,
+    "unknown_label_pixels": 0,
+    "accuracy": 0.5745,
+    "brier_score_multiclass": 0.5872,
+    "log_loss": 1.2183,
+    "ece_10_equal_width_bins": 0.0778,
+    "mean_max_probability": 0.6523,
+    "reliability_bins": [
+      {
+        "bin": "[0.1,0.2)",
+        "count": 9,
+        "mean_max_probability": 0.1931,
+        "empirical_accuracy": 0.4444,
+        "gap_acc_minus_conf": 0.2514
+      },
+      {
+        "bin": "[0.2,0.3)",
+        "count": 3468,
+        "mean_max_probability": 0.2749,
+        "empirical_accuracy": 0.246,
+        "gap_acc_minus_conf": -0.0289
+      },
+      {
+        "bin": "[0.3,0.4)",
+        "count": 18885,
+        "mean_max_probability": 0.3562,
+        "empirical_accuracy": 0.3213,
+        "gap_acc_minus_conf": -0.0349
+      },
+      {
+        "bin": "[0.4,0.5)",
+        "count": 28487,
+        "mean_max_probability": 0.451,
+        "empirical_accuracy": 0.4169,
+        "gap_acc_minus_conf": -0.0341
+      },
+      {
+        "bin": "[0.5,0.6)",
+        "count": 27117,
+        "mean_max_probability": 0.5488,
+        "empirical_accuracy": 0.514,
+        "gap_acc_minus_conf": -0.0347
+      },
+      {
+        "bin": "[0.6,0.7)",
+        "count": 24436,
+        "mean_max_probability": 0.6495,
+        "empirical_accuracy": 0.5921,
+        "gap_acc_minus_conf": -0.0573
+      },
+      {
+        "bin": "[0.7,0.8)",
+        "count": 25347,
+        "mean_max_probability": 0.751,
+        "empirical_accuracy": 0.6659,
+        "gap_acc_minus_conf": -0.0852
+      },
+      {
+        "bin": "[0.8,0.9)",
+        "count": 31543,
+        "mean_max_probability": 0.8525,
+        "empirical_accuracy": 0.7507,
+        "gap_acc_minus_conf": -0.1018
+      },
+      {
+        "bin": "[0.9,1.0]",
+        "count": 23852,
+        "mean_max_probability": 0.9331,
+        "empirical_accuracy": 0.7317,
+        "gap_acc_minus_conf": -0.2014
+      }
+    ],
+    "threshold_tradeoff": {
+      "0.30": {
+        "accepted_fraction": 0.981,
+        "review_fraction": 0.019,
+        "accepted_accuracy": 0.5809,
+        "review_accuracy": 0.2465
+      },
+      "0.35": {
+        "accepted_fraction": 0.9386,
+        "review_fraction": 0.0614,
+        "accepted_accuracy": 0.5937,
+        "review_accuracy": 0.2814
+      },
+      "0.40": {
+        "accepted_fraction": 0.8779,
+        "review_fraction": 0.1221,
+        "accepted_accuracy": 0.6113,
+        "review_accuracy": 0.3097
+      },
+      "0.45": {
+        "accepted_fraction": 0.8024,
+        "review_fraction": 0.1976,
+        "accepted_accuracy": 0.6325,
+        "review_accuracy": 0.3392
+      },
+      "0.50": {
+        "accepted_fraction": 0.7224,
+        "review_fraction": 0.2776,
+        "accepted_accuracy": 0.6532,
+        "review_accuracy": 0.3697
+      },
+      "0.55": {
+        "accepted_fraction": 0.6455,
+        "review_fraction": 0.3545,
+        "accepted_accuracy": 0.6716,
+        "review_accuracy": 0.3976
+      },
+      "0.60": {
+        "accepted_fraction": 0.5743,
+        "review_fraction": 0.4257,
+        "accepted_accuracy": 0.6891,
+        "review_accuracy": 0.4199
+      },
+      "0.65": {
+        "accepted_fraction": 0.5064,
+        "review_fraction": 0.4936,
+        "accepted_accuracy": 0.7044,
+        "review_accuracy": 0.4412
+      },
+      "0.70": {
+        "accepted_fraction": 0.4409,
+        "review_fraction": 0.5591,
+        "accepted_accuracy": 0.7184,
+        "review_accuracy": 0.461
+      },
+      "0.75": {
+        "accepted_fraction": 0.3737,
+        "review_fraction": 0.6263,
+        "accepted_accuracy": 0.7322,
+        "review_accuracy": 0.4804
+      },
+      "0.80": {
+        "accepted_fraction": 0.3025,
+        "review_fraction": 0.6975,
+        "accepted_accuracy": 0.7425,
+        "review_accuracy": 0.5017
+      },
+      "0.85": {
+        "accepted_fraction": 0.2227,
+        "review_fraction": 0.7773,
+        "accepted_accuracy": 0.7453,
+        "review_accuracy": 0.5256
+      },
+      "0.90": {
+        "accepted_fraction": 0.1302,
+        "review_fraction": 0.8698,
+        "accepted_accuracy": 0.7317,
+        "review_accuracy": 0.551
+      }
+    }
+  },
+  "holdout_at_selected_threshold": {
+    "accepted_fraction": 0.5743,
+    "review_fraction": 0.4257,
+    "accepted_accuracy": 0.6891,
+    "review_accuracy": 0.4199
+  },
+  "interpretation": [
+    "Max class probability is a model score. It is NOT verified per-pixel accuracy.",
+    "Calibration quality is measured against ESA WorldCover 2021, itself a model product.",
+    "Pixels are spatially autocorrelated; bin counts overstate effective sample size."
+  ],
+  "artifacts": {
+    "reliability_diagram_png": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\backend\\ml\\reports\\calibration_reliability_diagram.png"
+  }
+}

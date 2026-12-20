@@ -1,0 +1,83 @@
+village_id,village_name,state,unet_seam64_ratio,valid_classes_only
+42,Neemra,Rajasthan,1.33,True
+43,Ramderiya West,Rajasthan,1.3,True
+44,Phuleta,Rajasthan,1.0,True
+45,Pidawali,Rajasthan,0.59,True
+46,Khatepura,Rajasthan,1.28,True
+47,Hanutpura,Rajasthan,1.41,True
+48,Hirasani,Rajasthan,1.27,True
+49,Mahudiya Barod,Madhya Pradesh,1.23,True
+50,Dhamariya,Madhya Pradesh,1.3,True
+51,Kudail Kudel,Madhya Pradesh,1.53,True
+52,Sardarpur,Madhya Pradesh,1.13,True
+53,Kalisarai,Madhya Pradesh,1.1,True
+54,Chiragpura,Madhya Pradesh,1.24,True
+55,Khamghat,Madhya Pradesh,1.19,True
+56,Dob,Madhya Pradesh,1.08,True
+57,Kannod Mirzi,Madhya Pradesh,1.26,True
+58,Gora,Madhya Pradesh,1.08,True
+59,Khizarpura,Punjab,1.67,True
+60,Seman,Punjab,1.19,True
+61,Dubhali,Punjab,1.57,True
+62,Malhe Shahwala,Punjab,0.61,True
+63,Nassran,Punjab,0.83,True
+64,Miani Bola,Punjab,1.11,True
+65,Banawala,Punjab,1.24,True
+66,Gugran,Punjab,1.44,True
+67,Ghamirpur,Punjab,1.23,True
+68,Deh Kalan,Punjab,0.97,True
+69,Manoharpur,Maharashtra,0.93,True
+70,Khodegaon,Maharashtra,1.17,True
+71,Sawargaon Jahagir,Maharashtra,0.93,True
+72,Yedampayli Kh,Maharashtra,0.99,True
+73,Tandali,Maharashtra,1.06,True
+74,Ajansonda Kh,Maharashtra,0.66,True
+75,Wadfali,Maharashtra,1.02,True
+76,Vasuri Kh,Maharashtra,1.39,True
+77,Usar,Maharashtra,1.21,True
+78,Varne,Maharashtra,1.13,True
+79,Valthera,Gujarat,1.04,True
+80,Mau Navalpur,Gujarat,1.22,True
+81,Chonda,Gujarat,1.3,True
+82,Chankhal,Gujarat,1.24,True
+83,Sherisa,Gujarat,1.23,True
+84,Sodvadar,Gujarat,1.36,True
+85,Paldi,Gujarat,1.04,True
+86,Kantipani,Gujarat,1.48,True
+87,Sipur,Gujarat,1.18,True
+88,Chorivad,Gujarat,1.31,True
+89,Bhalugadia,Odisha,1.03,True
+90,Khairpali,Odisha,1.09,True
+91,Sriram,Odisha,0.99,True
+92,Jaganathpur,Odisha,1.04,True
+93,Routara,Odisha,1.01,True
+94,Magadigam,Odisha,1.07,True
+95,Nariso,Odisha,1.17,True
+96,Andhari,Odisha,1.16,True
+97,Sikuan Kala,Odisha,1.3,True
+98,Pathuria,Odisha,1.07,True
+99,Gudur S C,Karnataka,1.2,True
+100,Narasaihna Agrahara,Karnataka,1.5,True
+101,Yalakkur,Karnataka,1.1,True
+102,Kodagavalli,Karnataka,1.16,True
+103,Belegali,Karnataka,1.22,True
+104,Timmenahalli,Karnataka,1.17,True
+105,Doddnahalli,Karnataka,1.01,True
+106,Nijaganahalli,Karnataka,1.06,True
+107,Honnesara,Karnataka,1.47,True
+108,Sampakhanda,Karnataka,1.48,True
+109,Pathraha,Bihar,1.19,True
+110,Tola Nimia,Bihar,1.06,True
+111,Behea,Bihar,1.13,True
+112,Rauda,Bihar,0.99,True
+113,Pandui,Bihar,1.08,True
+114,Dharhara,Bihar,1.51,True
+115,Madhukar Chak Parmanandpur,Bihar,1.05,True
+116,Kanahauli Bishundat,Bihar,1.18,True
+117,Santpur Parsauni,Bihar,1.38,True
+118,Bairia,Bihar,1.16,True
+119,Majdia,Assam,1.13,True
+120,Choto Ladanguri,Assam,1.19,True
+121,Birsing Halanga Char Pt I,Assam,1.06,True
+122,Kamarpur Pahar,Assam,1.2,True
+123,Bangaldhara,Assam,1.14,True

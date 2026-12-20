@@ -9,8 +9,9 @@ export function SatellitePage({
   onSelectVillage = () => {},
   scenes = [],
   onRefreshScenes = () => {},
+  onNavigateToGis = null,
 }) {
-  const [activeSubTab, setActiveSubTab] = useState('discovery'); // 'discovery' | 'library'
+  const [activeSubTab, setActiveSubTab] = useState('library'); // 'library' | 'discovery'
 
   const ingestedSceneIds = useMemo(() => {
     return new Set(scenes.map((s) => s.scene_id));
@@ -84,6 +85,7 @@ export function SatellitePage({
           onSelectVillage={onSelectVillage}
           scenes={scenes}
           onNavigateToDiscovery={() => setActiveSubTab('discovery')}
+          onNavigateToGis={onNavigateToGis}
         />
       )}
     </div>

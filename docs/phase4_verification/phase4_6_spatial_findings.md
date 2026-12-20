@@ -1,0 +1,12 @@
+# Phase 4.6 — Spatial Visualization & Edge/Seam Findings
+
+**Visualization Directory:** [maps/](file:///C:/Users/bit/Desktop/smart-village-monitor/docs/phase4_verification/phase4_6_audit/maps) (`39` PNGs: `20` Sentinel-2 `ΔNDVI`/`ΔNDWI` multi-panel maps + `19` Sentinel-1 `ΔVV`/`ΔVH`/`ΔCR`/`ΔRVI` multi-panel maps).
+
+## 1. Visual & Quantitative Spatial Diagnostics
+
+- **No MGRS Seam Artefacts Detected:** Across all `8` Wave 2 MGRS mosaic villages (`Juggaur, Itaunja, Baidpura, Parasana, Phoolpur, Tulsipur, Ujhiyani, Haswapara`), 4-neighbor spatial autocorrelation (`ndvi_neighbor_corr`) ranges from **`0.8197` to `0.9278`**, confirming smooth field-level continuity with no linear tile-seam discontinuities.
+- **No Boundary-Ring Distortion (`edge_to_interior_ratio`):** Across all `20` villages, `edge_to_interior_ratio` (`|ΔNDVI|` on 1-pixel boundary ring divided by interior `|ΔNDVI|`) ranges from **`0.823` (`Juggaur`) to `1.387` (`Bhadla`)**. Sensitivity erosion (removing the 1-pixel boundary ring & NoData-adjacent pixels) shifts village-level mean `ΔNDVI` by at most **`0.0055`** (`Dumri Khas`, `0.3954` -> `0.4009`) and `<= 0.0011` across the other 19 villages.
+- **SCL Cloud/Shadow Masking Holes:**
+  - **Sonbarsa (`#29`):** Visual inspection of [village_29_Sonbarsa_s2_diff.png](file:///C:/Users/bit/Desktop/smart-village-monitor/docs/phase4_verification/phase4_6_audit/maps/village_29_Sonbarsa_s2_diff.png) shows a localized gray SCL-masked cloud/shadow patch in the northeast quadrant (`583` masked pixels = `7.47%` of AOI; `92.53%` valid overlap).
+  - **Chainpur (`#28`) & Piplantri (`#1`):** Small, cleanly masked gray SCL holes (`1.31%` and `0.48%` of AOI) with no unmasked cloud-edge haloing.
+- **Field-Parcel Coherence:** [village_34_Tulsipur_s2_diff.png](file:///C:/Users/bit/Desktop/smart-village-monitor/docs/phase4_verification/phase4_6_audit/maps/village_34_Tulsipur_s2_diff.png) (`std = 0.2877`, `neighbor_corr = 0.9229`) and [village_32_Parasana_s2_diff.png](file:///C:/Users/bit/Desktop/smart-village-monitor/docs/phase4_verification/phase4_6_audit/maps/village_32_Parasana_s2_diff.png) (`neighbor_corr = 0.9278`) display sharp rectangular agricultural plot boundaries and road/settlement features (settlements near `0.0` in [village_28_Chainpur_s2_diff.png](file:///C:/Users/bit/Desktop/smart-village-monitor/docs/phase4_verification/phase4_6_audit/maps/village_28_Chainpur_s2_diff.png)), confirming spatial patterns reflect surface/phenological differences rather than registration or resampling errors.

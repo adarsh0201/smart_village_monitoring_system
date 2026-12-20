@@ -1,0 +1,7 @@
+{
+  "python": "3.11.9",
+  "cpu_cores": 12,
+  "free_disk_gb": 86.37,
+  "cuda_available": false,
+  "recommended_device": "cpu"
+}

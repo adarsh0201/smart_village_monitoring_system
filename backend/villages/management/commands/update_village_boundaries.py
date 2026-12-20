@@ -141,17 +141,14 @@ class Command(BaseCommand):
                     error_count += 1
                     continue
 
-                # Compute accurate area in hectares via projected UTM transformation
-                utm_epsg = utm_mapping.get(village.district, 32643)
-                try:
-                    geom_utm = multi_poly.transform(utm_epsg, clone=True)
-                    calc_area_ha = round(geom_utm.area / 10000.0, 2)
-                except Exception:
-                    calc_area_ha = village.area_hectares
+                # Compute accurate equal-area hectares in EPSG:6933 (reject invalid geometry explicitly)
+                from villages.services.area import calculate_geometry_area_hectares, is_boundary_authority_unestablished
 
-                # Update model instance
+                calc_area_ha = round(calculate_geometry_area_hectares(multi_poly, source_crs="EPSG:4326")["area_hectares"], 2)
+
+                # Update model instance (never overwrite abandoned Kuldhara heritage area_hectares automatically)
                 village.boundary = multi_poly
-                if calc_area_ha and calc_area_ha > 0:
+                if not is_boundary_authority_unestablished(village) and calc_area_ha > 0:
                     village.area_hectares = calc_area_ha
 
                 if not dry_run:

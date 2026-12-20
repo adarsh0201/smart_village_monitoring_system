@@ -1,0 +1,176 @@
+{
+  "audit_identifier": "phase4_6_2_human_review",
+  "phase": "Phase 4.6.2",
+  "review_date": "2026-12-14",
+  "reference_audit": "docs/phase4_verification/phase4_6_scientific_interpretation_audit.md",
+  "summary": {
+    "total_audit_villages": 20,
+    "total_priority_villages": 8,
+    "human_decisions_recorded": 8,
+    "decisions_agree": 8,
+    "visually_inspected_map_pairs": 7,
+    "decisions_without_visual_inspection": 1,
+    "remaining_unreviewed_villages": 12
+  },
+  "remaining_unreviewed_village_ids": [1, 3, 4, 5, 22, 23, 24, 30, 31, 33, 35, 36],
+  "review_limitations": [
+    "This is not a complete human review of all 20 pilot villages (12 villages remain unreviewed).",
+    "Human agreement with observed spatial patterns does not prove environmental causation.",
+    "Human review does not validate every individual raster layer, establish long-term trends, or alter automated Phase 4.6 classifications.",
+    "Tulsipur (ID 34) was agreed by the reviewer without uploading or visually inspecting its map pair.",
+    "Historical contextual statistics (e.g., Vill.co.in for Chainpur) are not contemporaneous satellite-date ground truth."
+  ],
+  "records": [
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CREDIBLE_PATTERN",
+      "reviewer_observations": [
+        "The optical maps show a broad, spatially structured negative NDVI pattern.",
+        "No obvious boundary-only artifact.",
+        "Radar maps are highly variable and should be interpreted cautiously."
+      ],
+      "contextual_evidence": null,
+      "limitations": "Human visual assessment agrees with the observed optical spatial pattern. This does not establish its environmental cause or independently validate every radar-derived layer."
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CREDIBLE_PATTERN",
+      "reviewer_observations": [
+        "The optical maps show spatially structured, field-like patches of positive and negative NDVI differences rather than a uniform village-wide pattern.",
+        "No obvious boundary-only artifact.",
+        "Radar maps are highly variable and should be interpreted cautiously."
+      ],
+      "contextual_evidence": null,
+      "limitations": "Human assessment agrees with the heterogeneous optical spatial pattern. Do not describe the village as having uniform vegetation improvement or decline."
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CONDITIONAL_PATTERN",
+      "reviewer_observations": [
+        "The optical maps show a broad, structured positive NDVI pattern and negative NDWI pattern.",
+        "No obvious boundary artifact.",
+        "Radar maps are highly variable.",
+        "A 34-36 day crop-phenology offset is an important interpretive caveat."
+      ],
+      "contextual_evidence": {
+        "source": "Vill.co.in (Chainpur, Baitalpur block, Deoria district, Uttar Pradesh; Census village code 189877)",
+        "net_sown_area_ha": 95.72,
+        "irrigated_land_ha": 94.52,
+        "canal_irrigated_area_ha": 94.52,
+        "irrigated_to_net_sown_ratio_pct": 98.75,
+        "reported_crops": ["sugarcane", "paddy", "wheat"]
+      },
+      "limitations": "Treat this as historical contextual information, not verified irrigation or crop-distribution data for the 2024 and 2026 satellite acquisition dates. Do not use it to establish the cause of the observed differences."
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CONDITIONAL_PATTERN",
+      "reviewer_observations": [
+        "The optical maps show a widespread, spatially structured positive NDVI pattern and predominantly negative NDWI differences.",
+        "Several localized NoData areas are visible.",
+        "No obvious boundary-only artifact.",
+        "Radar maps show large block-like and highly variable patterns that should be investigated at native raster resolution and interpreted cautiously."
+      ],
+      "contextual_evidence": null,
+      "limitations": "36-day intra-window crop-phenology offset (2024-11-30 vs 2026-10-26); localized NoData areas and block-like radar patterns require native-resolution investigation and cautious interpretation."
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CONDITIONAL_PATTERN",
+      "reviewer_observations": [
+        "The optical maps show a predominantly positive NDVI pattern and negative NDWI pattern across much of the mapped village.",
+        "There is spatial variation, particularly toward the southwest.",
+        "No obvious boundary-only artifact.",
+        "Radar maps show substantial patchy variation and should be interpreted cautiously.",
+        "The relatively small valid sample of 959 pixels makes spatial representativeness an important concern."
+      ],
+      "contextual_evidence": {
+        "valid_s2_pixels": 959,
+        "aoi_denominator_pixels": 960,
+        "valid_coverage_pct": 99.9
+      },
+      "limitations": "Relatively small valid sample of 959 pixels makes spatial representativeness an important concern; 36-day crop-phenology offset applies."
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CONDITIONAL_PATTERN",
+      "reviewer_observations": [
+        "The valid optical pixels show a widespread, field-like positive NDVI pattern and predominantly negative NDWI differences.",
+        "A substantial northeastern NoData/cloud-masked region is visible, limiting interpretation of the entire village.",
+        "No obvious boundary-only artifact.",
+        "Radar maps are highly variable and should be interpreted cautiously."
+      ],
+      "contextual_evidence": {
+        "valid_s2_pixels": 7225,
+        "aoi_denominator_pixels": 7808,
+        "valid_coverage_pct": 92.53
+      },
+      "limitations": "Reported valid coverage is 92.53%, below the 95% strict coverage threshold. Do not imply complete village coverage."
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": true,
+      "review_status": "AGREE_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CONDITIONAL_PATTERN",
+      "reviewer_observations": [
+        "The optical maps show a widespread, spatially structured negative NDVI pattern and predominantly positive NDWI differences.",
+        "The patterns appear field-like rather than random.",
+        "No obvious boundary-only artifact or major internal NoData gap.",
+        "Radar maps show substantial fine-grained variation and should be interpreted cautiously.",
+        "The seasonal crop-phenology difference should be considered before assigning an environmental explanation."
+      ],
+      "contextual_evidence": null,
+      "limitations": "34-day seasonal crop-phenology difference (2024-10-22 vs 2026-11-26) must be considered before assigning an environmental explanation."
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "human_decision": "AGREE",
+      "visual_inspection_completed": false,
+      "review_status": "AGREE_NOT_VISUALLY_INSPECTED",
+      "phase4_6_classification": "CONDITIONAL_PATTERN",
+      "reviewer_observations": [
+        "Reviewer explicitly agreed with the interpretation for Tulsipur, but did not upload or inspect the Tulsipur map pair during this review."
+      ],
+      "contextual_evidence": {
+        "mean_delta_ndvi": -0.0795,
+        "std_delta_ndvi": 0.2877
+      },
+      "limitations": "Not visually inspected during this review; must not be represented as a completed map-based visual inspection. High variability (std = 0.2877) warrants cautious interpretation."
+    }
+  ]
+}

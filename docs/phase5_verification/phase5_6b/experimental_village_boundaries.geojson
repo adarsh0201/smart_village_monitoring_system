@@ -1,0 +1,1235 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 101,
+        "code": "RJ_06",
+        "village_name": "Kumbhalgarh",
+        "district": "Rajsamand",
+        "state": "Rajasthan",
+        "split": "development",
+        "biome_stratum": "Forested / Aravalli hills",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.5945,
+              25.1405
+            ],
+            [
+              73.5945,
+              25.1555
+            ],
+            [
+              73.57950000000001,
+              25.1555
+            ],
+            [
+              73.57950000000001,
+              25.1405
+            ],
+            [
+              73.5945,
+              25.1405
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 102,
+        "code": "RJ_09",
+        "village_name": "Nadbai",
+        "district": "Bharatpur",
+        "state": "Rajasthan",
+        "split": "development",
+        "biome_stratum": "Irrigated cropland & wetland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.20849999999999,
+              27.2075
+            ],
+            [
+              77.20849999999999,
+              27.2225
+            ],
+            [
+              77.1935,
+              27.2225
+            ],
+            [
+              77.1935,
+              27.2075
+            ],
+            [
+              77.20849999999999,
+              27.2075
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 103,
+        "code": "RJ_11",
+        "village_name": "Suratgarh",
+        "district": "Sri Ganganagar",
+        "state": "Rajasthan",
+        "split": "development",
+        "biome_stratum": "Canal-irrigated agriculture",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.9065,
+              29.3145
+            ],
+            [
+              73.9065,
+              29.3295
+            ],
+            [
+              73.89150000000001,
+              29.3295
+            ],
+            [
+              73.89150000000001,
+              29.3145
+            ],
+            [
+              73.9065,
+              29.3145
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 104,
+        "code": "RJ_13",
+        "village_name": "Pokhran",
+        "district": "Jaisalmer",
+        "state": "Rajasthan",
+        "split": "development",
+        "biome_stratum": "Arid bare / shrubland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32642"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              71.92649999999999,
+              26.9135
+            ],
+            [
+              71.92649999999999,
+              26.9285
+            ],
+            [
+              71.9115,
+              26.9285
+            ],
+            [
+              71.9115,
+              26.9135
+            ],
+            [
+              71.92649999999999,
+              26.9135
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 105,
+        "code": "RJ_07",
+        "village_name": "Sitamata",
+        "district": "Pratapgarh",
+        "state": "Rajasthan",
+        "split": "independent_eval",
+        "biome_stratum": "Dry deciduous forest & wetland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.48949999999999,
+              24.2175
+            ],
+            [
+              74.48949999999999,
+              24.2325
+            ],
+            [
+              74.4745,
+              24.2325
+            ],
+            [
+              74.4745,
+              24.2175
+            ],
+            [
+              74.48949999999999,
+              24.2175
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 106,
+        "code": "RJ_14",
+        "village_name": "Osian",
+        "district": "Jodhpur",
+        "state": "Rajasthan",
+        "split": "independent_eval",
+        "biome_stratum": "Semi-arid rainfed agriculture",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.9195,
+              26.7195
+            ],
+            [
+              72.9195,
+              26.7345
+            ],
+            [
+              72.90450000000001,
+              26.7345
+            ],
+            [
+              72.90450000000001,
+              26.7195
+            ],
+            [
+              72.9195,
+              26.7195
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 107,
+        "code": "UP_16",
+        "village_name": "Dudhwa",
+        "district": "Lakhimpur Kheri",
+        "state": "Uttar Pradesh",
+        "split": "development",
+        "biome_stratum": "Terai forest & herbaceous wetland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.66749999999999,
+              28.482499999999998
+            ],
+            [
+              80.66749999999999,
+              28.4975
+            ],
+            [
+              80.6525,
+              28.4975
+            ],
+            [
+              80.6525,
+              28.482499999999998
+            ],
+            [
+              80.66749999999999,
+              28.482499999999998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 108,
+        "code": "UP_18",
+        "village_name": "Chitrakoot",
+        "district": "Chitrakoot",
+        "state": "Uttar Pradesh",
+        "split": "development",
+        "biome_stratum": "Bundelkhand dry forest & shrub",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.92349999999999,
+              25.1935
+            ],
+            [
+              80.92349999999999,
+              25.2085
+            ],
+            [
+              80.9085,
+              25.2085
+            ],
+            [
+              80.9085,
+              25.1935
+            ],
+            [
+              80.92349999999999,
+              25.1935
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 109,
+        "code": "UP_22",
+        "village_name": "Nawabganj",
+        "district": "Unnao",
+        "state": "Uttar Pradesh",
+        "split": "development",
+        "biome_stratum": "Wetland & peri-urban cropland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.6595,
+              26.607499999999998
+            ],
+            [
+              80.6595,
+              26.6225
+            ],
+            [
+              80.64450000000001,
+              26.6225
+            ],
+            [
+              80.64450000000001,
+              26.607499999999998
+            ],
+            [
+              80.6595,
+              26.607499999999998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 110,
+        "code": "UP_23",
+        "village_name": "Sandi",
+        "district": "Hardoi",
+        "state": "Uttar Pradesh",
+        "split": "development",
+        "biome_stratum": "Seasonal/permanent wetland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              79.96249999999999,
+              27.2835
+            ],
+            [
+              79.96249999999999,
+              27.2985
+            ],
+            [
+              79.9475,
+              27.2985
+            ],
+            [
+              79.9475,
+              27.2835
+            ],
+            [
+              79.96249999999999,
+              27.2835
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 111,
+        "code": "UP_17",
+        "village_name": "Katarniaghat",
+        "district": "Bahraich",
+        "state": "Uttar Pradesh",
+        "split": "independent_eval",
+        "biome_stratum": "Riverine wetland & forest",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.1395,
+              28.3265
+            ],
+            [
+              81.1395,
+              28.3415
+            ],
+            [
+              81.12450000000001,
+              28.3415
+            ],
+            [
+              81.12450000000001,
+              28.3265
+            ],
+            [
+              81.1395,
+              28.3265
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 112,
+        "code": "UP_24",
+        "village_name": "Naugarh",
+        "district": "Chandauli",
+        "state": "Uttar Pradesh",
+        "split": "independent_eval",
+        "biome_stratum": "Vindhyan forest & rainfed",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83.4285,
+              24.8345
+            ],
+            [
+              83.4285,
+              24.8495
+            ],
+            [
+              83.41350000000001,
+              24.8495
+            ],
+            [
+              83.41350000000001,
+              24.8345
+            ],
+            [
+              83.4285,
+              24.8345
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 113,
+        "code": "MP_01",
+        "village_name": "Pachmarhi",
+        "district": "Narmadapuram",
+        "state": "Madhya Pradesh",
+        "split": "development",
+        "biome_stratum": "Dense forest",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44149999999999,
+              22.4595
+            ],
+            [
+              78.44149999999999,
+              22.4745
+            ],
+            [
+              78.4265,
+              22.4745
+            ],
+            [
+              78.4265,
+              22.4595
+            ],
+            [
+              78.44149999999999,
+              22.4595
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 114,
+        "code": "MP_03",
+        "village_name": "Sehore_Agri",
+        "district": "Sehore",
+        "state": "Madhya Pradesh",
+        "split": "development",
+        "biome_stratum": "Rainfed/irrigated black-soil cropland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.09249999999999,
+              23.1955
+            ],
+            [
+              77.09249999999999,
+              23.2105
+            ],
+            [
+              77.0775,
+              23.2105
+            ],
+            [
+              77.0775,
+              23.1955
+            ],
+            [
+              77.09249999999999,
+              23.1955
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 115,
+        "code": "MP_05",
+        "village_name": "Shivpuri",
+        "district": "Shivpuri",
+        "state": "Madhya Pradesh",
+        "split": "development",
+        "biome_stratum": "Dry deciduous & shrubland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.6685,
+              25.4165
+            ],
+            [
+              77.6685,
+              25.4315
+            ],
+            [
+              77.65350000000001,
+              25.4315
+            ],
+            [
+              77.65350000000001,
+              25.4165
+            ],
+            [
+              77.6685,
+              25.4165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 116,
+        "code": "MP_10",
+        "village_name": "Indira_Sagar",
+        "district": "Khandwa",
+        "state": "Madhya Pradesh",
+        "split": "development",
+        "biome_stratum": "Reservoir water & shoreline",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.47649999999999,
+              22.2765
+            ],
+            [
+              76.47649999999999,
+              22.2915
+            ],
+            [
+              76.4615,
+              22.2915
+            ],
+            [
+              76.4615,
+              22.2765
+            ],
+            [
+              76.47649999999999,
+              22.2765
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 117,
+        "code": "MP_02",
+        "village_name": "Kanha_Buffer",
+        "district": "Mandla",
+        "state": "Madhya Pradesh",
+        "split": "independent_eval",
+        "biome_stratum": "Sal forest & grassland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.6185,
+              22.3265
+            ],
+            [
+              80.6185,
+              22.3415
+            ],
+            [
+              80.60350000000001,
+              22.3415
+            ],
+            [
+              80.60350000000001,
+              22.3265
+            ],
+            [
+              80.6185,
+              22.3265
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 118,
+        "code": "MP_08",
+        "village_name": "Ujjain_Rural",
+        "district": "Ujjain",
+        "state": "Madhya Pradesh",
+        "split": "independent_eval",
+        "biome_stratum": "Malwa plateau cropland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.7915,
+              23.168499999999998
+            ],
+            [
+              75.7915,
+              23.1835
+            ],
+            [
+              75.77650000000001,
+              23.1835
+            ],
+            [
+              75.77650000000001,
+              23.168499999999998
+            ],
+            [
+              75.7915,
+              23.168499999999998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 119,
+        "code": "PB_01",
+        "village_name": "Harike",
+        "district": "Tarn Taran",
+        "state": "Punjab",
+        "split": "development",
+        "biome_stratum": "Ramsar herbaceous wetland & water",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.95649999999999,
+              31.1505
+            ],
+            [
+              74.95649999999999,
+              31.1655
+            ],
+            [
+              74.9415,
+              31.1655
+            ],
+            [
+              74.9415,
+              31.1505
+            ],
+            [
+              74.95649999999999,
+              31.1505
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 120,
+        "code": "PB_04",
+        "village_name": "Abohar",
+        "district": "Fazilka",
+        "state": "Punjab",
+        "split": "development",
+        "biome_stratum": "Semi-arid canal-irrigated",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.20649999999999,
+              30.1375
+            ],
+            [
+              74.20649999999999,
+              30.1525
+            ],
+            [
+              74.1915,
+              30.1525
+            ],
+            [
+              74.1915,
+              30.1375
+            ],
+            [
+              74.20649999999999,
+              30.1375
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 121,
+        "code": "PB_05",
+        "village_name": "Hoshiarpur",
+        "district": "Hoshiarpur",
+        "state": "Punjab",
+        "split": "development",
+        "biome_stratum": "Kandi foothills & forest",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.9185,
+              31.5065
+            ],
+            [
+              75.9185,
+              31.5215
+            ],
+            [
+              75.90350000000001,
+              31.5215
+            ],
+            [
+              75.90350000000001,
+              31.5065
+            ],
+            [
+              75.9185,
+              31.5065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 122,
+        "code": "PB_06",
+        "village_name": "Jagraon",
+        "district": "Ludhiana",
+        "state": "Punjab",
+        "split": "development",
+        "biome_stratum": "Intensive wheat-rice cropland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.47949999999999,
+              30.7805
+            ],
+            [
+              75.47949999999999,
+              30.7955
+            ],
+            [
+              75.4645,
+              30.7955
+            ],
+            [
+              75.4645,
+              30.7805
+            ],
+            [
+              75.47949999999999,
+              30.7805
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 123,
+        "code": "PB_02",
+        "village_name": "Ropar_Wetland",
+        "district": "Rupnagar",
+        "state": "Punjab",
+        "split": "independent_eval",
+        "biome_stratum": "Shivalik foothills & wetland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.5085,
+              30.9775
+            ],
+            [
+              76.5085,
+              30.9925
+            ],
+            [
+              76.49350000000001,
+              30.9925
+            ],
+            [
+              76.49350000000001,
+              30.9775
+            ],
+            [
+              76.5085,
+              30.9775
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 124,
+        "code": "PB_08",
+        "village_name": "Talwandi_Sabo",
+        "district": "Bathinda",
+        "state": "Punjab",
+        "split": "independent_eval",
+        "biome_stratum": "Cotton-wheat & sandy transition",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.09249999999999,
+              29.9775
+            ],
+            [
+              75.09249999999999,
+              29.9925
+            ],
+            [
+              75.0775,
+              29.9925
+            ],
+            [
+              75.0775,
+              29.9775
+            ],
+            [
+              75.09249999999999,
+              29.9775
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 125,
+        "code": "MH_01",
+        "village_name": "Tadoba_Buffer",
+        "district": "Chandrapur",
+        "state": "Maharashtra",
+        "split": "development",
+        "biome_stratum": "Teak/bamboo forest",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32644"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              79.33949999999999,
+              20.2345
+            ],
+            [
+              79.33949999999999,
+              20.2495
+            ],
+            [
+              79.3245,
+              20.2495
+            ],
+            [
+              79.3245,
+              20.2345
+            ],
+            [
+              79.33949999999999,
+              20.2345
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 126,
+        "code": "MH_03",
+        "village_name": "Nandur_Madhmeshwar",
+        "district": "Nashik",
+        "state": "Maharashtra",
+        "split": "development",
+        "biome_stratum": "Wetland & irrigated vineyard/crop",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.11349999999999,
+              20.0075
+            ],
+            [
+              74.11349999999999,
+              20.0225
+            ],
+            [
+              74.0985,
+              20.0225
+            ],
+            [
+              74.0985,
+              20.0075
+            ],
+            [
+              74.11349999999999,
+              20.0075
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 127,
+        "code": "MH_04",
+        "village_name": "Ujani",
+        "district": "Solapur",
+        "state": "Maharashtra",
+        "split": "development",
+        "biome_stratum": "Reservoir water & semi-arid",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.1265,
+              18.0665
+            ],
+            [
+              75.1265,
+              18.081500000000002
+            ],
+            [
+              75.1115,
+              18.081500000000002
+            ],
+            [
+              75.1115,
+              18.0665
+            ],
+            [
+              75.1265,
+              18.0665
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 128,
+        "code": "MH_07",
+        "village_name": "Latur_Rainfed",
+        "district": "Latur",
+        "state": "Maharashtra",
+        "split": "development",
+        "biome_stratum": "Marathwada rainfed agriculture",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.5675,
+              18.4005
+            ],
+            [
+              76.5675,
+              18.4155
+            ],
+            [
+              76.55250000000001,
+              18.4155
+            ],
+            [
+              76.55250000000001,
+              18.4005
+            ],
+            [
+              76.5675,
+              18.4005
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 129,
+        "code": "MH_02",
+        "village_name": "Melghat",
+        "district": "Amravati",
+        "state": "Maharashtra",
+        "split": "independent_eval",
+        "biome_stratum": "Satpura forest & grassland",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.15249999999999,
+              21.3985
+            ],
+            [
+              77.15249999999999,
+              21.4135
+            ],
+            [
+              77.1375,
+              21.4135
+            ],
+            [
+              77.1375,
+              21.3985
+            ],
+            [
+              77.15249999999999,
+              21.3985
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "exp_id": 130,
+        "code": "MH_06",
+        "village_name": "Dapoli",
+        "district": "Ratnagiri",
+        "state": "Maharashtra",
+        "split": "independent_eval",
+        "biome_stratum": "Konkan coastal forest & horticulture",
+        "boundary_type": "experimental_analysis_area_1.5km",
+        "utm_crs": "EPSG:32643"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.1935,
+              17.7485
+            ],
+            [
+              73.1935,
+              17.7635
+            ],
+            [
+              73.17850000000001,
+              17.7635
+            ],
+            [
+              73.17850000000001,
+              17.7485
+            ],
+            [
+              73.1935,
+              17.7485
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

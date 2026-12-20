@@ -1,7 +1,5 @@
 import React from 'react';
 import {
-  Home,
-  LayoutDashboard,
   Map,
   Building2,
   Satellite,
@@ -26,21 +24,19 @@ function Sidebar({
 }) {
   const navSections = [
     {
-      title: 'Geospatial Workspaces',
+      title: 'Analytical Workflow',
       items: [
-        { id: 'landing', label: 'Gram Darpan Home', icon: Home },
-        { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-        { id: 'gis', label: 'GIS Explorer', icon: Map, badge: villageCount > 0 ? villageCount : null },
-        { id: 'villages', label: 'Village Registry', icon: Building2 },
-        { id: 'satellite', label: 'Satellite Imagery', icon: Satellite, badge: sceneCount > 0 ? sceneCount : null },
+        { id: 'villages', label: 'Village Registry', icon: Building2, badge: villageCount > 0 ? villageCount : null },
+        { id: 'gis', label: 'GIS Explorer', icon: Map },
+        { id: 'analytics', label: 'Environment Analytics', icon: Activity },
+        { id: 'change', label: 'Change Detection', icon: GitCompare },
+        { id: 'reports', label: 'Reports', icon: FileText },
       ],
     },
     {
-      title: 'Remote Sensing Analytics',
+      title: 'Satellite Data',
       items: [
-        { id: 'analytics', label: 'Environmental Analytics', icon: Activity },
-        { id: 'change', label: 'Change Detection', icon: GitCompare },
-        { id: 'reports', label: 'Reports', icon: FileText },
+        { id: 'satellite', label: 'Satellite Imagery', icon: Satellite, badge: sceneCount > 0 ? sceneCount : null },
       ],
     },
   ];
@@ -54,17 +50,26 @@ function Sidebar({
     >
       {/* Sidebar Header & Brand */}
       <div className="sidebar-header">
-        <div className="sidebar-brand">
+        <button
+          type="button"
+          className="sidebar-brand"
+          onClick={() => {
+            onNavigate('landing');
+            onCloseMobile();
+          }}
+          style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
+          title="Return to Gram Darpan Landing Page"
+        >
           <div className="brand-logo-icon" aria-hidden="true">
             <Layers size={20} />
           </div>
           {!isCollapsed && (
             <div className="brand-text-block">
               <span className="brand-title">Gram Darpan</span>
-              <span className="brand-subtitle">Smart Village WebGIS</span>
+              <span className="brand-subtitle">See Every Village. Understand Every Change.</span>
             </div>
           )}
-        </div>
+        </button>
 
         <button
           type="button"

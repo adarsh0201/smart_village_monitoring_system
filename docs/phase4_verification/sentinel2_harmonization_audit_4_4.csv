@@ -1,0 +1,21 @@
+village_id,village_name,s2_2024_shape,s2_2024_ndvi_mean,per_scene_2026_shape,per_scene_2026_aligned,per_scene_2026_ndvi_mean,composite_2026_shape,composite_2026_aligned,composite_2026_ndvi_mean,composite_has_2024_scenes,composite_window,recommended_2026_source,remediation_needed
+1,Piplantri,204x212,0.5787,204x214,False,0.3491,204x212,True,0.3511,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+2,Kothariya,222x266,0.5438,222x266,True,0.3346,222x266,True,0.3346,False,,per_scene_2026_direct,None (already canonical)
+3,Mandawa,528x657,0.2697,528x657,True,0.2325,528x657,True,0.2325,False,,per_scene_2026_direct,None (already canonical)
+4,Bhadla,301x301,0.1733,308x294,False,0.1531,301x301,True,0.1166,True,,per_scene_2026_needs_canonical_reproject,REQUIRED: reproject Oct-Nov 2026 single-epoch bands/indices onto canonical elevation_aligned.tif (avoid mixed-year composite)
+5,Kuldhara,301x301,0.2096,305x297,False,0.0982,301x301,True,0.1002,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+22,Gahmar,353x452,0.4905,364x439,False,0.5207,353x452,True,0.4196,True,,per_scene_2026_needs_canonical_reproject,REQUIRED: reproject Oct-Nov 2026 single-epoch bands/indices onto canonical elevation_aligned.tif (avoid mixed-year composite)
+23,Saifai,339x344,0.3061,329x354,False,0.2981,339x344,True,0.3244,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+24,Juggaur,408x320,0.3136,408x319,False,0.3871,408x320,True,0.3943,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+25,Itaunja,211x205,0.349,211x205,True,0.3969,211x205,True,0.3969,False,,per_scene_2026_direct,None (already canonical)
+26,Dumri Khas,56x64,0.2836,58x62,False,0.6729,56x64,True,0.6794,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+27,Bhatkaon,33x61,0.2343,35x61,False,0.5956,33x61,True,0.5984,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+28,Chainpur,119x217,0.2126,124x215,False,0.6883,119x217,True,0.6804,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+29,Sonbarsa,142x110,0.1655,145x106,False,0.4899,142x110,True,0.5019,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+30,Atirajpur,296x220,0.2933,292x225,False,0.2783,296x220,True,0.2611,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+31,Baidpura,207x274,0.3909,201x279,False,0.3346,207x274,True,0.319,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+32,Parasana,310x390,0.5559,308x392,False,0.2431,310x390,True,0.259,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+33,Phoolpur,191x229,0.4306,186x230,False,0.3242,191x229,True,0.3237,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+34,Tulsipur,225x143,0.4271,222x145,False,0.3536,225x143,True,0.3477,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+35,Ujhiyani,294x217,0.426,289x220,False,0.2074,294x217,True,0.2102,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM
+36,Haswapara,321x256,0.3092,322x256,False,0.3134,321x256,True,0.3288,False,,optical_composite_2026,None if using pure Oct-Nov 2026 optical composite; or reproject per_scene_2026 onto canonical DEM

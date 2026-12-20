@@ -19,12 +19,17 @@ from django.urls import path, include
 from django.views.generic import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
+from change_detection.views import VillageChangeDetectionView
+from reports.views import VillageMonitoringReportView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', RedirectView.as_view(url='/api/', permanent=False)),
     path('api/', include('villages.urls')),
     path('api/satellite/', include('satellite.urls')),
+    path('api/change-detection/villages/<int:pk>/', VillageChangeDetectionView.as_view(), name='village-change-detection'),
+    path('api/change-detection/', include('change_detection.urls')),
+    path('api/reports/villages/<int:pk>/', VillageMonitoringReportView.as_view(), name='village-monitoring-report'),
 ]
 
 if settings.DEBUG:

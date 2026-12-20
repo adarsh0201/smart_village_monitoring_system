@@ -29,16 +29,11 @@
   flex-direction: column;
 }
 
-/* Optimization for sharp pixel clarity on GIS satellite rasters and map tiles when zooming */
-.leaflet-tile,
-.leaflet-image-layer,
-.leaflet-zoom-animated img,
-.leaflet-tile-container img {
+/* Optimization for sharp pixel clarity on GIS analytical rasters without tile-seam hairlines */
+.leaflet-image-layer {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
 }
 
 /* Protect Leaflet map tiles and markers from Tailwind Preflight img max-width: 100% */

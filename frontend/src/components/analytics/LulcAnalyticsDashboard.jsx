@@ -21,7 +21,8 @@ import {
   LayersControl,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getVillageLulcAnalytics, getVillagePredictedMapUrl } from '../../services/api';
+import { getVillageLulcAnalytics, getVillagePredictedMapUrl, getVillageReportCsvUrl } from '../../services/api';
+import { formatSqKm } from '../../utils/areaSemantics';
 
 const CLASS_ICONS = {
   10: Trees,
@@ -159,17 +160,38 @@ export function LulcAnalyticsDashboard({
   }
 
   const {
-    total_area_hectares,
-    valid_pixels,
+    area_crs = 'EPSG:6933',
+    total_area_hectares = 0,
+    boundary_area_hectares = null,
+    nodata_in_boundary_ha = null,
+    analysis_area_hectares = null,
+    boundary_authority = null,
+    area_note = null,
+    pixel_resolution_m = null,
+    pixel_area_hectares = null,
+    exterior_pixels_excluded = null,
+    valid_pixels = 0,
     bounds,
     breakdown = [],
   } = analytics;
+
+  const resLabel = pixel_resolution_m?.length === 2
+    ? `${pixel_resolution_m[0]}m × ${pixel_resolution_m[1]}m`
+    : '10m';
+  const cellSqM = pixel_area_hectares ? `${(pixel_area_hectares * 10000).toFixed(0)} m²` : null;
+  const isUnestablishedBoundary = boundary_authority === 'boundary_authority_not_established';
 
   // Key KPI classes
   const cropland = breakdown.find((c) => c.class_id === 40);
   const treeCover = breakdown.find((c) => c.class_id === 10);
   const builtUp = breakdown.find((c) => c.class_id === 50);
   const water = breakdown.find((c) => c.class_id === 80);
+  const dq = analytics?.data_quality || {};
+  const satStatus = dq.satellite_status || 'available_validated';
+  const modelStatus = dq.model_status || 'limited_validation';
+  const predStatus = dq.prediction_status || 'prediction_requires_review';
+  const requiresReview = predStatus === 'prediction_requires_review' || modelStatus !== 'validated_for_region';
+  const warnings = dq.warnings || [];
 
   // Map center from bounds
   const centerLat = bounds ? (bounds[0][0] + bounds[1][0]) / 2 : 25.496;
@@ -184,43 +206,51 @@ export function LulcAnalyticsDashboard({
             1. AI Land Use &amp; Land Cover Summary — {villageName}
           </h2>
           <p className="report-section-subtitle">
-            Multi-modal fusion combining Sentinel-1 SAR, Copernicus DEM topography, and Sentinel-2 optical indices
+            Multi-modal fusion combining Sentinel-1 SAR, Copernicus DEM terrain features, and Sentinel-2 optical indices
           </p>
         </div>
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={fetchAnalytics}
-          title="Reload LULC statistics"
-        >
-          <RefreshCw size={14} aria-hidden="true" />
-          <span>Refresh Statistics</span>
-        </button>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <a
+            href={getVillageReportCsvUrl(villageId)}
+            className="btn btn-secondary btn-sm"
+            download
+            title="Download reproducible CSV report with provenance and uncertainty"
+          >
+            <span>Download CSV Report</span>
+          </a>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={fetchAnalytics}
+            title="Reload LULC statistics"
+          >
+            <RefreshCw size={14} aria-hidden="true" />
+            <span>Refresh Statistics</span>
+          </button>
+        </div>
       </div>
 
-      {/* Institutional Model Spec Notice (Solid Earth Surface — No Gradients/Neon) */}
+      {/* Scientific Status, Provenance & Uncertainty Card */}
       <div
         className="card"
         style={{
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '14px',
-          background: 'var(--color-success-bg)',
-          borderColor: 'var(--color-success-border)',
+          flexDirection: 'column',
+          gap: '12px',
+          background: requiresReview ? 'var(--color-warning-bg, #fffbeb)' : 'var(--color-success-bg)',
+          borderColor: requiresReview ? 'var(--color-warning-border, #fcd34d)' : 'var(--color-success-border)',
           padding: '16px 20px',
           marginBottom: '22px',
           boxShadow: 'none',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <div
             style={{
               width: '44px',
               height: '44px',
               borderRadius: 'var(--radius-md)',
-              background: 'var(--color-primary)',
+              background: requiresReview ? 'var(--color-warning, #b45309)' : 'var(--color-primary)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -230,19 +260,41 @@ export function LulcAnalyticsDashboard({
           >
             <Sparkles size={22} aria-hidden="true" />
           </div>
-          <div>
+          <div style={{ flex: 1, minWidth: '240px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-primary-dark)', margin: 0 }}>
-                Phase 8 Land Cover Classification Specification
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-text-primary)', margin: 0 }}>
+                {dq.model_version || 'hist_gb_9feat_v2'} &mdash; Model-Predicted Land Cover
               </h3>
-              <span className="badge badge-green">83.02% Model Accuracy</span>
-              <span className="badge badge-blue">10m Metric Grid</span>
+              <span className="badge badge-blue">Model-predicted (10m)</span>
+              <span className={`badge ${satStatus === 'available_validated' ? 'badge-green' : 'badge-warning'}`}>
+                Satellite: {satStatus}
+              </span>
+              <span className={`badge ${modelStatus === 'validated_for_region' ? 'badge-green' : 'badge-warning'}`}>
+                Model: {modelStatus === 'limited_validation' ? 'Requires review (limited_validation)' : modelStatus}
+              </span>
+              <span className={`badge ${predStatus === 'prediction_generated' ? 'badge-green' : 'badge-warning'}`}>
+                Prediction: {predStatus === 'prediction_requires_review' ? 'Requires review' : predStatus}
+              </span>
             </div>
-            <p style={{ fontSize: '13.5px', color: 'var(--color-text-primary)', margin: '5px 0 0 0', lineHeight: 1.5 }}>
-              <strong>Feature Stack:</strong> Sentinel-1 SAR (VV, VH) + Copernicus DEM (Elevation, Slope) + Sentinel-2 Optical (NDVI, NDWI) with SCL Cloud Masking
+            <p style={{ fontSize: '13.5px', color: 'var(--color-text-primary)', margin: '6px 0 0 0', lineHeight: 1.5 }}>
+              <strong>Feature Stack:</strong> {analytics?.features || 'VV_db, VH_db, SAR_CR, RelElev, TPI, Slope, NDVI, NDWI, OpticalValid'}
+              {dq.valid_optical_coverage_pct !== null && dq.valid_optical_coverage_pct !== undefined && (
+                <> &bull; <strong>Observed Optical Coverage:</strong> {dq.valid_optical_coverage_pct}%</>
+              )}
             </p>
           </div>
         </div>
+        {warnings.length > 0 && (
+          <div style={{ fontSize: '12.5px', color: 'var(--color-text-secondary)', borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: '8px' }}>
+            <strong>Data Quality &amp; Uncertainty Notes:</strong> {warnings.join(' | ')}
+          </div>
+        )}
+        {isUnestablishedBoundary && (
+          <div style={{ fontSize: '12.5px', color: '#92400e', background: 'rgba(251, 191, 36, 0.14)', borderRadius: 'var(--radius-sm)', padding: '8px 10px' }}>
+            <strong>Mapped Analysis Area ({analysis_area_hectares ?? boundary_area_hectares} ha, {area_crs}):</strong>{' '}
+            {area_note || 'Abandoned site without an established official administrative boundary; LULC areas reflect the project-defined mapped analysis area.'}
+          </div>
+        )}
       </div>
 
       {/* Top Stat Cards (KPIs) */}
@@ -254,18 +306,28 @@ export function LulcAnalyticsDashboard({
           marginBottom: '26px',
         }}
       >
-        {/* Total Area */}
+        {/* Total Classified Area */}
         <div className="card" style={{ padding: '18px 20px', marginBottom: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-            <span className="kpi-label">Total Assessed Area</span>
+            <span className="kpi-label">
+              {isUnestablishedBoundary ? 'Classified Analysis Area' : 'Classified In-Boundary Area'}
+            </span>
             <MapPin size={18} style={{ color: 'var(--color-info)' }} aria-hidden="true" />
           </div>
           <div style={{ fontSize: '26px', fontWeight: 700, color: 'var(--color-text-primary)', fontFamily: 'var(--font-mono)' }}>
-            {total_area_hectares.toLocaleString()}{' '}
-            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text-secondary)' }}>ha</span>
+            {Number(total_area_hectares || 0).toLocaleString()}{' '}
+            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text-secondary)' }}>
+              ha {formatSqKm(total_area_hectares) ? `(${formatSqKm(total_area_hectares)})` : ''}
+            </span>
           </div>
           <div className="kpi-subtext" style={{ marginTop: '6px' }}>
-            {valid_pixels?.toLocaleString()} aligned 10m grid cells
+            {valid_pixels?.toLocaleString()} pixel centres ({area_crs})
+            {boundary_area_hectares != null && (
+              <>
+                {' '}&bull; {isUnestablishedBoundary ? 'Analysis Poly' : 'Boundary'}: {boundary_area_hectares} ha
+                {nodata_in_boundary_ha != null ? ` (NoData: ${nodata_in_boundary_ha} ha)` : ''}
+              </>
+            )}
           </div>
         </div>
 
@@ -287,7 +349,9 @@ export function LulcAnalyticsDashboard({
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text-secondary)' }}>ha</span>
           </div>
           <div style={{ fontSize: '13px', color: 'var(--color-success)', fontWeight: 600, marginTop: '6px' }}>
-            {cropland ? `${cropland.percentage}% of village area` : '0% of village area'}
+            {cropland
+              ? `${cropland.percentage}% of classified area${cropland.boundary_percentage != null ? ` (${cropland.boundary_percentage}% of ${isUnestablishedBoundary ? 'analysis area' : 'boundary'})` : ''}`
+              : '0% of classified area'}
           </div>
         </div>
 
@@ -309,7 +373,9 @@ export function LulcAnalyticsDashboard({
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text-secondary)' }}>ha</span>
           </div>
           <div style={{ fontSize: '13px', color: 'var(--color-success)', fontWeight: 600, marginTop: '6px' }}>
-            {treeCover ? `${treeCover.percentage}% of village area` : '0% of village area'}
+            {treeCover
+              ? `${treeCover.percentage}% of classified area${treeCover.boundary_percentage != null ? ` (${treeCover.boundary_percentage}% of ${isUnestablishedBoundary ? 'analysis area' : 'boundary'})` : ''}`
+              : '0% of classified area'}
           </div>
         </div>
 
@@ -331,7 +397,9 @@ export function LulcAnalyticsDashboard({
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text-secondary)' }}>ha</span>
           </div>
           <div style={{ fontSize: '13px', color: 'var(--color-error)', fontWeight: 600, marginTop: '6px' }}>
-            {builtUp ? `${builtUp.percentage}% of village area` : '0% of village area'}
+            {builtUp
+              ? `${builtUp.percentage}% of classified area${builtUp.boundary_percentage != null ? ` (${builtUp.boundary_percentage}% of ${isUnestablishedBoundary ? 'analysis area' : 'boundary'})` : ''}`
+              : '0% of classified area'}
           </div>
         </div>
 
@@ -353,7 +421,9 @@ export function LulcAnalyticsDashboard({
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text-secondary)' }}>ha</span>
           </div>
           <div style={{ fontSize: '13px', color: 'var(--color-info)', fontWeight: 600, marginTop: '6px' }}>
-            {water ? `${water.percentage}% of village area` : '0% of village area'}
+            {water
+              ? `${water.percentage}% of classified area${water.boundary_percentage != null ? ` (${water.boundary_percentage}% of ${isUnestablishedBoundary ? 'analysis area' : 'boundary'})` : ''}`
+              : '0% of classified area'}
           </div>
         </div>
       </div>
@@ -384,9 +454,13 @@ export function LulcAnalyticsDashboard({
           <div className="card-header">
             <div className="card-title-group">
               <h3 className="card-title">Land Cover Composition &amp; Area Breakdown</h3>
-              <p className="card-subtitle">Hectares computed at 100 m&sup2; per grid cell</p>
+              <p className="card-subtitle">
+                In-boundary continuous intersection in {area_crs}
+                {cellSqM ? ` (source cell ~${cellSqM}` : ''}
+                {exterior_pixels_excluded != null ? `; ${exterior_pixels_excluded.toLocaleString()} exterior cells excluded)` : (cellSqM ? ')' : '')}
+              </p>
             </div>
-            <span className="badge badge-gray">10m Resolution</span>
+            <span className="badge badge-gray">{resLabel} Grid</span>
           </div>
 
           {/* Stacked Proportional Distribution Bar */}

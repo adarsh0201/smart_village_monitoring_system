@@ -310,3 +310,40 @@ class SpectralIndex(models.Model):
     def __str__(self):
         return f"{self.scene.scene_id} - {self.index_type} ({self.status})"
 
+
+class MonitoringRun(models.Model):
+    """
+    Auditable execution record for automated per-village satellite monitoring runs.
+    """
+    run_id = models.CharField(max_length=64, db_index=True)
+    village = models.ForeignKey(
+        Village,
+        on_delete=models.CASCADE,
+        related_name='monitoring_runs',
+    )
+    started_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    requested_period = models.CharField(max_length=100, blank=True, default='')
+    actual_period = models.CharField(max_length=100, blank=True, default='')
+    scenes_used = models.JSONField(default=list, blank=True)
+    pipeline_version = models.CharField(max_length=50, default='phase4_v1')
+    model_version = models.CharField(max_length=80, blank=True, default='')
+    acquisition_status = models.CharField(max_length=32, default='pending')
+    prediction_status = models.CharField(max_length=32, default='pending')
+    status = models.CharField(max_length=32, default='running', db_index=True)
+    error_details = models.TextField(blank=True, default='')
+    output_artifacts = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        db_table = 'satellite_monitoring_runs'
+        ordering = ['-started_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['run_id', 'village'],
+                name='unique_monitoring_run_id_village',
+            )
+        ]
+
+    def __str__(self):
+        return f"Run {self.run_id} - {self.village.name} ({self.status})"
+

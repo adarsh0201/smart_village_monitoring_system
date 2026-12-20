@@ -1,0 +1,91 @@
+{
+  "portal": "National Water Data Portal (NWDP)",
+  "dataset_url": "https://nwdp.nwic.gov.in/dataset/village-boundary",
+  "publisher": "Geological Survey of India (via NWDP)",
+  "boundary_authority": "Survey of India",
+  "license": "Other (Open)",
+  "redistribution_note": "Open-license label on NWDP does not imply unrestricted commercial redistribution; retain Survey of India / NWDP attribution.",
+  "source_crs_verified": "EPSG:7755 (WGS 84 / India NSF LCC)",
+  "states_verified": {
+    "rajasthan": {
+      "zip_filename": "vb_soi_rj_geojson.zip",
+      "expected_sha256": "2352264c3e64fefe21a99cb1231959c5e5da11e9f97022b1969852b5fc26058b",
+      "actual_sha256": "2352264c3e64fefe21a99cb1231959c5e5da11e9f97022b1969852b5fc26058b",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 45012
+    },
+    "uttar_pradesh": {
+      "zip_filename": "vb_soi_up_geojson.zip",
+      "expected_sha256": "0ea33bfa41638515d4141449a66a249359a38af0f22f16beb532ec4ee8b8a7f3",
+      "actual_sha256": "0ea33bfa41638515d4141449a66a249359a38af0f22f16beb532ec4ee8b8a7f3",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 107816
+    },
+    "madhya_pradesh": {
+      "zip_filename": "vb_soi_mp_geojson.zip",
+      "expected_sha256": "2b3f73037df4dceb2801082ab5d3e003cbcb7e8c6b5a1fe3bdfaf3b45050b866",
+      "actual_sha256": "2b3f73037df4dceb2801082ab5d3e003cbcb7e8c6b5a1fe3bdfaf3b45050b866",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 55937
+    },
+    "punjab": {
+      "zip_filename": "vb_soi_pb_geojson.zip",
+      "expected_sha256": "69697398b72048400106141e1637a9e2ac8656f7fc5dd132895206495b0fc89c",
+      "actual_sha256": "69697398b72048400106141e1637a9e2ac8656f7fc5dd132895206495b0fc89c",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 12860
+    },
+    "maharashtra": {
+      "zip_filename": "vb_soi_mh_geojson.zip",
+      "expected_sha256": "74ecd5b147ed7630344091802218799c99984e60b054fbc1e89b18039bd440b7",
+      "actual_sha256": "74ecd5b147ed7630344091802218799c99984e60b054fbc1e89b18039bd440b7",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 44468
+    },
+    "gujarat": {
+      "zip_filename": "vb_soi_gj_geojson.zip",
+      "expected_sha256": "4ad8d150df6c7f4671dcae1efadc0a5e94f4a2f1b1383a36398389accb896881",
+      "actual_sha256": "4ad8d150df6c7f4671dcae1efadc0a5e94f4a2f1b1383a36398389accb896881",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 18838
+    },
+    "odisha": {
+      "zip_filename": "vb_soi_or_geojson.zip",
+      "expected_sha256": "d66dce51db780ca890cfcb0ff7fa5a7e786117ba4330f0c442b6b62cad8729a2",
+      "actual_sha256": "d66dce51db780ca890cfcb0ff7fa5a7e786117ba4330f0c442b6b62cad8729a2",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 53320
+    },
+    "karnataka": {
+      "zip_filename": "vb_soi_ka_geojson.zip",
+      "expected_sha256": "217a4d8e1f7e609f465e994d3bc622d6e69645eae01fc88dda30d844f290d752",
+      "actual_sha256": "217a4d8e1f7e609f465e994d3bc622d6e69645eae01fc88dda30d844f290d752",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 29789
+    },
+    "bihar": {
+      "zip_filename": "vb_soi_br_geojson.zip",
+      "expected_sha256": "47f5dd09b8df42bc3266bfb66cb6e01263a43322b62b77dfc11cb669d42673d1",
+      "actual_sha256": "47f5dd09b8df42bc3266bfb66cb6e01263a43322b62b77dfc11cb669d42673d1",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 45063
+    },
+    "assam": {
+      "zip_filename": "vb_soi_as_geojson.zip",
+      "expected_sha256": "acdee350a8030c3e0d3960b9e69d571bb10e8ef3e3958195eba010ddd277a463",
+      "actual_sha256": "acdee350a8030c3e0d3960b9e69d571bb10e8ef3e3958195eba010ddd277a463",
+      "checksum_verified": true,
+      "crs": "urn:ogc:def:crs:EPSG::7755",
+      "feature_count": 26662
+    }
+  }
+}

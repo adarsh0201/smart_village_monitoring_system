@@ -9,5 +9,7 @@ urlpatterns = [
     path('search/', views.SatelliteSearchView.as_view(), name='satellite-search'),
     path('download/', views.SatelliteDownloadView.as_view(), name='satellite-download'),
     path('villages/<int:village_id>/satellite-scenes/', views.VillageSatelliteScenesView.as_view(), name='village-satellite-scenes'),
+    path('villages/<int:village_id>/environment-layers/', views.VillageEnvironmentLayersView.as_view(), name='village-environment-layers'),
+    path('villages/<int:village_id>/environment-raster/', views.VillageEnvironmentRasterView.as_view(), name='village-environment-raster'),
 ]
 

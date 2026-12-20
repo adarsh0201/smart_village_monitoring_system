@@ -1,0 +1,383 @@
+{
+  "status": "RECOVERED_EXACT",
+  "checkpoint_path": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\backend\\media\\experimental_phase6_unet\\frozen_candidates\\unet_dice_86.pt",
+  "checkpoint_sha256": "6a391af979de129c6ce50792860f5a2f5d99db1315132d82ef74285e12e04275",
+  "norm_artifact_path": "C:\\Users\\bit\\Desktop\\smart-village-monitor\\backend\\media\\experimental_phase6_unet\\frozen_candidates\\unet_dice_86_norm_v1.json",
+  "norm_artifact_sha256": "68e49260429b6690905810c6b388e004074d1fb584a3f70bb47d6eca8bf2e4e9",
+  "dev_site_count": 86,
+  "sentinel_neg9000_site_count": 16,
+  "sentinel_neg9000_sample": [
+    {
+      "site_id": 1,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 15535,
+        "slope": 15535
+      }
+    },
+    {
+      "site_id": 3,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "VV_db": 159495,
+        "VH_db": 159495,
+        "rel_elev": 156878,
+        "slope": 156878
+      }
+    },
+    {
+      "site_id": 5,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 21115,
+        "slope": 21115
+      }
+    },
+    {
+      "site_id": 22,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 76304,
+        "slope": 76304
+      }
+    },
+    {
+      "site_id": 24,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 44059,
+        "slope": 44059
+      }
+    },
+    {
+      "site_id": 25,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 18639,
+        "slope": 18639
+      }
+    },
+    {
+      "site_id": 26,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 1450,
+        "slope": 1450
+      }
+    },
+    {
+      "site_id": 27,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 965,
+        "slope": 965
+      }
+    },
+    {
+      "site_id": 28,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 9435,
+        "slope": 9435
+      }
+    },
+    {
+      "site_id": 29,
+      "cohort": "36",
+      "channels_with_le_neg9000": {
+        "rel_elev": 7573,
+        "slope": 7573
+      }
+    }
+  ],
+  "sentinel_finding": "Large negative means/stds on VV_db, VH_db, rel_elev, and slope originate from finite -9999.0 sentinel NoData pixels present in original GeoTIFFs during fit_frozen_unet. Preserved identically here to match frozen unet_dice_86.pt weights without retraining.",
+  "channels": [
+    {
+      "index": 0,
+      "name": "VV_db",
+      "valid_pixel_count": 2800491,
+      "mean": -578.473388671875,
+      "std": 2315.077880859375
+    },
+    {
+      "index": 1,
+      "name": "VH_db",
+      "valid_pixel_count": 2800491,
+      "mean": -584.5407104492188,
+      "std": 2313.58544921875
+    },
+    {
+      "index": 2,
+      "name": "SAR_CR",
+      "valid_pixel_count": 2800491,
+      "mean": -6.067330360412598,
+      "std": 3.416055917739868
+    },
+    {
+      "index": 3,
+      "name": "rel_elev",
+      "valid_pixel_count": 2817040,
+      "mean": -1542.9234619140625,
+      "std": 4205.103515625
+    },
+    {
+      "index": 4,
+      "name": "tpi",
+      "valid_pixel_count": 2817040,
+      "mean": -1.0178635420743376e-05,
+      "std": 0.14112143218517303
+    },
+    {
+      "index": 5,
+      "name": "slope",
+      "valid_pixel_count": 2817040,
+      "mean": -1937.9022216796875,
+      "std": 3955.3740234375
+    },
+    {
+      "index": 6,
+      "name": "NDVI",
+      "valid_pixel_count": 2710628,
+      "mean": 0.32162901759147644,
+      "std": 0.2748848497867584
+    },
+    {
+      "index": 7,
+      "name": "NDWI",
+      "valid_pixel_count": 2710632,
+      "mean": -0.34608444571495056,
+      "std": 0.2708902955055237
+    },
+    {
+      "index": 8,
+      "name": "optical_valid",
+      "valid_pixel_count": 2835662,
+      "mean": 0.9559065699577332,
+      "std": 0.20530273020267487
+    },
+    {
+      "index": 9,
+      "name": "B02",
+      "valid_pixel_count": 2732605,
+      "mean": 0.07567954808473587,
+      "std": 0.03575848042964935
+    },
+    {
+      "index": 10,
+      "name": "B03",
+      "valid_pixel_count": 2732611,
+      "mean": 0.10057755559682846,
+      "std": 0.04180988296866417
+    },
+    {
+      "index": 11,
+      "name": "B04",
+      "valid_pixel_count": 2732607,
+      "mean": 0.11037564277648926,
+      "std": 0.05805647000670433
+    },
+    {
+      "index": 12,
+      "name": "B05",
+      "valid_pixel_count": 2732611,
+      "mean": 0.14218352735042572,
+      "std": 0.05407807230949402
+    },
+    {
+      "index": 13,
+      "name": "B06",
+      "valid_pixel_count": 2732611,
+      "mean": 0.19327127933502197,
+      "std": 0.05994962155818939
+    },
+    {
+      "index": 14,
+      "name": "B07",
+      "valid_pixel_count": 2732611,
+      "mean": 0.21472716331481934,
+      "std": 0.06794656068086624
+    },
+    {
+      "index": 15,
+      "name": "B08",
+      "valid_pixel_count": 2732582,
+      "mean": 0.22603662312030792,
+      "std": 0.07536851614713669
+    },
+    {
+      "index": 16,
+      "name": "B8A",
+      "valid_pixel_count": 2732611,
+      "mean": 0.23043179512023926,
+      "std": 0.07478740066289902
+    },
+    {
+      "index": 17,
+      "name": "B11",
+      "valid_pixel_count": 2732611,
+      "mean": 0.22188983857631683,
+      "std": 0.09107435494661331
+    },
+    {
+      "index": 18,
+      "name": "B12",
+      "valid_pixel_count": 2732611,
+      "mean": 0.1740536391735077,
+      "std": 0.09241507202386856
+    },
+    {
+      "index": 19,
+      "name": "EVI",
+      "valid_pixel_count": 2732572,
+      "mean": 0.21759027242660522,
+      "std": 0.16338208317756653
+    },
+    {
+      "index": 20,
+      "name": "SAVI",
+      "valid_pixel_count": 2732578,
+      "mean": 0.20370201766490936,
+      "std": 0.14784295856952667
+    },
+    {
+      "index": 21,
+      "name": "NDBI",
+      "valid_pixel_count": 2732582,
+      "mean": -0.03099517524242401,
+      "std": 0.20924735069274902
+    },
+    {
+      "index": 22,
+      "name": "MNDWI",
+      "valid_pixel_count": 2732611,
+      "mean": -0.3325401842594147,
+      "std": 0.28728222846984863
+    },
+    {
+      "index": 23,
+      "name": "BSI",
+      "valid_pixel_count": 2732572,
+      "mean": 0.01989421248435974,
+      "std": 0.16091378033161163
+    },
+    {
+      "index": 24,
+      "name": "NDRE",
+      "valid_pixel_count": 2732582,
+      "mean": 0.20057833194732666,
+      "std": 0.22517721354961395
+    },
+    {
+      "index": 25,
+      "name": "NDMI",
+      "valid_pixel_count": 2732582,
+      "mean": 0.03099517524242401,
+      "std": 0.20924735069274902
+    },
+    {
+      "index": 26,
+      "name": "ndvi_min",
+      "valid_pixel_count": 2604344,
+      "mean": 0.20605196058750153,
+      "std": 0.22744345664978027
+    },
+    {
+      "index": 27,
+      "name": "ndvi_max",
+      "valid_pixel_count": 2604344,
+      "mean": 0.5142762660980225,
+      "std": 0.28730878233909607
+    },
+    {
+      "index": 28,
+      "name": "ndvi_amp",
+      "valid_pixel_count": 2604344,
+      "mean": 0.30822429060935974,
+      "std": 0.2301030158996582
+    },
+    {
+      "index": 29,
+      "name": "ndvi_std",
+      "valid_pixel_count": 2604344,
+      "mean": 0.12670959532260895,
+      "std": 0.09781072288751602
+    },
+    {
+      "index": 30,
+      "name": "ndwi_std",
+      "valid_pixel_count": 2604344,
+      "mean": 0.0947512835264206,
+      "std": 0.07485237717628479
+    },
+    {
+      "index": 31,
+      "name": "evi_std",
+      "valid_pixel_count": 2604344,
+      "mean": 0.10436227172613144,
+      "std": 0.2873101830482483
+    },
+    {
+      "index": 32,
+      "name": "savi_std",
+      "valid_pixel_count": 2604344,
+      "mean": 0.08356144279241562,
+      "std": 0.06791678816080093
+    },
+    {
+      "index": 33,
+      "name": "bsi_mean",
+      "valid_pixel_count": 2700662,
+      "mean": 0.007473077159374952,
+      "std": 0.13647913932800293
+    },
+    {
+      "index": 34,
+      "name": "ndre_mean",
+      "valid_pixel_count": 2700662,
+      "mean": 0.21591879427433014,
+      "std": 0.1849728524684906
+    },
+    {
+      "index": 35,
+      "name": "vv_std",
+      "valid_pixel_count": 1643162,
+      "mean": 2.0638256072998047,
+      "std": 1.0412497520446777
+    },
+    {
+      "index": 36,
+      "name": "vh_std",
+      "valid_pixel_count": 1643162,
+      "mean": 2.0768234729766846,
+      "std": 1.0188407897949219
+    },
+    {
+      "index": 37,
+      "name": "sar_cr_std",
+      "valid_pixel_count": 1643162,
+      "mean": 2.257192850112915,
+      "std": 1.0835490226745605
+    },
+    {
+      "index": 38,
+      "name": "ndvi_monsoon_minus_pre",
+      "valid_pixel_count": 2152884,
+      "mean": 0.17246441543102264,
+      "std": 0.24255800247192383
+    },
+    {
+      "index": 39,
+      "name": "ndvi_post_minus_monsoon",
+      "valid_pixel_count": 2132867,
+      "mean": -0.14429928362369537,
+      "std": 0.21982751786708832
+    },
+    {
+      "index": 40,
+      "name": "valid_season_count",
+      "valid_pixel_count": 2835662,
+      "mean": 3.461965799331665,
+      "std": 1.081501841545105
+    }
+  ]
+}

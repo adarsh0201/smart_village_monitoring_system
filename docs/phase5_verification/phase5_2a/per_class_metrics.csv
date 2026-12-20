@@ -1,0 +1,33 @@
+model,class_id,class_name,support,precision,recall,f1,iou
+random_forest,10,Tree Cover,11051,0.4155,0.5127,0.459,0.2979
+random_forest,20,Shrubland,24773,0.4022,0.5268,0.4561,0.2954
+random_forest,30,Grassland,18112,0.2257,0.1569,0.1851,0.102
+random_forest,40,Cropland,62837,0.7873,0.6729,0.7256,0.5694
+random_forest,50,Built-up,22906,0.4403,0.3889,0.413,0.2603
+random_forest,60,Bare / Sparse,43462,0.6748,0.7799,0.7235,0.5668
+random_forest,80,Water Bodies,3,0.0,0.0,0.0,0.0
+random_forest,90,Herbaceous Wetland,0,0.0,0.0,0.0,0.0
+hist_gb,10,Tree Cover,11051,0.3895,0.5365,0.4513,0.2914
+hist_gb,20,Shrubland,24773,0.418,0.511,0.4599,0.2986
+hist_gb,30,Grassland,18112,0.2114,0.1876,0.1988,0.1103
+hist_gb,40,Cropland,62837,0.7883,0.6415,0.7074,0.5472
+hist_gb,50,Built-up,22906,0.4578,0.3604,0.4033,0.2526
+hist_gb,60,Bare / Sparse,43462,0.6744,0.7994,0.7316,0.5767
+hist_gb,80,Water Bodies,3,0.0,0.0,0.0,0.0
+hist_gb,90,Herbaceous Wetland,0,0.0,0.0,0.0,0.0
+xgboost,10,Tree Cover,11051,0.3939,0.536,0.4541,0.2938
+xgboost,20,Shrubland,24773,0.4099,0.5237,0.4598,0.2986
+xgboost,30,Grassland,18112,0.2232,0.1962,0.2088,0.1166
+xgboost,40,Cropland,62837,0.786,0.6497,0.7114,0.552
+xgboost,50,Built-up,22906,0.4619,0.3676,0.4094,0.2574
+xgboost,60,Bare / Sparse,43462,0.6808,0.7842,0.7289,0.5734
+xgboost,80,Water Bodies,3,0.0,0.0,0.0,0.0
+xgboost,90,Herbaceous Wetland,0,0.0,0.0,0.0,0.0
+lightgbm,10,Tree Cover,11051,0.3896,0.5419,0.4533,0.2931
+lightgbm,20,Shrubland,24773,0.409,0.5207,0.4582,0.2972
+lightgbm,30,Grassland,18112,0.2217,0.1985,0.2095,0.117
+lightgbm,40,Cropland,62837,0.7891,0.6485,0.7119,0.5527
+lightgbm,50,Built-up,22906,0.4609,0.3573,0.4025,0.252
+lightgbm,60,Bare / Sparse,43462,0.6776,0.7855,0.7276,0.5718
+lightgbm,80,Water Bodies,3,0.0,0.0,0.0,0.0
+lightgbm,90,Herbaceous Wetland,0,0.0,0.0,0.0,0.0

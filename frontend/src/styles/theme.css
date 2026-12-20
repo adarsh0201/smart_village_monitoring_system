@@ -1,66 +1,80 @@
 /* ==========================================================================
-   Smart Village Monitoring WebGIS — Bespoke Editorial Theme
-   Visual Language: Earth & Agriculture (Strictly Light Mode)
-   Target Users: Government Authorities, Administrators & District Officials
+   Gram Darpan Design System — Smart Village Monitoring WebGIS
+   Visual Language: Deep Forest Green + Warm Off-White + Restrained Scientific Tones
+   Target Users: Researchers, Administrators & Rural Governance Planners
    ========================================================================== */
 
 :root {
-  /* ── Canvas & Surface Palette (Dry Soil, Sandy Off-White, Crisp Paper) ── */
-  --color-bg: #F7F5F0;              /* Soft sandy off-white app canvas */
-  --color-bg-inset: #EFECE4;        /* Slightly deeper sand for subtle insets */
+  /* ── Canvas & Surface Palette (Warm Off-White + Crisp White Cards) ── */
+  --color-bg: #F8F7F3;              /* Warm off-white main application background */
+  --color-bg-inset: #EFECE4;        /* Subtle inset background */
   --color-surface: #FFFFFF;         /* Pure white cards & map frames */
-  --color-surface-muted: #FAF8F4;   /* Warm paper tint for headers & sub-boxes */
-  --color-surface-hover: #F2EFE7;   /* Tactile warm hover state */
+  --color-surface-muted: #F4F7F4;   /* Pale muted green-tinted neutral surface */
+  --color-surface-hover: #EAF2EC;   /* Soft pale-green hover surface */
 
-  /* ── Primary Agricultural Accents (Sage, Olive & Leaf Green) ── */
-  --color-primary: #4A7C59;         /* Primary sage-leaf green */
-  --color-primary-dark: #386145;    /* Deeper olive green for hover/focus */
-  --color-primary-light: #5F916D;   /* Mid agricultural green */
-  --color-primary-tint: #EEF3E8;    /* Soft sage paper wash for active tabs */
-  --color-secondary: #687A4F;       /* Warm olive secondary accent */
-  --color-accent: #4A7C59;
+  /* ── Primary Forest & Secondary Green Accents ── */
+  --color-primary: #1B4D3E;         /* Primary forest green */
+  --color-primary-dark: #133A2E;    /* Deep forest green for hover/active */
+  --color-primary-light: #2D6A4F;   /* Secondary mid forest green */
+  --color-pale-green: #E8F3EC;      /* Soft pale-green accent surface */
+  --color-primary-tint: #E8F3EC;    /* Active tab & highlight wash */
+  --color-secondary: #3E7B5E;       /* Secondary sage-forest accent */
+  --color-accent: #1B4D3E;
 
-  /* ── Clay & Khaki Borders / Dividers ── */
-  --color-border: #E2DAC6;          /* Light clay / khaki primary border */
-  --color-border-dark: #CBBFA7;     /* Defined khaki for form controls & emphasis */
-  --color-border-light: #EDE7D9;    /* Subtle hairline divider */
+  /* ── Navigation & Header Green Palette ── */
+  --color-nav-dark: #14362B;        /* Deep forest-green sidebar background */
+  --color-nav-darker: #0E2920;      /* Deeper forest-green header/footer inset */
+  --color-topbar-bg: #1B4D3E;       /* Deep forest-green top header */
+  --color-topbar-border: #133A2E;
+  --color-topbar-text: #FFFFFF;
+  --color-topbar-muted: #CFE3D9;
 
-  /* ── Typography (Espresso Brown & Earthy Slate — Never Pure Black) ── */
-  --color-text-primary: #2C2A29;    /* Deep rich espresso brown */
-  --color-text-secondary: #524D49;  /* High-legibility warm charcoal-brown */
-  --color-text-muted: #6E6760;      /* Accessible muted earth gray (WCAG AA on #FFF) */
+  /* ── Muted Green Borders & Dividers ── */
+  --color-border: #D5E0D8;          /* Muted green primary card/table border */
+  --color-border-dark: #B5C7BB;     /* Defined border for form controls & emphasis */
+  --color-border-light: #E7EFE9;    /* Subtle hairline divider */
+
+  /* ── Typography (High-Legibility Deep Forest-Charcoal — WCAG AA+) ── */
+  --color-text-primary: #1A2420;    /* Deep slate-charcoal primary text */
+  --color-text-secondary: #43534B;  /* Secondary body & subtitle text */
+  --color-text-muted: #5F6F67;      /* Muted metadata text (WCAG AA on #FFF & #F8F7F3) */
   --color-text-inverse: #FFFFFF;
 
-  /* ── Sidebar Navigation Tokens (Light Institutional Ledger) ── */
-  --color-sidebar-bg: #FFFFFF;
-  --color-sidebar-border: #E2DAC6;
-  --color-sidebar-hover: #F5F2EA;
-  --color-sidebar-active: #EEF3E8;
-  --color-sidebar-text: #2C2A29;
-  --color-sidebar-muted: #5E5852;
+  /* ── Sidebar Navigation Tokens (Deep Forest-Green Rail) ── */
+  --color-sidebar-bg: var(--color-nav-dark);
+  --color-sidebar-border: #235040;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.09);
+  --color-sidebar-active: rgba(232, 243, 236, 0.16);
+  --color-sidebar-text: #F4F7F5;
+  --color-sidebar-muted: #B6CEC2;
 
-  /* ── Semantic Status Tones (Muted Institutional Earth Palette) ── */
-  --color-success: #3B6949;
-  --color-success-bg: #EEF3E8;
-  --color-success-border: #C4D6BA;
+  /* ── Restrained Scientific Status Tones ── */
+  --color-success: #1E6B47;
+  --color-success-bg: #EAF5EE;
+  --color-success-border: #B8DBC5;
 
-  --color-warning: #8F641B;
-  --color-warning-bg: #FAF3E3;
-  --color-warning-border: #E2CFA3;
+  --color-warning: #9A5B13;
+  --color-warning-bg: #FEF6E8;
+  --color-warning-border: #E8CFA0;
 
-  --color-error: #9B3B2E;
-  --color-error-bg: #FAF0ED;
-  --color-error-border: #E3B6AE;
+  --color-error: #A43428;
+  --color-error-bg: #FDF0EE;
+  --color-error-border: #E6B8B3;
 
-  --color-info: #346078;
-  --color-info-bg: #EEF4F7;
-  --color-info-border: #BACEDB;
+  --color-info: #255B73;
+  --color-info-bg: #EDF5F8;
+  --color-info-border: #B8D2DE;
+
+  /* ── Focus Ring Tokens ── */
+  --focus-ring-color: #1B4D3E;
+  --focus-ring-inverse: #A7F3D0;
+  --focus-ring: 0 0 0 3px rgba(27, 77, 62, 0.24);
 
   /* ── Token Aliases for Compatibility ── */
   --primary: var(--color-primary);
   --primary-dark: var(--color-primary-dark);
   --primary-light: var(--color-primary-light);
-  --primary-subtle: rgba(74, 124, 89, 0.08);
+  --primary-subtle: rgba(27, 77, 62, 0.08);
   --secondary: var(--color-secondary);
   --surface-primary: var(--color-surface);
   --surface-secondary: var(--color-bg);
@@ -77,7 +91,7 @@
   --danger: var(--color-error);
   --info: var(--color-info);
 
-  /* ── Generous Whitespace & Report Spacing Scale ── */
+  /* ── Spacing Scale ── */
   --space-2xs: 4px;
   --space-xs: 6px;
   --space-sm: 10px;
@@ -86,27 +100,29 @@
   --space-xl: 36px;
   --space-2xl: 52px;
 
-  /* ── Layout Proportions ── */
+  /* ── Layout Proportions & Breakpoint Reference ── */
   --sidebar-width: 276px;
   --sidebar-width-collapsed: 108px;
   --topbar-height: 70px;
+  --bp-mobile: 768px;
+  --bp-tablet: 1024px;
 
-  /* ── Tactile Border Radii (Crisp Editorial Corners) ── */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
+  /* ── Border Radii (Clean Modern Institutional Corners) ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
   --radius-full: 9999px;
 
-  /* ── Crisp, Subtle Paper Shadows (No Blurry/Muddy Slop) ── */
-  --shadow-xs: 0 1px 2px rgba(44, 42, 41, 0.05);
-  --shadow-sm: 0 1px 3px rgba(44, 42, 41, 0.06), 0 1px 1px rgba(44, 42, 41, 0.04);
-  --shadow-md: 0 3px 6px rgba(44, 42, 41, 0.07), 0 1px 2px rgba(44, 42, 41, 0.05);
-  --shadow-lg: 0 6px 14px rgba(44, 42, 41, 0.08), 0 2px 4px rgba(44, 42, 41, 0.04);
-  --shadow-xl: 0 12px 24px rgba(44, 42, 41, 0.10), 0 4px 6px rgba(44, 42, 41, 0.05);
+  /* ── Subtle Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(20, 54, 43, 0.05);
+  --shadow-sm: 0 1px 3px rgba(20, 54, 43, 0.06), 0 1px 2px rgba(20, 54, 43, 0.04);
+  --shadow-md: 0 4px 10px rgba(20, 54, 43, 0.07), 0 1px 3px rgba(20, 54, 43, 0.05);
+  --shadow-lg: 0 8px 18px rgba(20, 54, 43, 0.09), 0 2px 6px rgba(20, 54, 43, 0.05);
+  --shadow-xl: 0 14px 28px rgba(20, 54, 43, 0.12), 0 4px 8px rgba(20, 54, 43, 0.06);
 
-  /* ── Authoritative Sans-Serif Typography Scale (Accessibility-First) ── */
+  /* ── Typography Scale ── */
   --font-sans: 'Inter', 'Public Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   --font-family: var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -121,6 +137,17 @@
   /* ── Transitions ── */
   --transition-fast: 140ms ease;
   --transition-normal: 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* --------------------------------------------------------------------------

@@ -1,0 +1,874 @@
+{
+  "coverage_all_villages_pct": {
+    "1:Piplantri": 99.94,
+    "2:Kothariya": 99.8,
+    "3:Mandawa": 99.98,
+    "4:Bhadla": 100.0,
+    "5:Kuldhara": 99.86,
+    "22:Gahmar": 99.72,
+    "23:Saifai": 99.73,
+    "24:Juggaur": 99.99,
+    "25:Itaunja": 99.94,
+    "26:Dumri Khas": 97.8,
+    "27:Bhatkaon": 99.62,
+    "28:Chainpur": 98.65,
+    "29:Sonbarsa": 92.43,
+    "30:Atirajpur": 99.9,
+    "31:Baidpura": 83.7,
+    "32:Parasana": 99.98,
+    "33:Phoolpur": 99.93,
+    "34:Tulsipur": 99.91,
+    "35:Ujhiyani": 89.24,
+    "36:Haswapara": 99.98
+  },
+  "audited": [
+    {
+      "village_id": 22,
+      "name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "rasters": {
+        "vv": {
+          "file": "satellite\\sar\\village_22\\S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc\\VV_db.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "vh": {
+          "file": "satellite\\sar\\village_22\\S1D_IW_GRDH_1SDV_20261116T001934_20261116T001959_005485_00A7B8_rtc\\VH_db.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "elevation": {
+          "file": "satellite\\dem\\village_22\\elevation_aligned.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "slope": {
+          "file": "satellite\\dem\\village_22\\slope_aligned.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "worldcover": {
+          "file": "satellite\\worldcover\\village_22\\worldcover_aligned.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "ndvi": {
+          "file": "satellite\\optical\\village_22\\NDVI.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "ndwi": {
+          "file": "satellite\\optical\\village_22\\NDWI.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "scl": {
+          "file": "satellite\\optical\\village_22\\SCL.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "prediction": {
+          "file": "satellite\\worldcover\\village_22\\rf_predicted_lulc.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "review_mask": {
+          "file": "satellite\\worldcover\\village_22\\rf_review_mask.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 255.0
+        },
+        "max_probability": {
+          "file": "satellite\\worldcover\\village_22\\rf_max_probability.tif",
+          "width": 452,
+          "height": 353,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        }
+      },
+      "analysis_grid": {
+        "width": 452,
+        "height": 353,
+        "crs": "EPSG:32645",
+        "resolution_m": [
+          10.0,
+          10.0
+        ]
+      },
+      "aoi_pixels": 83282,
+      "scl_breakdown_in_aoi": {
+        "nodata_0": 41,
+        "saturated_defective_1": 0,
+        "cloud_shadow_3": 0,
+        "cloud_low_prob_7": 190,
+        "cloud_medium_8": 0,
+        "cloud_high_9": 0,
+        "thin_cirrus_10": 0,
+        "dark_area_2": 225,
+        "vegetation_4": 49973,
+        "bare_soil_5": 24273,
+        "water_6": 8580,
+        "snow_11": 0
+      },
+      "cloud_shadow_invalid_excluded_pixels": 231,
+      "finite_index_pixels_in_aoi": 83048,
+      "optical_valid_pixels": 83048,
+      "optical_valid_pct": 99.72,
+      "finite_index_on_cloud_scl_pixels": 0,
+      "ndvi_valid_range": {
+        "min": -0.1706,
+        "max": 0.8425,
+        "mean": 0.4203,
+        "n": 83048
+      },
+      "ndwi_valid_range": {
+        "min": -0.7787,
+        "max": 0.3348,
+        "mean": -0.4028,
+        "n": 83048
+      },
+      "proof_index_statistics": {
+        "native_ndvi_pixels": 159556,
+        "native_ndvi_valid_pixels": 153336,
+        "native_ndvi_invalid_pixels": 6220,
+        "api_mean": 0.465,
+        "manual_valid_only_mean": 0.465,
+        "naive_mean_if_nodata_counted_as_-9999": -389.3459,
+        "naive_mean_if_nodata_counted_as_0": 0.4469
+      },
+      "proof_model_inference": {
+        "aoi_pixels": 83282,
+        "model_valid_pixels": 83252,
+        "model_invalid_pixels_total": 76304,
+        "invalid_pixels_with_prediction": 0,
+        "valid_pixels_without_prediction": 0,
+        "invalid_pixels_with_review_flag": 0,
+        "invalid_pixels_with_probability": 0,
+        "optical_invalid_but_predicted_via_sar_terrain": 234,
+        "review_flag_pixels": 41797
+      },
+      "proof_area_calculation": {
+        "pixel_area_ha": 0.01,
+        "grid_pixels": 159556,
+        "valid_pixels_for_area": 83252,
+        "api_valid_pixels": 83252,
+        "api_excluded_pixels": 76304,
+        "api_excluded_area_ha": 763.04,
+        "api_agreement_plus_disagreement_ha": 832.52,
+        "expected_valid_area_ha": 832.52,
+        "full_grid_area_ha_if_invalid_counted": 1595.56
+      },
+      "all_assertions_passed": true
+    },
+    {
+      "village_id": 31,
+      "name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "rasters": {
+        "vv": {
+          "file": "satellite\\sar\\village_31\\S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc\\VV_db.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "vh": {
+          "file": "satellite\\sar\\village_31\\S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc\\VH_db.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "elevation": {
+          "file": "satellite\\dem\\village_31\\elevation_aligned.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "slope": {
+          "file": "satellite\\dem\\village_31\\slope_aligned.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "worldcover": {
+          "file": "satellite\\worldcover\\village_31\\worldcover_aligned.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "ndvi": {
+          "file": "satellite\\optical\\village_31\\NDVI.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "ndwi": {
+          "file": "satellite\\optical\\village_31\\NDWI.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "scl": {
+          "file": "satellite\\optical\\village_31\\SCL.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "prediction": {
+          "file": "satellite\\worldcover\\village_31\\rf_predicted_lulc.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "review_mask": {
+          "file": "satellite\\worldcover\\village_31\\rf_review_mask.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 255.0
+        },
+        "max_probability": {
+          "file": "satellite\\worldcover\\village_31\\rf_max_probability.tif",
+          "width": 274,
+          "height": 207,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        }
+      },
+      "analysis_grid": {
+        "width": 274,
+        "height": 207,
+        "crs": "EPSG:32644",
+        "resolution_m": [
+          10.0,
+          10.0
+        ]
+      },
+      "aoi_pixels": 27572,
+      "scl_breakdown_in_aoi": {
+        "nodata_0": 4493,
+        "saturated_defective_1": 0,
+        "cloud_shadow_3": 0,
+        "cloud_low_prob_7": 0,
+        "cloud_medium_8": 0,
+        "cloud_high_9": 0,
+        "thin_cirrus_10": 0,
+        "dark_area_2": 0,
+        "vegetation_4": 2059,
+        "bare_soil_5": 21020,
+        "water_6": 0,
+        "snow_11": 0
+      },
+      "cloud_shadow_invalid_excluded_pixels": 4493,
+      "finite_index_pixels_in_aoi": 23079,
+      "optical_valid_pixels": 23079,
+      "optical_valid_pct": 83.7,
+      "finite_index_on_cloud_scl_pixels": 0,
+      "ndvi_valid_range": {
+        "min": -0.3076,
+        "max": 0.8499,
+        "mean": 0.3074,
+        "n": 23079
+      },
+      "ndwi_valid_range": {
+        "min": -0.7469,
+        "max": 0.3971,
+        "mean": -0.3519,
+        "n": 23079
+      },
+      "proof_index_statistics": {
+        "native_ndvi_pixels": 56718,
+        "native_ndvi_valid_pixels": 41600,
+        "native_ndvi_invalid_pixels": 15118,
+        "api_mean": 0.3378,
+        "manual_valid_only_mean": 0.3378,
+        "naive_mean_if_nodata_counted_as_-9999": -2664.9534,
+        "naive_mean_if_nodata_counted_as_0": 0.2478
+      },
+      "proof_model_inference": {
+        "aoi_pixels": 27572,
+        "model_valid_pixels": 5637,
+        "model_invalid_pixels_total": 51081,
+        "invalid_pixels_with_prediction": 0,
+        "valid_pixels_without_prediction": 0,
+        "invalid_pixels_with_review_flag": 0,
+        "invalid_pixels_with_probability": 0,
+        "optical_invalid_but_predicted_via_sar_terrain": 0,
+        "review_flag_pixels": 1271
+      },
+      "proof_area_calculation": {
+        "pixel_area_ha": 0.01,
+        "grid_pixels": 56718,
+        "valid_pixels_for_area": 5637,
+        "api_valid_pixels": 5637,
+        "api_excluded_pixels": 51081,
+        "api_excluded_area_ha": 510.81,
+        "api_agreement_plus_disagreement_ha": 56.37,
+        "expected_valid_area_ha": 56.37,
+        "full_grid_area_ha_if_invalid_counted": 567.18
+      },
+      "all_assertions_passed": true
+    },
+    {
+      "village_id": 35,
+      "name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "rasters": {
+        "vv": {
+          "file": "satellite\\sar\\village_35\\S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc\\VV_db.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "vh": {
+          "file": "satellite\\sar\\village_35\\S1D_IW_GRDH_1SDV_20261119T004354_20261119T004419_005529_00A948_rtc\\VH_db.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "elevation": {
+          "file": "satellite\\dem\\village_35\\elevation_aligned.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "slope": {
+          "file": "satellite\\dem\\village_35\\slope_aligned.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "worldcover": {
+          "file": "satellite\\worldcover\\village_35\\worldcover_aligned.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "ndvi": {
+          "file": "satellite\\optical\\village_35\\NDVI.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "ndwi": {
+          "file": "satellite\\optical\\village_35\\NDWI.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "scl": {
+          "file": "satellite\\optical\\village_35\\SCL.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "prediction": {
+          "file": "satellite\\worldcover\\village_35\\rf_predicted_lulc.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "review_mask": {
+          "file": "satellite\\worldcover\\village_35\\rf_review_mask.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "uint8",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 255.0
+        },
+        "max_probability": {
+          "file": "satellite\\worldcover\\village_35\\rf_max_probability.tif",
+          "width": 217,
+          "height": 294,
+          "dtype": "float32",
+          "crs": "EPSG:32644",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        }
+      },
+      "analysis_grid": {
+        "width": 217,
+        "height": 294,
+        "crs": "EPSG:32644",
+        "resolution_m": [
+          10.0,
+          10.0
+        ]
+      },
+      "aoi_pixels": 31287,
+      "scl_breakdown_in_aoi": {
+        "nodata_0": 3367,
+        "saturated_defective_1": 0,
+        "cloud_shadow_3": 0,
+        "cloud_low_prob_7": 0,
+        "cloud_medium_8": 0,
+        "cloud_high_9": 0,
+        "thin_cirrus_10": 0,
+        "dark_area_2": 0,
+        "vegetation_4": 0,
+        "bare_soil_5": 27920,
+        "water_6": 0,
+        "snow_11": 0
+      },
+      "cloud_shadow_invalid_excluded_pixels": 3367,
+      "finite_index_pixels_in_aoi": 27920,
+      "optical_valid_pixels": 27920,
+      "optical_valid_pct": 89.24,
+      "finite_index_on_cloud_scl_pixels": 0,
+      "ndvi_valid_range": {
+        "min": 0.0094,
+        "max": 0.7507,
+        "mean": 0.2074,
+        "n": 27920
+      },
+      "ndwi_valid_range": {
+        "min": -0.6581,
+        "max": 0.1136,
+        "mean": -0.2555,
+        "n": 27920
+      },
+      "proof_index_statistics": {
+        "native_ndvi_pixels": 63798,
+        "native_ndvi_valid_pixels": 52416,
+        "native_ndvi_invalid_pixels": 11382,
+        "api_mean": 0.2122,
+        "manual_valid_only_mean": 0.2122,
+        "naive_mean_if_nodata_counted_as_-9999": -1783.7157,
+        "naive_mean_if_nodata_counted_as_0": 0.1744
+      },
+      "proof_model_inference": {
+        "aoi_pixels": 31287,
+        "model_valid_pixels": 1195,
+        "model_invalid_pixels_total": 62603,
+        "invalid_pixels_with_prediction": 0,
+        "valid_pixels_without_prediction": 0,
+        "invalid_pixels_with_review_flag": 0,
+        "invalid_pixels_with_probability": 0,
+        "optical_invalid_but_predicted_via_sar_terrain": 0,
+        "review_flag_pixels": 150
+      },
+      "proof_area_calculation": {
+        "pixel_area_ha": 0.01,
+        "grid_pixels": 63798,
+        "valid_pixels_for_area": 1195,
+        "api_valid_pixels": 1195,
+        "api_excluded_pixels": 62603,
+        "api_excluded_area_ha": 626.03,
+        "api_agreement_plus_disagreement_ha": 11.95,
+        "expected_valid_area_ha": 11.95,
+        "full_grid_area_ha_if_invalid_counted": 637.98
+      },
+      "all_assertions_passed": true
+    },
+    {
+      "village_id": 29,
+      "name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "rasters": {
+        "vv": {
+          "file": "satellite\\sar\\village_29\\S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc\\VV_db.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "vh": {
+          "file": "satellite\\sar\\village_29\\S1D_IW_GRDH_1SDV_20261116T001909_20261116T001934_005485_00A7B8_rtc\\VH_db.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "elevation": {
+          "file": "satellite\\dem\\village_29\\elevation_aligned.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "slope": {
+          "file": "satellite\\dem\\village_29\\slope_aligned.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        },
+        "worldcover": {
+          "file": "satellite\\worldcover\\village_29\\worldcover_aligned.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "ndvi": {
+          "file": "satellite\\optical\\village_29\\NDVI.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "ndwi": {
+          "file": "satellite\\optical\\village_29\\NDWI.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": "nan"
+        },
+        "scl": {
+          "file": "satellite\\optical\\village_29\\SCL.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "prediction": {
+          "file": "satellite\\worldcover\\village_29\\rf_predicted_lulc.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 0.0
+        },
+        "review_mask": {
+          "file": "satellite\\worldcover\\village_29\\rf_review_mask.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "uint8",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": 255.0
+        },
+        "max_probability": {
+          "file": "satellite\\worldcover\\village_29\\rf_max_probability.tif",
+          "width": 110,
+          "height": 142,
+          "dtype": "float32",
+          "crs": "EPSG:32645",
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": -9999.0
+        }
+      },
+      "analysis_grid": {
+        "width": 110,
+        "height": 142,
+        "crs": "EPSG:32645",
+        "resolution_m": [
+          10.0,
+          10.0
+        ]
+      },
+      "aoi_pixels": 8055,
+      "scl_breakdown_in_aoi": {
+        "nodata_0": 33,
+        "saturated_defective_1": 0,
+        "cloud_shadow_3": 0,
+        "cloud_low_prob_7": 577,
+        "cloud_medium_8": 0,
+        "cloud_high_9": 0,
+        "thin_cirrus_10": 0,
+        "dark_area_2": 0,
+        "vegetation_4": 4197,
+        "bare_soil_5": 3248,
+        "water_6": 0,
+        "snow_11": 0
+      },
+      "cloud_shadow_invalid_excluded_pixels": 610,
+      "finite_index_pixels_in_aoi": 7445,
+      "optical_valid_pixels": 7445,
+      "optical_valid_pct": 92.43,
+      "finite_index_on_cloud_scl_pixels": 0,
+      "ndvi_valid_range": {
+        "min": 0.0229,
+        "max": 0.8568,
+        "mean": 0.5022,
+        "n": 7445
+      },
+      "ndwi_valid_range": {
+        "min": -0.7808,
+        "max": 0.0084,
+        "mean": -0.5084,
+        "n": 7445
+      },
+      "proof_index_statistics": {
+        "native_ndvi_pixels": 15620,
+        "native_ndvi_valid_pixels": 13856,
+        "native_ndvi_invalid_pixels": 1764,
+        "api_mean": 0.4871,
+        "manual_valid_only_mean": 0.4871,
+        "naive_mean_if_nodata_counted_as_-9999": -1128.7764,
+        "naive_mean_if_nodata_counted_as_0": 0.4321
+      },
+      "proof_model_inference": {
+        "aoi_pixels": 8055,
+        "model_valid_pixels": 8047,
+        "model_invalid_pixels_total": 7573,
+        "invalid_pixels_with_prediction": 0,
+        "valid_pixels_without_prediction": 0,
+        "invalid_pixels_with_review_flag": 0,
+        "invalid_pixels_with_probability": 0,
+        "optical_invalid_but_predicted_via_sar_terrain": 608,
+        "review_flag_pixels": 4447
+      },
+      "proof_area_calculation": {
+        "pixel_area_ha": 0.01,
+        "grid_pixels": 15620,
+        "valid_pixels_for_area": 8047,
+        "api_valid_pixels": 8047,
+        "api_excluded_pixels": 7573,
+        "api_excluded_area_ha": 75.73,
+        "api_agreement_plus_disagreement_ha": 80.47,
+        "expected_valid_area_ha": 80.47,
+        "full_grid_area_ha_if_invalid_counted": 156.2
+      },
+      "all_assertions_passed": true
+    }
+  ]
+}

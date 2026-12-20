@@ -1,0 +1,17 @@
+model,village_id,village_name,state,pixels,accuracy,macro_f1_supported,weighted_f1,mean_iou_supported
+random_forest,2,Kothariya,Rajasthan,30152,0.4248,0.2313,0.3496,0.1475
+random_forest,4,Bhadla,Rajasthan,69480,0.5605,0.2263,0.5391,0.1558
+random_forest,23,Saifai,Uttar Pradesh,51766,0.5865,0.2948,0.604,0.2066
+random_forest,30,Atirajpur,Uttar Pradesh,31746,0.7727,0.2978,0.8258,0.2249
+hist_gb,2,Kothariya,Rajasthan,30152,0.4256,0.2264,0.3627,0.1455
+hist_gb,4,Bhadla,Rajasthan,69480,0.5703,0.2277,0.5443,0.1577
+hist_gb,23,Saifai,Uttar Pradesh,51766,0.5645,0.29,0.5884,0.2005
+hist_gb,30,Atirajpur,Uttar Pradesh,31746,0.7441,0.2882,0.8087,0.2153
+xgboost,2,Kothariya,Rajasthan,30152,0.4363,0.2376,0.373,0.1518
+xgboost,4,Bhadla,Rajasthan,69480,0.5624,0.2238,0.5401,0.1549
+xgboost,23,Saifai,Uttar Pradesh,51766,0.5728,0.2916,0.5949,0.2029
+xgboost,30,Atirajpur,Uttar Pradesh,31746,0.7528,0.2939,0.8144,0.2205
+lightgbm,2,Kothariya,Rajasthan,30152,0.437,0.2392,0.3762,0.1527
+lightgbm,4,Bhadla,Rajasthan,69480,0.5639,0.2247,0.5404,0.1554
+lightgbm,23,Saifai,Uttar Pradesh,51766,0.5683,0.2874,0.5907,0.1998
+lightgbm,30,Atirajpur,Uttar Pradesh,31746,0.7491,0.2934,0.8122,0.2198

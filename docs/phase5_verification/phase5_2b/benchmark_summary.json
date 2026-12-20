@@ -1,0 +1,39 @@
+{
+  "selected_n_features": 29,
+  "selected_weighting_strategy": "moderated_inv_sqrt",
+  "models": {
+    "random_forest": {
+      "cv_mean_accuracy": 0.6002,
+      "cv_mean_macro_f1": 0.2848,
+      "holdout_accuracy": 0.6118,
+      "holdout_macro_f1": 0.4227,
+      "holdout_weighted_f1": 0.5821,
+      "holdout_mean_iou_supported": 0.3009
+    },
+    "hist_gb": {
+      "cv_mean_accuracy": 0.5561,
+      "cv_mean_macro_f1": 0.292,
+      "holdout_accuracy": 0.613,
+      "holdout_macro_f1": 0.4251,
+      "holdout_weighted_f1": 0.5863,
+      "holdout_mean_iou_supported": 0.303
+    },
+    "xgboost": {
+      "cv_mean_accuracy": 0.5648,
+      "cv_mean_macro_f1": 0.2958,
+      "holdout_accuracy": 0.6187,
+      "holdout_macro_f1": 0.4373,
+      "holdout_weighted_f1": 0.5965,
+      "holdout_mean_iou_supported": 0.3113
+    },
+    "lightgbm": {
+      "cv_mean_accuracy": 0.5632,
+      "cv_mean_macro_f1": 0.2941,
+      "holdout_accuracy": 0.6173,
+      "holdout_macro_f1": 0.4373,
+      "holdout_weighted_f1": 0.5957,
+      "holdout_mean_iou_supported": 0.3105
+    }
+  },
+  "elapsed_seconds": 5086.65
+}

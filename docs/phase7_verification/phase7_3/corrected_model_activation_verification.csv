@@ -1,0 +1,21 @@
+village_id,village_name,state,hgb_available,hgb_classified_ha,unet_available,unet_classified_ha,unet_breakdown_sum_ha,unet_area_crs,pm_unet_x_model_id,pm_unet_bytes,pm_hgb_bytes,env_raster_x_model_id,ndvi_invariant,sar_vv_invariant,source_dir
+1,Piplantri,Rajasthan,True,273.2699,True,273.3032,273.3,EPSG:6933,unet_dice_v1,4199,6531,,True,True,corrected_shadow_predictions
+2,Kothariya,Rajasthan,True,296.8047,True,296.841,296.84,EPSG:6933,unet_dice_v1,10972,10741,unet_dice_v1,True,True,corrected_shadow_predictions
+3,Mandawa,Rajasthan,True,1863.8192,True,1889.4153,1889.42,EPSG:6933,unet_dice_v1,28931,90391,unet_dice_v1,True,True,corrected_shadow_predictions
+4,Bhadla,Rajasthan,True,687.9616,True,687.9708,687.97,EPSG:6933,unet_dice_v1,4166,18913,,True,True,corrected_shadow_predictions
+5,Kuldhara,Rajasthan,True,688.8418,True,688.8475,688.85,EPSG:6933,unet_dice_v1,1624,13288,,True,True,corrected_shadow_predictions
+22,Gahmar,Uttar Pradesh,True,821.846,True,821.8674,821.87,EPSG:6933,unet_dice_v1,14505,26632,unet_dice_v1,True,True,corrected_shadow_predictions
+23,Saifai,Uttar Pradesh,True,509.8238,True,509.8468,509.85,EPSG:6933,unet_dice_v1,23724,22516,,True,True,corrected_shadow_predictions
+24,Juggaur,Uttar Pradesh,True,856.8955,True,856.9035,856.9,EPSG:6933,unet_dice_v1,26888,42826,,True,True,corrected_shadow_predictions
+25,Itaunja,Uttar Pradesh,True,242.0893,True,242.1025,242.1,EPSG:6933,unet_dice_v1,6515,13122,,True,True,corrected_shadow_predictions
+26,Dumri Khas,Uttar Pradesh,True,20.1463,True,20.1517,20.15,EPSG:6933,unet_dice_v1,736,1050,,True,True,corrected_shadow_predictions
+27,Bhatkaon,Uttar Pradesh,True,9.5865,True,9.5966,9.6,EPSG:6933,unet_dice_v1,559,778,,True,True,corrected_shadow_predictions
+28,Chainpur,Uttar Pradesh,True,160.1117,True,160.135,160.13,EPSG:6933,unet_dice_v1,2485,4178,unet_dice_v1,True,True,corrected_shadow_predictions
+29,Sonbarsa,Uttar Pradesh,True,77.8721,True,77.8782,77.88,EPSG:6933,unet_dice_v1,1956,3375,,True,True,corrected_shadow_predictions
+30,Atirajpur,Uttar Pradesh,True,312.0053,True,312.024,312.02,EPSG:6933,unet_dice_v1,5555,11147,unet_dice_v1,True,True,corrected_shadow_predictions
+31,Baidpura,Uttar Pradesh,True,270.3188,True,270.3452,270.35,EPSG:6933,unet_dice_v1,6871,9007,,True,True,corrected_shadow_predictions
+32,Parasana,Uttar Pradesh,True,611.7386,True,611.7751,611.78,EPSG:6933,unet_dice_v1,7364,17913,unet_dice_v1,True,True,corrected_shadow_predictions
+33,Phoolpur,Uttar Pradesh,True,232.9606,True,232.9651,232.97,EPSG:6933,unet_dice_v1,4343,12259,,True,True,corrected_shadow_predictions
+34,Tulsipur,Uttar Pradesh,True,169.04,True,169.0423,169.04,EPSG:6933,unet_dice_v1,2220,6042,unet_dice_v1,True,True,corrected_shadow_predictions
+35,Ujhiyani,Uttar Pradesh,True,307.253,True,307.2794,307.28,EPSG:6933,unet_dice_v1,4559,9271,,True,True,corrected_shadow_predictions
+36,Haswapara,Uttar Pradesh,True,425.1249,True,425.1496,425.15,EPSG:6933,unet_dice_v1,7336,16606,,True,True,corrected_shadow_predictions

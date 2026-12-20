@@ -1,0 +1,101 @@
+village_id,village_name,state,cohort,s2_bands_10_ok,s2_indices_5_ok,temporal_15_ok,dem_ok,sar_ok
+1,Piplantri,Rajasthan,existing_18,True,True,True,True,True
+2,Kothariya,Rajasthan,existing_18,True,True,True,True,True
+3,Mandawa,Rajasthan,existing_18,True,True,True,True,True
+22,Gahmar,Uttar Pradesh,existing_18,True,True,True,True,True
+23,Saifai,Uttar Pradesh,existing_18,True,True,True,True,True
+24,Juggaur,Uttar Pradesh,existing_18,True,True,True,True,True
+25,Itaunja,Uttar Pradesh,existing_18,True,True,True,True,True
+26,Dumri Khas,Uttar Pradesh,existing_18,True,True,True,True,True
+27,Bhatkaon,Uttar Pradesh,existing_18,True,True,True,True,True
+28,Chainpur,Uttar Pradesh,existing_18,True,True,True,True,True
+29,Sonbarsa,Uttar Pradesh,existing_18,True,True,True,True,True
+30,Atirajpur,Uttar Pradesh,existing_18,True,True,True,True,True
+31,Baidpura,Uttar Pradesh,existing_18,True,True,True,True,True
+32,Parasana,Uttar Pradesh,existing_18,True,True,True,True,True
+33,Phoolpur,Uttar Pradesh,existing_18,True,True,True,True,True
+34,Tulsipur,Uttar Pradesh,existing_18,True,True,True,True,True
+35,Ujhiyani,Uttar Pradesh,existing_18,True,True,True,True,True
+36,Haswapara,Uttar Pradesh,existing_18,True,True,True,True,True
+42,Neemra,Rajasthan,new_82,True,True,True,True,True
+43,Ramderiya West,Rajasthan,new_82,True,True,True,True,True
+44,Phuleta,Rajasthan,new_82,True,True,True,True,True
+45,Pidawali,Rajasthan,new_82,True,True,True,True,True
+46,Khatepura,Rajasthan,new_82,True,True,True,True,True
+47,Hanutpura,Rajasthan,new_82,True,True,True,True,True
+48,Hirasani,Rajasthan,new_82,True,True,True,True,True
+49,Mahudiya Barod,Madhya Pradesh,new_82,True,True,True,True,True
+50,Dhamariya,Madhya Pradesh,new_82,True,True,True,True,True
+51,Kudail Kudel,Madhya Pradesh,new_82,True,True,True,True,True
+52,Sardarpur,Madhya Pradesh,new_82,True,True,True,True,True
+53,Kalisarai,Madhya Pradesh,new_82,True,True,True,True,True
+54,Chiragpura,Madhya Pradesh,new_82,True,True,True,True,True
+55,Khamghat,Madhya Pradesh,new_82,True,True,True,True,True
+56,Dob,Madhya Pradesh,new_82,True,True,True,True,True
+57,Kannod Mirzi,Madhya Pradesh,new_82,True,True,True,True,True
+58,Gora,Madhya Pradesh,new_82,True,True,True,True,True
+59,Khizarpura,Punjab,new_82,True,True,True,True,True
+60,Seman,Punjab,new_82,True,True,True,True,True
+61,Dubhali,Punjab,new_82,True,True,True,True,True
+62,Malhe Shahwala,Punjab,new_82,True,True,True,True,True
+63,Nassran,Punjab,new_82,True,True,True,True,True
+64,Miani Bola,Punjab,new_82,True,True,True,True,True
+65,Banawala,Punjab,new_82,True,True,True,True,True
+66,Gugran,Punjab,new_82,True,True,True,True,True
+67,Ghamirpur,Punjab,new_82,True,True,True,True,True
+68,Deh Kalan,Punjab,new_82,True,True,True,True,True
+69,Manoharpur,Maharashtra,new_82,True,True,True,True,True
+70,Khodegaon,Maharashtra,new_82,True,True,True,True,True
+71,Sawargaon Jahagir,Maharashtra,new_82,True,True,True,True,True
+72,Yedampayli Kh,Maharashtra,new_82,True,True,True,True,True
+73,Tandali,Maharashtra,new_82,True,True,True,True,True
+74,Ajansonda Kh,Maharashtra,new_82,True,True,True,True,True
+75,Wadfali,Maharashtra,new_82,True,True,True,True,True
+76,Vasuri Kh,Maharashtra,new_82,True,True,True,True,True
+77,Usar,Maharashtra,new_82,True,True,True,True,True
+78,Varne,Maharashtra,new_82,True,True,True,True,True
+79,Valthera,Gujarat,new_82,True,True,True,True,True
+80,Mau Navalpur,Gujarat,new_82,True,True,True,True,True
+81,Chonda,Gujarat,new_82,True,True,True,True,True
+82,Chankhal,Gujarat,new_82,True,True,True,True,True
+83,Sherisa,Gujarat,new_82,True,True,True,True,True
+84,Sodvadar,Gujarat,new_82,True,True,True,True,True
+85,Paldi,Gujarat,new_82,True,True,True,True,True
+86,Kantipani,Gujarat,new_82,True,True,True,True,True
+87,Sipur,Gujarat,new_82,True,True,True,True,True
+88,Chorivad,Gujarat,new_82,True,True,True,True,True
+89,Bhalugadia,Odisha,new_82,True,True,True,True,True
+90,Khairpali,Odisha,new_82,True,True,True,True,True
+91,Sriram,Odisha,new_82,True,True,True,True,True
+92,Jaganathpur,Odisha,new_82,True,True,True,True,True
+93,Routara,Odisha,new_82,True,True,True,True,True
+94,Magadigam,Odisha,new_82,True,True,True,True,True
+95,Nariso,Odisha,new_82,True,True,True,True,True
+96,Andhari,Odisha,new_82,True,True,True,True,True
+97,Sikuan Kala,Odisha,new_82,True,True,True,True,True
+98,Pathuria,Odisha,new_82,True,True,True,True,True
+99,Gudur S C,Karnataka,new_82,True,True,True,True,True
+100,Narasaihna Agrahara,Karnataka,new_82,True,True,True,True,True
+101,Yalakkur,Karnataka,new_82,True,True,True,True,True
+102,Kodagavalli,Karnataka,new_82,True,True,True,True,True
+103,Belegali,Karnataka,new_82,True,True,True,True,True
+104,Timmenahalli,Karnataka,new_82,True,True,True,True,True
+105,Doddnahalli,Karnataka,new_82,True,True,True,True,True
+106,Nijaganahalli,Karnataka,new_82,True,True,True,True,True
+107,Honnesara,Karnataka,new_82,True,True,True,True,True
+108,Sampakhanda,Karnataka,new_82,True,True,True,True,True
+109,Pathraha,Bihar,new_82,True,True,True,True,True
+110,Tola Nimia,Bihar,new_82,True,True,True,True,True
+111,Behea,Bihar,new_82,True,True,True,True,True
+112,Rauda,Bihar,new_82,True,True,True,True,True
+113,Pandui,Bihar,new_82,True,True,True,True,True
+114,Dharhara,Bihar,new_82,True,True,True,True,True
+115,Madhukar Chak Parmanandpur,Bihar,new_82,True,True,True,True,True
+116,Kanahauli Bishundat,Bihar,new_82,True,True,True,True,True
+117,Santpur Parsauni,Bihar,new_82,True,True,True,True,True
+118,Bairia,Bihar,new_82,True,True,True,True,True
+119,Majdia,Assam,new_82,True,True,True,True,True
+120,Choto Ladanguri,Assam,new_82,True,True,True,True,True
+121,Birsing Halanga Char Pt I,Assam,new_82,True,True,True,True,True
+122,Kamarpur Pahar,Assam,new_82,True,True,True,True,True
+123,Bangaldhara,Assam,new_82,True,True,True,True,True

@@ -12,6 +12,11 @@ import {
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getVillagePredictedMapUrl, getVillageLulcAnalytics } from '../services/api';
+import {
+  getGeometryValidityDisplay,
+  getMonitoringStatusDisplay,
+  getRegistryStatusDisplay,
+} from '../utils/registryStatus';
 
 // Fix Vite asset URL resolution for default Leaflet icons
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
@@ -348,9 +353,9 @@ function VillageMap({
                           }`}
                         ></span>
                         <span>
-                          {village.boundary
-                            ? 'Boundary polygon loaded'
-                            : 'Centroid point marker (Boundary pending satellite ingestion)'}
+                          {getGeometryValidityDisplay(village).shortLabel} &bull;{' '}
+                          {getRegistryStatusDisplay(village).label} &bull;{' '}
+                          {getMonitoringStatusDisplay(village).label}
                         </span>
                       </div>
 
@@ -416,7 +421,7 @@ function VillageMap({
             <div className="inspector-body">
               <div className="inspector-hero-card">
                 <div className="inspector-chip-row">
-                  <span className="chip-state">{activeVillage.state || 'Rajasthan'}</span>
+                  <span className="chip-state">{activeVillage.state || 'Unrecorded'}</span>
                   <span className="chip-active">Unit #{activeVillage.id}</span>
                 </div>
                 <h4 className="inspector-name">{activeVillage.name}</h4>
@@ -459,15 +464,25 @@ function VillageMap({
                   </span>
                 </div>
                 <div className="spec-row">
-                  <span className="spec-label">Boundary Data</span>
+                  <span className="spec-label">Boundary Geometry</span>
                   <span
                     className={`spec-value ${
-                      activeVillage.boundary ? 'status-text-green' : 'status-text-amber'
+                      getGeometryValidityDisplay(activeVillage).hasBoundary ? 'status-text-green' : 'status-text-amber'
                     }`}
                   >
-                    {activeVillage.boundary
-                      ? 'Available (MultiPolygon)'
-                      : 'Centroid Point (Boundary Pending)'}
+                    {getGeometryValidityDisplay(activeVillage).label}
+                  </span>
+                </div>
+                <div className="spec-row">
+                  <span className="spec-label">Registry Verification</span>
+                  <span className={`badge badge-${getRegistryStatusDisplay(activeVillage).tone}`}>
+                    {getRegistryStatusDisplay(activeVillage).label}
+                  </span>
+                </div>
+                <div className="spec-row">
+                  <span className="spec-label">Monitoring Status</span>
+                  <span className={`badge badge-${getMonitoringStatusDisplay(activeVillage).tone}`}>
+                    {getMonitoringStatusDisplay(activeVillage).label}
                   </span>
                 </div>
               </div>

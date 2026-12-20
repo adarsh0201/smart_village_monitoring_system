@@ -1,0 +1,12 @@
+{
+  "resampling_continuous": "bilinear_to_10m_canonical_grid",
+  "resampling_categorical_scl": "nearest_neighbour",
+  "disclosure": "Resampling 20 m bands (B05, B06, B07, B8A, B11, B12) to 10 m does not create genuine 10 m spatial detail.",
+  "reflectance_scaling": "DN * 1e-4 clipped to [0.0, 1.0], DN==0 -> NaN",
+  "scl_valid_classes": [
+    4,
+    5,
+    6,
+    7
+  ]
+}

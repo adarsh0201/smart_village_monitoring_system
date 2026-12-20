@@ -1,0 +1,358 @@
+{
+  "feature_names": [
+    "VV_db",
+    "VH_db",
+    "SAR_CR",
+    "RelElev",
+    "TPI",
+    "Slope",
+    "NDVI",
+    "NDWI",
+    "OpticalValid"
+  ],
+  "classes": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    80,
+    90
+  ],
+  "class_names": {
+    "10": "Tree Cover",
+    "20": "Shrubland",
+    "30": "Grassland",
+    "40": "Cropland",
+    "50": "Built-up",
+    "60": "Bare / Sparse",
+    "80": "Water Bodies",
+    "90": "Herbaceous Wetland"
+  },
+  "total_samples": 894525,
+  "development_samples": 711381,
+  "historical_holdout_samples": 183144,
+  "dataset_fingerprint": "188ae8498e5bf8fa",
+  "villages": [
+    {
+      "village_id": 1,
+      "village_name": "Piplantri",
+      "state": "Rajasthan",
+      "split": "development",
+      "valid_pixels": 27713,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 1835,
+        "20": 22832,
+        "30": 2726,
+        "40": 313,
+        "60": 7
+      }
+    },
+    {
+      "village_id": 2,
+      "village_name": "Kothariya",
+      "state": "Rajasthan",
+      "split": "historical_holdout",
+      "valid_pixels": 30152,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 4491,
+        "20": 11642,
+        "30": 11253,
+        "40": 1858,
+        "50": 839,
+        "60": 69
+      }
+    },
+    {
+      "village_id": 3,
+      "village_name": "Mandawa",
+      "state": "Rajasthan",
+      "split": "development",
+      "valid_pixels": 187364,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 1125,
+        "20": 62017,
+        "30": 848,
+        "40": 87254,
+        "50": 32530,
+        "60": 3589,
+        "80": 1
+      }
+    },
+    {
+      "village_id": 4,
+      "village_name": "Bhadla",
+      "state": "Rajasthan",
+      "split": "historical_holdout",
+      "valid_pixels": 69480,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 196,
+        "20": 13111,
+        "30": 767,
+        "40": 4369,
+        "50": 8456,
+        "60": 42581
+      }
+    },
+    {
+      "village_id": 5,
+      "village_name": "Kuldhara",
+      "state": "Rajasthan",
+      "split": "development",
+      "valid_pixels": 69486,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 133,
+        "20": 5355,
+        "30": 11,
+        "40": 10937,
+        "50": 27,
+        "60": 52931,
+        "80": 92
+      }
+    },
+    {
+      "village_id": 22,
+      "village_name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 83252,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 9369,
+        "30": 1810,
+        "40": 46070,
+        "50": 13107,
+        "60": 638,
+        "80": 12258
+      }
+    },
+    {
+      "village_id": 23,
+      "village_name": "Saifai",
+      "state": "Uttar Pradesh",
+      "split": "historical_holdout",
+      "valid_pixels": 51766,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 5172,
+        "20": 16,
+        "30": 5760,
+        "40": 28300,
+        "50": 11710,
+        "60": 805,
+        "80": 3
+      }
+    },
+    {
+      "village_id": 24,
+      "village_name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 86501,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 13706,
+        "20": 87,
+        "30": 18519,
+        "40": 42339,
+        "50": 9338,
+        "60": 2438,
+        "80": 74
+      }
+    },
+    {
+      "village_id": 25,
+      "village_name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 24616,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 8651,
+        "20": 13,
+        "30": 1182,
+        "40": 9613,
+        "50": 5024,
+        "60": 112,
+        "90": 21
+      }
+    },
+    {
+      "village_id": 26,
+      "village_name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 2134,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 618,
+        "30": 23,
+        "40": 1445,
+        "50": 27,
+        "60": 21
+      }
+    },
+    {
+      "village_id": 27,
+      "village_name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 1048,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 260,
+        "30": 1,
+        "40": 771,
+        "50": 16
+      }
+    },
+    {
+      "village_id": 28,
+      "village_name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 16388,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 733,
+        "30": 294,
+        "40": 14652,
+        "50": 709
+      }
+    },
+    {
+      "village_id": 29,
+      "village_name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 8047,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 181,
+        "30": 193,
+        "40": 7651,
+        "50": 20,
+        "60": 2
+      }
+    },
+    {
+      "village_id": 30,
+      "village_name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "split": "historical_holdout",
+      "valid_pixels": 31746,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 1192,
+        "20": 4,
+        "30": 332,
+        "40": 28310,
+        "50": 1901,
+        "60": 7
+      }
+    },
+    {
+      "village_id": 31,
+      "village_name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 27550,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 847,
+        "20": 18,
+        "30": 1234,
+        "40": 24111,
+        "50": 1111,
+        "60": 217,
+        "80": 12
+      }
+    },
+    {
+      "village_id": 32,
+      "village_name": "Parasana",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 61975,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 2865,
+        "20": 2,
+        "30": 3087,
+        "40": 54493,
+        "50": 1461,
+        "60": 56,
+        "80": 2,
+        "90": 9
+      }
+    },
+    {
+      "village_id": 33,
+      "village_name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 23734,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 1266,
+        "20": 4,
+        "30": 1848,
+        "40": 19807,
+        "50": 542,
+        "60": 266,
+        "80": 1
+      }
+    },
+    {
+      "village_id": 34,
+      "village_name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 17265,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 475,
+        "30": 144,
+        "40": 16483,
+        "50": 159,
+        "60": 4
+      }
+    },
+    {
+      "village_id": 35,
+      "village_name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 31262,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 731,
+        "30": 402,
+        "40": 28928,
+        "50": 1201
+      }
+    },
+    {
+      "village_id": 36,
+      "village_name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "split": "development",
+      "valid_pixels": 43046,
+      "excluded_pixels": 0,
+      "class_counts": {
+        "10": 5515,
+        "20": 46,
+        "30": 822,
+        "40": 35418,
+        "50": 1201,
+        "60": 44
+      }
+    }
+  ]
+}

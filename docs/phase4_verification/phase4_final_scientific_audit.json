@@ -1,0 +1,2523 @@
+{
+  "audit_metadata": {
+    "generated_at": "2026-12-12T19:20:27.914188+00:00",
+    "git_branch": "feature/phase4-scientific-validation",
+    "head_commit": "fbdf5d7",
+    "stash": "stash@{0}: On feature/sentinel2-cloud-quality: WIP: preserve frontend development",
+    "audit_mode": "read_only",
+    "overall_phase4_verdict": "PARTIAL"
+  },
+  "section_verdicts": {
+    "0_git_and_safety_hygiene": "PASS",
+    "1_model_generalization_and_validity": "PARTIAL",
+    "2_temporal_comparability_and_change_detection": "PARTIAL",
+    "3_village_registry_and_boundary_provenance": "FAIL",
+    "4_area_calculation_and_geospatial_correctness": "PARTIAL",
+    "5_monitoring_reliability_cross_check": "PASS",
+    "6_report_and_api_consistency": "PARTIAL",
+    "7_scientific_claims_audit": "PARTIAL"
+  },
+  "model_audit": {
+    "model_version": "hist_gb_9feat_v2",
+    "n_features_in_": 9,
+    "feature_schema": [
+      "VV_db",
+      "VH_db",
+      "SAR_CR",
+      "RelElev",
+      "TPI",
+      "Slope",
+      "NDVI",
+      "NDWI",
+      "OpticalValid"
+    ],
+    "training_villages_count": 16,
+    "holdout_villages_count": 4,
+    "train_villages": [
+      "Piplantri",
+      "Mandawa",
+      "Kuldhara",
+      "Gahmar",
+      "Juggaur",
+      "Itaunja",
+      "Dumri Khas",
+      "Bhatkaon",
+      "Chainpur",
+      "Sonbarsa",
+      "Baidpura",
+      "Parasana",
+      "Phoolpur",
+      "Tulsipur",
+      "Ujhiyani",
+      "Haswapara"
+    ],
+    "holdout_villages": [
+      "Kothariya",
+      "Bhadla",
+      "Saifai",
+      "Atirajpur"
+    ],
+    "grouped_cv_4fold": {
+      "folds": [
+        {
+          "fold": 1,
+          "val_villages_count": 3,
+          "val_pixels": 59999,
+          "accuracy": 0.4143,
+          "macro_f1": 0.2476
+        },
+        {
+          "fold": 2,
+          "val_villages_count": 3,
+          "val_pixels": 57265,
+          "accuracy": 0.4035,
+          "macro_f1": 0.1964
+        },
+        {
+          "fold": 3,
+          "val_villages_count": 4,
+          "val_pixels": 56676,
+          "accuracy": 0.5531,
+          "macro_f1": 0.2348
+        },
+        {
+          "fold": 4,
+          "val_villages_count": 6,
+          "val_pixels": 57013,
+          "accuracy": 0.6443,
+          "macro_f1": 0.2409
+        }
+      ],
+      "mean_accuracy": 0.5038,
+      "mean_macro_f1": 0.2299
+    },
+    "holdout_overall": {
+      "overall_accuracy": 0.5745,
+      "balanced_accuracy": 0.4238,
+      "macro_f1": 0.3636,
+      "weighted_f1": 0.5727,
+      "labels": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        80,
+        90
+      ],
+      "label_names": [
+        "Tree cover (10)",
+        "Shrubland (20)",
+        "Grassland (30)",
+        "Cropland (40)",
+        "Built-up (50)",
+        "Bare / sparse veg (60)",
+        "Permanent water (80)",
+        "Herbaceous wetland (90)"
+      ],
+      "confusion_matrix": [
+        [
+          5170,
+          2441,
+          923,
+          543,
+          1591,
+          181,
+          202,
+          0
+        ],
+        [
+          760,
+          12425,
+          508,
+          2984,
+          713,
+          7233,
+          150,
+          0
+        ],
+        [
+          1406,
+          9197,
+          2728,
+          2270,
+          1226,
+          1098,
+          187,
+          0
+        ],
+        [
+          3176,
+          1425,
+          8611,
+          41468,
+          4891,
+          3169,
+          94,
+          3
+        ],
+        [
+          2907,
+          409,
+          1243,
+          2457,
+          9071,
+          6613,
+          167,
+          39
+        ],
+        [
+          78,
+          3425,
+          178,
+          3603,
+          1757,
+          34356,
+          64,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "10": {
+          "class_name": "Tree cover",
+          "support": 11051,
+          "precision": 0.383,
+          "recall": 0.4678,
+          "f1": 0.4212,
+          "commission_error": 0.617,
+          "omission_error": 0.5322
+        },
+        "20": {
+          "class_name": "Shrubland",
+          "support": 24773,
+          "precision": 0.4237,
+          "recall": 0.5016,
+          "f1": 0.4594,
+          "commission_error": 0.5763,
+          "omission_error": 0.4984
+        },
+        "30": {
+          "class_name": "Grassland",
+          "support": 18112,
+          "precision": 0.1922,
+          "recall": 0.1506,
+          "f1": 0.1689,
+          "commission_error": 0.8078,
+          "omission_error": 0.8494
+        },
+        "40": {
+          "class_name": "Cropland",
+          "support": 62837,
+          "precision": 0.7776,
+          "recall": 0.6599,
+          "f1": 0.714,
+          "commission_error": 0.2224,
+          "omission_error": 0.3401
+        },
+        "50": {
+          "class_name": "Built-up",
+          "support": 22906,
+          "precision": 0.4712,
+          "recall": 0.396,
+          "f1": 0.4304,
+          "commission_error": 0.5288,
+          "omission_error": 0.604
+        },
+        "60": {
+          "class_name": "Bare / sparse veg",
+          "support": 43462,
+          "precision": 0.6525,
+          "recall": 0.7905,
+          "f1": 0.7149,
+          "commission_error": 0.3475,
+          "omission_error": 0.2095
+        },
+        "80": {
+          "class_name": "Permanent water",
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0
+        },
+        "90": {
+          "class_name": "Herbaceous wetland",
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0
+        }
+      }
+    },
+    "holdout_rajasthan": {
+      "accuracy": 0.5119,
+      "balanced_accuracy": 0.3255,
+      "macro_f1_all_8_labels": 0.2455,
+      "macro_f1_present_classes": 0.3274,
+      "weighted_f1": 0.4791,
+      "per_class": {
+        "10": {
+          "class_name": "Tree cover",
+          "support": 4687,
+          "precision": 0.4763,
+          "recall": 0.3382,
+          "f1": 0.3955,
+          "commission_error": 0.5237,
+          "omission_error": 0.6618,
+          "predicted_count": 3328,
+          "true_positive": 1585
+        },
+        "20": {
+          "class_name": "Shrubland",
+          "support": 24753,
+          "precision": 0.4261,
+          "recall": 0.502,
+          "f1": 0.4609,
+          "commission_error": 0.5739,
+          "omission_error": 0.498,
+          "predicted_count": 29162,
+          "true_positive": 12425
+        },
+        "30": {
+          "class_name": "Grassland",
+          "support": 12020,
+          "precision": 0.4102,
+          "recall": 0.0885,
+          "f1": 0.1456,
+          "commission_error": 0.5898,
+          "omission_error": 0.9115,
+          "predicted_count": 2594,
+          "true_positive": 1064
+        },
+        "40": {
+          "class_name": "Cropland",
+          "support": 6227,
+          "precision": 0.1042,
+          "recall": 0.1407,
+          "f1": 0.1197,
+          "commission_error": 0.8958,
+          "omission_error": 0.8593,
+          "predicted_count": 8407,
+          "true_positive": 876
+        },
+        "50": {
+          "class_name": "Built-up",
+          "support": 9295,
+          "precision": 0.2317,
+          "recall": 0.0795,
+          "f1": 0.1184,
+          "commission_error": 0.7683,
+          "omission_error": 0.9205,
+          "predicted_count": 3189,
+          "true_positive": 739
+        },
+        "60": {
+          "class_name": "Bare / sparse veg",
+          "support": 42650,
+          "precision": 0.6581,
+          "recall": 0.8044,
+          "f1": 0.724,
+          "commission_error": 0.3419,
+          "omission_error": 0.1956,
+          "predicted_count": 52128,
+          "true_positive": 34308
+        },
+        "80": {
+          "class_name": "Permanent water",
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0,
+          "predicted_count": 784,
+          "true_positive": 0
+        },
+        "90": {
+          "class_name": "Herbaceous wetland",
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0,
+          "predicted_count": 40,
+          "true_positive": 0
+        }
+      }
+    },
+    "holdout_uttar_pradesh": {
+      "accuracy": 0.6493,
+      "balanced_accuracy": 0.3178,
+      "macro_f1_all_8_labels": 0.2569,
+      "macro_f1_present_classes": 0.2936,
+      "weighted_f1": 0.681,
+      "per_class": {
+        "10": {
+          "class_name": "Tree cover",
+          "support": 6364,
+          "precision": 0.3525,
+          "recall": 0.5633,
+          "f1": 0.4337,
+          "commission_error": 0.6475,
+          "omission_error": 0.4367,
+          "predicted_count": 10169,
+          "true_positive": 3585
+        },
+        "20": {
+          "class_name": "Shrubland",
+          "support": 20,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0,
+          "predicted_count": 160,
+          "true_positive": 0
+        },
+        "30": {
+          "class_name": "Grassland",
+          "support": 6092,
+          "precision": 0.1435,
+          "recall": 0.2731,
+          "f1": 0.1881,
+          "commission_error": 0.8565,
+          "omission_error": 0.7269,
+          "predicted_count": 11597,
+          "true_positive": 1664
+        },
+        "40": {
+          "class_name": "Cropland",
+          "support": 56610,
+          "precision": 0.9037,
+          "recall": 0.717,
+          "f1": 0.7996,
+          "commission_error": 0.0963,
+          "omission_error": 0.283,
+          "predicted_count": 44920,
+          "true_positive": 40592
+        },
+        "50": {
+          "class_name": "Built-up",
+          "support": 13611,
+          "precision": 0.5188,
+          "recall": 0.6122,
+          "f1": 0.5616,
+          "commission_error": 0.4812,
+          "omission_error": 0.3878,
+          "predicted_count": 16060,
+          "true_positive": 8332
+        },
+        "60": {
+          "class_name": "Bare / sparse veg",
+          "support": 812,
+          "precision": 0.0918,
+          "recall": 0.0591,
+          "f1": 0.0719,
+          "commission_error": 0.9082,
+          "omission_error": 0.9409,
+          "predicted_count": 523,
+          "true_positive": 48
+        },
+        "80": {
+          "class_name": "Permanent water",
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0,
+          "predicted_count": 80,
+          "true_positive": 0
+        },
+        "90": {
+          "class_name": "Herbaceous wetland",
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "commission_error": 1.0,
+          "omission_error": 1.0,
+          "predicted_count": 3,
+          "true_positive": 0
+        }
+      }
+    },
+    "calibration": {
+      "calibrated": false,
+      "oof_metrics": {
+        "n": 230953,
+        "accuracy": 0.5025,
+        "brier_score_multiclass": 0.6388,
+        "log_loss": 1.3698,
+        "ece_10_equal_width_bins": 0.091,
+        "mean_max_probability": 0.5934
+      },
+      "holdout_metrics": {
+        "n": 183144,
+        "accuracy": 0.5745,
+        "brier_score_multiclass": 0.5872,
+        "log_loss": 1.2183,
+        "ece_10_equal_width_bins": 0.0778,
+        "mean_max_probability": 0.6523
+      },
+      "selected_review_threshold_calibration_report": 0.6,
+      "recommended_review_threshold_scientific_audit_py": 0.55,
+      "holdout_at_selected_threshold": {
+        "accepted_fraction": 0.5743,
+        "review_fraction": 0.4257,
+        "accepted_accuracy": 0.6891,
+        "review_accuracy": 0.4199
+      }
+    },
+    "suitability_assessment": {
+      "exploratory_village_monitoring": true,
+      "operational_decision_support": false,
+      "reasons": [
+        "Balanced accuracy is 0.4238 and Macro F1 is 0.3636 on 4-village holdout (4-fold CV mean Macro F1 is 0.2299).",
+        "Candidate selection in evaluate_models.py used the 4-village holdout macro F1 directly instead of CV-only selection.",
+        "Grassland (30) F1 is 0.1689; Permanent Water (80) has only 3 holdout pixels (F1=0.0, 864 false positives); Rajasthan Cropland F1=0.1197, Built-up F1=0.1184.",
+        "Reference labels are ESA WorldCover 2021 (5-year gap to Oct-Dec 2026 Sentinel-2 imagery; no field truth).",
+        "Probabilities are uncalibrated (holdout ECE=0.0778, overconfident in [0.9,1.0] bin: 0.9331 prob vs 0.7317 accuracy)."
+      ]
+    }
+  },
+  "temporal_summary": {
+    "total_villages": 20,
+    "single_s2_scene_villages": 16,
+    "multi_s2_scene_villages": 4,
+    "scientifically_valid_reliable_long_term_change_villages": 0,
+    "lulc_transition_single_period_only_villages": 20,
+    "cross_year_sar_optical_mismatch_villages": [
+      "Gahmar (S2 Mar 2024 vs S1 Nov 2026)",
+      "Bhadla (S2 Mar 2024 vs S1 Oct/Nov 2026)"
+    ]
+  },
+  "registry_summary": {
+    "total_villages": 20,
+    "valid_boundary_geometry_count": 20,
+    "verified_status_count": 20,
+    "lgd_code_populated_count": 0,
+    "boundary_source_populated_count": 0,
+    "subdistrict_populated_count": 0,
+    "registry_import_logs_in_prod_db": 2,
+    "prod_db_has_test_fixture_logs": true,
+    "nationwide_claims_supported": false,
+    "official_provenance_claims_supported": false
+  },
+  "area_summary": {
+    "unit_tests_passed": true,
+    "partial_dem_coverage_villages": [
+      {
+        "id": 27,
+        "name": "Bhatkaon",
+        "wc_valid_px": 1055,
+        "pred_valid_px": 288,
+        "coverage_ratio_pct": 27.3
+      },
+      {
+        "id": 31,
+        "name": "Baidpura",
+        "wc_valid_px": 27572,
+        "pred_valid_px": 5637,
+        "coverage_ratio_pct": 20.44
+      },
+      {
+        "id": 35,
+        "name": "Ujhiyani",
+        "wc_valid_px": 31287,
+        "pred_valid_px": 1195,
+        "coverage_ratio_pct": 3.82
+      }
+    ]
+  },
+  "test_results_observed": {
+    "focused_phase4_and_cloud_masking": "Ran 39 tests in 21.036s - OK",
+    "full_backend_suite": "Ran 81 tests in 21.004s - OK",
+    "django_system_check": "System check identified no issues (0 silenced).",
+    "migrations_check": "No changes detected",
+    "prod_monitoring_run_count": 40,
+    "prod_monitoring_run_duplicates": 0
+  },
+  "unresolved_issues": [
+    {
+      "severity": "critical",
+      "area": "registry",
+      "summary": "All 20 villages are marked registry_status='verified' with lgd_code=None, boundary_source='', boundary_version='', subdistrict=''. Frontend hardcodes 'Official Polygon' and 'Active' monitoring."
+    },
+    {
+      "severity": "high",
+      "area": "area_coverage",
+      "summary": "Three UP villages have severe partial DEM/prediction clipping vs WorldCover AOI: Ujhiyani (3.82%, 11.95 ha predicted vs 307.28 ha boundary), Baidpura (20.44%, 56.37 ha vs 270.35 ha), Bhatkaon (27.30%, 2.88 ha vs 9.60 ha), unreported by analytics/report APIs."
+    },
+    {
+      "severity": "high",
+      "area": "model",
+      "summary": "HistGradientBoosting candidate selection in evaluate_models.py used holdout macro F1 directly; Grassland F1=0.1689, Permanent Water F1=0.0 (3 holdout px, 864 FPs), Rajasthan macro F1=0.2455 / Cropland F1=0.1197 / Built-up F1=0.1184; GroupKFold mean Macro F1=0.2299."
+    },
+    {
+      "severity": "high",
+      "area": "temporal",
+      "summary": "0/20 villages currently have reliable multi-period temporal change (16 single-scene, 2 misaligned_rasters, 1 season_mismatch, 1 missing endpoint indices); Gahmar and Bhadla fuse March 2024 optical composites with Oct/Nov 2026 S1 SAR."
+    },
+    {
+      "severity": "medium",
+      "area": "change_detection_code",
+      "summary": "change_detection/views.py silently falls back to px_ha=0.01 on ValueError from get_raster_pixel_area_hectares (L68-71, L214-217), compare_categorical_lulc_rasters checks shape without CRS/transform equality, and _epoch_methodology defaults cannot distinguish un-tagged processing differences."
+    },
+    {
+      "severity": "medium",
+      "area": "registry_code",
+      "summary": "detect_duplicate_candidate matches lgd_code globally without validating state/district consistency; coerce_multipolygon silently assigns SRID 4326 when SRID is missing; IoU computed in degree squared area."
+    },
+    {
+      "severity": "medium",
+      "area": "api_ui_consistency",
+      "summary": "Threshold mismatch (calibration_report.json=0.60 vs scientific_audit.py=0.55 fallback); Gahmar has 50.21% low-confidence pixels yet prediction_status='prediction_generated'; Reports.jsx does not consume /api/reports/villages/<id>/ and hardcodes 'Government of Rajasthan'; ChangeDetection.jsx cites dNDWI>+0.20 (backend uses 0.15) and claims groundwater recharge / reservoir volume."
+    },
+    {
+      "severity": "low",
+      "area": "db_migration_and_logs",
+      "summary": "Migration 0008_monitoringrun_unique_constraint verified on test DB but not yet applied to prod DB; prod RegistryImportLog contains 2 test_fixture rows from 2026-12-12."
+    }
+  ],
+  "villages_matrix": [
+    {
+      "id": 1,
+      "name": "Piplantri",
+      "district": "Rajsamand",
+      "subdistrict": null,
+      "state": "Rajasthan",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 2,
+        "s2_scenes": [
+          {
+            "id": 1,
+            "scene_id": "S2B_43RCH_20240322_0_L2A",
+            "date": "2024-03-22",
+            "doy": 82,
+            "season": "Zaid / Pre-Monsoon (Mar-May)",
+            "cloud_cover_scene_pct": 0.000176,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          },
+          {
+            "id": 28,
+            "scene_id": "S2A_43RCH_20261104_0_L2A",
+            "date": "2026-11-04",
+            "doy": 308,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2A_43RCH_20261104_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-04"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2026-11-04) from median composite: S2B_43RCH_20240322_0_L2A",
+        "crs": "EPSG:32643",
+        "shape_wh": [
+          212,
+          204
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          376780.0,
+          0.0,
+          -10.0,
+          2776070.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.94,
+        "aoi_optical_nodata_pct": 0.06,
+        "provenance_reported_coverage_pct": 99.94
+      },
+      "area_validation": {
+        "db_area_hectares": 1050.0,
+        "polygon_equal_area_ha_epsg6933": 273.3032,
+        "raster_valid_predicted_pixels": 27713,
+        "raster_valid_area_hectares": 277.13,
+        "worldcover_aoi_pixels": 27738,
+        "prediction_to_worldcover_coverage_pct": 99.91
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "season_comparable": false,
+        "days_between": 957,
+        "seasonal_day_offset": 139,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 83.05,
+        "ref_disagreement_ha": 46.97,
+        "warnings": [
+          "Season mismatch warning: T1 (2024-03-22, Zaid / Pre-Monsoon (Mar-May)) and T2 (2026-11-04, Rabi / Post-Monsoon (Oct-Feb)) have a 139-day seasonal offset (957 days apart); differences may reflect seasonal phenology rather than reliable long-term change.",
+          "Raster alignment warning: T1 ((496, 505), EPSG:32643) and T2 ((204, 214), EPSG:32643) do not share an identical CRS, grid shape, and geotransform."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Kothariya",
+      "district": "Rajsamand",
+      "subdistrict": null,
+      "state": "Rajasthan",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 29,
+            "scene_id": "S2A_43RCH_20261104_0_L2A",
+            "date": "2026-11-04",
+            "doy": 308,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2A_43RCH_20261104_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-04"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32643",
+        "shape_wh": [
+          266,
+          222
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          384460.0,
+          0.0,
+          -10.0,
+          2758490.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.8,
+        "aoi_optical_nodata_pct": 0.2,
+        "provenance_reported_coverage_pct": 99.83
+      },
+      "area_validation": {
+        "db_area_hectares": 1420.0,
+        "polygon_equal_area_ha_epsg6933": 296.841,
+        "raster_valid_predicted_pixels": 30152,
+        "raster_valid_area_hectares": 301.52,
+        "worldcover_aoi_pixels": 30172,
+        "prediction_to_worldcover_coverage_pct": 99.93
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 42.39,
+        "ref_disagreement_ha": 173.7,
+        "warnings": []
+      }
+    },
+    {
+      "id": 3,
+      "name": "Mandawa",
+      "district": "Jhunjhunu",
+      "subdistrict": null,
+      "state": "Rajasthan",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 30,
+            "scene_id": "S2B_43REM_20261028_1_L2A",
+            "date": "2026-10-28",
+            "doy": 301,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_43REM_20261028_1_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-10-28"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32643",
+        "shape_wh": [
+          657,
+          528
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          510360.0,
+          0.0,
+          -10.0,
+          3105320.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.98,
+        "aoi_optical_nodata_pct": 0.02,
+        "provenance_reported_coverage_pct": 99.99
+      },
+      "area_validation": {
+        "db_area_hectares": 2100.0,
+        "polygon_equal_area_ha_epsg6933": 1889.4153,
+        "raster_valid_predicted_pixels": 187364,
+        "raster_valid_area_hectares": 1873.64,
+        "worldcover_aoi_pixels": 190056,
+        "prediction_to_worldcover_coverage_pct": 98.58
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 42.11,
+        "ref_disagreement_ha": 1084.68,
+        "warnings": []
+      }
+    },
+    {
+      "id": 4,
+      "name": "Bhadla",
+      "district": "Phalodi",
+      "subdistrict": null,
+      "state": "Rajasthan",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 2,
+        "s2_scenes": [
+          {
+            "id": 2,
+            "scene_id": "S2A_42RYR_20240330_0_L2A",
+            "date": "2024-03-30",
+            "doy": 90,
+            "season": "Zaid / Pre-Monsoon (Mar-May)",
+            "cloud_cover_scene_pct": 1.153351,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          },
+          {
+            "id": 31,
+            "scene_id": "S2A_42RYR_20261028_0_L2A",
+            "date": "2026-10-28",
+            "doy": 301,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2A_42RYR_20240330_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2024-03-30"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2024-03-30) from median composite: S2A_42RYR_20261028_0_L2A",
+        "crs": "EPSG:32643",
+        "shape_wh": [
+          301,
+          301
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          193970.0,
+          0.0,
+          -10.0,
+          3051420.0
+        ],
+        "aoi_valid_optical_coverage_pct": 100.0,
+        "aoi_optical_nodata_pct": 0.0,
+        "provenance_reported_coverage_pct": 100.0
+      },
+      "area_validation": {
+        "db_area_hectares": 3500.0,
+        "polygon_equal_area_ha_epsg6933": 687.9708,
+        "raster_valid_predicted_pixels": 69480,
+        "raster_valid_area_hectares": 694.8,
+        "worldcover_aoi_pixels": 69496,
+        "prediction_to_worldcover_coverage_pct": 99.98
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "misaligned_rasters",
+        "reliable_long_term_change": false,
+        "season_comparable": false,
+        "days_between": 942,
+        "seasonal_day_offset": 154,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 55.0,
+        "ref_disagreement_ha": 312.65,
+        "warnings": [
+          "Season mismatch warning: T1 (2024-03-30, Zaid / Pre-Monsoon (Mar-May)) and T2 (2026-10-28, Rabi / Post-Monsoon (Oct-Feb)) have a 154-day seasonal offset (942 days apart); differences may reflect seasonal phenology rather than reliable long-term change.",
+          "Raster alignment warning: T1 ((512, 488), EPSG:32642) and T2 ((308, 294), EPSG:32642) do not share an identical CRS, grid shape, and geotransform."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "Kuldhara",
+      "district": "Jaisalmer",
+      "subdistrict": null,
+      "state": "Rajasthan",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 32,
+            "scene_id": "S2A_42RXQ_20261028_0_L2A",
+            "date": "2026-10-28",
+            "doy": 301,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2A_42RXQ_20261028_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-10-28"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32642",
+        "shape_wh": [
+          301,
+          301
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          675650.0,
+          0.0,
+          -10.0,
+          2974420.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.86,
+        "aoi_optical_nodata_pct": 0.14,
+        "provenance_reported_coverage_pct": 99.9
+      },
+      "area_validation": {
+        "db_area_hectares": 1800.0,
+        "polygon_equal_area_ha_epsg6933": 688.8475,
+        "raster_valid_predicted_pixels": 69486,
+        "raster_valid_area_hectares": 694.86,
+        "worldcover_aoi_pixels": 69498,
+        "prediction_to_worldcover_coverage_pct": 99.98
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 74.25,
+        "ref_disagreement_ha": 178.9,
+        "warnings": []
+      }
+    },
+    {
+      "id": 22,
+      "name": "Gahmar",
+      "district": "Ghazipur",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 4,
+        "s2_scenes": [
+          {
+            "id": 7,
+            "scene_id": "S2A_44RQP_20240315_0_L2A",
+            "date": "2024-03-15",
+            "doy": 75,
+            "season": "Zaid / Pre-Monsoon (Mar-May)",
+            "cloud_cover_scene_pct": 0.00209,
+            "aoi_cloud_cover_pct": 0.01,
+            "bands_count": 7,
+            "indices": []
+          },
+          {
+            "id": 6,
+            "scene_id": "S2A_44RQP_20240325_0_L2A",
+            "date": "2024-03-25",
+            "doy": 85,
+            "season": "Zaid / Pre-Monsoon (Mar-May)",
+            "cloud_cover_scene_pct": 17.917131,
+            "aoi_cloud_cover_pct": 54.13,
+            "bands_count": 7,
+            "indices": []
+          },
+          {
+            "id": 5,
+            "scene_id": "S2B_44RQP_20240330_0_L2A",
+            "date": "2024-03-30",
+            "doy": 90,
+            "season": "Zaid / Pre-Monsoon (Mar-May)",
+            "cloud_cover_scene_pct": 0.001695,
+            "aoi_cloud_cover_pct": 0.01,
+            "bands_count": 7,
+            "indices": []
+          },
+          {
+            "id": 27,
+            "scene_id": "S2B_44RQP_20261026_0_L2A",
+            "date": "2026-10-26",
+            "doy": 299,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.01,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "temporal_median_composite",
+        "composite_source_scenes": [
+          "S2B_44RQP_20240330_0_L2A",
+          "S2A_44RQP_20240325_0_L2A",
+          "S2A_44RQP_20240315_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2024-03-15",
+          "2024-03-25",
+          "2024-03-30"
+        ],
+        "composite_season_span_days": 15,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2024-03-15) from median composite: S2B_44RQP_20261026_0_L2A",
+        "crs": "EPSG:32645",
+        "shape_wh": [
+          452,
+          353
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          176970.0,
+          0.0,
+          -10.0,
+          2825520.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.72,
+        "aoi_optical_nodata_pct": 0.28,
+        "provenance_reported_coverage_pct": 99.72
+      },
+      "area_validation": {
+        "db_area_hectares": 822.83,
+        "polygon_equal_area_ha_epsg6933": 821.8674,
+        "raster_valid_predicted_pixels": 83252,
+        "raster_valid_area_hectares": 832.52,
+        "worldcover_aoi_pixels": 83282,
+        "prediction_to_worldcover_coverage_pct": 99.96
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 65.47,
+        "ref_disagreement_ha": 287.46,
+        "warnings": []
+      }
+    },
+    {
+      "id": 23,
+      "name": "Saifai",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 33,
+            "scene_id": "S2B_44RKQ_20261111_0_L2A",
+            "date": "2026-11-11",
+            "doy": 315,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RKQ_20261111_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-11"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          344,
+          339
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          296040.0,
+          0.0,
+          -10.0,
+          2985190.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.73,
+        "aoi_optical_nodata_pct": 0.27,
+        "provenance_reported_coverage_pct": 99.79
+      },
+      "area_validation": {
+        "db_area_hectares": 509.95,
+        "polygon_equal_area_ha_epsg6933": 509.8468,
+        "raster_valid_predicted_pixels": 51766,
+        "raster_valid_area_hectares": 517.66,
+        "worldcover_aoi_pixels": 51795,
+        "prediction_to_worldcover_coverage_pct": 99.94
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 59.17,
+        "ref_disagreement_ha": 211.35,
+        "warnings": []
+      }
+    },
+    {
+      "id": 24,
+      "name": "Juggaur",
+      "district": "Lucknow",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 34,
+            "scene_id": "S2C_44RNQ_20261123_0_L2A",
+            "date": "2026-11-23",
+            "doy": 327,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RNQ_20261123_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-23"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          320,
+          408
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          506780.0,
+          0.0,
+          -10.0,
+          2974570.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.99,
+        "aoi_optical_nodata_pct": 0.01,
+        "provenance_reported_coverage_pct": 99.99
+      },
+      "area_validation": {
+        "db_area_hectares": 856.22,
+        "polygon_equal_area_ha_epsg6933": 856.9035,
+        "raster_valid_predicted_pixels": 86501,
+        "raster_valid_area_hectares": 865.01,
+        "worldcover_aoi_pixels": 86523,
+        "prediction_to_worldcover_coverage_pct": 99.97
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 44.84,
+        "ref_disagreement_ha": 477.15,
+        "warnings": []
+      }
+    },
+    {
+      "id": 25,
+      "name": "Itaunja",
+      "district": "Lucknow",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 35,
+            "scene_id": "S2C_44RMR_20261123_0_L2A",
+            "date": "2026-11-23",
+            "doy": 327,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RMR_20261123_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-23"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          205,
+          211
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          489250.0,
+          0.0,
+          -10.0,
+          2996770.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.94,
+        "aoi_optical_nodata_pct": 0.06,
+        "provenance_reported_coverage_pct": 99.96
+      },
+      "area_validation": {
+        "db_area_hectares": 241.91,
+        "polygon_equal_area_ha_epsg6933": 242.1025,
+        "raster_valid_predicted_pixels": 24616,
+        "raster_valid_area_hectares": 246.16,
+        "worldcover_aoi_pixels": 24630,
+        "prediction_to_worldcover_coverage_pct": 99.94
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 53.43,
+        "ref_disagreement_ha": 114.63,
+        "warnings": []
+      }
+    },
+    {
+      "id": 26,
+      "name": "Dumri Khas",
+      "district": "Gorakhpur",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 36,
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "date": "2026-10-26",
+            "doy": 299,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-10-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          64,
+          56
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          712640.0,
+          0.0,
+          -10.0,
+          2972490.0
+        ],
+        "aoi_valid_optical_coverage_pct": 97.8,
+        "aoi_optical_nodata_pct": 2.2,
+        "provenance_reported_coverage_pct": 97.89
+      },
+      "area_validation": {
+        "db_area_hectares": 20.16,
+        "polygon_equal_area_ha_epsg6933": 20.1517,
+        "raster_valid_predicted_pixels": 2134,
+        "raster_valid_area_hectares": 21.34,
+        "worldcover_aoi_pixels": 2140,
+        "prediction_to_worldcover_coverage_pct": 99.72
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 70.01,
+        "ref_disagreement_ha": 6.4,
+        "warnings": []
+      }
+    },
+    {
+      "id": 27,
+      "name": "Bhatkaon",
+      "district": "Gorakhpur",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 37,
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "date": "2026-10-26",
+            "doy": 299,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-10-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          61,
+          33
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          745540.0,
+          0.0,
+          -10.0,
+          2924450.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.62,
+        "aoi_optical_nodata_pct": 0.38,
+        "provenance_reported_coverage_pct": 99.81
+      },
+      "area_validation": {
+        "db_area_hectares": 9.6,
+        "polygon_equal_area_ha_epsg6933": 9.5966,
+        "raster_valid_predicted_pixels": 288,
+        "raster_valid_area_hectares": 2.88,
+        "worldcover_aoi_pixels": 1055,
+        "prediction_to_worldcover_coverage_pct": 27.3
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 43.75,
+        "ref_disagreement_ha": 1.62,
+        "warnings": []
+      }
+    },
+    {
+      "id": 28,
+      "name": "Chainpur",
+      "district": "Deoria",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 38,
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "date": "2026-10-26",
+            "doy": 299,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-10-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32645",
+        "shape_wh": [
+          217,
+          119
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          175830.0,
+          0.0,
+          -10.0,
+          2956770.0
+        ],
+        "aoi_valid_optical_coverage_pct": 98.65,
+        "aoi_optical_nodata_pct": 1.35,
+        "provenance_reported_coverage_pct": 98.65
+      },
+      "area_validation": {
+        "db_area_hectares": 160.3,
+        "polygon_equal_area_ha_epsg6933": 160.135,
+        "raster_valid_predicted_pixels": 16388,
+        "raster_valid_area_hectares": 163.88,
+        "worldcover_aoi_pixels": 16405,
+        "prediction_to_worldcover_coverage_pct": 99.9
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 76.86,
+        "ref_disagreement_ha": 37.93,
+        "warnings": []
+      }
+    },
+    {
+      "id": 29,
+      "name": "Sonbarsa",
+      "district": "Deoria",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 39,
+            "scene_id": "S2B_44RQQ_20261026_0_L2A",
+            "date": "2026-10-26",
+            "doy": 299,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RQQ_20261026_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-10-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32645",
+        "shape_wh": [
+          110,
+          142
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          158990.0,
+          0.0,
+          -10.0,
+          2926200.0
+        ],
+        "aoi_valid_optical_coverage_pct": 92.43,
+        "aoi_optical_nodata_pct": 7.57,
+        "provenance_reported_coverage_pct": 92.44
+      },
+      "area_validation": {
+        "db_area_hectares": 77.94,
+        "polygon_equal_area_ha_epsg6933": 77.8782,
+        "raster_valid_predicted_pixels": 8047,
+        "raster_valid_area_hectares": 80.47,
+        "worldcover_aoi_pixels": 8055,
+        "prediction_to_worldcover_coverage_pct": 99.9
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 67.76,
+        "ref_disagreement_ha": 25.94,
+        "warnings": []
+      }
+    },
+    {
+      "id": 30,
+      "name": "Atirajpur",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 2,
+        "s2_scenes": [
+          {
+            "id": 4,
+            "scene_id": "S2A_44RKQ_20240331_0_L2A",
+            "date": "2024-03-31",
+            "doy": 91,
+            "season": "Zaid / Pre-Monsoon (Mar-May)",
+            "cloud_cover_scene_pct": 0.000113,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          },
+          {
+            "id": 40,
+            "scene_id": "S2B_44RKQ_20261111_0_L2A",
+            "date": "2026-11-11",
+            "doy": 315,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RKQ_20261111_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-11"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": "Excluded 1 out-of-season scene(s) (> 120 days from 2026-11-11) from median composite: S2A_44RKQ_20240331_0_L2A",
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          220,
+          296
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          297770.0,
+          0.0,
+          -10.0,
+          2986050.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.9,
+        "aoi_optical_nodata_pct": 0.1,
+        "provenance_reported_coverage_pct": 99.91
+      },
+      "area_validation": {
+        "db_area_hectares": 312.09,
+        "polygon_equal_area_ha_epsg6933": 312.024,
+        "raster_valid_predicted_pixels": 31746,
+        "raster_valid_area_hectares": 317.46,
+        "worldcover_aoi_pixels": 31765,
+        "prediction_to_worldcover_coverage_pct": 99.94
+      },
+      "change_detection": {
+        "observed_available": true,
+        "reliability_status": "season_mismatch",
+        "reliable_long_term_change": false,
+        "season_comparable": false,
+        "days_between": 955,
+        "seasonal_day_offset": 141,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 74.31,
+        "ref_disagreement_ha": 81.56,
+        "warnings": [
+          "Season mismatch warning: T1 (2024-03-31, Zaid / Pre-Monsoon (Mar-May)) and T2 (2026-11-11, Rabi / Post-Monsoon (Oct-Feb)) have a 141-day seasonal offset (955 days apart); differences may reflect seasonal phenology rather than reliable long-term change."
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "name": "Baidpura",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 41,
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "date": "2026-11-26",
+            "doy": 330,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          274,
+          207
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          299340.0,
+          0.0,
+          -10.0,
+          2974550.0
+        ],
+        "aoi_valid_optical_coverage_pct": 83.7,
+        "aoi_optical_nodata_pct": 16.3,
+        "provenance_reported_coverage_pct": 100.0
+      },
+      "area_validation": {
+        "db_area_hectares": 270.39,
+        "polygon_equal_area_ha_epsg6933": 270.3452,
+        "raster_valid_predicted_pixels": 5637,
+        "raster_valid_area_hectares": 56.37,
+        "worldcover_aoi_pixels": 27572,
+        "prediction_to_worldcover_coverage_pct": 20.44
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 86.61,
+        "ref_disagreement_ha": 7.55,
+        "warnings": []
+      }
+    },
+    {
+      "id": 32,
+      "name": "Parasana",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 42,
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "date": "2026-11-26",
+            "doy": 330,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          390,
+          310
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          309320.0,
+          0.0,
+          -10.0,
+          2986200.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.98,
+        "aoi_optical_nodata_pct": 0.02,
+        "provenance_reported_coverage_pct": 99.99
+      },
+      "area_validation": {
+        "db_area_hectares": 611.82,
+        "polygon_equal_area_ha_epsg6933": 611.7751,
+        "raster_valid_predicted_pixels": 61975,
+        "raster_valid_area_hectares": 619.75,
+        "worldcover_aoi_pixels": 62007,
+        "prediction_to_worldcover_coverage_pct": 99.95
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 79.13,
+        "ref_disagreement_ha": 129.36,
+        "warnings": []
+      }
+    },
+    {
+      "id": 33,
+      "name": "Phoolpur",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 43,
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "date": "2026-11-26",
+            "doy": 330,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          229,
+          191
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          301640.0,
+          0.0,
+          -10.0,
+          2971790.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.93,
+        "aoi_optical_nodata_pct": 0.07,
+        "provenance_reported_coverage_pct": 99.93
+      },
+      "area_validation": {
+        "db_area_hectares": 233.0,
+        "polygon_equal_area_ha_epsg6933": 232.9651,
+        "raster_valid_predicted_pixels": 23734,
+        "raster_valid_area_hectares": 237.34,
+        "worldcover_aoi_pixels": 23740,
+        "prediction_to_worldcover_coverage_pct": 99.97
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 56.88,
+        "ref_disagreement_ha": 102.34,
+        "warnings": []
+      }
+    },
+    {
+      "id": 34,
+      "name": "Tulsipur",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 44,
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "date": "2026-11-26",
+            "doy": 330,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          143,
+          225
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          306440.0,
+          0.0,
+          -10.0,
+          2977300.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.91,
+        "aoi_optical_nodata_pct": 0.09,
+        "provenance_reported_coverage_pct": 99.91
+      },
+      "area_validation": {
+        "db_area_hectares": 169.06,
+        "polygon_equal_area_ha_epsg6933": 169.0423,
+        "raster_valid_predicted_pixels": 17265,
+        "raster_valid_area_hectares": 172.65,
+        "worldcover_aoi_pixels": 17272,
+        "prediction_to_worldcover_coverage_pct": 99.96
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 79.22,
+        "ref_disagreement_ha": 35.88,
+        "warnings": []
+      }
+    },
+    {
+      "id": 35,
+      "name": "Ujhiyani",
+      "district": "Etawah",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 45,
+            "scene_id": "S2C_44RLQ_20261126_0_L2A",
+            "date": "2026-11-26",
+            "doy": 330,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2C_44RLQ_20261126_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-26"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          217,
+          294
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          299650.0,
+          0.0,
+          -10.0,
+          2984040.0
+        ],
+        "aoi_valid_optical_coverage_pct": 89.24,
+        "aoi_optical_nodata_pct": 10.76,
+        "provenance_reported_coverage_pct": 100.0
+      },
+      "area_validation": {
+        "db_area_hectares": 307.34,
+        "polygon_equal_area_ha_epsg6933": 307.2794,
+        "raster_valid_predicted_pixels": 1195,
+        "raster_valid_area_hectares": 11.95,
+        "worldcover_aoi_pixels": 31287,
+        "prediction_to_worldcover_coverage_pct": 3.82
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 92.64,
+        "ref_disagreement_ha": 0.88,
+        "warnings": []
+      }
+    },
+    {
+      "id": 36,
+      "name": "Haswapara",
+      "district": "Barabanki",
+      "subdistrict": null,
+      "state": "Uttar Pradesh",
+      "registry": {
+        "lgd_code": null,
+        "boundary_source": null,
+        "boundary_version": null,
+        "geom_type": "MultiPolygon",
+        "srid": 4326,
+        "geometry_valid": true,
+        "registry_status": "verified",
+        "monitoring_status": "completed",
+        "provenance_complete": false
+      },
+      "temporal_inventory": {
+        "s1_scenes_count": 1,
+        "s2_scenes_count": 1,
+        "s2_scenes": [
+          {
+            "id": 46,
+            "scene_id": "S2B_44RMR_20261118_0_L2A",
+            "date": "2026-11-18",
+            "doy": 322,
+            "season": "Rabi / Post-Monsoon (Oct-Feb)",
+            "cloud_cover_scene_pct": 0.0,
+            "aoi_cloud_cover_pct": 0.0,
+            "bands_count": 7,
+            "indices": [
+              "MNDWI",
+              "NDVI",
+              "NDWI",
+              "SAVI"
+            ]
+          }
+        ],
+        "composite_method": "single_scene",
+        "composite_source_scenes": [
+          "S2B_44RMR_20261118_0_L2A"
+        ],
+        "composite_observation_dates": [
+          "2026-11-18"
+        ],
+        "composite_season_span_days": 0,
+        "composite_cloud_buffer_pixels": 0,
+        "composite_season_warning": null,
+        "crs": "EPSG:32644",
+        "shape_wh": [
+          256,
+          321
+        ],
+        "resolution_m": [
+          10.0,
+          10.0
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          506170.0,
+          0.0,
+          -10.0,
+          3009750.0
+        ],
+        "aoi_valid_optical_coverage_pct": 99.98,
+        "aoi_optical_nodata_pct": 0.02,
+        "provenance_reported_coverage_pct": 100.0
+      },
+      "area_validation": {
+        "db_area_hectares": 424.81,
+        "polygon_equal_area_ha_epsg6933": 425.1496,
+        "raster_valid_predicted_pixels": 43046,
+        "raster_valid_area_hectares": 430.46,
+        "worldcover_aoi_pixels": 43070,
+        "prediction_to_worldcover_coverage_pct": 99.94
+      },
+      "change_detection": {
+        "observed_available": false,
+        "reliability_status": "Fewer than 2 completed Sentinel-2 scenes available for bi-temporal comparison.",
+        "reliable_long_term_change": false,
+        "season_comparable": null,
+        "days_between": null,
+        "seasonal_day_offset": null,
+        "lulc_transition_status": "single_period_only",
+        "ref_disagreement_available": true,
+        "ref_agreement_pct": 71.1,
+        "ref_disagreement_ha": 124.41,
+        "warnings": []
+      }
+    }
+  ]
+}

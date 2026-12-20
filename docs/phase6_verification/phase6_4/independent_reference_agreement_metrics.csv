@@ -1,0 +1,4 @@
+model,accuracy,balanced_acc,macro_f1_fixed,macro_f1_supported,mean_iou_supported
+UNet_Tversky_86,0.7656,0.5161,0.506,0.506,0.3847
+UNet_Dice_86,0.7596,0.528,0.5133,0.5133,0.3936
+XGBoost_86,0.7427,0.5187,0.5125,0.5125,0.3894

@@ -1,0 +1,336 @@
+{
+  "model_id": "unet_dice_v1",
+  "stride": 32,
+  "window_mode": "gaussian",
+  "new_villages_count": 82,
+  "villages": [
+    {
+      "village_id": 42,
+      "sha256": "98bd52dd33d4cf12ff426615ea396115f9d17e0586e15a6d8f7a2dc2bce2c89a"
+    },
+    {
+      "village_id": 43,
+      "sha256": "c28f8424da3c7cabd163ce4af293977e3ae5485e251c4c3484556894c25d65e3"
+    },
+    {
+      "village_id": 44,
+      "sha256": "5ffe3e52853d01e958a10ef03ba102d28c1293ce9b3ba00c1b0d529fdd235489"
+    },
+    {
+      "village_id": 45,
+      "sha256": "b8aea6842b09d361c88b968c79f61a2f505474e26186ee1fc6db73f84ebf58ce"
+    },
+    {
+      "village_id": 46,
+      "sha256": "6aad3a99beef2f0e9f8189e2c5304035e7315aa141352bab3201db35ba67477a"
+    },
+    {
+      "village_id": 47,
+      "sha256": "72bf03a20bc5579691ed0b8282737546619a042ce6cd467326274b3147301c74"
+    },
+    {
+      "village_id": 48,
+      "sha256": "f0527f6c8d867f97e1bd85481b8d3fb78c7e33a1071f1abb3875eac683122bbf"
+    },
+    {
+      "village_id": 49,
+      "sha256": "8c18f6b81de6be53a2d23892abfd78d7d0c1657be2d4addd903e7e8526e6fd59"
+    },
+    {
+      "village_id": 50,
+      "sha256": "12db7a3a744dc98c2df59dbf9bf01f7c3dda052ef54cb16315f7b121dbc082d8"
+    },
+    {
+      "village_id": 51,
+      "sha256": "a5c957bdba38654dff873a970ec3b3d0cc89251ab0d46922693da771bc018ccd"
+    },
+    {
+      "village_id": 52,
+      "sha256": "fb5c47492836d863a2ece36b544d4b98b078b07791509f9d346e9ca7020904f4"
+    },
+    {
+      "village_id": 53,
+      "sha256": "b6e5e1e4168a60c75e1f3e9df6d3e7895aca8d556775b0d72c081a5dda63ca7c"
+    },
+    {
+      "village_id": 54,
+      "sha256": "50695932c4bbbbfdea4b53b38e54d42d91b53e883722446d5ea1ea83b8a2f6ad"
+    },
+    {
+      "village_id": 55,
+      "sha256": "e0b329222e9f32a60114b6feae2acc9f38744a435d7bca8ab02db7c0accbc921"
+    },
+    {
+      "village_id": 56,
+      "sha256": "917fdfd6f1203b51b7dde08fab3d3cb5c33b73e97ac21d4cfa172bae9ab9061e"
+    },
+    {
+      "village_id": 57,
+      "sha256": "e20770bafe561e05fe2e950f88ea3406ccfaf2d6fbfc78e556ceea2cdf9b5b7a"
+    },
+    {
+      "village_id": 58,
+      "sha256": "63a10bf73f0a008979b9d651ce50d39332219c436e9fe16525619e2d4fd87126"
+    },
+    {
+      "village_id": 59,
+      "sha256": "bf4c9384a3c8f10660147868ba43aa71d43c3415c60b20aa1dbed808909f140f"
+    },
+    {
+      "village_id": 60,
+      "sha256": "24b471ea68f7f078601d79daf110d8035cf8df3593aeec80f0546580f70e964a"
+    },
+    {
+      "village_id": 61,
+      "sha256": "839c7e5c1daf40bbc37268b35aa9a3b63bf0358935521b63396d2310e45c8a96"
+    },
+    {
+      "village_id": 62,
+      "sha256": "c5ed2fcc6134c9cdde1b1828e44805d11a2c4fd32da1eb4e9ef030d9f78d910b"
+    },
+    {
+      "village_id": 63,
+      "sha256": "4ceb29f019ab9a1444c26565e1a7e1b32f550320e3922a8ec6b0203421f2007c"
+    },
+    {
+      "village_id": 64,
+      "sha256": "779f270f6f1232bec4c3bc3461e72f5d6df78a0fef4756bb5d4c9ef1aea55a66"
+    },
+    {
+      "village_id": 65,
+      "sha256": "62f6a76e1a92898fa420109fad22854e8068d91088b4d843a35e5c2fd281494d"
+    },
+    {
+      "village_id": 66,
+      "sha256": "e140dfa0ab6ac654e75956cbee842555eb3879bd26fedf01cefd38479bb94ed8"
+    },
+    {
+      "village_id": 67,
+      "sha256": "bfa95f926ad0844867f4b75b2dc4de7f3983f7dae6251a6fd5a7cbb81ed1c1fa"
+    },
+    {
+      "village_id": 68,
+      "sha256": "e428cacdbca744939ea0759c2438896d135ee098d5282639d8d97e77b854aee1"
+    },
+    {
+      "village_id": 69,
+      "sha256": "58fe19d9ac8d18ceeb13717c10c8b1fa507f1b6de219896a8e237c65f154f78c"
+    },
+    {
+      "village_id": 70,
+      "sha256": "ec02020f896fc0b24fb9cd85e885b20ed42202702615c4e80ca2627a7d07b74a"
+    },
+    {
+      "village_id": 71,
+      "sha256": "6c279eceabb3f9396d63a344ebdd8cd629e9a1bd4bfecfd4b38959be2b942ff7"
+    },
+    {
+      "village_id": 72,
+      "sha256": "6b342fdc26dda601493d76733a8c037a5baee0ba76f39670a03a29d13e944979"
+    },
+    {
+      "village_id": 73,
+      "sha256": "aca5314c395f1c2ca382bbfba56ed4911f71199fb0d4a88664c5baf749615305"
+    },
+    {
+      "village_id": 74,
+      "sha256": "e01cf8c87c536969ca4bd28330cb06b7426959d8f16bbff78f1953eb9f15e5a8"
+    },
+    {
+      "village_id": 75,
+      "sha256": "7132f6083485e5a9153bd90daa5e2ee8174fc006ddecde3dc454ad0947c30a75"
+    },
+    {
+      "village_id": 76,
+      "sha256": "a5a7c73a4c2a1099f6ed62b70c860bc50e003dd56836a503c84b414365a56d02"
+    },
+    {
+      "village_id": 77,
+      "sha256": "dac056ca8cec6da3184d1ba3e0e02f7498a3307c8ccb098f178f1c49951a5371"
+    },
+    {
+      "village_id": 78,
+      "sha256": "5b03241325351b773e354f64c1140f16b7035bc512e9da5a7e669dea37b69020"
+    },
+    {
+      "village_id": 79,
+      "sha256": "3d8979432683f72b985f80ec8f360d90323ef9d0925e4784346dfcdc9e200f7a"
+    },
+    {
+      "village_id": 80,
+      "sha256": "e9dfcefe54234ea97c44725650861d04e7a39f2e12bc0b360feda243f3bd9576"
+    },
+    {
+      "village_id": 81,
+      "sha256": "d10bb5f1ea35c398d25643adc5513f63c9c6612bd1a460c73b77568b8e666640"
+    },
+    {
+      "village_id": 82,
+      "sha256": "81beb08e80ba34c51d723a48a45a769bd57b22de4e5eb6c9c8f558c87e277877"
+    },
+    {
+      "village_id": 83,
+      "sha256": "ccf805fcf752952c93714ba21b1f3d45d6d3a6213fb17a7914b5b07d55a2f04e"
+    },
+    {
+      "village_id": 84,
+      "sha256": "28c4c20e66a6e7a373edc900769dced0a8dfab268a0b3729fbc399464056cfe9"
+    },
+    {
+      "village_id": 85,
+      "sha256": "dbc5a029d2c5bfcd625d2154afe31a19909f25ba580da7bc32047aa74a5dd8f6"
+    },
+    {
+      "village_id": 86,
+      "sha256": "63e104140d1f5d3946ea34cb2bb64a7c504dd03bf2731f712bebb92d796024d6"
+    },
+    {
+      "village_id": 87,
+      "sha256": "f91e95b977bd2512b6a467ec00b73db885ede13c07d963193a6ec6473d82f23b"
+    },
+    {
+      "village_id": 88,
+      "sha256": "1fd73485948a2eb7b01dad1a63675a15da8feb6f787e6267f84c55b060410afd"
+    },
+    {
+      "village_id": 89,
+      "sha256": "e0919e1405cd40a7dd184561c59f7878f194e03a0b42e1326287b8012a01d46e"
+    },
+    {
+      "village_id": 90,
+      "sha256": "9778376a83a2a274dc2d547ad02a51a61a66c362fd8e0ae5cccb8283d355803b"
+    },
+    {
+      "village_id": 91,
+      "sha256": "efb50446fc52993b5ea573a7cdfd295012ef5a1f298a36a084c9752c782584cb"
+    },
+    {
+      "village_id": 92,
+      "sha256": "d770ecb9a2ab7292300b7b6c6afe5438ea41af01963c0030fea3a3024ee482e5"
+    },
+    {
+      "village_id": 93,
+      "sha256": "694cae7919e7d4215606318c211df0890975a8b074de2cee5d14645c987ca945"
+    },
+    {
+      "village_id": 94,
+      "sha256": "6f31e310e7c8e2dbc740f22a796bc5e454e60f3eb79e6079f942ba7ba349fa21"
+    },
+    {
+      "village_id": 95,
+      "sha256": "f795ea40b4c267905c506f8dd35e921cb2719c6e7336c51aa14e2adc87dcdf81"
+    },
+    {
+      "village_id": 96,
+      "sha256": "3563104ff201b2c380b7619322ae9344d8214d254191acb8916a2e59b0937a67"
+    },
+    {
+      "village_id": 97,
+      "sha256": "da40129512043435bf9ea6c58ec787fbaa73d425455a1efbf2f578ee085a44ac"
+    },
+    {
+      "village_id": 98,
+      "sha256": "7387a642af0ab1a95598f9c99139e7b4f7a8816011a5ff917331f99ab6a5ceff"
+    },
+    {
+      "village_id": 99,
+      "sha256": "1eb581858bc11514e03cbcd04fea2c39c471bdf9b15104772d5575b449a49d85"
+    },
+    {
+      "village_id": 100,
+      "sha256": "4b8b5bb8dbc0afa3187cd803a81e8cf1f60f1c4adb101af20ca280a0a60a6985"
+    },
+    {
+      "village_id": 101,
+      "sha256": "390e4e30967135effedb4eaf6c6e449bb4fdc18fbbeceb482c6fb7fb2b4ea087"
+    },
+    {
+      "village_id": 102,
+      "sha256": "5850a46d94767b4fd35634ab5bdb9932007f666585e511cea70cf606dfc892b6"
+    },
+    {
+      "village_id": 103,
+      "sha256": "585d9fdbb955db5fd5d34c587ccc7b5faf41810bf348ca74a64089c145305398"
+    },
+    {
+      "village_id": 104,
+      "sha256": "ec7b94ed3d23ae09cfeb12c75ca541d6254bf79fa878cc8049cc06adfa07cdeb"
+    },
+    {
+      "village_id": 105,
+      "sha256": "58553677eae189eeb4797bbc4815c69eb538b028297cc32e4f02efad47e08a07"
+    },
+    {
+      "village_id": 106,
+      "sha256": "2f0d4c3cf039751ac4ea8b107b20ecf2541a847abf0a6abee49147b226aa805c"
+    },
+    {
+      "village_id": 107,
+      "sha256": "f24557b39b3b18fb5824a9d3b9ad98dbaf0541ef7075bb56d1a15ef32fb804b4"
+    },
+    {
+      "village_id": 108,
+      "sha256": "792ad59717cca750e9584676ed98e744c6510390b8c92d229b597e997366a8bb"
+    },
+    {
+      "village_id": 109,
+      "sha256": "08fa4dd1834d16a760bfe07cd555c5d296123f8f25cf34b95add06e893d2094a"
+    },
+    {
+      "village_id": 110,
+      "sha256": "873bb1d0c7c0de5149e287cc4492e082b5c5cbb134d907a0d8e2de466da041c3"
+    },
+    {
+      "village_id": 111,
+      "sha256": "26f7394b3025915080f2b2d6bbbeeeae8bc53a1435bba570b6d0b0fde2374ec3"
+    },
+    {
+      "village_id": 112,
+      "sha256": "0c55ab5b6612569ac107c8723426616bba3ffd6c8e3687f2ab55976be09513f8"
+    },
+    {
+      "village_id": 113,
+      "sha256": "ff5a49c7bd7f304f990a5a5f31f1172c6a429a9e31e634cfa662c70405df4ce1"
+    },
+    {
+      "village_id": 114,
+      "sha256": "ef6d6930e33697e8a91889490f43ea7c61f2d2a02566e36c076ab357a6bb1bc5"
+    },
+    {
+      "village_id": 115,
+      "sha256": "3f83a3858e7eaf48730d8bc33e4e7cf8baa44a48fbe057e2cc0aa868d96efd3c"
+    },
+    {
+      "village_id": 116,
+      "sha256": "49d38c1137929110508567cfb65fa56c2f5e08192d815cf39f214f8e47ea34f3"
+    },
+    {
+      "village_id": 117,
+      "sha256": "8d388776946d27525714e94e9f5360522ee3e2a88777b8b2ff659046d34a5536"
+    },
+    {
+      "village_id": 118,
+      "sha256": "b31b8ab6d29397e1f585eac77c8b8e04907bfc459b1a7f4d03b4f1cffc0f0021"
+    },
+    {
+      "village_id": 119,
+      "sha256": "0fcc85fba86b32b0a9eee0d0f521cd7bfa19650edbe9b7d02b0d8f2587fb324b"
+    },
+    {
+      "village_id": 120,
+      "sha256": "c7035c60c04ce29288884c2a05815f440371e153282e6e9e83e1a041553673c8"
+    },
+    {
+      "village_id": 121,
+      "sha256": "3aa407703705dbf3da76e94ff5a1802c32722d4c3d003b96071f40fe1be3b559"
+    },
+    {
+      "village_id": 122,
+      "sha256": "fe0186f081187915d2644bd42cc93edf71cac15d36ea695ad449650f7a889556"
+    },
+    {
+      "village_id": 123,
+      "sha256": "ca6d94137f5de0edcd913444493c519a2eb93a265e27d25c33e153b0bf0b97a0"
+    }
+  ]
+}

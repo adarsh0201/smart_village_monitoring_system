@@ -10,6 +10,12 @@ import matplotlib.colors as mcolors
 
 from django.conf import settings
 from satellite.models import SatelliteScene, SatelliteBand, SpectralIndex
+from satellite.services.concurrency import advisory_lock, atomic_temp_path, safe_update_or_create
+from satellite.services.quality import (
+    build_scl_quality_mask,
+    assess_scl_quality,
+    validate_scene_index_artifacts,
+)
 
 RASTERIO_PROJ_DIR = os.path.join(os.path.dirname(rasterio.__file__), 'proj_data')
 
@@ -87,19 +93,24 @@ def resample_to_reference(
     target_shape,
     target_transform,
     target_crs,
-    resampling_method=Resampling.bilinear
+    resampling_method=Resampling.bilinear,
+    src_nodata=None,
+    dst_nodata=None,
 ):
     """
     Reproject and resample a 2D raster array to match a target reference grid.
-    
-    Uses Resampling.bilinear for continuous spectral data (e.g. B11 SWIR 20m -> 10m).
-    Uses Resampling.nearest for discrete categorical masks (e.g. SCL 20m -> 10m).
-    
-    Returns:
-        np.ndarray: Resampled array matching target_shape.
+
+    Preserves nodata properly during reprojection so invalid/cloudy pixels
+    are never interpolated into neighboring valid pixels.
     """
     dst_dtype = source_data.dtype
-    dst_data = np.empty(target_shape, dtype=dst_dtype)
+    is_float = np.issubdtype(dst_dtype, np.floating)
+    if src_nodata is None:
+        src_nodata = np.nan if is_float else 0
+    if dst_nodata is None:
+        dst_nodata = np.nan if is_float else 0
+
+    dst_data = np.full(target_shape, dst_nodata, dtype=dst_dtype)
 
     with rasterio.Env(PROJ_LIB=RASTERIO_PROJ_DIR, PROJ_DATA=RASTERIO_PROJ_DIR):
         reproject(
@@ -107,8 +118,10 @@ def resample_to_reference(
             destination=dst_data,
             src_transform=source_transform,
             src_crs=source_crs,
+            src_nodata=src_nodata,
             dst_transform=target_transform,
             dst_crs=target_crs,
+            dst_nodata=dst_nodata,
             resampling=resampling_method
         )
     return dst_data
@@ -118,18 +131,21 @@ def compute_scl_cloud_mask(
     scl_path,
     target_shape=None,
     target_transform=None,
-    target_crs=None
+    target_crs=None,
+    cloud_buffer_pixels=0,
 ):
     """
     Generate a boolean cloud & shadow mask from Sentinel-2 SCL (Scene Classification Layer).
-    
-    SCL Classes masked out:
+
+    SCL Classes masked out (via quality.build_scl_quality_mask):
       - 0: NO_DATA
+      - 1: SATURATED_OR_DEFECTIVE
       - 3: CLOUD_SHADOWS
+      - 7: UNCLASSIFIED
       - 8: CLOUD_MEDIUM_PROBABILITY
       - 9: CLOUD_HIGH_PROBABILITY
       - 10: THIN_CIRRUS
-      
+
     Returns:
         tuple: (mask: np.ndarray[bool] where True = masked out, cloud_pixel_count: int)
     """
@@ -153,14 +169,14 @@ def compute_scl_cloud_mask(
             target_shape=target_shape,
             target_transform=target_transform,
             target_crs=target_crs,
-            resampling_method=Resampling.nearest
+            resampling_method=Resampling.nearest,
+            src_nodata=0,
+            dst_nodata=0,
         )
     else:
         scl_aligned = scl_data
 
-    # SCL mask classes: 0 (NoData), 3 (Cloud Shadow), 8 (Med Cloud), 9 (High Cloud), 10 (Cirrus)
-    cloud_classes = [0, 3, 8, 9, 10]
-    mask = np.isin(scl_aligned, cloud_classes)
+    mask = build_scl_quality_mask(scl_aligned, cloud_buffer_pixels=cloud_buffer_pixels)
     cloud_pixel_count = int(np.sum(mask))
 
     return mask, cloud_pixel_count
@@ -328,8 +344,9 @@ def export_index_geotiff(output_path, array, reference_meta, nodata=-9999.0):
     out_arr[~np.isfinite(out_arr)] = float(nodata)
 
     with rasterio.Env(PROJ_LIB=RASTERIO_PROJ_DIR, PROJ_DATA=RASTERIO_PROJ_DIR):
-        with rasterio.open(output_path, 'w', **out_meta) as dst:
-            dst.write(out_arr, 1)
+        with atomic_temp_path(output_path) as tmp_tif:
+            with rasterio.open(tmp_tif, 'w', **out_meta) as dst:
+                dst.write(out_arr, 1)
 
     return output_path
 
@@ -371,28 +388,21 @@ def render_colored_png_overlay(output_path, array, index_type, nodata=-9999.0):
     colored[~valid_mask, 3] = 0.0
     colored[valid_mask, 3] = 0.88
 
-    plt.imsave(output_path, colored, format='png')
+    with atomic_temp_path(output_path) as tmp_png:
+        plt.imsave(tmp_png, colored, format='png')
     return output_path
 
 
 def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
     """
     Orchestrate full computation of all four spectral indices (NDVI, NDWI, SAVI, MNDWI)
-    for a completed Sentinel-2 SatelliteScene.
-    
-    Steps:
-      1. Inspect and verify presence of required GeoTIFF bands (B03, B04, B08, B11, SCL).
-      2. Load 10m reference bands (B04, B08, B03) and convert to surface reflectance.
-      3. Resample 20m B11 to 10m reference grid using bilinear interpolation.
-      4. If mask_clouds is True, resample SCL (20m -> 10m nearest) and generate cloud/shadow mask.
-      5. Compute NDVI, NDWI, SAVI (L=0.5), and MNDWI rasters.
-      6. Calculate rigorous descriptive statistics for each index.
-      7. Export 32-bit floating point GeoTIFFs and RGBA PNG overlays.
-      8. Persist SpectralIndex database records with statistics and file paths.
-      
-    Returns:
-        dict: Summary of computed indices, statistics, and file paths.
+    for a completed Sentinel-2 SatelliteScene under advisory lock protection.
     """
+    with advisory_lock("compute_indices", f"{scene.village_id}:{scene.scene_id}"):
+        return _compute_scene_indices_locked(scene, mask_clouds=mask_clouds, overwrite=overwrite)
+
+
+def _compute_scene_indices_locked(scene, mask_clouds=True, overwrite=False):
     safe_scene_id = sanitize_filename(scene.scene_id)
     village_id = str(scene.village_id)
 
@@ -403,29 +413,28 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
     if missing:
         raise ValueError(f"Scene {scene.scene_id} is missing required bands: {missing}")
 
-    # Check existing indices if not overwrite
-    if not overwrite:
+    # Check existing indices AND verify on-disk GeoTIFF + PNG integrity before returning cached
+    if not overwrite and validate_scene_index_artifacts(scene, settings.MEDIA_ROOT):
         existing_completed = SpectralIndex.objects.filter(scene=scene, status='completed')
-        if existing_completed.count() == 4:
-            return {
-                "success": True,
-                "message": f"Indices already computed for scene {scene.scene_id}.",
-                "cached": True,
-                "indices": [
-                    {
-                        "index_type": idx.index_type,
-                        "mean": idx.mean,
-                        "median": idx.median,
-                        "min_value": idx.min_value,
-                        "max_value": idx.max_value,
-                        "std_dev": idx.std_dev,
-                        "valid_pixel_count": idx.valid_pixel_count,
-                        "file_path": idx.file_path,
-                        "png_path": idx.png_path,
-                    }
-                    for idx in existing_completed
-                ]
-            }
+        return {
+            "success": True,
+            "message": f"Indices already computed for scene {scene.scene_id}.",
+            "cached": True,
+            "indices": [
+                {
+                    "index_type": idx.index_type,
+                    "mean": idx.mean,
+                    "median": idx.median,
+                    "min_value": idx.min_value,
+                    "max_value": idx.max_value,
+                    "std_dev": idx.std_dev,
+                    "valid_pixel_count": idx.valid_pixel_count,
+                    "file_path": idx.file_path,
+                    "png_path": idx.png_path,
+                }
+                for idx in existing_completed
+            ],
+        }
 
     # Output directory for indices
     rel_indices_dir = os.path.join("satellite", "indices", "villages", village_id, safe_scene_id)
@@ -445,12 +454,15 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
     b03_band = bands_by_name['B03']
     b03, _ = load_and_scale_band(b03_band.file_path)
 
-    # 2. Load and resample 20m B11 band (bilinear)
+    # 2. Load and resample 20m B11 band (bilinear) with nodata preservation
     b11_band = bands_by_name['B11']
     b11_abs = os.path.join(settings.MEDIA_ROOT, b11_band.file_path)
     with rasterio.open(b11_abs) as b11_src:
-        b11_raw = b11_src.read(1).astype(np.float32) / 10000.0
-        b11_raw[b11_raw == 0] = np.nan
+        b11_raw_dn = b11_src.read(1)
+        b11_raw = b11_raw_dn.astype(np.float32) / 10000.0
+        b11_raw[b11_raw_dn == 0] = np.nan
+        if b11_src.nodata is not None:
+            b11_raw[b11_raw_dn == b11_src.nodata] = np.nan
         b11_resampled = resample_to_reference(
             source_data=b11_raw,
             source_transform=b11_src.transform,
@@ -458,7 +470,9 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
             target_shape=ref_shape,
             target_transform=ref_transform,
             target_crs=ref_crs,
-            resampling_method=Resampling.bilinear
+            resampling_method=Resampling.bilinear,
+            src_nodata=np.nan,
+            dst_nodata=np.nan,
         )
 
     # 3. Cloud Masking via SCL
@@ -480,6 +494,7 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
         combined_mask = cloud_mask | nodata_mask
     else:
         combined_mask = nodata_mask
+    mndwi_mask = combined_mask | np.isnan(b11_resampled)
 
     # 4. Compute all 4 spectral indices
     index_computations = {
@@ -499,7 +514,7 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
             'description': 'Soil-Adjusted Vegetation Index (Huete, L=0.5)',
         },
         'MNDWI': {
-            'array': calculate_mndwi(b03, b11_resampled, mask=combined_mask),
+            'array': calculate_mndwi(b03, b11_resampled, mask=mndwi_mask),
             'params': {'resampling': 'bilinear_10m'},
             'description': 'Modified Normalized Difference Water Index (Xu)',
         },
@@ -527,8 +542,9 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
         # Calculate statistics
         stats = calculate_index_statistics(arr)
 
-        # Database record
-        index_obj, _ = SpectralIndex.objects.update_or_create(
+        # Database record with conflict retry safety
+        index_obj, _ = safe_update_or_create(
+            SpectralIndex,
             scene=scene,
             index_type=idx_type,
             defaults={
@@ -548,7 +564,7 @@ def compute_scene_indices(scene, mask_clouds=True, overwrite=False):
                 'status': 'completed',
                 'error_message': None,
                 'parameters': comp['params'],
-            }
+            },
         )
 
         results.append({

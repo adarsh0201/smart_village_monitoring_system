@@ -1,0 +1,101 @@
+village_uid,village_name,state,area_ha,context_buffer_m,buffered_grid_shape,est_41ch_stack_mb,acquisition_needed,required_products
+GD_PILOT_1,Piplantri Khurd,Rajasthan,273.3,320,278x266,11.57,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_2,Kothariya Chak A,Rajasthan,296.84,320,298x316,14.73,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_3,Mandawa,Rajasthan,1889.42,320,601x709,66.64,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_22,Gahmar,Uttar Pradesh,821.87,320,433x492,33.32,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_23,Saifai,Uttar Pradesh,509.85,320,408x402,25.65,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_24,Jugor,Uttar Pradesh,856.9,320,484x374,28.31,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_25,Itaunja,Uttar Pradesh,242.1,320,280x263,11.52,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_26,Dumri,Uttar Pradesh,20.15,320,122x125,2.39,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_27,Bhatkauli,Uttar Pradesh,9.6,320,99x122,1.89,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_28,Chainpur,Uttar Pradesh,160.13,320,186x275,8.0,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_29,Sonbarsa,Uttar Pradesh,77.88,320,211x168,5.54,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_30,Atirajpur,Uttar Pradesh,312.02,320,368x277,15.94,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_31,Baidpura,Uttar Pradesh,270.35,320,275x331,14.24,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_32,Parasana,Uttar Pradesh,611.78,320,387x440,26.63,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_33,Phoolpur,Uttar Pradesh,232.97,320,259x284,11.5,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_34,Tulsipur,Uttar Pradesh,169.04,320,294x202,9.29,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_35,Ujhiyani,Uttar Pradesh,307.28,320,365x273,15.58,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_PILOT_36,Haswapara,Uttar Pradesh,425.15,320,394x313,19.29,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_01,Neemra,Rajasthan,1287.87,320,461x648,46.72,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_02,Ramderiya West,Rajasthan,561.51,320,381x488,29.08,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_03,Phuleta,Rajasthan,1056.07,320,584x422,38.55,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_04,Pidawali,Rajasthan,454.18,320,259x407,16.49,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_05,Khatepura,Rajasthan,461.93,320,408x366,23.36,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_06,Hanutpura,Rajasthan,716.73,320,521x301,24.53,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_RA_07,Hirasani,Rajasthan,501.79,320,391x363,22.2,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_01,Mahudiya Barod,Madhya Pradesh,1088.6,320,505x430,33.96,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_02,Dhamariya,Madhya Pradesh,634.57,320,422x355,23.43,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_03,Kudail Kudel,Madhya Pradesh,516.27,320,407x340,21.64,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_04,Sardarpur,Madhya Pradesh,1492.35,320,396x700,43.35,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_05,Kalisarai,Madhya Pradesh,157.83,320,203x258,8.19,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_06,Chiragpura,Madhya Pradesh,1315.94,320,523x589,48.18,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_07,Khamghat,Madhya Pradesh,794.47,320,443x390,27.02,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_08,Dob,Madhya Pradesh,340.18,320,338x284,15.01,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_09,Kannod Mirzi,Madhya Pradesh,963.28,320,540x423,35.73,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_10,Gora,Madhya Pradesh,581.32,320,485x258,19.57,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_01,Khizarpura,Punjab,199.15,320,241x329,12.4,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_02,Seman,Punjab,827.72,320,571x696,62.16,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_03,Dubhali,Punjab,283.71,320,369x319,18.41,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_04,Malhe Shahwala,Punjab,222.41,320,233x296,10.79,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_05,Nassran,Punjab,154.3,320,249x187,7.28,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_06,Miani Bola,Punjab,259.4,320,264x328,13.54,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_07,Banawala,Punjab,964.37,320,681x388,41.33,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_08,Gugran,Punjab,183.87,320,295x325,15.0,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_09,Ghamirpur,Punjab,256.92,320,433x465,31.49,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_PU_10,Deh Kalan,Punjab,786.36,320,459x576,41.35,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_01,Manoharpur,Maharashtra,466.11,320,441x320,22.07,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_02,Khodegaon,Maharashtra,1596.47,320,690x440,47.48,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_03,Sawargaon Jahagir,Maharashtra,604.69,320,288x565,25.45,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_04,Yedampayli Kh,Maharashtra,643.16,320,387x361,21.85,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_05,Tandali,Maharashtra,584.36,320,312x443,21.62,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_06,Ajansonda Kh,Maharashtra,382.55,320,268x317,13.29,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_07,Wadfali,Maharashtra,237.3,320,229x303,10.85,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_08,Vasuri Kh,Maharashtra,291.25,320,357x208,11.61,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_09,Usar,Maharashtra,700.88,320,542x312,26.45,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_MA_10,Varne,Maharashtra,1587.71,320,628x511,50.19,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_01,Valthera,Gujarat,1527.51,320,626x447,43.76,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_02,Mau Navalpur,Gujarat,1511.09,320,557x611,53.23,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_03,Chonda,Gujarat,641.43,320,367x465,26.69,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_04,Chankhal,Gujarat,877.54,320,482x409,30.83,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_05,Sherisa,Gujarat,1182.94,320,515x454,36.57,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_06,Sodvadar,Gujarat,529.8,320,459x343,24.62,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_07,Paldi,Gujarat,345.21,320,253x362,14.32,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_08,Kantipani,Gujarat,208.93,320,324x200,10.13,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_09,Sipur,Gujarat,1770.63,320,896x458,64.18,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_GU_10,Chorivad,Gujarat,1304.07,320,443x607,42.06,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_01,Bhalugadia,Odisha,273.4,320,388x223,13.53,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_02,Khairpali,Odisha,321.8,320,394x230,14.17,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_03,Sriram,Odisha,296.51,320,408x232,14.8,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_04,Jaganathpur,Odisha,510.27,320,363x409,23.22,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_05,Routara,Odisha,174.38,320,216x229,7.74,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_06,Magadigam,Odisha,307.51,320,339x282,14.95,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_07,Nariso,Odisha,586.12,320,384x461,27.69,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_08,Andhari,Odisha,195.3,320,222x306,10.62,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_09,Sikuan Kala,Odisha,406.62,320,391x349,21.34,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_OD_10,Pathuria,Odisha,187.15,320,336x254,13.35,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_01,Gudur S C,Karnataka,431.38,320,764x314,37.52,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_02,Narasaihna Agrahara,Karnataka,215.59,320,260x227,9.23,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_03,Yalakkur,Karnataka,668.81,320,366x458,26.22,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_04,Kodagavalli,Karnataka,470.38,320,472x224,16.54,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_05,Belegali,Karnataka,412.9,320,303x349,16.54,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_06,Timmenahalli,Karnataka,169.78,320,386x161,9.72,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_07,Doddnahalli,Karnataka,247.56,320,263x261,10.74,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_08,Nijaganahalli,Karnataka,251.46,320,288x224,10.09,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_09,Honnesara,Karnataka,368.44,320,351x343,18.83,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_KA_10,Sampakhanda,Karnataka,486.86,320,516x313,25.26,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_01,Pathraha,Bihar,757.91,320,448x455,31.88,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_02,Tola Nimia,Bihar,283.78,320,275x281,12.09,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_03,Behea,Bihar,459.56,320,329x323,16.62,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_04,Rauda,Bihar,261.06,320,253x287,11.36,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_05,Pandui,Bihar,331.39,320,280x271,11.87,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_06,Dharhara,Bihar,796.93,320,450x404,28.43,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_07,Madhukar Chak Parmanandpur,Bihar,1162.96,320,418x562,36.74,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_08,Kanahauli Bishundat,Bihar,376.64,320,485x309,23.44,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_09,Santpur Parsauni,Bihar,267.27,320,277x251,10.87,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_BI_10,Bairia,Bihar,578.56,320,457x322,23.02,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_AS_01,Majdia,Assam,224.56,320,204x297,9.48,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_AS_02,Choto Ladanguri,Assam,205.1,320,340x194,10.32,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_AS_03,Birsing Halanga Char Pt I,Assam,316.06,320,222x348,12.08,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_AS_04,Kamarpur Pahar,Assam,249.79,320,326x208,10.61,True,S2_4season + S1_RTC + DEM + 41ch_stack
+GD_EXP_AS_05,Bangaldhara,Assam,255.09,320,317x202,10.02,True,S2_4season + S1_RTC + DEM + 41ch_stack

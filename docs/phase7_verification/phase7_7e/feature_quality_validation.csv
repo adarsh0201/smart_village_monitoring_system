@@ -1,0 +1,101 @@
+village_id,village_name,ndvi_interior_cov_pct,ndwi_interior_cov_pct,vv_interior_cov_pct,dem_interior_cov_pct,has_infinite_values,nodata_policy
+1,Piplantri,99.98,99.98,100.0,100.0,False,np.nan preserved
+2,Kothariya,99.94,99.94,100.0,100.0,False,np.nan preserved
+3,Mandawa,100.0,100.0,100.0,100.0,False,np.nan preserved
+22,Gahmar,99.75,99.75,100.0,100.0,False,np.nan preserved
+23,Saifai,99.79,99.79,100.0,100.0,False,np.nan preserved
+24,Juggaur,99.99,99.99,100.0,100.0,False,np.nan preserved
+25,Itaunja,100.0,100.0,100.0,100.0,False,np.nan preserved
+26,Dumri Khas,98.46,98.46,100.0,100.0,False,np.nan preserved
+27,Bhatkaon,99.9,99.9,100.0,100.0,False,np.nan preserved
+28,Chainpur,98.69,98.69,100.0,100.0,False,np.nan preserved
+29,Sonbarsa,92.53,92.53,100.0,100.0,False,np.nan preserved
+30,Atirajpur,99.95,99.95,100.0,100.0,False,np.nan preserved
+31,Baidpura,99.77,99.77,100.0,100.0,False,np.nan preserved
+32,Parasana,100.0,100.0,100.0,100.0,False,np.nan preserved
+33,Phoolpur,99.97,99.97,100.0,100.0,False,np.nan preserved
+34,Tulsipur,99.96,99.96,100.0,100.0,False,np.nan preserved
+35,Ujhiyani,99.87,99.87,100.0,100.0,False,np.nan preserved
+36,Haswapara,100.0,100.0,100.0,100.0,False,np.nan preserved
+42,Neemra,100.0,100.0,100.0,100.0,False,np.nan preserved
+43,Ramderiya West,100.0,100.0,100.0,100.0,False,np.nan preserved
+44,Phuleta,100.0,100.0,100.0,100.0,False,np.nan preserved
+45,Pidawali,100.0,100.0,100.0,100.0,False,np.nan preserved
+46,Khatepura,92.7,92.7,100.0,100.0,False,np.nan preserved
+47,Hanutpura,100.0,100.0,100.0,100.0,False,np.nan preserved
+48,Hirasani,100.0,100.0,95.59,100.0,False,np.nan preserved
+49,Mahudiya Barod,100.0,100.0,100.0,100.0,False,np.nan preserved
+50,Dhamariya,100.0,100.0,100.0,100.0,False,np.nan preserved
+51,Kudail Kudel,100.0,100.0,100.0,100.0,False,np.nan preserved
+52,Sardarpur,100.0,100.0,100.0,100.0,False,np.nan preserved
+53,Kalisarai,100.0,100.0,100.0,100.0,False,np.nan preserved
+54,Chiragpura,100.0,100.0,100.0,100.0,False,np.nan preserved
+55,Khamghat,100.0,100.0,100.0,100.0,False,np.nan preserved
+56,Dob,100.0,100.0,100.0,100.0,False,np.nan preserved
+57,Kannod Mirzi,100.0,100.0,100.0,100.0,False,np.nan preserved
+58,Gora,100.0,100.0,100.0,100.0,False,np.nan preserved
+59,Khizarpura,100.0,100.0,100.0,100.0,False,np.nan preserved
+60,Seman,92.43,92.43,100.0,100.0,False,np.nan preserved
+61,Dubhali,100.0,100.0,100.0,100.0,False,np.nan preserved
+62,Malhe Shahwala,100.0,100.0,100.0,100.0,False,np.nan preserved
+63,Nassran,100.0,100.0,100.0,100.0,False,np.nan preserved
+64,Miani Bola,100.0,100.0,100.0,100.0,False,np.nan preserved
+65,Banawala,99.97,99.97,100.0,100.0,False,np.nan preserved
+66,Gugran,100.0,100.0,100.0,100.0,False,np.nan preserved
+67,Ghamirpur,100.0,100.0,100.0,100.0,False,np.nan preserved
+68,Deh Kalan,100.0,100.0,100.0,100.0,False,np.nan preserved
+69,Manoharpur,98.15,98.15,100.0,100.0,False,np.nan preserved
+70,Khodegaon,99.98,99.98,100.0,100.0,False,np.nan preserved
+71,Sawargaon Jahagir,57.18,57.18,100.0,100.0,False,np.nan preserved
+72,Yedampayli Kh,99.99,99.99,100.0,100.0,False,np.nan preserved
+73,Tandali,100.0,100.0,100.0,100.0,False,np.nan preserved
+74,Ajansonda Kh,100.0,100.0,100.0,100.0,False,np.nan preserved
+75,Wadfali,100.0,100.0,100.0,100.0,False,np.nan preserved
+76,Vasuri Kh,99.42,99.42,100.0,100.0,False,np.nan preserved
+77,Usar,99.61,99.61,100.0,100.0,False,np.nan preserved
+78,Varne,99.34,99.34,100.0,100.0,False,np.nan preserved
+79,Valthera,100.0,100.0,61.61,100.0,False,np.nan preserved
+80,Mau Navalpur,100.0,100.0,100.0,100.0,False,np.nan preserved
+81,Chonda,100.0,100.0,100.0,100.0,False,np.nan preserved
+82,Chankhal,99.76,99.76,57.37,100.0,False,np.nan preserved
+83,Sherisa,100.0,100.0,100.0,100.0,False,np.nan preserved
+84,Sodvadar,100.0,100.0,100.0,100.0,False,np.nan preserved
+85,Paldi,100.0,100.0,100.0,100.0,False,np.nan preserved
+86,Kantipani,100.0,100.0,100.0,100.0,False,np.nan preserved
+87,Sipur,100.0,100.0,100.0,100.0,False,np.nan preserved
+88,Chorivad,55.57,55.57,100.0,100.0,False,np.nan preserved
+89,Bhalugadia,100.0,100.0,100.0,100.0,False,np.nan preserved
+90,Khairpali,100.0,100.0,100.0,100.0,False,np.nan preserved
+91,Sriram,100.0,100.0,100.0,100.0,False,np.nan preserved
+92,Jaganathpur,100.0,100.0,100.0,100.0,False,np.nan preserved
+93,Routara,100.0,100.0,100.0,100.0,False,np.nan preserved
+94,Magadigam,99.48,99.48,100.0,100.0,False,np.nan preserved
+95,Nariso,100.0,100.0,100.0,100.0,False,np.nan preserved
+96,Andhari,99.83,99.83,100.0,100.0,False,np.nan preserved
+97,Sikuan Kala,100.0,100.0,100.0,100.0,False,np.nan preserved
+98,Pathuria,100.0,100.0,100.0,100.0,False,np.nan preserved
+99,Gudur S C,99.64,99.64,100.0,100.0,False,np.nan preserved
+100,Narasaihna Agrahara,50.28,50.28,100.0,100.0,False,np.nan preserved
+101,Yalakkur,68.74,68.74,100.0,100.0,False,np.nan preserved
+102,Kodagavalli,100.0,100.0,100.0,100.0,False,np.nan preserved
+103,Belegali,94.3,94.3,100.0,100.0,False,np.nan preserved
+104,Timmenahalli,100.0,100.0,100.0,100.0,False,np.nan preserved
+105,Doddnahalli,100.0,100.0,100.0,100.0,False,np.nan preserved
+106,Nijaganahalli,98.25,98.25,100.0,100.0,False,np.nan preserved
+107,Honnesara,96.14,96.14,100.0,100.0,False,np.nan preserved
+108,Sampakhanda,99.93,99.93,100.0,100.0,False,np.nan preserved
+109,Pathraha,62.56,62.56,100.0,100.0,False,np.nan preserved
+110,Tola Nimia,100.0,100.0,100.0,100.0,False,np.nan preserved
+111,Behea,100.0,100.0,100.0,100.0,False,np.nan preserved
+112,Rauda,98.56,98.56,100.0,100.0,False,np.nan preserved
+113,Pandui,100.0,100.0,100.0,100.0,False,np.nan preserved
+114,Dharhara,99.81,99.81,100.0,100.0,False,np.nan preserved
+115,Madhukar Chak Parmanandpur,100.0,100.0,100.0,100.0,False,np.nan preserved
+116,Kanahauli Bishundat,100.0,100.0,100.0,100.0,False,np.nan preserved
+117,Santpur Parsauni,100.0,100.0,100.0,100.0,False,np.nan preserved
+118,Bairia,100.0,100.0,100.0,100.0,False,np.nan preserved
+119,Majdia,95.92,95.92,100.0,100.0,False,np.nan preserved
+120,Choto Ladanguri,100.0,100.0,100.0,100.0,False,np.nan preserved
+121,Birsing Halanga Char Pt I,99.95,99.95,100.0,100.0,False,np.nan preserved
+122,Kamarpur Pahar,93.33,93.33,100.0,100.0,False,np.nan preserved
+123,Bangaldhara,68.37,68.37,100.0,100.0,False,np.nan preserved

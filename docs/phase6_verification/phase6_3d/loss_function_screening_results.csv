@@ -1,0 +1,5 @@
+loss_mode,fold0_acc,fold0_macro_f1_supported,fold0_mean_iou_supported
+A_ce_dice,0.688,0.4699,0.3782
+B_ce_lovasz,0.6731,0.4764,0.3789
+C_ce_dice_lovasz,0.6854,0.484,0.3891
+D_ce_tversky,0.6881,0.491,0.3905

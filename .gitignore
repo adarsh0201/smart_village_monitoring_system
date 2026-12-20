@@ -38,3 +38,6 @@ data/boundaries/vb_soi_up_*
 .DS_Store
 Thumbs.db
 
+# Local database and scientific remediation backups
+/backend/backups/
+*.dump

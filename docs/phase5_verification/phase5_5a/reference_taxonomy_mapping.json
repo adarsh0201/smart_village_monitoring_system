@@ -1,0 +1,96 @@
+{
+  "esri_io_lulc_v02": {
+    "1": {
+      "wc_code": 80,
+      "esri_name": "Water",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "2": {
+      "wc_code": 10,
+      "esri_name": "Trees",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "4": {
+      "wc_code": 90,
+      "esri_name": "Flooded Vegetation",
+      "match_type": "CONDITIONAL_MATCH"
+    },
+    "5": {
+      "wc_code": 40,
+      "esri_name": "Crops",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "7": {
+      "wc_code": 50,
+      "esri_name": "Built Area",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "8": {
+      "wc_code": 60,
+      "esri_name": "Bare Ground",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "9": {
+      "wc_code": null,
+      "esri_name": "Snow/Ice",
+      "match_type": "UNMAPPABLE"
+    },
+    "10": {
+      "wc_code": null,
+      "esri_name": "Clouds",
+      "match_type": "UNMAPPABLE"
+    },
+    "11": {
+      "wc_code": 30,
+      "esri_name": "Rangeland",
+      "match_type": "CONDITIONAL_MATCH"
+    }
+  },
+  "dynamic_world": {
+    "0": {
+      "wc_code": 80,
+      "dw_name": "Water",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "1": {
+      "wc_code": 10,
+      "dw_name": "Trees",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "2": {
+      "wc_code": 30,
+      "dw_name": "Grass",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "3": {
+      "wc_code": 90,
+      "dw_name": "Flooded vegetation",
+      "match_type": "CONDITIONAL_MATCH"
+    },
+    "4": {
+      "wc_code": 40,
+      "dw_name": "Crops",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "5": {
+      "wc_code": 20,
+      "dw_name": "Shrub and scrub",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "6": {
+      "wc_code": 50,
+      "dw_name": "Built",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "7": {
+      "wc_code": 60,
+      "dw_name": "Bare",
+      "match_type": "EXACT_OR_CLOSE_MATCH"
+    },
+    "8": {
+      "wc_code": null,
+      "dw_name": "Snow and ice",
+      "match_type": "UNMAPPABLE"
+    }
+  }
+}

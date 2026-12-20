@@ -2,7 +2,6 @@ import React from 'react';
 import { Menu, RefreshCw, MapPin, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 const PAGE_TITLES = {
-  overview: 'Executive Monitoring Overview',
   gis: 'GIS Explorer & Spatial Mapping',
   villages: 'Village Registry & Administrative Units',
   satellite: 'Sentinel-2 Satellite Imagery Acquisition',
@@ -58,7 +57,7 @@ function Topbar({
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.03em',
-                  color: 'var(--color-text-secondary)',
+                  color: '#DCEBE3',
                 }}
               >
                 Active Village:
@@ -74,7 +73,7 @@ function Topbar({
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'var(--color-primary-dark)',
+                  color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '13.5px',
                   cursor: 'pointer',

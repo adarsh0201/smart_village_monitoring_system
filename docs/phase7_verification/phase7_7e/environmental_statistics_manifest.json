@@ -1,0 +1,805 @@
+{
+  "phase": "7.7E",
+  "villages": {
+    "1": {
+      "name": "Piplantri",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 27310,
+      "ndvi_mean": 0.3511,
+      "vv_db_mean": -8.4091
+    },
+    "2": {
+      "name": "Kothariya",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 29658,
+      "ndvi_mean": 0.3346,
+      "vv_db_mean": -8.1696
+    },
+    "3": {
+      "name": "Mandawa",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 188772,
+      "ndvi_mean": 0.2325,
+      "vv_db_mean": -147.3206
+    },
+    "22": {
+      "name": "Gahmar",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 82322,
+      "ndvi_mean": 0.4196,
+      "vv_db_mean": -10.0887
+    },
+    "23": {
+      "name": "Saifai",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 50993,
+      "ndvi_mean": 0.3244,
+      "vv_db_mean": -9.1576
+    },
+    "24": {
+      "name": "Juggaur",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 85614,
+      "ndvi_mean": 0.3943,
+      "vv_db_mean": -9.7895
+    },
+    "25": {
+      "name": "Itaunja",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 24188,
+      "ndvi_mean": 0.3969,
+      "vv_db_mean": -8.5914
+    },
+    "26": {
+      "name": "Dumri Khas",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 2017,
+      "ndvi_mean": 0.6794,
+      "vv_db_mean": -8.4436
+    },
+    "27": {
+      "name": "Bhatkaon",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 960,
+      "ndvi_mean": 0.5984,
+      "vv_db_mean": -7.6103
+    },
+    "28": {
+      "name": "Chainpur",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 16036,
+      "ndvi_mean": 0.6804,
+      "vv_db_mean": -9.1458
+    },
+    "29": {
+      "name": "Sonbarsa",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 7808,
+      "ndvi_mean": 0.5019,
+      "vv_db_mean": -10.3064
+    },
+    "30": {
+      "name": "Atirajpur",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 31222,
+      "ndvi_mean": 0.2611,
+      "vv_db_mean": -9.8621
+    },
+    "31": {
+      "name": "Baidpura",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 27026,
+      "ndvi_mean": 0.319,
+      "vv_db_mean": -9.0268
+    },
+    "32": {
+      "name": "Parasana",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 61179,
+      "ndvi_mean": 0.259,
+      "vv_db_mean": -10.5955
+    },
+    "33": {
+      "name": "Phoolpur",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 23301,
+      "ndvi_mean": 0.3237,
+      "vv_db_mean": -8.8524
+    },
+    "34": {
+      "name": "Tulsipur",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 16912,
+      "ndvi_mean": 0.3477,
+      "vv_db_mean": -9.8184
+    },
+    "35": {
+      "name": "Ujhiyani",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 30724,
+      "ndvi_mean": 0.2102,
+      "vv_db_mean": -10.6207
+    },
+    "36": {
+      "name": "Haswapara",
+      "state": "Uttar Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 42478,
+      "ndvi_mean": 0.3288,
+      "vv_db_mean": -9.3936
+    },
+    "42": {
+      "name": "Neemra",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 128680,
+      "ndvi_mean": 0.3209,
+      "vv_db_mean": -10.3471
+    },
+    "43": {
+      "name": "Ramderiya West",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 56159,
+      "ndvi_mean": 0.235,
+      "vv_db_mean": -12.4659
+    },
+    "44": {
+      "name": "Phuleta",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 105542,
+      "ndvi_mean": 0.1628,
+      "vv_db_mean": -11.3033
+    },
+    "45": {
+      "name": "Pidawali",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 45471,
+      "ndvi_mean": 0.2091,
+      "vv_db_mean": -10.4856
+    },
+    "46": {
+      "name": "Khatepura",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 46156,
+      "ndvi_mean": 0.3681,
+      "vv_db_mean": -11.149
+    },
+    "47": {
+      "name": "Hanutpura",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 71624,
+      "ndvi_mean": 0.3109,
+      "vv_db_mean": -11.0695
+    },
+    "48": {
+      "name": "Hirasani",
+      "state": "Rajasthan",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 50134,
+      "ndvi_mean": 0.2477,
+      "vv_db_mean": -12.5095
+    },
+    "49": {
+      "name": "Mahudiya Barod",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 108782,
+      "ndvi_mean": 0.5648,
+      "vv_db_mean": -8.7864
+    },
+    "50": {
+      "name": "Dhamariya",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 63417,
+      "ndvi_mean": 0.3566,
+      "vv_db_mean": -10.0279
+    },
+    "51": {
+      "name": "Kudail Kudel",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 51609,
+      "ndvi_mean": 0.2435,
+      "vv_db_mean": -9.9335
+    },
+    "52": {
+      "name": "Sardarpur",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 149110,
+      "ndvi_mean": 0.4149,
+      "vv_db_mean": -9.9281
+    },
+    "53": {
+      "name": "Kalisarai",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 15788,
+      "ndvi_mean": 0.0113,
+      "vv_db_mean": -14.4972
+    },
+    "54": {
+      "name": "Chiragpura",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 131530,
+      "ndvi_mean": 0.3525,
+      "vv_db_mean": -9.7429
+    },
+    "55": {
+      "name": "Khamghat",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 79474,
+      "ndvi_mean": 0.454,
+      "vv_db_mean": -9.296
+    },
+    "56": {
+      "name": "Dob",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 34002,
+      "ndvi_mean": 0.3209,
+      "vv_db_mean": -9.1202
+    },
+    "57": {
+      "name": "Kannod Mirzi",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 96318,
+      "ndvi_mean": 0.4224,
+      "vv_db_mean": -9.8574
+    },
+    "58": {
+      "name": "Gora",
+      "state": "Madhya Pradesh",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 58187,
+      "ndvi_mean": 0.4833,
+      "vv_db_mean": -10.6669
+    },
+    "59": {
+      "name": "Khizarpura",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 19906,
+      "ndvi_mean": 0.1809,
+      "vv_db_mean": -11.1932
+    },
+    "60": {
+      "name": "Seman",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 82701,
+      "ndvi_mean": 0.2118,
+      "vv_db_mean": -11.463
+    },
+    "61": {
+      "name": "Dubhali",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 28372,
+      "ndvi_mean": 0.2247,
+      "vv_db_mean": -10.0327
+    },
+    "62": {
+      "name": "Malhe Shahwala",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 22227,
+      "ndvi_mean": 0.1984,
+      "vv_db_mean": -12.2489
+    },
+    "63": {
+      "name": "Nassran",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 15415,
+      "ndvi_mean": 0.3548,
+      "vv_db_mean": -10.7719
+    },
+    "64": {
+      "name": "Miani Bola",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 25934,
+      "ndvi_mean": 0.278,
+      "vv_db_mean": -10.479
+    },
+    "65": {
+      "name": "Banawala",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 96375,
+      "ndvi_mean": 0.2583,
+      "vv_db_mean": -9.8133
+    },
+    "66": {
+      "name": "Gugran",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 18383,
+      "ndvi_mean": 0.2609,
+      "vv_db_mean": -11.0604
+    },
+    "67": {
+      "name": "Ghamirpur",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 25690,
+      "ndvi_mean": 0.4931,
+      "vv_db_mean": -9.0403
+    },
+    "68": {
+      "name": "Deh Kalan",
+      "state": "Punjab",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 78574,
+      "ndvi_mean": 0.2407,
+      "vv_db_mean": -12.1376
+    },
+    "69": {
+      "name": "Manoharpur",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 46567,
+      "ndvi_mean": 0.4105,
+      "vv_db_mean": -9.2606
+    },
+    "70": {
+      "name": "Khodegaon",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 159510,
+      "ndvi_mean": 0.5668,
+      "vv_db_mean": -8.5957
+    },
+    "71": {
+      "name": "Sawargaon Jahagir",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 60425,
+      "ndvi_mean": 0.5529,
+      "vv_db_mean": -8.6317
+    },
+    "72": {
+      "name": "Yedampayli Kh",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 64278,
+      "ndvi_mean": 0.7516,
+      "vv_db_mean": -7.479
+    },
+    "73": {
+      "name": "Tandali",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 58390,
+      "ndvi_mean": 0.4449,
+      "vv_db_mean": -8.8598
+    },
+    "74": {
+      "name": "Ajansonda Kh",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 38259,
+      "ndvi_mean": 0.576,
+      "vv_db_mean": -8.6612
+    },
+    "75": {
+      "name": "Wadfali",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 23725,
+      "ndvi_mean": 0.5075,
+      "vv_db_mean": -8.4134
+    },
+    "76": {
+      "name": "Vasuri Kh",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 29135,
+      "ndvi_mean": 0.3536,
+      "vv_db_mean": -7.4164
+    },
+    "77": {
+      "name": "Usar",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 70099,
+      "ndvi_mean": 0.6597,
+      "vv_db_mean": -6.7236
+    },
+    "78": {
+      "name": "Varne",
+      "state": "Maharashtra",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 158673,
+      "ndvi_mean": 0.5088,
+      "vv_db_mean": -9.3477
+    },
+    "79": {
+      "name": "Valthera",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 152900,
+      "ndvi_mean": 0.2865,
+      "vv_db_mean": -9.2767
+    },
+    "80": {
+      "name": "Mau Navalpur",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 151115,
+      "ndvi_mean": 0.3783,
+      "vv_db_mean": -9.8843
+    },
+    "81": {
+      "name": "Chonda",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 64216,
+      "ndvi_mean": 0.2842,
+      "vv_db_mean": -10.7643
+    },
+    "82": {
+      "name": "Chankhal",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 87729,
+      "ndvi_mean": 0.6851,
+      "vv_db_mean": -7.6495
+    },
+    "83": {
+      "name": "Sherisa",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 118405,
+      "ndvi_mean": 0.4518,
+      "vv_db_mean": -8.8917
+    },
+    "84": {
+      "name": "Sodvadar",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 52985,
+      "ndvi_mean": 0.3713,
+      "vv_db_mean": -9.2977
+    },
+    "85": {
+      "name": "Paldi",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 34548,
+      "ndvi_mean": 0.4819,
+      "vv_db_mean": -8.6272
+    },
+    "86": {
+      "name": "Kantipani",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 20886,
+      "ndvi_mean": 0.4497,
+      "vv_db_mean": -8.8561
+    },
+    "87": {
+      "name": "Sipur",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 177242,
+      "ndvi_mean": 0.2658,
+      "vv_db_mean": -9.9811
+    },
+    "88": {
+      "name": "Chorivad",
+      "state": "Gujarat",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 130429,
+      "ndvi_mean": 0.3102,
+      "vv_db_mean": -10.4702
+    },
+    "89": {
+      "name": "Bhalugadia",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 27352,
+      "ndvi_mean": 0.2535,
+      "vv_db_mean": -9.305
+    },
+    "90": {
+      "name": "Khairpali",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 32212,
+      "ndvi_mean": 0.5092,
+      "vv_db_mean": -8.6604
+    },
+    "91": {
+      "name": "Sriram",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 29645,
+      "ndvi_mean": 0.4962,
+      "vv_db_mean": -9.3155
+    },
+    "92": {
+      "name": "Jaganathpur",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 51097,
+      "ndvi_mean": 0.7202,
+      "vv_db_mean": -7.8224
+    },
+    "93": {
+      "name": "Routara",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 17423,
+      "ndvi_mean": 0.3096,
+      "vv_db_mean": -10.9652
+    },
+    "94": {
+      "name": "Magadigam",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 30794,
+      "ndvi_mean": 0.7395,
+      "vv_db_mean": -7.4198
+    },
+    "95": {
+      "name": "Nariso",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 58569,
+      "ndvi_mean": 0.7057,
+      "vv_db_mean": -8.8001
+    },
+    "96": {
+      "name": "Andhari",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 19515,
+      "ndvi_mean": 0.4809,
+      "vv_db_mean": -9.8279
+    },
+    "97": {
+      "name": "Sikuan Kala",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 40652,
+      "ndvi_mean": 0.4465,
+      "vv_db_mean": -8.295
+    },
+    "98": {
+      "name": "Pathuria",
+      "state": "Odisha",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 18722,
+      "ndvi_mean": 0.7944,
+      "vv_db_mean": -7.0632
+    },
+    "99": {
+      "name": "Gudur S C",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 43131,
+      "ndvi_mean": 0.5537,
+      "vv_db_mean": -9.4112
+    },
+    "100": {
+      "name": "Narasaihna Agrahara",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 21588,
+      "ndvi_mean": 0.6886,
+      "vv_db_mean": -8.2958
+    },
+    "101": {
+      "name": "Yalakkur",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 66896,
+      "ndvi_mean": 0.5129,
+      "vv_db_mean": -10.2363
+    },
+    "102": {
+      "name": "Kodagavalli",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 47026,
+      "ndvi_mean": 0.4701,
+      "vv_db_mean": -8.9491
+    },
+    "103": {
+      "name": "Belegali",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 41246,
+      "ndvi_mean": 0.4146,
+      "vv_db_mean": -8.7203
+    },
+    "104": {
+      "name": "Timmenahalli",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 16970,
+      "ndvi_mean": 0.477,
+      "vv_db_mean": -8.6528
+    },
+    "105": {
+      "name": "Doddnahalli",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 24794,
+      "ndvi_mean": 0.5721,
+      "vv_db_mean": -9.3648
+    },
+    "106": {
+      "name": "Nijaganahalli",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 25143,
+      "ndvi_mean": 0.5242,
+      "vv_db_mean": -8.7813
+    },
+    "107": {
+      "name": "Honnesara",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 36802,
+      "ndvi_mean": 0.7233,
+      "vv_db_mean": -6.7107
+    },
+    "108": {
+      "name": "Sampakhanda",
+      "state": "Karnataka",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 48660,
+      "ndvi_mean": 0.7603,
+      "vv_db_mean": -6.8625
+    },
+    "109": {
+      "name": "Pathraha",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 75714,
+      "ndvi_mean": 0.2266,
+      "vv_db_mean": -8.8333
+    },
+    "110": {
+      "name": "Tola Nimia",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 28364,
+      "ndvi_mean": 0.2287,
+      "vv_db_mean": -10.4916
+    },
+    "111": {
+      "name": "Behea",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 45993,
+      "ndvi_mean": 0.3683,
+      "vv_db_mean": -8.9161
+    },
+    "112": {
+      "name": "Rauda",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 26101,
+      "ndvi_mean": 0.3261,
+      "vv_db_mean": -10.1942
+    },
+    "113": {
+      "name": "Pandui",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 33135,
+      "ndvi_mean": 0.3593,
+      "vv_db_mean": -9.8779
+    },
+    "114": {
+      "name": "Dharhara",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 79634,
+      "ndvi_mean": 0.0372,
+      "vv_db_mean": -11.1318
+    },
+    "115": {
+      "name": "Madhukar Chak Parmanandpur",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 116194,
+      "ndvi_mean": 0.211,
+      "vv_db_mean": -9.4839
+    },
+    "116": {
+      "name": "Kanahauli Bishundat",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 37640,
+      "ndvi_mean": 0.3529,
+      "vv_db_mean": -8.5164
+    },
+    "117": {
+      "name": "Santpur Parsauni",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 26770,
+      "ndvi_mean": 0.3851,
+      "vv_db_mean": -9.2628
+    },
+    "118": {
+      "name": "Bairia",
+      "state": "Bihar",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 57813,
+      "ndvi_mean": 0.1911,
+      "vv_db_mean": -10.3364
+    },
+    "119": {
+      "name": "Majdia",
+      "state": "Assam",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 22449,
+      "ndvi_mean": 0.4355,
+      "vv_db_mean": -8.269
+    },
+    "120": {
+      "name": "Choto Ladanguri",
+      "state": "Assam",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 20527,
+      "ndvi_mean": 0.6817,
+      "vv_db_mean": -7.3265
+    },
+    "121": {
+      "name": "Birsing Halanga Char Pt I",
+      "state": "Assam",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 31627,
+      "ndvi_mean": 0.3873,
+      "vv_db_mean": -10.593
+    },
+    "122": {
+      "name": "Kamarpur Pahar",
+      "state": "Assam",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 24966,
+      "ndvi_mean": 0.5353,
+      "vv_db_mean": -7.9385
+    },
+    "123": {
+      "name": "Bangaldhara",
+      "state": "Assam",
+      "area_crs": "EPSG:6933",
+      "interior_pixels": 25503,
+      "ndvi_mean": 0.4188,
+      "vv_db_mean": -8.5191
+    }
+  }
+}

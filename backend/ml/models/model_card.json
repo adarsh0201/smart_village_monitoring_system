@@ -1,0 +1,113 @@
+{
+  "model_version": "hist_gb_9feat_v2",
+  "candidate_evaluated": "hist_gb_9feat",
+  "promoted_over_7feat_baseline": true,
+  "baseline_7feat_macro_f1": 0.2891,
+  "feature_schema": [
+    "VV_db",
+    "VH_db",
+    "SAR_CR",
+    "RelElev",
+    "TPI",
+    "Slope",
+    "NDVI",
+    "NDWI",
+    "OpticalValid"
+  ],
+  "label_source": "ESA WorldCover 10m (2021)",
+  "training_villages": [
+    "Piplantri",
+    "Mandawa",
+    "Kuldhara",
+    "Gahmar",
+    "Juggaur",
+    "Itaunja",
+    "Dumri Khas",
+    "Bhatkaon",
+    "Chainpur",
+    "Sonbarsa",
+    "Baidpura",
+    "Parasana",
+    "Phoolpur",
+    "Tulsipur",
+    "Ujhiyani",
+    "Haswapara"
+  ],
+  "validation_villages": [
+    "Kothariya",
+    "Bhadla",
+    "Saifai",
+    "Atirajpur"
+  ],
+  "validation_method": "Strict Village-Level Geographic Holdout (Zero Training Pixel Overlap)",
+  "train_samples": 230953,
+  "validation_samples": 183144,
+  "metrics": {
+    "accuracy": 0.5745,
+    "macro_f1": 0.3636,
+    "weighted_f1": 0.5727,
+    "rajasthan_holdout": {
+      "accuracy": 0.5119,
+      "macro_f1": 0.2455,
+      "weighted_f1": 0.4791
+    },
+    "up_holdout": {
+      "accuracy": 0.6493,
+      "macro_f1": 0.2569,
+      "weighted_f1": 0.681
+    }
+  },
+  "all_candidates_comparison": {
+    "rf_9feat_generalized": {
+      "accuracy": 0.5757,
+      "macro_f1": 0.3598,
+      "weighted_f1": 0.57,
+      "rajasthan_holdout": {
+        "accuracy": 0.494,
+        "macro_f1": 0.242,
+        "weighted_f1": 0.4685
+      },
+      "up_holdout": {
+        "accuracy": 0.6731,
+        "macro_f1": 0.258,
+        "weighted_f1": 0.6946
+      }
+    },
+    "extratrees_9feat": {
+      "accuracy": 0.5473,
+      "macro_f1": 0.3499,
+      "weighted_f1": 0.544,
+      "rajasthan_holdout": {
+        "accuracy": 0.4957,
+        "macro_f1": 0.278,
+        "weighted_f1": 0.4707
+      },
+      "up_holdout": {
+        "accuracy": 0.6088,
+        "macro_f1": 0.2467,
+        "weighted_f1": 0.6482
+      }
+    },
+    "hist_gb_9feat": {
+      "accuracy": 0.5745,
+      "macro_f1": 0.3636,
+      "weighted_f1": 0.5727,
+      "rajasthan_holdout": {
+        "accuracy": 0.5119,
+        "macro_f1": 0.2455,
+        "weighted_f1": 0.4791
+      },
+      "up_holdout": {
+        "accuracy": 0.6493,
+        "macro_f1": 0.2569,
+        "weighted_f1": 0.681
+      }
+    }
+  },
+  "known_limitations": [
+    "ESA WorldCover 2021 labels vs Oct-Dec 2026 Sentinel-2 imagery introduce seasonal/crop-rotation label drift.",
+    "Grassland (30) and Bare/Sparse (60) exhibit spectral overlap in arid/semi-arid Rajasthan.",
+    "Overall model accuracy is a validation aggregate and not individual pixel confidence."
+  ],
+  "trained_at": "2026-12-12T14:10:53.439941+00:00"
+}

@@ -110,11 +110,14 @@ class Command(BaseCommand):
             test_size=test_size,
             n_estimators=n_estimators,
             max_depth=max_depth,
-            export_path=export_path
+            export_path=export_path,
+            spatial_blocks=meta.get("spatial_blocks"),
         )
 
         acc = results["accuracy"] * 100.0
         self.stdout.write(self.style.SUCCESS(f"✓ Model Training Complete! Overall Test Accuracy: {acc:.2f}%"))
+        if results.get("spatial_block_accuracy") is not None:
+            self.stdout.write(f"  • Spatial-Block Holdout Accuracy: {results['spatial_block_accuracy'] * 100:.2f}%")
         self.stdout.write(f"  • Train Set: {results['n_train']:,} pixels")
         self.stdout.write(f"  • Test Set:  {results['n_test']:,} pixels")
 

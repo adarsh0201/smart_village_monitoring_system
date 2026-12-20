@@ -1,0 +1,8 @@
+experiment,sites,target,cv_accuracy,cv_macro_f1_supported,mean_iou
+XGB_36_WC2021,36,y_wc,0.7194,0.4707,
+XGB_86_WC2021,86,y_wc,0.7545,0.5421,
+XGB_36_DW2026,36,y_dw,0.7329,0.4058,
+XGB_86_DW2026,86,y_dw,0.7549,0.4619,
+XGB_86_DW2026_ConfW,86,y_dw,0.7567,0.4627,
+UNet_86_WC2021,86,y_wc,0.7225,0.6051,0.469
+UNet_86_DW2026,86,y_dw,0.6752,0.4722,0.3735

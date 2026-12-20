@@ -83,19 +83,31 @@ class VillageSerializer(serializers.ModelSerializer):
             'id',
             'name',
             'district',
+            'subdistrict',
             'state',
+            'lgd_code',
+            'census_village_code',
+            'source_identifier_namespace',
             'location',
             'latitude',
             'longitude',
             'boundary',
+            'boundary_source',
+            'boundary_version',
             'area_hectares',
             'population',
+            'registry_status',
+            'monitoring_area_category',
+            'monitoring_status',
+            'last_monitored_at',
             'created_at',
             'updated_at',
         ]
-        read_only_fields = ['id', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'registry_status', 'created_at', 'updated_at']
 
     def to_representation(self, instance):
+        from .services.area import get_village_boundary_authority_meta
+
         ret = super().to_representation(instance)
         if instance.location:
             ret['latitude'] = round(instance.location.y, 6)
@@ -103,6 +115,14 @@ class VillageSerializer(serializers.ModelSerializer):
         else:
             ret['latitude'] = None
             ret['longitude'] = None
+
+        auth_meta = get_village_boundary_authority_meta(instance)
+        ret['boundary_authority'] = auth_meta['boundary_authority']
+        ret['is_official_administrative_boundary'] = auth_meta['is_official_administrative_boundary']
+        ret['area_scope'] = auth_meta['area_scope']
+        ret['analysis_area_hectares'] = auth_meta['analysis_area_hectares']
+        ret['official_village_area_hectares'] = auth_meta['official_village_area_hectares']
+        ret['area_note'] = auth_meta['area_note']
         return ret
 
     def validate(self, attrs):

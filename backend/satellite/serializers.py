@@ -28,7 +28,7 @@ class SatelliteBandSerializer(serializers.ModelSerializer):
         url = settings.MEDIA_URL + obj.file_path.lstrip('/')
         if request:
             return request.build_absolute_uri(url)
-        return f"http://127.0.0.1:8000/{url.lstrip('/')}"
+        return f"http://127.0.0.1:8001/{url.lstrip('/')}"
 
     def get_file_size_formatted(self, obj):
         if not obj.file_size:
@@ -76,7 +76,7 @@ class SpectralIndexSerializer(serializers.ModelSerializer):
         url = settings.MEDIA_URL + obj.file_path.lstrip('/')
         if request:
             return request.build_absolute_uri(url)
-        return f"http://127.0.0.1:8000/{url.lstrip('/')}"
+        return f"http://127.0.0.1:8001/{url.lstrip('/')}"
 
     def get_png_url(self, obj):
         if not obj.png_path:
@@ -85,7 +85,7 @@ class SpectralIndexSerializer(serializers.ModelSerializer):
         url = settings.MEDIA_URL + obj.png_path.lstrip('/')
         if request:
             return request.build_absolute_uri(url)
-        return f"http://127.0.0.1:8000/{url.lstrip('/')}"
+        return f"http://127.0.0.1:8001/{url.lstrip('/')}"
 
 
 class SatelliteSceneSerializer(serializers.ModelSerializer):
@@ -95,6 +95,7 @@ class SatelliteSceneSerializer(serializers.ModelSerializer):
     bands_count = serializers.IntegerField(source='bands.count', read_only=True)
     indices = SpectralIndexSerializer(many=True, read_only=True)
     indices_count = serializers.IntegerField(source='indices.count', read_only=True)
+    optical_quality_summary = serializers.SerializerMethodField()
 
     class Meta:
         model = SatelliteScene
@@ -118,7 +119,61 @@ class SatelliteSceneSerializer(serializers.ModelSerializer):
             'bands',
             'indices_count',
             'indices',
+            'optical_quality_summary',
             'created_at',
             'updated_at',
         ]
+
+    def get_optical_quality_summary(self, obj):
+        is_s2 = obj.collection == 'sentinel-2-l2a' or str(obj.scene_id).upper().startswith('S2')
+        if not is_s2:
+            return None
+
+        if obj.status == 'failed':
+            return {
+                'quality_status': 'acquisition_failed',
+                'aoi_cloud_cover': obj.aoi_cloud_cover,
+                'scene_cloud_cover': obj.cloud_cover,
+                'valid_optical_coverage_pct': 0.0,
+                'ndvi_available': False,
+                'ndwi_available': False,
+            }
+        if obj.status in ('discovered', 'downloading'):
+            return {
+                'quality_status': 'acquisition_pending',
+                'aoi_cloud_cover': obj.aoi_cloud_cover,
+                'scene_cloud_cover': obj.cloud_cover,
+                'valid_optical_coverage_pct': None,
+                'ndvi_available': False,
+                'ndwi_available': False,
+            }
+
+        indices = list(obj.indices.all())
+        by_type = {idx.index_type: idx for idx in indices}
+        ndvi_idx = by_type.get('NDVI')
+        ndwi_idx = by_type.get('NDWI')
+
+        valid_cov_pct = None
+        if ndvi_idx and ndvi_idx.total_pixel_count:
+            valid_cov_pct = round(ndvi_idx.valid_pixel_count / ndvi_idx.total_pixel_count * 100.0, 2)
+        elif obj.aoi_cloud_cover is not None:
+            valid_cov_pct = round(max(0.0, 100.0 - float(obj.aoi_cloud_cover)), 2)
+
+        if valid_cov_pct is None:
+            q_status = 'available_validated' if obj.status == 'completed' else 'acquisition_pending'
+        elif valid_cov_pct >= 80.0:
+            q_status = 'available_validated'
+        elif valid_cov_pct >= 20.0:
+            q_status = 'partially_cloudy'
+        else:
+            q_status = 'optical_insufficient'
+
+        return {
+            'quality_status': q_status,
+            'aoi_cloud_cover': obj.aoi_cloud_cover,
+            'scene_cloud_cover': obj.cloud_cover,
+            'valid_optical_coverage_pct': valid_cov_pct,
+            'ndvi_available': bool(ndvi_idx and ndvi_idx.status == 'completed'),
+            'ndwi_available': bool(ndwi_idx and ndwi_idx.status == 'completed'),
+        }
 

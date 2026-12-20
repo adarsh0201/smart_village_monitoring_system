@@ -1,0 +1,5 @@
+strategy,n_features,cv_accuracy,cv_macro_f1_supported
+unweighted,61,0.7308,0.4707
+moderated_inv_sqrt,61,0.7309,0.4903
+temporal_ref,61,0.7296,0.4637
+combined,61,0.74,0.4908

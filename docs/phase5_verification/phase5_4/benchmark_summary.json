@@ -1,0 +1,49 @@
+{
+  "selected_experiment": "Exp_E_46f_All",
+  "n_features": 46,
+  "unet_patch_stats": {
+    "dev_32": 695,
+    "dev_64": 162,
+    "holdout_32": 177,
+    "holdout_64": 40
+  },
+  "models": {
+    "random_forest": {
+      "cv_mean_accuracy": 0.6132,
+      "cv_mean_macro_f1": 0.3065,
+      "holdout_accuracy": 0.6298,
+      "holdout_macro_f1_supported": 0.4461,
+      "holdout_macro_f1_fixed": 0.3904,
+      "holdout_weighted_f1": 0.6062,
+      "holdout_mean_iou_supported": 0.322
+    },
+    "hist_gb": {
+      "cv_mean_accuracy": 0.5973,
+      "cv_mean_macro_f1": 0.3109,
+      "holdout_accuracy": 0.6222,
+      "holdout_macro_f1_supported": 0.4521,
+      "holdout_macro_f1_fixed": 0.3956,
+      "holdout_weighted_f1": 0.6081,
+      "holdout_mean_iou_supported": 0.3241
+    },
+    "xgboost": {
+      "cv_mean_accuracy": 0.6019,
+      "cv_mean_macro_f1": 0.318,
+      "holdout_accuracy": 0.6239,
+      "holdout_macro_f1_supported": 0.4627,
+      "holdout_macro_f1_fixed": 0.4049,
+      "holdout_weighted_f1": 0.6159,
+      "holdout_mean_iou_supported": 0.3321
+    },
+    "lightgbm": {
+      "cv_mean_accuracy": 0.5946,
+      "cv_mean_macro_f1": 0.3112,
+      "holdout_accuracy": 0.6205,
+      "holdout_macro_f1_supported": 0.4619,
+      "holdout_macro_f1_fixed": 0.4042,
+      "holdout_weighted_f1": 0.6153,
+      "holdout_mean_iou_supported": 0.3314
+    }
+  },
+  "elapsed_seconds": 4555.3
+}

@@ -1,0 +1,18 @@
+village_id,village_name,state,monitoring_area_category,hgb_ha,unet_ha,ndvi_available,sar_vv_available,x_model_id_header,ndvi_invariant
+2,Kothariya,Rajasthan,verified_administrative_village,296.8047,296.841,True,True,unet_dice_v1,True
+3,Mandawa,Rajasthan,verified_administrative_village,1863.8192,1889.4153,True,True,unet_dice_v1,True
+4,Bhadla,Rajasthan,special_monitoring_area,687.9616,687.9708,True,True,unet_dice_v1,True
+5,Kuldhara,Rajasthan,special_monitoring_area,688.8418,688.8475,True,True,unet_dice_v1,True
+22,Gahmar,Uttar Pradesh,verified_administrative_village,821.846,821.8674,True,True,unet_dice_v1,True
+42,Neemra,Rajasthan,verified_administrative_village,1287.8716,1287.8716,True,True,unet_dice_v1,True
+49,Mahudiya Barod,Madhya Pradesh,verified_administrative_village,1088.6004,1088.6004,True,True,unet_dice_v1,True
+52,Sardarpur,Madhya Pradesh,verified_administrative_village,1492.3456,1492.3456,True,True,unet_dice_v1,True
+55,Khamghat,Madhya Pradesh,verified_administrative_village,794.4691,794.4691,True,True,unet_dice_v1,True
+59,Khizarpura,Punjab,verified_administrative_village,199.1546,199.1546,True,True,unet_dice_v1,True
+69,Manoharpur,Maharashtra,verified_administrative_village,466.1068,466.1068,True,True,unet_dice_v1,True
+79,Valthera,Gujarat,verified_administrative_village,941.136,1527.5138,True,True,unet_dice_v1,True
+89,Bhalugadia,Odisha,verified_administrative_village,273.4043,273.4043,True,True,unet_dice_v1,True
+99,Gudur S C,Karnataka,verified_administrative_village,431.3782,431.3782,True,True,unet_dice_v1,True
+109,Pathraha,Bihar,verified_administrative_village,757.912,757.912,True,True,unet_dice_v1,True
+115,Madhukar Chak Parmanandpur,Bihar,verified_administrative_village,1162.9598,1162.9598,True,True,unet_dice_v1,True
+119,Majdia,Assam,verified_administrative_village,224.5552,224.5552,True,True,unet_dice_v1,True

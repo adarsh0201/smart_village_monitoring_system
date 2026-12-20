@@ -1,0 +1,31 @@
+exp_id,code,village_name,state,split,status,s2_scene_id,s2_valid_pct,dw_obs_count,wc_valid_pixels,storage_mb,duration_s
+101,RJ_06,Kumbhalgarh,Rajasthan,development,OK,S2B_43RCH_20241127_0_L2A,99.52,11,22500,2.323,71.11
+102,RJ_09,Nadbai,Rajasthan,development,OK,S2A_43RGL_20241129_0_L2A,100.0,12,22500,2.315,91.86
+103,RJ_11,Suratgarh,Rajasthan,development,OK,S2B_43RCN_20241127_0_L2A,100.0,12,22500,2.294,74.34
+104,RJ_13,Pokhran,Rajasthan,development,OK,S2B_42RYQ_20241130_0_L2A,100.0,13,22500,2.318,77.11
+105,RJ_07,Sitamata,Rajasthan,independent_eval,OK,S2A_43QDG_20241129_0_L2A,100.0,20,22500,2.312,89.86
+106,RJ_14,Osian,Rajasthan,independent_eval,OK,S2B_43RBK_20241130_0_L2A,100.0,24,22500,2.321,71.16
+107,UP_16,Dudhwa,Uttar Pradesh,development,OK,S2B_44RMS_20241128_0_L2A,100.0,23,22500,2.232,70.52
+108,UP_18,Chitrakoot,Uttar Pradesh,development,OK,S2B_44RMN_20241128_0_L2A,100.0,9,22500,2.32,80.38
+109,UP_22,Nawabganj,Uttar Pradesh,development,OK,S2B_44RMQ_20241128_0_L2A,100.0,12,22500,2.306,73.41
+110,UP_23,Sandi,Uttar Pradesh,development,OK,S2A_44RLR_20241126_0_L2A,100.0,12,22500,2.313,77.76
+111,UP_17,Katarniaghat,Uttar Pradesh,independent_eval,OK,S2B_44RNS_20241128_0_L2A,100.0,12,22500,2.266,88.55
+112,UP_24,Naugarh,Uttar Pradesh,independent_eval,OK,S2A_44RQN_20241130_0_L2A,100.0,12,22500,2.317,86.82
+113,MP_01,Pachmarhi,Madhya Pradesh,development,OK,S2A_43QHE_20241126_0_L2A,100.0,20,22500,2.348,80.98
+114,MP_03,Sehore_Agri,Madhya Pradesh,development,OK,S2A_43QGF_20241126_0_L2A,100.0,22,22500,2.344,76.94
+115,MP_05,Shivpuri,Madhya Pradesh,development,OK,S2A_43RGJ_20241126_0_L2A,100.0,22,22500,2.325,74.66
+116,MP_10,Indira_Sagar,Madhya Pradesh,development,OK,S2A_43QFE_20241129_0_L2A,100.0,21,22500,2.363,107.8
+117,MP_02,Kanha_Buffer,Madhya Pradesh,independent_eval,OK,S2B_44QMK_20241128_0_L2A,100.0,12,22500,2.292,82.62
+118,MP_08,Ujjain_Rural,Madhya Pradesh,independent_eval,OK,S2A_43QEF_20241129_0_L2A,100.0,10,22500,2.341,83.89
+119,PB_01,Harike,Punjab,development,OK,S2B_43RDQ_20241127_0_L2A,100.0,10,22500,2.289,65.29
+120,PB_04,Abohar,Punjab,development,OK,S2B_43RDP_20241127_0_L2A,100.0,10,22500,2.288,78.66
+121,PB_05,Hoshiarpur,Punjab,development,OK,S2B_43REQ_20241127_0_L2A,100.0,11,22500,2.277,83.15
+122,PB_06,Jagraon,Punjab,development,OK,S2B_43REQ_20241127_0_L2A,100.0,11,22500,2.275,25.72
+123,PB_02,Ropar_Wetland,Punjab,independent_eval,OK,S2A_43RFQ_20241129_0_L2A,100.0,24,22500,2.281,80.2
+124,PB_08,Talwandi_Sabo,Punjab,independent_eval,OK,S2B_43RDP_20241127_0_L2A,100.0,20,22500,2.291,35.93
+125,MH_01,Tadoba_Buffer,Maharashtra,development,OK,S2A_44QLH_20241123_1_L2A,100.0,9,22500,2.284,104.68
+126,MH_03,Nandur_Madhmeshwar,Maharashtra,development,OK,S2A_43QCC_20241129_0_L2A,100.0,19,22500,2.355,69.9
+127,MH_04,Ujani,Maharashtra,development,OK,S2A_43QEV_20241129_0_L2A,98.93,14,22500,2.277,79.65
+128,MH_07,Latur_Rainfed,Maharashtra,development,OK,S2B_43QFA_20241121_0_L2A,100.0,7,22500,2.357,78.99
+129,MH_02,Melghat,Maharashtra,independent_eval,OK,S2A_43QGD_20241126_1_L2A,100.0,10,22500,2.299,87.52
+130,MH_06,Dapoli,Maharashtra,independent_eval,OK,S2A_43QBV_20241129_0_L2A,99.8,37,22500,2.368,81.72

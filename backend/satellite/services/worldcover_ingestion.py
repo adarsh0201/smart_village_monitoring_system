@@ -257,18 +257,32 @@ def find_reference_sentinel_raster(village):
     return None, None
 
 
-def calculate_class_distribution(label_array, pixel_size_meters=10.0, nodata_val=0):
+def calculate_class_distribution(
+    label_array,
+    pixel_size_meters=None,
+    nodata_val=0,
+    crs=None,
+    affine_transform=None,
+):
     """
     Calculate the area and percentage distribution of land cover classes in the raster mask.
-
-    Args:
-        label_array (np.ndarray): 2D integer class array.
-        pixel_size_meters (float): Ground sampling distance in meters (default: 10.0).
-        nodata_val (int): Nodata label value (default: 0).
-
-    Returns:
-        dict: Detailed breakdown of class pixel counts, percentages, and area in hectares.
+    When `crs` and `affine_transform` are supplied, pixel area is derived and validated via
+    `get_raster_pixel_area_hectares` (rejecting geographic/missing CRS and degenerate transforms).
     """
+    from villages.services.area import get_raster_pixel_area_hectares
+
+    if crs is not None or affine_transform is not None:
+        if crs is None or affine_transform is None:
+            raise ValueError("Both `crs` and `affine_transform` must be provided together.")
+        pixel_area_ha = get_raster_pixel_area_hectares(crs, affine_transform)
+    else:
+        if pixel_size_meters is None:
+            raise ValueError("Either (crs, affine_transform) or valid metric `pixel_size_meters` must be supplied.")
+        px_m = float(pixel_size_meters)
+        if not math.isfinite(px_m) or px_m <= 0.0:
+            raise ValueError(f"Invalid pixel_size_meters={pixel_size_meters}; must be positive and finite.")
+        pixel_area_ha = (px_m ** 2) / 10000.0
+
     valid_mask = (label_array != nodata_val)
     valid_count = int(np.count_nonzero(valid_mask))
     total_count = int(label_array.size)
@@ -277,10 +291,10 @@ def calculate_class_distribution(label_array, pixel_size_meters=10.0, nodata_val
         return {
             "total_pixels": total_count,
             "valid_pixels": 0,
+            "pixel_area_hectares": round(pixel_area_ha, 6),
             "classes": {}
         }
 
-    pixel_area_ha = (float(pixel_size_meters) ** 2) / 10000.0  # 10m * 10m = 100m² = 0.01 ha
     unique_classes, counts = np.unique(label_array[valid_mask], return_counts=True)
 
     class_breakdown = {}
@@ -302,6 +316,7 @@ def calculate_class_distribution(label_array, pixel_size_meters=10.0, nodata_val
     return {
         "total_pixels": total_count,
         "valid_pixels": valid_count,
+        "pixel_area_hectares": round(pixel_area_ha, 6),
         "classes": class_breakdown
     }
 
@@ -346,7 +361,7 @@ def ingest_worldcover_labels(
         logger.info(f"Using cached WorldCover labels for '{village_instance.name}'.")
         with rasterio.open(aligned_output_path) as src:
             data = src.read(1)
-            dist = calculate_class_distribution(data, pixel_size_meters=float(src.res[0]))
+            dist = calculate_class_distribution(data, crs=src.crs, affine_transform=src.transform)
             return {
                 "success": True,
                 "cached": True,
@@ -459,29 +474,33 @@ def ingest_worldcover_labels(
         "compress": "deflate"
     }
 
-    with rasterio.open(aligned_output_path, "w", **out_meta) as dst:
-        dst.write(aligned_labels, 1)
-        dst.update_tags(
-            DATASET="ESA WorldCover 10m",
-            PRODUCT_YEAR=str(year),
-            TILE_ID=primary_tile["tile_id"],
-            VARIABLE="Land Use / Land Cover (Ground Truth Mask)",
-            PURPOSE="U-Net Machine Learning Semantic Segmentation Target (y)",
-            RESAMPLING="Nearest Neighbor (Resampling.nearest)",
-            VILLAGE=village_instance.name,
-            REFERENCE_RASTER=os.path.basename(reference_raster_path) if reference_raster_path else "None"
-        )
+    from satellite.services.concurrency import atomic_geotiff_write, atomic_temp_path
 
-    # Also place a copy / symlink in the village's DEM and SAR folders for convenience
+    wc_tags = {
+        "DATASET": "ESA WorldCover 10m",
+        "PRODUCT_YEAR": str(year),
+        "TILE_ID": primary_tile["tile_id"],
+        "VARIABLE": "Land Use / Land Cover (Ground Truth Mask)",
+        "PURPOSE": "U-Net Machine Learning Semantic Segmentation Target (y)",
+        "RESAMPLING": "Nearest Neighbor (Resampling.nearest)",
+        "VILLAGE": village_instance.name,
+        "REFERENCE_RASTER": os.path.basename(reference_raster_path) if reference_raster_path else "None",
+    }
+    atomic_geotiff_write(aligned_output_path, aligned_labels, out_meta, tags=wc_tags)
+
+    # Also place a copy in the village's DEM folder for convenience (atomically)
     dem_alt_path = os.path.join(settings.MEDIA_ROOT, "satellite", "dem", f"village_{village_instance.id}", "worldcover_aligned.tif")
     if os.path.isdir(os.path.dirname(dem_alt_path)) and not os.path.isfile(dem_alt_path):
         try:
-            with open(aligned_output_path, "rb") as fsrc, open(dem_alt_path, "wb") as fdst:
-                fdst.write(fsrc.read())
+            with atomic_temp_path(dem_alt_path) as tmp_alt:
+                with open(aligned_output_path, "rb") as fsrc, open(tmp_alt, "wb") as fdst:
+                    fdst.write(fsrc.read())
         except Exception:
             pass
 
-    distribution = calculate_class_distribution(aligned_labels, pixel_size_meters=ref_res[0], nodata_val=0)
+    distribution = calculate_class_distribution(
+        aligned_labels, nodata_val=0, crs=ref_crs, affine_transform=ref_transform
+    )
 
     logger.info(f"ESA WorldCover label acquisition complete for '{village_instance.name}'.")
 

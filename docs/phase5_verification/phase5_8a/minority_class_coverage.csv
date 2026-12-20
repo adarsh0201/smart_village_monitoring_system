@@ -1,0 +1,9 @@
+class_code,class_name,raw_pixels,temporal_effective_weight_sum
+10,Tree Cover,164126,97168.4
+20,Shrubland,116182,58152.4
+30,Grassland,66546,23186.3
+40,Cropland,462442,291767.7
+50,Built-up,243633,204871.4
+60,Bare / Sparse,70357,36774.8
+80,Water Bodies,34933,30805.1
+90,Herbaceous Wetland,6111,1646.8

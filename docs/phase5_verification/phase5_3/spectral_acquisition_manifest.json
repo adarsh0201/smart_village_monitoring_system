@@ -1,0 +1,2542 @@
+[
+  {
+    "village_id": 1,
+    "village_name": "Piplantri",
+    "state": "Rajasthan",
+    "status": "OK",
+    "scene_id": "S2A_43RCH_20261104_0_L2A",
+    "acquisition_date": "2026-11-04T05:52:16.568000+00:00",
+    "crs": "EPSG:32643",
+    "shape": [
+      204,
+      212
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 99.26,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 2.453,
+    "duration_s": 67.26,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 99.26,
+        "mean": 0.04983,
+        "std": 0.01799
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 99.26,
+        "mean": 0.0739,
+        "std": 0.02203
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 99.26,
+        "mean": 0.09888,
+        "std": 0.02827
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 99.26,
+        "mean": 0.13246,
+        "std": 0.02458
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 99.26,
+        "mean": 0.16707,
+        "std": 0.02679
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 99.26,
+        "mean": 0.18639,
+        "std": 0.02822
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 99.26,
+        "mean": 0.20149,
+        "std": 0.03356
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 99.26,
+        "mean": 0.2141,
+        "std": 0.02858
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 99.26,
+        "mean": 0.2711,
+        "std": 0.03707
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 99.26,
+        "mean": 0.19524,
+        "std": 0.03742
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 99.26,
+        "mean": 0.34866,
+        "std": 0.0841
+      },
+      "NDWI": {
+        "valid_pct": 99.26,
+        "mean": -0.4692,
+        "std": 0.0702
+      },
+      "EVI": {
+        "valid_pct": 99.26,
+        "mean": 0.18068,
+        "std": 0.04313
+      },
+      "SAVI": {
+        "valid_pct": 99.26,
+        "mean": 0.1924,
+        "std": 0.04386
+      },
+      "NDBI": {
+        "valid_pct": 99.26,
+        "mean": 0.14883,
+        "std": 0.05413
+      },
+      "MNDWI": {
+        "valid_pct": 99.26,
+        "mean": -0.57788,
+        "std": 0.05691
+      },
+      "BSI": {
+        "valid_pct": 99.26,
+        "mean": 0.1915,
+        "std": 0.04474
+      },
+      "NDRE": {
+        "valid_pct": 99.26,
+        "mean": 0.20723,
+        "std": 0.05456
+      },
+      "NDMI": {
+        "valid_pct": 99.26,
+        "mean": -0.14883,
+        "std": 0.05413
+      }
+    }
+  },
+  {
+    "village_id": 2,
+    "village_name": "Kothariya",
+    "state": "Rajasthan",
+    "status": "OK",
+    "scene_id": "S2A_43RCH_20261104_0_L2A",
+    "acquisition_date": "2026-11-04T05:52:16.568000+00:00",
+    "crs": "EPSG:32643",
+    "shape": [
+      222,
+      266
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 98.88,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 3.4,
+    "duration_s": 60.55,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 98.88,
+        "mean": 0.05447,
+        "std": 0.02453
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 98.88,
+        "mean": 0.08107,
+        "std": 0.03152
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 98.88,
+        "mean": 0.1063,
+        "std": 0.04069
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 98.88,
+        "mean": 0.13989,
+        "std": 0.03531
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 98.88,
+        "mean": 0.17776,
+        "std": 0.03864
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 98.88,
+        "mean": 0.19789,
+        "std": 0.04024
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 98.88,
+        "mean": 0.21124,
+        "std": 0.04441
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 98.88,
+        "mean": 0.22296,
+        "std": 0.03749
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 98.88,
+        "mean": 0.27277,
+        "std": 0.04761
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 98.88,
+        "mean": 0.19351,
+        "std": 0.0441
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 98.88,
+        "mean": 0.34322,
+        "std": 0.10979
+      },
+      "NDWI": {
+        "valid_pct": 98.88,
+        "mean": -0.45569,
+        "std": 0.08974
+      },
+      "EVI": {
+        "valid_pct": 98.88,
+        "mean": 0.18343,
+        "std": 0.06916
+      },
+      "SAVI": {
+        "valid_pct": 98.88,
+        "mean": 0.19323,
+        "std": 0.06037
+      },
+      "NDBI": {
+        "valid_pct": 98.88,
+        "mean": 0.12976,
+        "std": 0.08057
+      },
+      "MNDWI": {
+        "valid_pct": 98.88,
+        "mean": -0.55158,
+        "std": 0.0906
+      },
+      "BSI": {
+        "valid_pct": 98.88,
+        "mean": 0.17665,
+        "std": 0.06931
+      },
+      "NDRE": {
+        "valid_pct": 98.88,
+        "mean": 0.20543,
+        "std": 0.07044
+      },
+      "NDMI": {
+        "valid_pct": 98.88,
+        "mean": -0.12976,
+        "std": 0.08057
+      }
+    }
+  },
+  {
+    "village_id": 3,
+    "village_name": "Mandawa",
+    "state": "Rajasthan",
+    "status": "OK",
+    "scene_id": "S2B_43REM_20261028_1_L2A",
+    "acquisition_date": "2026-10-28T05:51:11.654000+00:00",
+    "crs": "EPSG:32643",
+    "shape": [
+      528,
+      657
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 19.719,
+    "duration_s": 57.44,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.09406,
+        "std": 0.01888
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.12479,
+        "std": 0.02302
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.15881,
+        "std": 0.0316
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.18734,
+        "std": 0.02552
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21885,
+        "std": 0.02341
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.23944,
+        "std": 0.02421
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.25108,
+        "std": 0.0294
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.25512,
+        "std": 0.02335
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.30985,
+        "std": 0.03086
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.28471,
+        "std": 0.0382
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.22972,
+        "std": 0.07122
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.33871,
+        "std": 0.05446
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.15603,
+        "std": 0.04911
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.15288,
+        "std": 0.04303
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.10541,
+        "std": 0.0522
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.42834,
+        "std": 0.06031
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.15154,
+        "std": 0.04488
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.14615,
+        "std": 0.04757
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.10541,
+        "std": 0.0522
+      }
+    }
+  },
+  {
+    "village_id": 4,
+    "village_name": "Bhadla",
+    "state": "Rajasthan",
+    "status": "OK",
+    "scene_id": "S2A_42RYR_20261028_0_L2A",
+    "acquisition_date": "2026-10-28T06:01:35.844000+00:00",
+    "crs": "EPSG:32643",
+    "shape": [
+      301,
+      301
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 5.697,
+    "duration_s": 64.21,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11976,
+        "std": 0.02785
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.18233,
+        "std": 0.04084
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.22851,
+        "std": 0.05774
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.26108,
+        "std": 0.05408
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.28718,
+        "std": 0.05057
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.30053,
+        "std": 0.05228
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.30685,
+        "std": 0.05413
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.30861,
+        "std": 0.05156
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.36809,
+        "std": 0.04659
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.32629,
+        "std": 0.06403
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.1525,
+        "std": 0.10638
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.25632,
+        "std": 0.08333
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.11248,
+        "std": 0.07744
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.11496,
+        "std": 0.07566
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.09492,
+        "std": 0.08432
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.34449,
+        "std": 0.0567
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.165,
+        "std": 0.063
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.08259,
+        "std": 0.07049
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.09492,
+        "std": 0.08432
+      }
+    }
+  },
+  {
+    "village_id": 5,
+    "village_name": "Kuldhara",
+    "state": "Rajasthan",
+    "status": "OK",
+    "scene_id": "S2A_42RXQ_20261028_0_L2A",
+    "acquisition_date": "2026-10-28T06:01:53.436000+00:00",
+    "crs": "EPSG:32642",
+    "shape": [
+      301,
+      301
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 5.102,
+    "duration_s": 58.97,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.12955,
+        "std": 0.0175
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.20072,
+        "std": 0.02566
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.25568,
+        "std": 0.03405
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.28644,
+        "std": 0.02982
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.29929,
+        "std": 0.02656
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.30944,
+        "std": 0.02643
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.31007,
+        "std": 0.02922
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.30929,
+        "std": 0.02603
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.41004,
+        "std": 0.03881
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.37296,
+        "std": 0.03857
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.09823,
+        "std": 0.0507
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.21549,
+        "std": 0.04168
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.07392,
+        "std": 0.03761
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.07719,
+        "std": 0.03666
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.13861,
+        "std": 0.04232
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.34389,
+        "std": 0.03809
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.20413,
+        "std": 0.03311
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.03999,
+        "std": 0.03429
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.13861,
+        "std": 0.04232
+      }
+    }
+  },
+  {
+    "village_id": 22,
+    "village_name": "Gahmar",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RQP_20261026_0_L2A",
+    "acquisition_date": "2026-10-26T05:11:40.126000+00:00",
+    "crs": "EPSG:32645",
+    "shape": [
+      353,
+      452
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 99.85,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 10.11,
+    "duration_s": 72.87,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 99.85,
+        "mean": 0.04904,
+        "std": 0.02562
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 99.85,
+        "mean": 0.07148,
+        "std": 0.02968
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 99.85,
+        "mean": 0.06199,
+        "std": 0.03768
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 99.85,
+        "mean": 0.10206,
+        "std": 0.02928
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 99.85,
+        "mean": 0.19375,
+        "std": 0.06236
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 99.85,
+        "mean": 0.23915,
+        "std": 0.08066
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 99.85,
+        "mean": 0.24614,
+        "std": 0.09009
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 99.85,
+        "mean": 0.25489,
+        "std": 0.0944
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 99.85,
+        "mean": 0.14748,
+        "std": 0.06935
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 99.85,
+        "mean": 0.09258,
+        "std": 0.05977
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 99.85,
+        "mean": 0.52616,
+        "std": 0.41665
+      },
+      "NDWI": {
+        "valid_pct": 99.85,
+        "mean": -0.4768,
+        "std": 0.39384
+      },
+      "EVI": {
+        "valid_pct": 99.85,
+        "mean": 0.35728,
+        "std": 0.23185
+      },
+      "SAVI": {
+        "valid_pct": 99.85,
+        "mean": 0.32709,
+        "std": 0.21324
+      },
+      "NDBI": {
+        "valid_pct": 99.85,
+        "mean": -0.28769,
+        "std": 0.19221
+      },
+      "MNDWI": {
+        "valid_pct": 99.85,
+        "mean": -0.28911,
+        "std": 0.42136
+      },
+      "BSI": {
+        "valid_pct": 99.85,
+        "mean": -0.17643,
+        "std": 0.16134
+      },
+      "NDRE": {
+        "valid_pct": 99.85,
+        "mean": 0.34471,
+        "std": 0.33761
+      },
+      "NDMI": {
+        "valid_pct": 99.85,
+        "mean": 0.28769,
+        "std": 0.19221
+      }
+    }
+  },
+  {
+    "village_id": 23,
+    "village_name": "Saifai",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RKQ_20261111_0_L2A",
+    "acquisition_date": "2026-11-11T05:31:33.790000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      339,
+      344
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 6.866,
+    "duration_s": 62.48,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.10006,
+        "std": 0.02228
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11754,
+        "std": 0.02565
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.12233,
+        "std": 0.03473
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15391,
+        "std": 0.02888
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19876,
+        "std": 0.03465
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22117,
+        "std": 0.04059
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.22807,
+        "std": 0.05075
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.23525,
+        "std": 0.04361
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24875,
+        "std": 0.04557
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19978,
+        "std": 0.05489
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.29844,
+        "std": 0.14854
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.31292,
+        "std": 0.11391
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.21897,
+        "std": 0.12358
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.18455,
+        "std": 0.09787
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.04623,
+        "std": 0.12345
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.35758,
+        "std": 0.06492
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.05811,
+        "std": 0.10186
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.18736,
+        "std": 0.10965
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.04623,
+        "std": 0.12345
+      }
+    }
+  },
+  {
+    "village_id": 24,
+    "village_name": "Juggaur",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RNQ_20261123_0_L2A",
+    "acquisition_date": "2026-11-23T05:21:26.702000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      408,
+      320
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 7.724,
+    "duration_s": 68.78,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.06995,
+        "std": 0.02313
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.10052,
+        "std": 0.02634
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.10745,
+        "std": 0.03776
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.1483,
+        "std": 0.02742
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20837,
+        "std": 0.03303
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22614,
+        "std": 0.03708
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.24259,
+        "std": 0.05007
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24724,
+        "std": 0.04091
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.25273,
+        "std": 0.05388
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.18808,
+        "std": 0.05561
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.3869,
+        "std": 0.16786
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.40753,
+        "std": 0.13646
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.24915,
+        "std": 0.11581
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.23718,
+        "std": 0.1046
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.02046,
+        "std": 0.11479
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.42874,
+        "std": 0.0993
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.06476,
+        "std": 0.10119
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.23402,
+        "std": 0.10804
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.02046,
+        "std": 0.11479
+      }
+    }
+  },
+  {
+    "village_id": 25,
+    "village_name": "Itaunja",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RMR_20261123_0_L2A",
+    "acquisition_date": "2026-11-23T05:21:15.361000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      211,
+      205
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 2.564,
+    "duration_s": 64.59,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.06436,
+        "std": 0.02227
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.09647,
+        "std": 0.02579
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.1048,
+        "std": 0.03847
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.14739,
+        "std": 0.02713
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21317,
+        "std": 0.03805
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.23365,
+        "std": 0.04405
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.24807,
+        "std": 0.05557
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.25428,
+        "std": 0.04588
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24082,
+        "std": 0.05277
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.17962,
+        "std": 0.0579
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.40503,
+        "std": 0.19105
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.43304,
+        "std": 0.14399
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.25814,
+        "std": 0.13492
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.24991,
+        "std": 0.12277
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": -0.0145,
+        "std": 0.14052
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.4294,
+        "std": 0.08159
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.04167,
+        "std": 0.12801
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.24653,
+        "std": 0.12338
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": 0.0145,
+        "std": 0.14052
+      }
+    }
+  },
+  {
+    "village_id": 26,
+    "village_name": "Dumri Khas",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RQQ_20261026_0_L2A",
+    "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      56,
+      64
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 0.215,
+    "duration_s": 59.87,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.03905,
+        "std": 0.01675
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.06252,
+        "std": 0.02038
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.05666,
+        "std": 0.03082
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.11148,
+        "std": 0.0258
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22762,
+        "std": 0.02554
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.27217,
+        "std": 0.0315
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.28717,
+        "std": 0.04639
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.30137,
+        "std": 0.03573
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19138,
+        "std": 0.0473
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.11371,
+        "std": 0.04389
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.67297,
+        "std": 0.15526
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.63888,
+        "std": 0.12295
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.43328,
+        "std": 0.10986
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.40844,
+        "std": 0.0952
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": -0.20248,
+        "std": 0.12425
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.50827,
+        "std": 0.10369
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": -0.14579,
+        "std": 0.12235
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.43664,
+        "std": 0.1237
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": 0.20248,
+        "std": 0.12425
+      }
+    }
+  },
+  {
+    "village_id": 27,
+    "village_name": "Bhatkaon",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RQQ_20261026_0_L2A",
+    "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      33,
+      61
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 0.124,
+    "duration_s": 9.61,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.04012,
+        "std": 0.01888
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.06364,
+        "std": 0.02169
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.0613,
+        "std": 0.02725
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.10943,
+        "std": 0.02003
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19262,
+        "std": 0.03034
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22836,
+        "std": 0.0379
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.24228,
+        "std": 0.05221
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.25218,
+        "std": 0.03857
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.18286,
+        "std": 0.02999
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.11371,
+        "std": 0.02992
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.59723,
+        "std": 0.13548
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.58283,
+        "std": 0.10553
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.34441,
+        "std": 0.10047
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.3351,
+        "std": 0.08885
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": -0.13278,
+        "std": 0.11643
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.49181,
+        "std": 0.08952
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": -0.07184,
+        "std": 0.10866
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.37047,
+        "std": 0.09498
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": 0.13278,
+        "std": 0.11643
+      }
+    }
+  },
+  {
+    "village_id": 28,
+    "village_name": "Chainpur",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RQQ_20261026_0_L2A",
+    "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+    "crs": "EPSG:32645",
+    "shape": [
+      119,
+      217
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 1.63,
+    "duration_s": 53.74,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.02894,
+        "std": 0.01475
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.0562,
+        "std": 0.01619
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.04982,
+        "std": 0.02274
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.10832,
+        "std": 0.02184
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20655,
+        "std": 0.02811
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.2488,
+        "std": 0.03402
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.26921,
+        "std": 0.04302
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.27754,
+        "std": 0.03767
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.14604,
+        "std": 0.02849
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.08259,
+        "std": 0.02848
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.68626,
+        "std": 0.13531
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.6504,
+        "std": 0.10593
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.40576,
+        "std": 0.09485
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.39977,
+        "std": 0.08545
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": -0.29297,
+        "std": 0.11147
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.44863,
+        "std": 0.0776
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": -0.2103,
+        "std": 0.11124
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.42199,
+        "std": 0.10878
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": 0.29297,
+        "std": 0.11147
+      }
+    }
+  },
+  {
+    "village_id": 29,
+    "village_name": "Sonbarsa",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RQQ_20261026_0_L2A",
+    "acquisition_date": "2026-10-26T05:11:25.644000+00:00",
+    "crs": "EPSG:32645",
+    "shape": [
+      142,
+      110
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 1.009,
+    "duration_s": 7.07,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.05491,
+        "std": 0.02176
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.08094,
+        "std": 0.02832
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.0834,
+        "std": 0.04065
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.12904,
+        "std": 0.03378
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20007,
+        "std": 0.04746
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22943,
+        "std": 0.05562
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.24054,
+        "std": 0.06592
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24779,
+        "std": 0.06371
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21372,
+        "std": 0.07934
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15239,
+        "std": 0.07195
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.48797,
+        "std": 0.21006
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.48835,
+        "std": 0.16313
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.29624,
+        "std": 0.14011
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.28202,
+        "std": 0.12674
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": -0.08536,
+        "std": 0.16646
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.42387,
+        "std": 0.19018
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": -0.02167,
+        "std": 0.1451
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.28982,
+        "std": 0.14531
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": 0.08536,
+        "std": 0.16646
+      }
+    }
+  },
+  {
+    "village_id": 30,
+    "village_name": "Atirajpur",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RKQ_20261111_0_L2A",
+    "acquisition_date": "2026-11-11T05:31:33.790000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      296,
+      220
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 3.767,
+    "duration_s": 18.74,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.09857,
+        "std": 0.01738
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.1141,
+        "std": 0.01978
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11916,
+        "std": 0.02606
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.14925,
+        "std": 0.02147
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.18537,
+        "std": 0.02799
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20551,
+        "std": 0.03355
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.21229,
+        "std": 0.04263
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21955,
+        "std": 0.03679
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24475,
+        "std": 0.04047
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19322,
+        "std": 0.04593
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.27683,
+        "std": 0.12544
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.29461,
+        "std": 0.1002
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.19579,
+        "std": 0.10278
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.16617,
+        "std": 0.08153
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.07298,
+        "std": 0.10959
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.36186,
+        "std": 0.06809
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.07659,
+        "std": 0.0875
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.16789,
+        "std": 0.092
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.07298,
+        "std": 0.10959
+      }
+    }
+  },
+  {
+    "village_id": 31,
+    "village_name": "Baidpura",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RKQ_20261126_0_L2A",
+    "acquisition_date": "2026-11-26T05:31:33.077000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      207,
+      274
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 3.321,
+    "duration_s": 57.57,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.07956,
+        "std": 0.01869
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11354,
+        "std": 0.02053
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.12289,
+        "std": 0.03273
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15898,
+        "std": 0.01873
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21656,
+        "std": 0.03739
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.23099,
+        "std": 0.04251
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.25029,
+        "std": 0.05414
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24472,
+        "std": 0.04322
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24829,
+        "std": 0.03574
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19742,
+        "std": 0.04631
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.33461,
+        "std": 0.17237
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.36614,
+        "std": 0.12583
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.23006,
+        "std": 0.13648
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.21599,
+        "std": 0.11898
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.00193,
+        "std": 0.13171
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.37344,
+        "std": 0.06012
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.05626,
+        "std": 0.11707
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.21308,
+        "std": 0.10698
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.00193,
+        "std": 0.13171
+      }
+    }
+  },
+  {
+    "village_id": 32,
+    "village_name": "Parasana",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RLQ_20261126_0_L2A",
+    "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      310,
+      390
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 6.972,
+    "duration_s": 62.84,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.09245,
+        "std": 0.0211
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.12063,
+        "std": 0.02275
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.13339,
+        "std": 0.02877
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15905,
+        "std": 0.01836
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19086,
+        "std": 0.0229
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20307,
+        "std": 0.02717
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.21911,
+        "std": 0.0358
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.2195,
+        "std": 0.03094
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.26582,
+        "std": 0.0316
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22843,
+        "std": 0.04426
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.24298,
+        "std": 0.13832
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.28765,
+        "std": 0.11554
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.16093,
+        "std": 0.09466
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.15025,
+        "std": 0.0876
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.09803,
+        "std": 0.09569
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.37897,
+        "std": 0.05738
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.12069,
+        "std": 0.07619
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.15462,
+        "std": 0.08409
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.09803,
+        "std": 0.09569
+      }
+    }
+  },
+  {
+    "village_id": 33,
+    "village_name": "Phoolpur",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RLQ_20261126_0_L2A",
+    "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      191,
+      229
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 2.576,
+    "duration_s": 9.86,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.07135,
+        "std": 0.02024
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.10923,
+        "std": 0.02398
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.12336,
+        "std": 0.0369
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15803,
+        "std": 0.0231
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21118,
+        "std": 0.03987
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22632,
+        "std": 0.04479
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.24472,
+        "std": 0.05777
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.2419,
+        "std": 0.04548
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.25827,
+        "std": 0.03877
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20864,
+        "std": 0.04929
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.32414,
+        "std": 0.18434
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.37342,
+        "std": 0.13606
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.21091,
+        "std": 0.13787
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.20684,
+        "std": 0.1248
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.03377,
+        "std": 0.13194
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.40901,
+        "std": 0.07224
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.09139,
+        "std": 0.12058
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.20487,
+        "std": 0.11387
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.03377,
+        "std": 0.13194
+      }
+    }
+  },
+  {
+    "village_id": 34,
+    "village_name": "Tulsipur",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RLQ_20261126_0_L2A",
+    "acquisition_date": "2026-11-26T05:31:29.421000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      225,
+      143
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 1.889,
+    "duration_s": 2.11,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.06966,
+        "std": 0.01687
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.10255,
+        "std": 0.0177
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11185,
+        "std": 0.02957
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15056,
+        "std": 0.01909
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21381,
+        "std": 0.05717
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.23011,
+        "std": 0.06457
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.24666,
+        "std": 0.07668
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24531,
+        "std": 0.06404
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24441,
+        "std": 0.03446
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19357,
+        "std": 0.04452
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.35322,
+        "std": 0.19324
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.3906,
+        "std": 0.13681
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.23958,
+        "std": 0.16413
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.22731,
+        "std": 0.1428
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.01299,
+        "std": 0.16326
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.40965,
+        "std": 0.05264
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.06349,
+        "std": 0.14536
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.22087,
+        "std": 0.12052
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.01299,
+        "std": 0.16326
+      }
+    }
+  },
+  {
+    "village_id": 35,
+    "village_name": "Ujhiyani",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2C_44RKQ_20261126_0_L2A",
+    "acquisition_date": "2026-11-26T05:31:33.077000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      294,
+      217
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 3.636,
+    "duration_s": 12.4,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.09481,
+        "std": 0.01452
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11951,
+        "std": 0.01621
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.13069,
+        "std": 0.02154
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.15006,
+        "std": 0.01524
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.1752,
+        "std": 0.02258
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.18397,
+        "std": 0.02583
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.20036,
+        "std": 0.03409
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19693,
+        "std": 0.02812
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24655,
+        "std": 0.02761
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21876,
+        "std": 0.03681
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.20754,
+        "std": 0.11185
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.24847,
+        "std": 0.08989
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.13637,
+        "std": 0.08174
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.12459,
+        "std": 0.07164
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.10595,
+        "std": 0.09027
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.34773,
+        "std": 0.03748
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.12104,
+        "std": 0.07035
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.1388,
+        "std": 0.07159
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.10595,
+        "std": 0.09027
+      }
+    }
+  },
+  {
+    "village_id": 36,
+    "village_name": "Haswapara",
+    "state": "Uttar Pradesh",
+    "status": "OK",
+    "scene_id": "S2B_44RMR_20261118_0_L2A",
+    "acquisition_date": "2026-11-18T05:21:17.475000+00:00",
+    "crs": "EPSG:32644",
+    "shape": [
+      321,
+      256
+    ],
+    "missing_bands": [],
+    "scl_valid_pct": 100.0,
+    "cloud_shadow_pct": 0.0,
+    "storage_mb": 4.81,
+    "duration_s": 67.02,
+    "band_stats": {
+      "B02": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.08532,
+        "std": 0.02131
+      },
+      "B03": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.10988,
+        "std": 0.02536
+      },
+      "B04": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.11983,
+        "std": 0.03579
+      },
+      "B05": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.14973,
+        "std": 0.02761
+      },
+      "B06": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.19439,
+        "std": 0.03764
+      },
+      "B07": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.21427,
+        "std": 0.04276
+      },
+      "B08": {
+        "native_res_m": 10,
+        "valid_pct": 100.0,
+        "mean": 0.23124,
+        "std": 0.05599
+      },
+      "B8A": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.22858,
+        "std": 0.04629
+      },
+      "B11": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.24801,
+        "std": 0.05347
+      },
+      "B12": {
+        "native_res_m": 20,
+        "valid_pct": 100.0,
+        "mean": 0.20899,
+        "std": 0.06007
+      }
+    },
+    "index_stats": {
+      "NDVI": {
+        "valid_pct": 100.0,
+        "mean": 0.31327,
+        "std": 0.17318
+      },
+      "NDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.34688,
+        "std": 0.1352
+      },
+      "EVI": {
+        "valid_pct": 100.0,
+        "mean": 0.21235,
+        "std": 0.12999
+      },
+      "SAVI": {
+        "valid_pct": 100.0,
+        "mean": 0.19362,
+        "std": 0.11215
+      },
+      "NDBI": {
+        "valid_pct": 100.0,
+        "mean": 0.03262,
+        "std": 0.1368
+      },
+      "MNDWI": {
+        "valid_pct": 100.0,
+        "mean": -0.38032,
+        "std": 0.11287
+      },
+      "BSI": {
+        "valid_pct": 100.0,
+        "mean": 0.06747,
+        "std": 0.1122
+      },
+      "NDRE": {
+        "valid_pct": 100.0,
+        "mean": 0.20416,
+        "std": 0.12234
+      },
+      "NDMI": {
+        "valid_pct": 100.0,
+        "mean": -0.03262,
+        "std": 0.1368
+      }
+    }
+  }
+]

@@ -7,6 +7,13 @@ import {
   Focus,
   Info,
 } from 'lucide-react';
+import {
+  getGeometryValidityDisplay,
+  getMonitoringStatusDisplay,
+  getProvenanceDetails,
+  getRegistryStatusDisplay,
+} from '../../utils/registryStatus';
+import { getVillageAreaPresentation } from '../../utils/areaSemantics';
 
 function SpatialInspector({
   selectedVillage,
@@ -67,7 +74,9 @@ function SpatialInspector({
         </div>
       </div>
 
-      {selectedVillage ? (
+      {selectedVillage ? (() => {
+        const areaInfo = getVillageAreaPresentation(selectedVillage);
+        return (
         <div className="inspector-body">
           <div className="inspector-hero-card">
             <div className="inspector-chip-row">
@@ -98,13 +107,28 @@ function SpatialInspector({
               <span className="spec-value code-pill">EPSG:4326 (WGS 84)</span>
             </div>
             <div className="spec-row">
-              <span className="spec-label">Area (Hectares)</span>
-              <span className="spec-value">
-                {selectedVillage.area_hectares != null
-                  ? `${selectedVillage.area_hectares} ha`
-                  : 'Pending GIS Calc'}
+              <span className="spec-label">{areaInfo.primaryLabel}</span>
+              <span className="spec-value" title={areaInfo.limitationNote}>
+                {areaInfo.primaryFormatted}
               </span>
             </div>
+            <div className="spec-row">
+              <span className="spec-label">{areaInfo.officialAreaLabel}</span>
+              <span
+                className={`spec-value ${areaInfo.hasOfficialArea ? 'status-text-green' : 'status-text-amber'}`}
+                style={{ fontSize: '11.5px' }}
+              >
+                {areaInfo.officialAreaText}
+              </span>
+            </div>
+            {areaInfo.storedFormatted && (areaInfo.hasStoredMismatch || areaInfo.primaryHa == null) && (
+              <div className="spec-row">
+                <span className="spec-label">{areaInfo.storedLabel}</span>
+                <span className="spec-value" style={{ fontSize: '11.5px', color: 'var(--color-text-secondary)' }}>
+                  {areaInfo.storedFormatted}
+                </span>
+              </div>
+            )}
             <div className="spec-row">
               <span className="spec-label">Census Population</span>
               <span className="spec-value">
@@ -114,15 +138,43 @@ function SpatialInspector({
               </span>
             </div>
             <div className="spec-row">
-              <span className="spec-label">Boundary Layer</span>
+              <span className="spec-label">Boundary Geometry</span>
               <span
                 className={`spec-value ${
-                  selectedVillage.boundary ? 'status-text-green' : 'status-text-amber'
+                  getGeometryValidityDisplay(selectedVillage).hasBoundary ? 'status-text-green' : 'status-text-amber'
                 }`}
               >
-                {selectedVillage.boundary
-                  ? 'Official Polygon'
-                  : 'Centroid (Boundary Pending)'}
+                {getGeometryValidityDisplay(selectedVillage).label}
+              </span>
+            </div>
+            <div className="spec-row">
+              <span className="spec-label">Registry Verification</span>
+              <span className={`badge badge-${getRegistryStatusDisplay(selectedVillage).tone}`} style={{ fontSize: '11px' }}>
+                {getRegistryStatusDisplay(selectedVillage).label}
+              </span>
+            </div>
+            <div className="spec-row">
+              <span className="spec-label">Boundary Source</span>
+              <span className="spec-value" style={{ fontSize: '11.5px' }}>
+                {getProvenanceDetails(selectedVillage).boundarySource}
+              </span>
+            </div>
+            <div className="spec-row">
+              <span className="spec-label">Boundary Version</span>
+              <span className="spec-value" style={{ fontSize: '11.5px' }}>
+                {getProvenanceDetails(selectedVillage).boundaryVersion}
+              </span>
+            </div>
+            <div className="spec-row">
+              <span className="spec-label">LGD / Subdistrict</span>
+              <span className="spec-value" style={{ fontSize: '11.5px' }}>
+                {getProvenanceDetails(selectedVillage).lgdCode} / {getProvenanceDetails(selectedVillage).subdistrict}
+              </span>
+            </div>
+            <div className="spec-row">
+              <span className="spec-label">Monitoring Status</span>
+              <span className={`badge badge-${getMonitoringStatusDisplay(selectedVillage).tone}`} style={{ fontSize: '11px' }}>
+                {getMonitoringStatusDisplay(selectedVillage).label}
               </span>
             </div>
           </div>
@@ -134,7 +186,7 @@ function SpatialInspector({
                 <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--color-primary-dark)' }}>
                   AI LULC Breakdown (10m)
                 </span>
-                <span className="badge badge-green" style={{ fontSize: '11px' }}>83% Acc</span>
+                <span className="badge badge-amber" style={{ fontSize: '11px' }}>Exploratory</span>
               </div>
               <div style={{ display: 'flex', height: '8px', borderRadius: '4px', overflow: 'hidden', marginBottom: '8px' }}>
                 {lulcData.breakdown.map((item) => (
@@ -184,8 +236,14 @@ function SpatialInspector({
               </button>
             )}
           </div>
+          {!areaInfo.isOfficialVerified && (
+            <div style={{ marginTop: '10px', padding: '8px 10px', borderRadius: 'var(--radius-sm)', background: 'rgba(251, 191, 36, 0.12)', border: '1px solid rgba(217, 119, 6, 0.25)', fontSize: '11px', color: '#92400e', lineHeight: 1.4 }}>
+              <strong>Area Scope Notice:</strong> {areaInfo.limitationNote}
+            </div>
+          )}
         </div>
-      ) : (
+        );
+      })() : (
         <div className="inspector-empty-state">
           <Info size={32} style={{ color: 'var(--color-text-muted)' }} />
           <p>

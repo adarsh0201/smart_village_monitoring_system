@@ -1,0 +1,20 @@
+{
+  "total_villages": 20,
+  "development_villages": 16,
+  "holdout_villages": 4,
+  "total_valid_pixels": 894525,
+  "optical_valid_pixels": 892855,
+  "optical_valid_pct": 99.81,
+  "scl_excluded_classes": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11
+  ],
+  "imputation_policy": "training_only_median_imputation",
+  "normalization_policy": "training_only_standard_or_robust_preserving_OpticalValid"
+}

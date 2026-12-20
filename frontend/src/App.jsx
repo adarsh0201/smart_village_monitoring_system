@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import LandingPage from './components/landing/LandingPage';
 import AppLayout from './components/layout/AppLayout';
-import Overview from './components/dashboard/Overview';
+import ImmersiveGisHero from './components/gis/ImmersiveGisHero';
 import VillageMap from './components/gis/VillageMap';
 import VillageRegistry from './components/villages/VillageRegistry';
 import SatellitePage from './components/satellite/SatellitePage';
@@ -10,7 +9,8 @@ import ChangeDetection from './components/change-detection/ChangeDetection';
 import Reports from './components/reports/Reports';
 import Loading from './components/common/Loading';
 import ErrorState from './components/common/ErrorState';
-import { getApiStatus, getVillages, getSatelliteScenes } from './services/api';
+import { getApiStatus, getAvailableModels, getVillages, getSatelliteScenes } from './services/api';
+import { DEFAULT_MODEL_ID } from './utils/lulcClassPalette';
 
 function App() {
   const [activePage, setActivePage] = useState('landing');
@@ -18,11 +18,31 @@ function App() {
   const [villages, setVillages] = useState([]);
   const [selectedVillage, setSelectedVillage] = useState(null);
   const [scenes, setScenes] = useState([]);
-  const [backendStatus, setBackendStatus] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
+  const [selectedModelId, setSelectedModelId] = useState(DEFAULT_MODEL_ID);
+  const [availableModels, setAvailableModels] = useState([]);
+  const [modelsLoadError, setModelsLoadError] = useState(null);
+
+  // Fetch registered land cover models (GET /api/models/)
+  useEffect(() => {
+    const controller = new AbortController();
+    getAvailableModels({ signal: controller.signal })
+      .then((res) => {
+        if (!controller.signal.aborted && Array.isArray(res?.models)) {
+          setAvailableModels(res.models);
+          setModelsLoadError(null);
+        }
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted && err?.name !== 'CanceledError') {
+          setModelsLoadError('Unable to load model registry metadata; using default configuration.');
+        }
+      });
+    return () => controller.abort();
+  }, []);
 
   // Initial data loading on mount
   useEffect(() => {
@@ -30,7 +50,7 @@ function App() {
 
     async function fetchInitialData() {
       try {
-        const [statusRes, villagesRes, scenesRes] = await Promise.all([
+        const [, villagesRes, scenesRes] = await Promise.all([
           getApiStatus().catch((err) => {
             console.warn('Status check warning:', err);
             return null;
@@ -48,7 +68,6 @@ function App() {
 
           setVillages(villageList);
           setScenes(scenesList);
-          setBackendStatus(statusRes);
           setIsConnected(true);
           setSelectedVillage((prev) => {
             if (prev && villageList.some((v) => v.id === prev.id)) {
@@ -65,7 +84,7 @@ function App() {
 
           let msg = 'Failed to connect to the Django REST API server.';
           if (err.code === 'ERR_NETWORK') {
-            msg = 'Network Error: Django server is unreachable at http://127.0.0.1:8000. Please ensure the backend is running.';
+            msg = 'Network Error: Django server is unreachable at http://127.0.0.1:8001. Please ensure the backend is running.';
           } else if (err.response) {
             msg = `Server Error (${err.response.status}): ${err.response.statusText || 'Unable to fetch data'}`;
           } else if (err.message) {
@@ -90,7 +109,7 @@ function App() {
     setError(null);
 
     try {
-      const [statusRes, villagesRes, scenesRes] = await Promise.all([
+      const [, villagesRes, scenesRes] = await Promise.all([
         getApiStatus().catch(() => null),
         getVillages(),
         getSatelliteScenes().catch(() => []),
@@ -101,7 +120,6 @@ function App() {
 
       setVillages(villageList);
       setScenes(scenesList);
-      setBackendStatus(statusRes);
       setIsConnected(true);
     } catch (err) {
       console.error('Refresh error:', err);
@@ -122,25 +140,38 @@ function App() {
 
   // Cross-page navigation helper
   const navigateTo = (page, village = null, options = {}) => {
+    const targetPage = page === 'overview' ? 'landing' : page;
     if (options.initialTab) {
       setAnalyticsInitialTab(options.initialTab);
-    } else if (page === 'analytics') {
+    } else if (targetPage === 'analytics') {
       setAnalyticsInitialTab('ndvi');
     }
-    setActivePage(page);
+    setActivePage(targetPage);
     if (village) {
       setSelectedVillage(village);
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
 
   if (activePage === 'landing') {
+    if (isLoading) {
+      return (
+        <div className="gis-zoom gis-zoom--loading">
+          <Loading message="Connecting to village database & satellite photos..." />
+        </div>
+      );
+    }
+
     return (
-      <LandingPage
-        onOpenDashboard={() => navigateTo('overview')}
-        onNavigateModule={(page, options) => navigateTo(page, null, options)}
-        villageCount={villages.length}
-        sceneCount={scenes.length}
-        isConnected={isConnected}
+      <ImmersiveGisHero
+        villages={villages}
+        scenes={scenes}
+        selectedVillage={selectedVillage}
+        onSelectVillage={setSelectedVillage}
+        onNavigate={navigateTo}
+        onNavigateRegistry={() => navigateTo('villages')}
       />
     );
   }
@@ -161,7 +192,7 @@ function App() {
       {error && (
         <div style={{ marginBottom: 'var(--space-lg)' }}>
           <ErrorState
-            title="Django Backend Connection Error"
+            title="Village Portal Connection Notice"
             message={error}
             onRetry={handleRefresh}
           />
@@ -170,28 +201,22 @@ function App() {
 
       {/* Main Workspace Router */}
       {isLoading ? (
-        <Loading message="Connecting to PostGIS database & Sentinel-2 repositories..." />
+        <Loading message="Connecting to village database & satellite photos..." />
       ) : (
         <>
-          {activePage === 'overview' && (
-            <Overview
-              villages={villages}
-              scenes={scenes}
-              backendStatus={backendStatus}
-              isConnected={isConnected}
-              onNavigate={navigateTo}
-            />
-          )}
-
           {activePage === 'gis' && (
-            <VillageMap
-              villages={villages}
-              selectedVillage={selectedVillage}
-              onSelectVillage={setSelectedVillage}
-              scenes={scenes}
-              onNavigateToSatellite={(village) => navigateTo('satellite', village)}
-              onRefresh={handleRefresh}
-            />
+            <div id="gis-analytical-workspace">
+              <VillageMap
+                villages={villages}
+                selectedVillage={selectedVillage}
+                onSelectVillage={setSelectedVillage}
+                scenes={scenes}
+                onNavigateToSatellite={(village) => navigateTo('satellite', village)}
+                onNavigateToAnalytics={(village) => navigateTo('analytics', village)}
+                onNavigateToChange={(village) => navigateTo('change', village)}
+                onRefresh={handleRefresh}
+              />
+            </div>
           )}
 
           {activePage === 'villages' && (
@@ -211,6 +236,7 @@ function App() {
               onSelectVillage={setSelectedVillage}
               scenes={scenes}
               onRefreshScenes={refreshScenes}
+              onNavigateToGis={(village) => navigateTo('gis', village)}
             />
           )}
 
@@ -221,8 +247,13 @@ function App() {
               selectedVillage={selectedVillage}
               onSelectVillage={setSelectedVillage}
               scenes={scenes}
+              selectedModelId={selectedModelId}
+              onSelectModel={setSelectedModelId}
+              availableModels={availableModels}
+              modelsLoadError={modelsLoadError}
               onNavigateToSatellite={() => navigateTo('satellite')}
               onNavigateToGis={() => navigateTo('gis')}
+              onNavigateToChange={() => navigateTo('change')}
               initialIndex={analyticsInitialTab}
             />
           )}
@@ -234,6 +265,7 @@ function App() {
               onSelectVillage={setSelectedVillage}
               scenes={scenes}
               onNavigateToSatellite={() => navigateTo('satellite')}
+              onNavigateToReports={() => navigateTo('reports')}
             />
           )}
 

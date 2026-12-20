@@ -1,0 +1,4 @@
+strategy,n_features,model,cv_mean_accuracy,cv_mean_macro_f1
+balanced,29,xgboost,0.4879,0.2876
+moderated_inv_sqrt,29,xgboost,0.5648,0.2958
+class_aware_sampling,29,xgboost,0.5073,0.2855

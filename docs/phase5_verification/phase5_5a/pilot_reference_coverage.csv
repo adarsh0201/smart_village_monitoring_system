@@ -1,0 +1,5 @@
+village_id,village_name,state,wc_valid_pixels,esri_2021_valid_pct,esri_2023_valid_pct,storage_mb,duration_s
+1,Piplantri,Rajasthan,27738,100.0,100.0,0.001,9.74
+3,Mandawa,Rajasthan,190056,100.0,100.0,0.019,9.3
+22,Gahmar,Uttar Pradesh,83282,100.0,100.0,0.007,7.66
+28,Chainpur,Uttar Pradesh,16405,100.0,100.0,0.002,6.55
