@@ -1,0 +1,20 @@
+{
+  "observations_2025": {
+    "files": 714,
+    "bytes": 294033707,
+    "mb": 280.41,
+    "gb": 0.2738
+  },
+  "change_detection_multiyear": {
+    "files": 1210,
+    "bytes": 246618196,
+    "mb": 235.19,
+    "gb": 0.2297
+  },
+  "total_multiyear_added": {
+    "files": 1924,
+    "bytes": 540651903,
+    "mb": 515.61,
+    "gb": 0.5035
+  }
+}

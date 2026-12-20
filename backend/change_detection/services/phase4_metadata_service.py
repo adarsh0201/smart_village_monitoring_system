@@ -102,6 +102,38 @@ def load_phase4_metadata_artifact(metadata_path: Optional[Path] = None) -> Dict[
     return data
 
 
+def get_supported_year_pairs_registry_path() -> Path:
+    """Return derived runtime artifact path for multi-year supported pairs."""
+    return get_default_output_path().parent / "supported_year_pairs_registry.json"
+
+
+def load_supported_year_pairs_registry(
+    registry_path: Optional[Path] = None,
+) -> Optional[Dict[str, Any]]:
+    path = Path(registry_path) if registry_path is not None else get_supported_year_pairs_registry_path()
+    if not path.is_file():
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise Phase4MetadataError(f"Failed to parse year-pairs registry {path}: {exc}") from exc
+
+
+def get_village_year_pair_record(
+    village_id: int,
+    pair_id: str,
+    registry_path: Optional[Path] = None,
+) -> Optional[Dict[str, Any]]:
+    reg = load_supported_year_pairs_registry(registry_path=registry_path)
+    if reg is None:
+        return None
+    vrec = reg.get("villages", {}).get(str(int(village_id)))
+    if vrec is None or pair_id not in (vrec.get("pairs") or {}):
+        return None
+    return {"village_entry": vrec, "pair_data": vrec["pairs"][pair_id], "registry": reg}
+
+
 def get_expanded_metadata_path() -> Path:
     """Return derived runtime artifact path for Phase 7.8 expanded villages."""
     return get_default_output_path().parent / "expanded_change_detection_metadata.json"

@@ -3,9 +3,7 @@ import ChangeDetectionErrorBoundary from './ChangeDetectionErrorBoundary';
 import VillageSearchCombobox from './VillageSearchCombobox';
 import {
   AlertTriangle,
-  ArrowLeftRight,
   ArrowRight,
-  Clock,
   Download,
   GitCompare,
   Info,
@@ -24,36 +22,31 @@ import {
 } from '../../services/phase4Api';
 import { normalizeComparisonRow } from '../../utils/phase4ComparisonHelpers';
 import { selectCurrentVillageReport } from '../../utils/phase4ReportPresentation';
+import { resolveNormalizedLayers } from '../../utils/multiYearChartHelpers';
 import Phase4DeltaMap from './Phase4DeltaMap';
+import DivergingDifferenceChart from './DivergingDifferenceChart';
+import SelectedYearsGroupedBarChart from './SelectedYearsGroupedBarChart';
+import ChangeDistributionDonuts from './ChangeDistributionDonuts';
+import ChangeDetectionWorkspaceSkeleton from './ChangeDetectionSkeletons';
 import Phase4DownloadsPanel from './Phase4DownloadsPanel';
 import Phase4EpochStatsPanel from './Phase4EpochStatsPanel';
 import Phase4RegionalDashboard from './Phase4RegionalDashboard';
 import Phase4ScientificPanel from './Phase4ScientificPanel';
 import Phase4VillageComparisonTable from './Phase4VillageComparisonTable';
-
-const isOpticalSentinel2Scene = (scene) => {
-  if (!scene) return false;
-  const sceneId = (scene.scene_id || '').toUpperCase();
-  const collection = (scene.collection || '').toLowerCase();
-  const isS2 = sceneId.includes('S2A') || sceneId.includes('S2B') || collection.includes('sentinel-2') || collection.includes('s2');
-  const isS1 = sceneId.includes('S1A') || sceneId.includes('S1B') || sceneId.includes('S1D') || collection.includes('sentinel-1') || collection.includes('sar');
-  return isS2 && !isS1;
-};
+import SatelliteObservationComparison from './SatelliteObservationComparison';
 
 export function ChangeDetection({
   villages = [],
   selectedVillage = null,
   onSelectVillage = () => { },
-  scenes = [],
+  scenes: _scenes = [],
   onNavigateToSatellite = () => { },
   onNavigateToReports = null,
 }) {
   const targetVillageId = selectedVillage?.id ?? (villages[0]?.id ?? '');
   const activeVillageObj = villages.find((v) => String(v.id) === String(targetVillageId)) || villages[0];
-  const villageScenes = scenes.filter((s) => String(s.village) === String(targetVillageId) && isOpticalSentinel2Scene(s));
+  const [primaryMode, setPrimaryMode] = useState('historical'); // 'historical' | 'custom'
 
-  const [t1SceneId, setT1SceneId] = useState(villageScenes[0]?.id || '');
-  const [t2SceneId, setT2SceneId] = useState(villageScenes[1]?.id || villageScenes[0]?.id || '');
   const [changeState, setChangeState] = useState({
     villageId: '',
     data: null,
@@ -70,6 +63,28 @@ export function ChangeDetection({
   const [phase4Error, setPhase4Error] = useState(null);
   const [activeLayer, setActiveLayer] = useState('delta_ndvi');
   const [opacity, setOpacity] = useState(0.85);
+  const [fromYear, setFromYear] = useState(2024);
+  const [toYear, setToYear] = useState(2026);
+
+  const handleFromYearChange = (nextFrom) => {
+    const fy = Number(nextFrom);
+    setFromYear(fy);
+    if (fy >= toYear) {
+      setToYear(fy === 2024 ? 2025 : 2026);
+    }
+  };
+
+  const handleToYearChange = (nextTo) => {
+    const ty = Number(nextTo);
+    if (ty > fromYear) {
+      setToYear(ty);
+    }
+  };
+
+  const handleQuickYearPair = (fy, ty) => {
+    setFromYear(fy);
+    setToYear(ty);
+  };
   const [activeTab, setActiveTab] = useState('village');
 
   const [overviewMeta, setOverviewMeta] = useState({ status: 'idle', data: null, error: null, retryTick: 0 });
@@ -123,26 +138,26 @@ export function ChangeDetection({
 
   const [villageReportsById, setVillageReportsById] = useState({});
   const villageReportSeqRef = useRef(0);
+  const reportCacheKey = targetVillageId ? `${targetVillageId}::${fromYear}_${toYear}` : '';
   const currentVillageReportState = selectCurrentVillageReport(
     villageReportsById,
-    targetVillageId,
+    reportCacheKey,
     activeTab === 'village'
   );
 
   useEffect(() => {
-    if (activeTab !== 'village' || !targetVillageId) return undefined;
-    const key = String(targetVillageId);
-    if (villageReportsById[key]) return undefined;
+    if (activeTab !== 'village' || !targetVillageId || !reportCacheKey) return undefined;
+    if (villageReportsById[reportCacheKey]) return undefined;
 
     const controller = new AbortController();
     const seq = ++villageReportSeqRef.current;
 
-    getVillagePhase4Report(targetVillageId, { signal: controller.signal })
+    getVillagePhase4Report(targetVillageId, { fromYear, toYear, signal: controller.signal })
       .then((res) => {
         if (controller.signal.aborted || seq !== villageReportSeqRef.current) return;
         setVillageReportsById((prev) => ({
           ...prev,
-          [key]: { status: 'success', data: res, error: null },
+          [reportCacheKey]: { status: 'success', data: res, error: null },
         }));
       })
       .catch(async (err) => {
@@ -152,20 +167,19 @@ export function ChangeDetection({
         }
         setVillageReportsById((prev) => ({
           ...prev,
-          [key]: { status: 'error', data: null, error: normalized },
+          [reportCacheKey]: { status: 'error', data: null, error: normalized },
         }));
       });
 
     return () => controller.abort();
-  }, [activeTab, targetVillageId, villageReportsById]);
+  }, [activeTab, targetVillageId, fromYear, toYear, reportCacheKey, villageReportsById]);
 
   const handleRetryVillageReport = () => {
-    if (!targetVillageId) return;
-    const key = String(targetVillageId);
+    if (!reportCacheKey) return;
     setVillageReportsById((prev) => {
-      if (!prev[key]) return prev;
+      if (!prev[reportCacheKey]) return prev;
       const next = { ...prev };
-      delete next[key];
+      delete next[reportCacheKey];
       return next;
     });
   };
@@ -267,8 +281,9 @@ export function ChangeDetection({
     if (!targetVillageId) return undefined;
     const controller = new AbortController();
     setPhase4Loading(true);
+    setPhase4Summary(null);
     setPhase4Error(null);
-    getVillagePhase4Summary(targetVillageId, { signal: controller.signal })
+    getVillagePhase4Summary(targetVillageId, { fromYear, toYear, signal: controller.signal })
       .then((res) => {
         if (controller.signal.aborted) return;
         setPhase4Summary(res);
@@ -292,7 +307,7 @@ export function ChangeDetection({
         if (!controller.signal.aborted) setPhase4Loading(false);
       });
     return () => controller.abort();
-  }, [targetVillageId]);
+  }, [targetVillageId, fromYear, toYear]);
 
   useEffect(() => {
     if (!targetVillageId) return undefined;
@@ -318,9 +333,6 @@ export function ChangeDetection({
   const refDisagreement = changeData?.reference_classification_disagreement;
   const changeWarnings = changeData?.warnings || [];
 
-  const t1SceneObj = villageScenes.find((s) => String(s.id) === String(t1SceneId)) || villageScenes[0];
-  const t2SceneObj = villageScenes.find((s) => String(s.id) === String(t2SceneId)) || villageScenes[1] || villageScenes[0];
-
   return (
     <ChangeDetectionErrorBoundary>
     <div className="change-detection-workspace">
@@ -329,7 +341,7 @@ export function ChangeDetection({
         <div className="page-header-title-block">
           <h1 className="page-title">Environmental Change Detection</h1>
           <p className="page-subtitle">
-            Explore how vegetation, surface water signals and land surface characteristics have changed between satellite observation periods.
+            Explore how vegetation, water and land conditions vary over time using satellite observations.
           </p>
         </div>
 
@@ -365,8 +377,50 @@ export function ChangeDetection({
         </div>
       </div>
 
-      {/* Comparison Period & Active Village Context Bar */}
-      <div className="card" style={{ padding: '12px 16px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+      {/* Primary Analytical Mode Switcher (Never displayed simultaneously) */}
+      <div className="gd-cd-mode-switcher" role="tablist" aria-label="Analytical comparison mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={primaryMode === 'historical'}
+          className={`gd-cd-mode-btn ${primaryMode === 'historical' ? 'is-active' : ''}`}
+          onClick={() => setPrimaryMode('historical')}
+        >
+          <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#1b4d3e', marginBottom: 4 }}>
+            Yearly Change Detection (2024 · 2025 · 2026)
+          </div>
+          <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', lineHeight: 1.45 }}>
+            Compare validated October–November satellite observations across 2024–2025, 2025–2026, or 2024–2026 with 3-year trend analytics.
+          </div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={primaryMode === 'custom'}
+          className={`gd-cd-mode-btn ${primaryMode === 'custom' ? 'is-active' : ''}`}
+          onClick={() => setPrimaryMode('custom')}
+        >
+          <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#1b4d3e', marginBottom: 4 }}>
+            Custom Comparison (Any Two Dates)
+          </div>
+          <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', lineHeight: 1.45 }}>
+            Choose two available satellite observations to explore seasonal and short-term environmental differences.
+          </div>
+        </button>
+      </div>
+
+      {primaryMode === 'custom' && (
+        <SatelliteObservationComparison
+          village={activeVillageObj}
+          onNavigateToSatellite={onNavigateToSatellite}
+        />
+      )}
+
+      {primaryMode === 'historical' && (
+      <>
+      {/* Comparison Period, Dynamic Year Selectors & Active Village Context Bar */}
+      <div className="card" style={{ padding: '12px 16px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ fontSize: '13px', color: 'var(--color-text-primary)' }}>
           <strong>{activeVillageObj?.name || `Village ${targetVillageId}`}</strong>
           {activeVillageObj?.district ? ` · ${activeVillageObj.district}, ${activeVillageObj.state}` : ''}
@@ -375,13 +429,67 @@ export function ChangeDetection({
             Optical: {phase4Summary?.optical_layers?.layers?.delta_ndvi?.available ? 'Available' : 'Unavailable'} · Radar: {Object.values(phase4Summary?.sar_layers?.layers || {}).some((l) => l?.available) ? 'Available' : 'Unavailable'}
           </span>
         </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            From Year:
+            <select
+              aria-label="From Year"
+              value={fromYear}
+              onChange={(e) => handleFromYearChange(e.target.value)}
+              className="form-select"
+              style={{ padding: '4px 8px', fontSize: '12px', minWidth: 74 }}
+            >
+              <option value={2024}>2024</option>
+              <option value={2025}>2025</option>
+            </select>
+          </label>
+
+          <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            To Year:
+            <select
+              aria-label="To Year"
+              value={toYear}
+              onChange={(e) => handleToYearChange(e.target.value)}
+              className="form-select"
+              style={{ padding: '4px 8px', fontSize: '12px', minWidth: 74 }}
+            >
+              <option value={2025} disabled={2025 <= fromYear}>2025</option>
+              <option value={2026} disabled={2026 <= fromYear}>2026</option>
+            </select>
+          </label>
+
+          <div style={{ display: 'inline-flex', gap: 4 }}>
+            {[
+              [2024, 2025],
+              [2025, 2026],
+              [2024, 2026],
+            ].map(([fy, ty]) => {
+              const activePair = fromYear === fy && toYear === ty;
+              return (
+                <button
+                  key={`${fy}-${ty}`}
+                  type="button"
+                  onClick={() => handleQuickYearPair(fy, ty)}
+                  className={`btn btn-sm ${activePair ? 'btn-primary' : 'btn-outline'}`}
+                  style={{ padding: '3px 8px', fontSize: '11.5px' }}
+                >
+                  {fy}–{ty}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div style={{ fontSize: '12.5px', color: 'var(--color-text-secondary)' }}>
-          <strong>Baseline:</strong> October–November 2024 &nbsp;|&nbsp; <strong>Comparison:</strong> October–November 2026 &nbsp;|&nbsp; <strong>Difference:</strong> 2026 minus 2024
+          <strong>Baseline:</strong> October–November {fromYear} &nbsp;|&nbsp; <strong>Comparison:</strong> October–November {toYear} &nbsp;|&nbsp; <strong>Difference:</strong> {toYear} minus {fromYear}
         </div>
       </div>
 
-      {/* Explicit Partial Optical Coverage Disclosure (e.g. Sonbarsa 92.53%) */}
-      {currentVillageReportState?.data?.optical?.optical_coverage_pct != null &&
+      {/* Explicit Partial Optical Coverage Disclosure */}
+      {!phase4Loading &&
+        !phase4Error &&
+        currentVillageReportState?.data?.optical?.optical_coverage_pct != null &&
         Number(currentVillageReportState.data.optical.optical_coverage_pct) < 99.5 && (
           <div className="alert-banner alert-warning" style={{ marginBottom: '14px' }}>
             <AlertTriangle size={17} style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -487,9 +595,9 @@ export function ChangeDetection({
             </div>
 
             {phase4Loading && (
-              <div style={{ padding: '18px', fontSize: '13px', color: 'var(--color-text-secondary)' }}>
-                Loading temporal comparison summary for {activeVillageObj?.name || `Village ${targetVillageId}`}...
-              </div>
+              <ChangeDetectionWorkspaceSkeleton
+                villageName={activeVillageObj?.name || `Village ${targetVillageId}`}
+              />
             )}
 
             {!phase4Loading && phase4Error && (
@@ -497,7 +605,7 @@ export function ChangeDetection({
                 <AlertTriangle size={18} />
                 <div style={{ fontSize: '12.5px', lineHeight: 1.5 }}>
                   <strong>Historical comparison pending for {activeVillageObj?.name || `Village ${targetVillageId}`}:</strong>{' '}
-                  Current satellite imagery and land-cover analytics may be available on the Environment Analytics page, while validated two-period (2024 vs 2026) difference rasters are not yet available for this location.
+                  Current satellite imagery and land-cover analytics may be available on the Environment Analytics page, while validated two-period ({fromYear} vs {toYear}) difference rasters are not yet available for this location.
                 </div>
               </div>
             )}
@@ -506,13 +614,13 @@ export function ChangeDetection({
               <>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
                   {[
-                    { id: 'delta_ndvi', label: 'Vegetation Change (NDVI)', group: 'optical_layers' },
-                    { id: 'delta_ndwi', label: 'Surface Water Signal Change (NDWI)', group: 'optical_layers' },
-                    { id: 'delta_vv_db', label: 'Radar — VV', group: 'sar_layers' },
-                    { id: 'delta_vh_db', label: 'Radar — VH', group: 'sar_layers' },
-                    { id: 'delta_cr_db', label: 'Radar — CR', group: 'sar_layers' },
-                    { id: 'delta_rvi', label: 'Radar Vegetation Change (RVI)', group: 'sar_layers' },
-                  ].map((item) => {
+                    { id: 'delta_ndvi', label: 'Vegetation (NDVI)', group: 'optical_layers', tip: `Normalized Difference Vegetation Index shift (${toYear} minus ${fromYear})` },
+                    { id: 'delta_ndwi', label: 'Water Index (NDWI)', group: 'optical_layers', tip: `Normalized Difference Water Index shift (${toYear} minus ${fromYear})` },
+                    { id: 'delta_vv_db', label: 'Radar Surface Response (VV)', group: 'sar_layers', tip: 'Sentinel-1 VV backscatter difference in dB' },
+                    { id: 'delta_vh_db', label: 'Radar Cross-Polarized Response (VH)', group: 'sar_layers', tip: 'Sentinel-1 VH backscatter difference in dB' },
+                    { id: 'delta_cr_db', label: 'Radar Polarization Ratio (CR)', group: 'sar_layers', tip: 'Sentinel-1 VH - VV cross-ratio difference in dB' },
+                    { id: 'delta_rvi', label: 'Radar Vegetation Index (RVI)', group: 'sar_layers', tip: 'Sentinel-1 Radar Vegetation Index difference' },
+                  ].filter((item) => item.group === 'optical_layers' || Boolean(phase4Summary?.[item.group]?.layers?.[item.id]?.available)).map((item) => {
                     const meta = phase4Summary?.[item.group]?.layers?.[item.id];
                     const avail = Boolean(meta?.available);
                     const isActive = activeLayer === item.id;
@@ -521,7 +629,7 @@ export function ChangeDetection({
                         key={item.id}
                         type="button"
                         disabled={!avail}
-                        title={avail ? item.label : (meta?.exclusion_reason || 'Unavailable for this village')}
+                        title={avail ? item.tip : (meta?.exclusion_reason || 'Unavailable for this village')}
                         onClick={() => setActiveLayer(item.id)}
                         className={`btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline'}`}
                         style={{ opacity: avail ? 1 : 0.45 }}
@@ -532,34 +640,59 @@ export function ChangeDetection({
                   })}
                 </div>
                 <div className="gd-cd-map-grid">
-                <Phase4DeltaMap
-                  villageId={Number(targetVillageId)}
-                  villageName={activeVillageObj?.name || phase4Summary.village_identity?.village_name}
-                  boundaryGeoJson={activeVillageObj?.boundary || null}
-                  activeLayer={activeLayer}
-                  layerConfig={phase4Summary.display_configuration?.layers?.[activeLayer] || null}
-                  layerAvailability={
-                    phase4Summary.optical_layers?.layers?.[activeLayer] ||
-                    phase4Summary.sar_layers?.layers?.[activeLayer] ||
-                    null
-                  }
-                  opacity={opacity}
-                />
-                <Phase4ScientificPanel
-                  summary={phase4Summary}
-                  activeLayer={activeLayer}
-                  onSelectLayer={setActiveLayer}
-                  opacity={opacity}
-                  onChangeOpacity={setOpacity}
-                  hideLayerSelector
-                />
-              </div>
+                  {/* Left Column (65%): Interactive Map + Selected-Year Grouped Bar + Diverging Differences */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
+                    <Phase4DeltaMap
+                      villageId={Number(targetVillageId)}
+                      villageName={activeVillageObj?.name || phase4Summary.village_identity?.village_name}
+                      boundaryGeoJson={activeVillageObj?.boundary || null}
+                      activeLayer={activeLayer}
+                      layerConfig={phase4Summary.display_configuration?.layers?.[activeLayer] || null}
+                      layerAvailability={
+                        phase4Summary.optical_layers?.layers?.[activeLayer] ||
+                        phase4Summary.sar_layers?.layers?.[activeLayer] ||
+                        null
+                      }
+                      opacity={opacity}
+                      fromYear={fromYear}
+                      toYear={toYear}
+                    />
+                    <SelectedYearsGroupedBarChart
+                      threeYearTrend={phase4Summary?.three_year_trend || currentVillageReportState?.data?.three_year_trend}
+                      fromYear={fromYear}
+                      toYear={toYear}
+                    />
+                    <DivergingDifferenceChart
+                      layers={resolveNormalizedLayers(phase4Summary, currentVillageReportState?.data)}
+                      fromYear={fromYear}
+                      toYear={toYear}
+                    />
+                  </div>
+
+                  {/* Right Column (35%): Scientific Assessment + NDVI/NDWI Donut Charts */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
+                    <Phase4ScientificPanel
+                      summary={phase4Summary}
+                      activeLayer={activeLayer}
+                      onSelectLayer={setActiveLayer}
+                      opacity={opacity}
+                      onChangeOpacity={setOpacity}
+                      hideLayerSelector
+                    />
+                    <ChangeDistributionDonuts
+                      summary={phase4Summary}
+                      reportData={currentVillageReportState?.data}
+                      fromYear={fromYear}
+                      toYear={toYear}
+                    />
+                  </div>
+                </div>
               </>
             )}
           </div>
 
-          {/* Per-Village Statistical Report (hidden when historical comparison is unavailable) */}
-          {!phase4Error && (
+          {/* Per-Village Statistical Report (hidden when loading or historical comparison is unavailable) */}
+          {!phase4Loading && !phase4Error && (
             <Phase4EpochStatsPanel
               villageName={activeVillageObj?.name || phase4Summary?.village_identity?.village_name}
               reportState={currentVillageReportState}
@@ -579,7 +712,12 @@ export function ChangeDetection({
               </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
+            <details className="card" style={{ marginBottom: 0 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '13.5px', color: 'var(--color-primary)' }}>
+                Additional Technical Diagnostics &amp; Reference Classification Disagreement
+              </summary>
+              <div style={{ marginTop: 14, display: 'grid', gap: 14 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
               {/* 1. Observed Temporal Change */}
               <div className="card" style={{ marginBottom: 0 }}>
                 <div className="card-header">
@@ -717,320 +855,11 @@ export function ChangeDetection({
                 </p>
               )}
             </div>
-
-            {/* Notice Banner: Transparent Bi-Temporal Engine Status */}
-            <div className="alert-banner alert-warning" style={{ alignItems: 'flex-start' }}>
-              <Clock size={20} style={{ flexShrink: 0, marginTop: 2, color: 'var(--color-warning)' }} />
-              <div>
-                <strong style={{ display: 'block', marginBottom: 2 }}>
-                  Bi-Temporal Sentinel-2 Scene Inspector
-                </strong>
-                <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)', lineHeight: 1.5 }}>
-                  Only multi-date Sentinel-2 composites or independently classified multi-period model maps are reported as temporal change. WorldCover 2021 comparisons remain isolated above as reference classification disagreement.
-                </span>
               </div>
-            </div>
-
-            {/* Bi-Temporal Pair Configuration (Two Distinct Panels) */}
-            <div className="card">
-              <div className="card-header">
-                <div className="card-title-group">
-                  <h3 className="card-title">
-                    <GitCompare size={17} style={{ color: 'var(--color-primary)' }} />
-                    Bi-Temporal Observation Granule Selection
-                  </h3>
-                  <p className="card-subtitle">
-                    Select baseline (T₁) and comparative (T₂) Sentinel-2 Level-2A surface reflectance granules for <strong>{activeVillageObj?.name}</strong>
-                  </p>
-                </div>
-                <span className="badge badge-blue">Differential Protocol</span>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: '20px', alignItems: 'stretch' }}>
-                {/* Panel 1: T1 Baseline Epoch */}
-                <div
-                  style={{
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '16px',
-                    background: 'var(--color-surface-muted)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '12px',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span className="badge badge-gray" style={{ fontWeight: 700 }}>
-                      Baseline Epoch (T₁)
-                    </span>
-                    <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Historical Reference State</span>
-                  </div>
-
-                  <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label className="form-label" htmlFor="t1-scene-select">Reference Sentinel-2 Scene</label>
-                    {villageScenes.length > 0 ? (
-                      <select
-                        id="t1-scene-select"
-                        className="form-select"
-                        value={t1SceneId}
-                        onChange={(e) => setT1SceneId(e.target.value)}
-                      >
-                        {villageScenes.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.scene_id} ({new Date(s.acquisition_date).toLocaleDateString()})
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
-                        No scenes ingested for {activeVillageObj?.name}.
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 4 }}
-                          onClick={onNavigateToSatellite}
-                        >
-                          Acquire Imagery <ArrowRight size={12} />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {t1SceneObj && (
-                    <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', background: 'var(--color-surface)', padding: '10px 12px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border-light)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span>Acquisition Date:</span>
-                        <strong>{new Date(t1SceneObj.acquisition_date).toLocaleDateString()}</strong>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span>Cloud Cover:</span>
-                        <strong>{t1SceneObj.cloud_cover}%</strong>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Granule Provider:</span>
-                        <span>{t1SceneObj.provider}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Comparison Operator */}
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 8px' }}>
-                  <div
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: '50%',
-                      background: 'var(--color-success-bg)',
-                      border: '1px solid var(--color-success-border)',
-                      color: 'var(--color-primary-dark)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      boxShadow: 'var(--shadow-sm)',
-                    }}
-                  >
-                    <ArrowLeftRight size={20} />
-                  </div>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--color-primary)', marginTop: 8, fontFamily: 'var(--font-mono)' }}>
-                    Δ = T₂ - T₁
-                  </span>
-                </div>
-
-                {/* Panel 2: T2 Comparative Epoch */}
-                <div
-                  style={{
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '16px',
-                    background: 'var(--color-surface-muted)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '12px',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span className="badge badge-blue" style={{ fontWeight: 700 }}>
-                      Comparative Epoch (T₂)
-                    </span>
-                    <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Target / Recent State</span>
-                  </div>
-
-                  <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label className="form-label" htmlFor="t2-scene-select">Target Sentinel-2 Scene</label>
-                    {villageScenes.length > 0 ? (
-                      <select
-                        id="t2-scene-select"
-                        className="form-select"
-                        value={t2SceneId}
-                        onChange={(e) => setT2SceneId(e.target.value)}
-                      >
-                        {villageScenes.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.scene_id} ({new Date(s.acquisition_date).toLocaleDateString()})
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
-                        No scenes ingested for {activeVillageObj?.name}.
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 4 }}
-                          onClick={onNavigateToSatellite}
-                        >
-                          Acquire Imagery <ArrowRight size={12} />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {t2SceneObj && (
-                    <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', background: 'var(--color-surface)', padding: '10px 12px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border-light)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span>Acquisition Date:</span>
-                        <strong>{new Date(t2SceneObj.acquisition_date).toLocaleDateString()}</strong>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span>Cloud Cover:</span>
-                        <strong>{t2SceneObj.cloud_cover}%</strong>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Granule Provider:</span>
-                        <span>{t2SceneObj.provider}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Difference Calculation Specification */}
-            <div className="card">
-              <div className="card-header">
-                <div className="card-title-group">
-                  <h3 className="card-title">
-                    Bi-Temporal Spatial Differencing Formulas
-                  </h3>
-                  <p className="card-subtitle">Pixel-by-pixel mathematical differential equations</p>
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px', marginBottom: '8px' }}>
-                <div style={{ background: 'var(--color-surface-muted)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}>
-                    Vegetation Difference (Δ NDVI):
-                  </span>
-                  <code style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-primary)', fontFamily: 'var(--font-mono)' }}>
-                    Δ NDVI = NDVI(T₂) - NDVI(T₁)
-                  </code>
-                  <p style={{ margin: '6px 0 0', fontSize: '12px', color: 'var(--color-text-secondary)' }}>
-                    Reflects positive vs. negative two-period NDVI differences (vegetation-sensitive spectral index shifts; does not establish drought or clearing causation).
-                  </p>
-                </div>
-
-                <div style={{ background: 'var(--color-surface-muted)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}>
-                    Water Body Difference (Δ NDWI):
-                  </span>
-                  <code style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-info)', fontFamily: 'var(--font-mono)' }}>
-                    Δ NDWI = NDWI(T₂) - NDWI(T₁)
-                  </code>
-                  <p style={{ margin: '6px 0 0', fontSize: '12px', color: 'var(--color-text-secondary)' }}>
-                    Reflects two-period NDWI differences in water-sensitive spectral reflectance; does not measure water volume, storage, or evaporation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Environmental Change Typology Table */}
-            <div className="card">
-              <div className="card-header">
-                <div className="card-title-group">
-                  <h3 className="card-title">Village Environmental Change Typology</h3>
-                  <p className="card-subtitle">
-                    Illustrative two-period spectral-index difference thresholds (requires field verification; does not establish causation)
-                  </p>
-                </div>
-              </div>
-
-              <div className="table-container">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Spectral Shift Category</th>
-                      <th>Mathematical Threshold</th>
-                      <th>Possible Interpretation (Two-Period Limitation)</th>
-                      <th>Verification Protocol</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <span className="badge badge-green" style={{ fontWeight: 700 }}>
-                          Positive NDVI Shift (Greenness Increase)
-                        </span>
-                      </td>
-                      <td>
-                        <code className="cell-code">Δ NDVI &gt; +0.15</code>
-                      </td>
-                      <td>Higher vegetation-sensitive reflectance (possible crop phenology, seasonal greening, or foliage growth; two-period ΔNDVI alone does not confirm permanent land-cover gain).</td>
-                      <td>Compare scene dates and seasonal window; requires field verification before attributing afforestation or biomass gain.</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span className="badge badge-danger" style={{ fontWeight: 700 }}>
-                          Negative NDVI Shift (Greenness Decrease)
-                        </span>
-                      </td>
-                      <td>
-                        <code className="cell-code">Δ NDVI &lt; -0.15</code>
-                      </td>
-                      <td>Lower vegetation-sensitive reflectance (possible crop harvest, phenological senescence, clearing, or moisture stress; two-period ΔNDVI cannot establish drought, deforestation, or land-degradation causation).</td>
-                      <td>Inspect seasonal timing and human-review status; requires field verification before attributing causes.</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span className="badge badge-blue" style={{ fontWeight: 700 }}>
-                          Positive NDWI Shift (Water-Index Increase)
-                        </span>
-                      </td>
-                      <td>
-                        <code className="cell-code">Δ NDWI &gt; +0.20</code>
-                      </td>
-                      <td>Increased surface-water or moisture-sensitive reflectance (does not measure water volume, reservoir storage, or groundwater recharge).</td>
-                      <td>Potential surface-water reflectance shift (requires hydrological and field confirmation).</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span className="badge badge-amber" style={{ fontWeight: 700 }}>
-                          Negative NDWI Shift (Water-Index Decrease)
-                        </span>
-                      </td>
-                      <td>
-                        <code className="cell-code">Δ NDWI &lt; -0.20</code>
-                      </td>
-                      <td>Reduced surface-water or moisture-sensitive reflectance (does not measure evaporation rates, water volume loss, or water-table depth).</td>
-                      <td>Cross-check acquisition dates and cloud/shadow masking; requires hydrological and field confirmation.</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span className="badge badge-gray" style={{ fontWeight: 700 }}>
-                          Minimal NDVI Shift (Within ±0.15)
-                        </span>
-                      </td>
-                      <td>
-                        <code className="cell-code">|Δ NDVI| &le; 0.15</code>
-                      </td>
-                      <td>Low net spectral-index difference between the two periods (does not rule out intra-period or non-spectral changes).</td>
-                      <td>Baseline spectral variation within &plusmn;0.15 tolerance.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            </details>
           </div>
+      )}
+      </>
       )}
         </div>
     </ChangeDetectionErrorBoundary>

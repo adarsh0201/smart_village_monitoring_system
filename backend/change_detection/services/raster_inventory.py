@@ -42,11 +42,18 @@ def get_change_detection_v2_media_root(media_root: Optional[str] = None) -> Path
     return (base / "satellite" / "change_detection_v2").resolve()
 
 
+def get_change_detection_multiyear_media_root(media_root: Optional[str] = None) -> Path:
+    """Return the controlled root directory for Phase 8.2 multi-year (2024-2025, 2025-2026) rasters."""
+    base = Path(media_root) if media_root is not None else Path(settings.MEDIA_ROOT)
+    return (base / "satellite" / "change_detection_multiyear").resolve()
+
+
 def resolve_controlled_raster_path(
     village_id: int,
     layer_id: str,
     media_root: Optional[str] = None,
     cohort: Optional[str] = None,
+    pair_id: Optional[str] = None,
 ) -> Path:
     """
     Resolve the exact GeoTIFF path from allowlisted village_id (int) and layer_id (enum).
@@ -60,11 +67,16 @@ def resolve_controlled_raster_path(
         raise RasterPathSecurityError(f"Unsupported layer_id: {layer_id!r}")
 
     cfg = LAYER_VISUALIZATION_CONFIGS[layer_id]
-    if cohort == "expanded_monitoring_100":
-        root = get_change_detection_v2_media_root(media_root=media_root)
+    if pair_id in ("2024_2025", "2025_2026"):
+        root = get_change_detection_multiyear_media_root(media_root=media_root)
+        sensor_sub = "s1" if layer_id in S1_LAYER_IDS else "s2"
+        candidate = (root / f"village_{village_id}" / pair_id / sensor_sub / cfg.filename).resolve()
     else:
-        root = get_change_detection_media_root(media_root=media_root)
-    candidate = (root / f"village_{village_id}" / cfg.subfolder / cfg.filename).resolve()
+        if cohort == "expanded_monitoring_100":
+            root = get_change_detection_v2_media_root(media_root=media_root)
+        else:
+            root = get_change_detection_media_root(media_root=media_root)
+        candidate = (root / f"village_{village_id}" / cfg.subfolder / cfg.filename).resolve()
 
     try:
         candidate.relative_to(root)
@@ -105,15 +117,16 @@ def inspect_raster_file(
     valid_coverage_pct: Optional[float] = None,
     cohort: Optional[str] = None,
     exclusion_reason: Optional[str] = None,
+    pair_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Inspect a single Phase 4.5 / 7.8 difference raster safely without modifying it.
+    Inspect a single Phase 4.5 / 7.8 / 8.2 difference raster safely without modifying it.
 
     Returns explicit status ('available', 'excluded_with_reason', 'missing', or 'corrupted').
     Never substitutes another village's raster.
     """
     effective_exclusion = exclusion_reason
-    if effective_exclusion is None and village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
+    if effective_exclusion is None and pair_id in (None, "2024_2026") and village_id in EXCLUDED_S1_VILLAGE_IDS and layer_id in S1_LAYER_IDS:
         effective_exclusion = EXCLUDED_S1_VILLAGE_IDS[village_id]
 
     if effective_exclusion is not None:
@@ -136,9 +149,13 @@ def inspect_raster_file(
             "sha256": None,
         }
 
-    path = resolve_controlled_raster_path(village_id, layer_id, media_root=media_root, cohort=cohort)
-    folder_name = "change_detection_v2" if cohort == "expanded_monitoring_100" else "change_detection"
-    rel_path = f"satellite/{folder_name}/village_{village_id}/{LAYER_VISUALIZATION_CONFIGS[layer_id].subfolder}/{LAYER_VISUALIZATION_CONFIGS[layer_id].filename}"
+    path = resolve_controlled_raster_path(village_id, layer_id, media_root=media_root, cohort=cohort, pair_id=pair_id)
+    if pair_id in ("2024_2025", "2025_2026"):
+        sensor_sub = "s1" if layer_id in S1_LAYER_IDS else "s2"
+        rel_path = f"satellite/change_detection_multiyear/village_{village_id}/{pair_id}/{sensor_sub}/{LAYER_VISUALIZATION_CONFIGS[layer_id].filename}"
+    else:
+        folder_name = "change_detection_v2" if cohort == "expanded_monitoring_100" else "change_detection"
+        rel_path = f"satellite/{folder_name}/village_{village_id}/{LAYER_VISUALIZATION_CONFIGS[layer_id].subfolder}/{LAYER_VISUALIZATION_CONFIGS[layer_id].filename}"
 
     if not path.is_file():
         return {
@@ -222,6 +239,7 @@ def build_village_raster_inventory(
     cohort: Optional[str] = None,
     s2_exclusion_reason: Optional[str] = None,
     s1_exclusion_reason: Optional[str] = None,
+    pair_id: Optional[str] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Inspect all 6 difference layers for a single village."""
     inventory: Dict[str, Dict[str, Any]] = {}
@@ -237,6 +255,7 @@ def build_village_raster_inventory(
             valid_coverage_pct=cov,
             cohort=cohort,
             exclusion_reason=excl,
+            pair_id=pair_id,
         )
     return inventory
 

@@ -44,6 +44,8 @@ export function Phase4DeltaMap({
   layerConfig = null,
   layerAvailability = null,
   opacity = 0.85,
+  fromYear = 2024,
+  toYear = 2026,
 }) {
   const [overlayState, setOverlayState] = useState({
     objectUrl: null,
@@ -52,11 +54,12 @@ export function Phase4DeltaMap({
     width: null,
     height: null,
   });
+  const [overlayVisible, setOverlayVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorInfo, setErrorInfo] = useState(null);
   const activeUrlRef = useRef(null);
 
-  const probeContextKey = `${villageId ?? ''}::${activeLayer ?? ''}::${Boolean(layerAvailability?.available)}`;
+  const probeContextKey = `${villageId ?? ''}::${activeLayer ?? ''}::${fromYear}_${toYear}::${Boolean(layerAvailability?.available)}`;
   const [probeState, setProbeState] = useState({
     contextKey: probeContextKey,
     loading: false,
@@ -104,7 +107,7 @@ export function Phase4DeltaMap({
       probeControllerRef.current.abort();
       probeControllerRef.current = null;
     }
-  }, [villageId, activeLayer, isAvailable]);
+  }, [villageId, activeLayer, fromYear, toYear, isAvailable]);
 
   const handleMapClick = useCallback(
     (latlng) => {
@@ -123,7 +126,7 @@ export function Phase4DeltaMap({
       const controller = new AbortController();
       probeControllerRef.current = controller;
       const requestSeq = ++probeSeqRef.current;
-      const requestContextKey = `${villageId ?? ''}::${activeLayer ?? ''}::${Boolean(isAvailable)}`;
+      const requestContextKey = `${villageId ?? ''}::${activeLayer ?? ''}::${fromYear}_${toYear}::${Boolean(isAvailable)}`;
 
       setProbeState({
         contextKey: requestContextKey,
@@ -134,6 +137,8 @@ export function Phase4DeltaMap({
       });
 
       probePhase4DeltaPixel(villageId, activeLayer, lat, lon, {
+        fromYear,
+        toYear,
         signal: controller.signal,
       })
         .then((res) => {
@@ -171,7 +176,7 @@ export function Phase4DeltaMap({
           }
         });
     },
-    [villageId, activeLayer, isAvailable]
+    [villageId, activeLayer, fromYear, toYear, isAvailable]
   );
 
   useEffect(() => {
@@ -190,9 +195,10 @@ export function Phase4DeltaMap({
 
     const controller = new AbortController();
     setLoading(true);
+    setOverlayVisible(false);
     setErrorInfo(null);
 
-    fetchPhase4DeltaMap(villageId, activeLayer, { opacity, signal: controller.signal })
+    fetchPhase4DeltaMap(villageId, activeLayer, { opacity, fromYear, toYear, signal: controller.signal })
       .then((res) => {
         if (controller.signal.aborted) {
           revokeUrl(res.objectUrl);
@@ -206,6 +212,9 @@ export function Phase4DeltaMap({
           renderingCrs: res.renderingCrs,
           width: res.width,
           height: res.height,
+        });
+        requestAnimationFrame(() => {
+          setOverlayVisible(true);
         });
         if (prevUrl && prevUrl !== res.objectUrl) {
           revokeUrl(prevUrl);
@@ -225,7 +234,7 @@ export function Phase4DeltaMap({
     return () => {
       controller.abort();
     };
-  }, [villageId, activeLayer, isAvailable, exclusionReason, opacity]);
+  }, [villageId, activeLayer, fromYear, toYear, isAvailable, exclusionReason, opacity]);
 
   const fallbackCenter = [26.8, 80.5];
 
@@ -280,7 +289,11 @@ export function Phase4DeltaMap({
                 key={`${villageId}-${activeLayer}-${overlayState.objectUrl}`}
                 url={overlayState.objectUrl}
                 bounds={overlayState.bounds}
-                opacity={1}
+                opacity={overlayVisible ? 1 : 0}
+                className="gd-raster-overlay"
+                eventHandlers={{
+                  load: () => setOverlayVisible(true),
+                }}
                 zIndex={450}
               />
               <FitBoundsToOverlay bounds={overlayState.bounds} />

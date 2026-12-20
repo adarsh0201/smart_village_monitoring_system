@@ -96,7 +96,9 @@ export function Phase4ScientificPanel({
   const sarLayers = summary.sar_layers?.layers || {};
   const sarExcluded = summary.sar_layers?.status === 'EXCLUDED_WITH_REASON';
   const autoAudit = summary.automated_scientific_interpretation || {};
-  const classificationSummary = getClassificationSummary(autoAudit.phase4_6_classification);
+  const classificationSummary = getClassificationSummary(
+    autoAudit.phase4_6_classification || autoAudit.classification
+  );
   const humanReview = summary.human_review || {};
   const caveats = summary.coverage_and_quality_caveats || {};
   const reviewBadge = getReviewBadge(humanReview);

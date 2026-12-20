@@ -1,0 +1,33 @@
+{
+  "audit_timestamp": "2026-12-20T14:15:00+05:30",
+  "release_version": "v1.0.0",
+  "database_mb": 18.19,
+  "runtime_required": {
+    "database_mb": 18.19,
+    "pilot_20_rasters_mb": 184.87,
+    "expanded_82_rasters_mb": 164.03,
+    "change_detection_v2_mb": 100.46,
+    "manifests_and_reports_mb": 1.39,
+    "total_runtime_mb": 468.55,
+    "total_runtime_gb": 0.4576
+  },
+  "non_runtime_excluded": {
+    "monitoring_100_raw_and_seasonal_mb": 3470.82,
+    "raw_nwdp_boundaries_mb": 2604.49,
+    "experimental_ml_datasets_mb": 856.08,
+    "ml_joblib_weights_mb": 558.63,
+    "intermediate_inputs_mb": 38.55,
+    "total_non_runtime_mb": 7528.57,
+    "total_non_runtime_gb": 7.3521
+  },
+  "local_total_mb": 7997.12,
+  "local_total_gb": 7.8097,
+  "pytorch_required_at_runtime": false,
+  "minimum_server_specs": {
+    "ram_gb_min": 1.0,
+    "ram_gb_recommended": 2.0,
+    "vcpu_min": 1,
+    "disk_gb_min": 1.0,
+    "disk_gb_recommended": 5.0
+  }
+}

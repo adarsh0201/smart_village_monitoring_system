@@ -9,7 +9,7 @@ or database writes.
 import hashlib
 import json
 import math
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Tuple
 
 from django.http import FileResponse, HttpResponse
 from rest_framework import status
@@ -20,8 +20,10 @@ from change_detection.services.phase4_metadata_service import (
     Phase4MetadataError,
     get_village_change_detection_record,
     get_village_phase4_bundle,
+    get_village_year_pair_record,
     load_expanded_change_detection_artifact,
     load_phase4_metadata_artifact,
+    load_supported_year_pairs_registry,
 )
 from change_detection.services.phase4_report_service import (
     Phase4ReportError,
@@ -32,7 +34,10 @@ from change_detection.services.phase4_report_service import (
     open_download_artifact,
 )
 from change_detection.services.pixel_probe import probe_difference_pixel, validate_coordinates
-from change_detection.services.raster_inventory import EXCLUDED_S1_VILLAGE_IDS
+from change_detection.services.raster_inventory import (
+    EXCLUDED_S1_VILLAGE_IDS,
+    build_village_raster_inventory,
+)
 from change_detection.services.raster_renderer import (
     DEFAULT_OPACITY,
     LayerExcludedError,
@@ -53,6 +58,93 @@ from change_detection.visualization_config import (
 )
 from villages.models import Village
 from villages.services.area import get_village_boundary_authority_meta
+
+
+SUPPORTED_YEAR_PAIRS = ("2024_2025", "2025_2026", "2024_2026")
+
+
+def _resolve_pair_id(request) -> Tuple[Optional[str], Optional[Response]]:
+    """Parse optional from_year and to_year query params into a validated pair_id."""
+    from_raw = request.query_params.get("from_year")
+    to_raw = request.query_params.get("to_year")
+    if (from_raw is None or from_raw == "") and (to_raw is None or to_raw == ""):
+        return None, None
+    if not from_raw or not to_raw:
+        return None, Response(
+            {"error": "Both 'from_year' and 'to_year' query parameters must be provided together."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    try:
+        fy = int(from_raw)
+        ty = int(to_raw)
+    except (TypeError, ValueError):
+        return None, Response(
+            {"error": "'from_year' and 'to_year' must be valid integer years."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if fy >= ty:
+        return None, Response(
+            {"error": "Invalid year range: 'from_year' must be strictly less than 'to_year'."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    pair_id = f"{fy}_{ty}"
+    if pair_id not in SUPPORTED_YEAR_PAIRS:
+        return None, Response(
+            {
+                "error": f"Unsupported year pair '{pair_id}'.",
+                "supported_year_pairs": list(SUPPORTED_YEAR_PAIRS),
+            },
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    return pair_id, None
+
+
+class YearPairsRegistryView(APIView):
+    """GET /api/change-detection/year-pairs/"""
+
+    def get(self, request):
+        reg = load_supported_year_pairs_registry()
+        if reg is None:
+            return Response(
+                {"error": "Multi-year supported year pairs registry is unavailable."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        vid_raw = request.query_params.get("village_id")
+        if vid_raw is not None and vid_raw != "":
+            try:
+                vid = int(vid_raw)
+            except (TypeError, ValueError):
+                return Response(
+                    {"error": "'village_id' must be a positive integer."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            vrec = reg.get("villages", {}).get(str(vid))
+            if vrec is None:
+                return Response(
+                    {"error": f"Village ID {vid} not found in multi-year registry."},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
+            return Response(
+                {
+                    "schema_version": reg.get("schema_version"),
+                    "generated_at": reg.get("generated_at"),
+                    "available_years": reg.get("available_years", [2024, 2025, 2026]),
+                    "supported_year_pairs": reg.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)),
+                    "village": vrec,
+                },
+                status=status.HTTP_200_OK,
+            )
+        return Response(
+            {
+                "schema_version": reg.get("schema_version"),
+                "generated_at": reg.get("generated_at"),
+                "available_years": reg.get("available_years", [2024, 2025, 2026]),
+                "supported_year_pairs": reg.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)),
+                "summary": reg.get("summary", {}),
+                "total_locations": len(reg.get("villages", {})),
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 def _sanitize_layer_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
@@ -216,6 +308,7 @@ class Phase4MetadataOverviewView(APIView):
         all_monitoring_villages = sorted(villages_compact + expanded_villages, key=lambda item: item["village_id"])
 
         comp = artifact["comparison_design"]
+        reg = load_supported_year_pairs_registry()
         return Response(
             {
                 "schema_version": artifact["schema_version"],
@@ -223,6 +316,8 @@ class Phase4MetadataOverviewView(APIView):
                 "validation_status": artifact["validation_status"],
                 "renderer_version": RENDERER_VERSION,
                 "rendering_crs": RENDERING_CRS,
+                "available_years": reg.get("available_years", [2024, 2025, 2026]) if reg else [2024, 2026],
+                "supported_year_pairs": reg.get("supported_year_pairs", ["2024_2026"]) if reg else ["2024_2026"],
                 "temporal_comparison": {
                     "baseline_period": comp["epoch_t1"],
                     "comparison_period": comp["epoch_t2"],
@@ -248,6 +343,119 @@ class VillagePhase4SummaryView(APIView):
     """GET /api/change-detection/villages/<int:village_id>/phase4-summary/"""
 
     def get(self, request, village_id: int):
+        pair_id, err_resp = _resolve_pair_id(request)
+        if err_resp is not None:
+            return err_resp
+
+        if pair_id in ("2024_2025", "2025_2026"):
+            rec = get_village_year_pair_record(village_id, pair_id)
+            if rec is None:
+                return Response(
+                    {"error": f"No {pair_id.replace('_', '-')} comparison is available for Village ID {village_id}."},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
+            vrec = rec["village_entry"]
+            pdata = rec["pair_data"]
+            fy_str, ty_str = pair_id.split("_")
+            s2_ok = bool(pdata.get("s2_available"))
+            s1_ok = bool(pdata.get("s1_available"))
+            s2_excl = pdata.get("s2_exclusion_reason")
+            s1_excl = pdata.get("s1_exclusion_reason")
+            inv = build_village_raster_inventory(
+                village_id=village_id,
+                village_name=vrec["village_name"],
+                s2_coverage_pct=pdata.get("s2_coverage_pct"),
+                s1_coverage_pct=pdata.get("s1_coverage_pct"),
+                cohort=vrec.get("cohort"),
+                s2_exclusion_reason=s2_excl,
+                s1_exclusion_reason=s1_excl,
+                pair_id=pair_id,
+            )
+            optical_layers = {lid: _sanitize_layer_entry(inv[lid]) for lid in S2_LAYER_IDS}
+            sar_layers = {lid: _sanitize_layer_entry(inv[lid]) for lid in S1_LAYER_IDS}
+            caveats = list(pdata.get("caveats") or [])
+            caveats.append(
+                f"Multi-year {fy_str}–{ty_str} comparison has not undergone independent manual visual review (UNREVIEWED)."
+            )
+            return Response(
+                {
+                    "cohort": vrec.get("cohort"),
+                    "pair_id": pair_id,
+                    "from_year": int(fy_str),
+                    "to_year": int(ty_str),
+                    "available_years": vrec.get("available_years", [2024, 2025, 2026]),
+                    "supported_year_pairs": vrec.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)),
+                    "years_metadata": vrec.get("years_metadata", {}),
+                    "three_year_trend": vrec.get("three_year_trend"),
+                    "village_identity": _build_village_identity(
+                        village_id=village_id,
+                        village_name=vrec["village_name"],
+                        state=vrec["state"],
+                    ),
+                    "temporal_comparison": {
+                        "pair_id": pair_id,
+                        "from_year": int(fy_str),
+                        "to_year": int(ty_str),
+                        "baseline_period": f"October–November {fy_str}",
+                        "comparison_period": f"October–November {ty_str}",
+                        "difference_convention": f"{ty_str} minus {fy_str}",
+                        "two_period_only": True,
+                        "warning": f"Comparing October–November {fy_str} vs October–November {ty_str} ({ty_str} − {fy_str}).",
+                        "observation_dates": {
+                            "s2_from": pdata.get("s2_from_dates", []),
+                            "s2_to": pdata.get("s2_to_dates", []),
+                            "s1_from": pdata.get("s1_from_date"),
+                            "s1_to": pdata.get("s1_to_date"),
+                        },
+                    },
+                    "optical_layers": {
+                        "available": s2_ok and all(optical_layers[lid]["available"] for lid in S2_LAYER_IDS),
+                        "status": "AVAILABLE" if s2_ok else "EXCLUDED_WITH_REASON",
+                        "exclusion_reason": s2_excl,
+                        "layers": optical_layers,
+                    },
+                    "sar_layers": {
+                        "available": s1_ok and all(sar_layers[lid]["available"] for lid in S1_LAYER_IDS),
+                        "status": "AVAILABLE" if s1_ok else "EXCLUDED_WITH_REASON",
+                        "exclusion_reason": s1_excl,
+                        "layers": sar_layers,
+                    },
+                    "automated_scientific_interpretation": {
+                        "classification": pdata.get("scientific_interpretation_status", "CONDITIONAL_PATTERN"),
+                        "s2_technical_status": pdata.get("technical_s2_status"),
+                        "s1_technical_status": pdata.get("technical_s1_status"),
+                        "caveats": caveats,
+                        "causal_limitation": (
+                            "Automated interpretation evaluates spatial coherence and "
+                            "technical comparability; it does not establish environmental causation."
+                        ),
+                    },
+                    "human_review": {
+                        "review_status": "UNREVIEWED",
+                        "visual_inspection_completed": False,
+                        "limitations": "Multi-year 2025 comparisons are unreviewed.",
+                    },
+                    "coverage_and_quality_caveats": {
+                        "s2_coverage_pct": pdata.get("s2_coverage_pct"),
+                        "s1_coverage_pct": pdata.get("s1_coverage_pct"),
+                        "s1_included": s1_ok,
+                        "aoi_denominator_px": pdata.get("aoi_denominator_px"),
+                        "s2_valid_px": pdata.get("s2_valid_px"),
+                        "s1_valid_px": pdata.get("s1_valid_px"),
+                        "metrics": pdata,
+                        "caveats": caveats,
+                    },
+                    "display_configuration": {
+                        "renderer_version": RENDERER_VERSION,
+                        "rendering_crs": RENDERING_CRS,
+                        "neutral_zero_color": NEUTRAL_ZERO_COLOR,
+                        "nodata_value": NODATA_VALUE,
+                        "layers": get_all_layer_configs_dict(),
+                    },
+                },
+                status=status.HTTP_200_OK,
+            )
+
         try:
             artifact = load_phase4_metadata_artifact()
         except Phase4MetadataError:
@@ -290,6 +498,9 @@ class VillagePhase4SummaryView(APIView):
         optical_layers = {lid: _sanitize_layer_entry(inv[lid]) for lid in S2_LAYER_IDS}
         sar_layers = {lid: _sanitize_layer_entry(inv[lid]) for lid in S1_LAYER_IDS}
 
+        my_rec = get_village_year_pair_record(village_id, "2024_2026")
+        my_vrec = my_rec["village_entry"] if my_rec else None
+
         if cohort == "expanded_monitoring_100":
             metrics = bundle.get("phase4_5_metrics") or {}
             s2_excl = vrec.get("s2_exclusion_reason")
@@ -304,6 +515,13 @@ class VillagePhase4SummaryView(APIView):
             return Response(
                 {
                     "cohort": cohort,
+                    "pair_id": "2024_2026",
+                    "from_year": 2024,
+                    "to_year": 2026,
+                    "available_years": my_vrec.get("available_years", [2024, 2025, 2026]) if my_vrec else [2024, 2026],
+                    "supported_year_pairs": my_vrec.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)) if my_vrec else ["2024_2026"],
+                    "years_metadata": my_vrec.get("years_metadata", {}) if my_vrec else {},
+                    "three_year_trend": my_vrec.get("three_year_trend") if my_vrec else None,
                     "village_identity": _build_village_identity(
                         village_id=bundle["village_id"],
                         village_name=bundle["village_name"],
@@ -392,6 +610,13 @@ class VillagePhase4SummaryView(APIView):
         return Response(
             {
                 "cohort": cohort,
+                "pair_id": "2024_2026",
+                "from_year": 2024,
+                "to_year": 2026,
+                "available_years": my_vrec.get("available_years", [2024, 2025, 2026]) if my_vrec else [2024, 2026],
+                "supported_year_pairs": my_vrec.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)) if my_vrec else ["2024_2026"],
+                "years_metadata": my_vrec.get("years_metadata", {}) if my_vrec else {},
+                "three_year_trend": my_vrec.get("three_year_trend") if my_vrec else None,
                 "village_identity": _build_village_identity(
                     village_id=bundle["village_id"],
                     village_name=bundle["village_name"],
@@ -459,6 +684,10 @@ class VillageDeltaMapView(APIView):
     """GET /api/change-detection/villages/<int:village_id>/delta-map/?layer=<layer_id>&opacity=<float>"""
 
     def get(self, request, village_id: int):
+        pair_id, err_resp = _resolve_pair_id(request)
+        if err_resp is not None:
+            return err_resp
+
         layer_id = request.query_params.get("layer")
         if not layer_id or layer_id not in LAYER_VISUALIZATION_CONFIGS:
             return Response(
@@ -491,6 +720,7 @@ class VillageDeltaMapView(APIView):
                 village_id=village_id,
                 layer_id=layer_id,
                 opacity=opacity,
+                pair_id=pair_id,
             )
         except UnknownVillageOrLayerError as exc:
             return Response({"error": str(exc)}, status=status.HTTP_404_NOT_FOUND)
@@ -510,6 +740,7 @@ class VillageDeltaMapView(APIView):
             )
 
         etag_raw = (
+            f"{pair_id or '2024_2026'}:"
             f"{rendered.layer_metadata['source_sha256']}:"
             f"{rendered.display_scale['min_val']}:{rendered.display_scale['max_val']}:"
             f"{RENDERER_VERSION}:{round(opacity, 4)}"
@@ -551,6 +782,10 @@ class VillageDeltaProbeView(APIView):
     """GET /api/change-detection/villages/<int:village_id>/delta-probe/?layer=<layer_id>&lat=<lat>&lon=<lon>"""
 
     def get(self, request, village_id: int):
+        pair_id, err_resp = _resolve_pair_id(request)
+        if err_resp is not None:
+            return err_resp
+
         layer_id = request.query_params.get("layer")
         if not layer_id or layer_id not in LAYER_VISUALIZATION_CONFIGS:
             return Response(
@@ -585,6 +820,7 @@ class VillageDeltaProbeView(APIView):
                 layer_id=layer_id,
                 latitude=lat,
                 longitude=lon,
+                pair_id=pair_id,
             )
         except UnknownVillageOrLayerError as exc:
             return Response({"error": str(exc)}, status=status.HTTP_404_NOT_FOUND)
@@ -671,8 +907,68 @@ class VillagePhase4ReportView(APIView):
     """GET /api/change-detection/villages/<int:village_id>/phase4-report/"""
 
     def get(self, request, village_id: int):
+        pair_id, err_resp = _resolve_pair_id(request)
+        if err_resp is not None:
+            return err_resp
+
+        if pair_id in ("2024_2025", "2025_2026"):
+            rec = get_village_year_pair_record(village_id, pair_id)
+            if rec is None:
+                return Response(
+                    {"error": f"No {pair_id.replace('_', '-')} comparison report available for Village ID {village_id}."},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
+            vrec = rec["village_entry"]
+            pdata = rec["pair_data"]
+            fy_str, ty_str = pair_id.split("_")
+            return Response(
+                {
+                    "cohort": vrec.get("cohort"),
+                    "pair_id": pair_id,
+                    "from_year": int(fy_str),
+                    "to_year": int(ty_str),
+                    "available_years": vrec.get("available_years", [2024, 2025, 2026]),
+                    "supported_year_pairs": vrec.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)),
+                    "years_metadata": vrec.get("years_metadata", {}),
+                    "three_year_trend": vrec.get("three_year_trend"),
+                    "village_id": vrec["village_id"],
+                    "village_name": vrec["village_name"],
+                    "state": vrec["state"],
+                    "district": vrec.get("district"),
+                    "comparison_period": f"October–November {fy_str} vs October–November {ty_str} ({ty_str} − {fy_str})",
+                    "aoi_area_ha_6933": pdata.get("aoi_area_ha_6933"),
+                    "s2_available": pdata.get("s2_available"),
+                    "s1_available": pdata.get("s1_available"),
+                    "s2_coverage_pct": pdata.get("s2_coverage_pct"),
+                    "s1_coverage_pct": pdata.get("s1_coverage_pct"),
+                    "s2_from_dates": pdata.get("s2_from_dates", []),
+                    "s2_to_dates": pdata.get("s2_to_dates", []),
+                    "s1_from_date": pdata.get("s1_from_date"),
+                    "s1_to_date": pdata.get("s1_to_date"),
+                    "scientific_interpretation_status": pdata.get("scientific_interpretation_status"),
+                    "human_review_status": "UNREVIEWED",
+                    "caveats": pdata.get("caveats", []),
+                    "layers": pdata.get("layers") or {},
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        my_rec = get_village_year_pair_record(village_id, "2024_2026")
+        my_vrec = my_rec["village_entry"] if my_rec else None
+
         try:
             payload = get_village_report(village_id)
+            if my_vrec:
+                payload = {
+                    **payload,
+                    "pair_id": "2024_2026",
+                    "from_year": 2024,
+                    "to_year": 2026,
+                    "available_years": my_vrec.get("available_years", [2024, 2025, 2026]),
+                    "supported_year_pairs": my_vrec.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)),
+                    "years_metadata": my_vrec.get("years_metadata", {}),
+                    "three_year_trend": my_vrec.get("three_year_trend"),
+                }
             return Response(payload, status=status.HTTP_200_OK)
         except Phase4ReportNotFoundError:
             resolved = get_village_change_detection_record(village_id)
@@ -682,6 +978,13 @@ class VillagePhase4ReportView(APIView):
                 return Response(
                     {
                         "cohort": "expanded_monitoring_100",
+                        "pair_id": "2024_2026",
+                        "from_year": 2024,
+                        "to_year": 2026,
+                        "available_years": my_vrec.get("available_years", [2024, 2025, 2026]) if my_vrec else [2024, 2026],
+                        "supported_year_pairs": my_vrec.get("supported_year_pairs", list(SUPPORTED_YEAR_PAIRS)) if my_vrec else ["2024_2026"],
+                        "years_metadata": my_vrec.get("years_metadata", {}) if my_vrec else {},
+                        "three_year_trend": my_vrec.get("three_year_trend") if my_vrec else None,
                         "village_id": vrec["village_id"],
                         "village_name": vrec["village_name"],
                         "state": vrec["state"],
